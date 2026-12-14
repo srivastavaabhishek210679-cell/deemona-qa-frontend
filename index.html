@@ -596,6 +596,94 @@
   @keyframes sp { to { transform: rotate(360deg); } }
   @media (max-width: 1250px) { .gengrid { grid-template-columns: 1fr; } }
   @media (max-width: 600px) { .gset, .gadvb { grid-template-columns: 1fr; } .gchks { grid-template-columns: 1fr 1fr; } }
+  /* ---- AI test generation, matched to the mockup ---- */
+  main.dense { font-size: 13px; }
+  main.dense .phead h1 { font-size: 24px; } main.dense .phead .sub { font-size: 14px; }
+  main.dense .panel h3 { font-size: 16px; }
+  main.dense .gk { padding: 12px 14px; } main.dense .gk .n { font-size: 21px; } main.dense .gk .l { font-size: 12.5px; } main.dense .gki { width: 44px; height: 44px; }
+  main.dense .gtext { font-size: 13px; } main.dense .glabel { font-size: 13px; }
+  main.dense .gtabs button { font-size: 13px; padding: 8px 10px; }
+  .pico.purple { background: linear-gradient(135deg, #ede7fd, #e0e7ff); color: #6d4fe0; }
+  .gkpis { display: grid; grid-template-columns: repeat(5, minmax(150px, 1fr)); gap: 14px; margin-bottom: 16px; }
+  .gk { display: flex; align-items: center; gap: 14px; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; box-shadow: 0 2px 10px rgba(15,23,42,.05); }
+  .gk.g { background: var(--t-green); } .gk.p { background: var(--t-purple); } .gk.a { background: var(--t-amber); } .gk.b { background: var(--t-blue); }
+  .gki { width: 50px; height: 50px; border-radius: 12px; background: rgba(255,255,255,.75); display: grid; place-items: center; flex: none; box-shadow: inset 0 0 0 1px rgba(0,0,0,.04); }
+  .gk:not(.g):not(.p):not(.a):not(.b) .gki { background: var(--t-blue); }
+  .gki .ic { width: 26px; height: 26px; }
+  .gk .n { font-size: 24px; font-weight: 750; line-height: 1.1; } .gk .l { font-size: 13.5px; }
+  .gengrid { display: grid; grid-template-columns: minmax(380px, 0.86fr) minmax(0, 1.14fr); gap: 14px; align-items: start; }
+  .gin, .gout { padding: 16px; }
+  .gin .head, .gout .head { margin-bottom: 12px; }
+  .stepn { width: 30px; height: 30px; font-size: 14px; }
+  .gseg { display: grid; grid-template-columns: 1.45fr 1.1fr 1fr 0.9fr; border: 1px solid var(--line); border-radius: 10px; padding: 3px; gap: 2px; background: var(--panel); }
+  .gseg button { background: none; border: 0; padding: 7px 3px; font: inherit; font-size: 11.5px; overflow: hidden; text-overflow: ellipsis; font-weight: 550; border-radius: 8px; color: var(--ink); cursor: pointer; white-space: nowrap; }
+  .gseg button.on { background: #2457d6; color: #fff; }
+  .glabel { font-size: 14px; font-weight: 650; }
+  .gtext { min-height: 76px; font-size: 13.5px; }
+  .gset { display: grid; grid-template-columns: minmax(0, 1fr) 150px; gap: 12px; margin-top: 14px; }
+  .gcov { border-left: 1px solid var(--line); padding-left: 14px; min-width: 0; }
+  .gpills { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; margin-top: 10px; justify-content: start; }
+  .gpill { display: inline-flex; align-items: center; gap: 5px; border: 1px solid var(--line); border-radius: 7px; padding: 5px 6px; font-size: 11.5px; cursor: pointer; background: var(--panel); }
+  .gpill input { accent-color: #2457d6; width: 13px; height: 13px; margin: 0; flex: none; }
+  .gpill.on { border-color: #b8ccf6; background: var(--t-blue); }
+  .grad { display: flex; gap: 7px; align-items: flex-start; font-size: 12px; margin-top: 8px; cursor: pointer; line-height: 1.3; }
+  .grad input { margin-top: 1px !important; } .grad small { display: block; font-size: 11px; white-space: nowrap; }
+  .gpill { overflow: hidden; white-space: nowrap; }
+  .grad input { accent-color: #2457d6; margin: 0; }
+  .gcov .ic, .glabel .ic { width: 15px; height: 15px; vertical-align: -2px; }
+  .gmods { position: relative; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; border: 1px solid var(--line); border-radius: 10px; padding: 7px 34px 7px 8px; margin-top: 8px; background: var(--panel); }
+  .gmods input { border: 0; flex: 1; min-width: 120px; padding: 3px 4px; font: inherit; font-size: 13px; box-shadow: none; background: transparent; }
+  .mchip { background: var(--soft); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; padding: 2px 4px 2px 9px; font-size: 12.5px; }
+  .mchip button { color: var(--muted); }
+  .gmchev { position: absolute; right: 10px; top: 50%; transform: translateY(-50%); color: var(--muted); } .gmchev .ic { width: 16px; height: 16px; }
+  .gadvbox { border: 1px solid var(--line); border-radius: 12px; padding: 4px 14px 14px; margin-top: 14px; }
+  .gadv2 { display: flex; align-items: center; gap: 10px; width: 100%; background: none; border: 0; padding: 10px 0; font: inherit; font-weight: 650; font-size: 14px; color: var(--ink); cursor: pointer; }
+  .gadv2 .ic { width: 17px; height: 17px; } .gadv2 > .ic { color: #2457d6; }
+  .gadvrow { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+  .gsel select { width: 100%; min-width: 0; }
+  .gsel { display: grid; gap: 6px; font-size: 13px; } .gsel span { font-weight: 550; }
+  .gsel select, .gsel textarea { padding: 8px 10px; border-radius: 8px; font: inherit; font-size: 13px; }
+  .gfoot { display: flex; align-items: flex-start; gap: 12px; margin-top: 16px; }
+  .gclear { display: inline-flex; align-items: center; gap: 8px; padding: 11px 18px; border-radius: 10px; font-weight: 550; }
+  .gright { margin-left: auto; display: grid; gap: 4px; justify-items: end; text-align: right; max-width: 60%; }
+  .genbtn { background: linear-gradient(135deg, #6d4fe0, #8b5cf6); color: #fff; border: 0; padding: 12px 26px; border-radius: 10px; font: inherit; font-weight: 650; font-size: 15px; display: inline-flex; align-items: center; gap: 10px; cursor: pointer; box-shadow: 0 8px 18px rgba(109,79,224,.28); }
+  .genbtn:disabled { opacity: .5; cursor: default; box-shadow: none; }
+  .gbtn { display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px; border-radius: 9px; font-weight: 600; font-size: 13.5px; }
+  .gbtn .ic { width: 16px; height: 16px; }
+  .gok { align-items: center; padding: 12px 14px; }
+  .gokc { width: 28px; height: 28px; border-radius: 50%; background: #16a34a; color: #fff; display: grid; place-items: center; flex: none; } .gokc .ic { width: 16px; height: 16px; }
+  .gok b { color: #14532d; } .gok .small { color: #166534; }
+  .gtabs { margin: 10px 0 6px; } .gtabs button { padding: 9px 12px; font-size: 14px; }
+  .gtable2 { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+  .gtable2 th { text-align: left; font-weight: 650; padding: 9px 6px; background: var(--soft); border-bottom: 1px solid var(--line); white-space: nowrap; }
+  .gtable2 th:last-child { white-space: normal; width: 58px; line-height: 1.2; } .gtable2 td:first-child, .gtable2 th:first-child { width: 22px; }
+  .gtable2 .gmod { white-space: normal; font-size: 12px; } .gtable2 th:last-child { width: 56px; padding-right: 2px; } .gtable2 td:nth-child(2) { padding-right: 2px; } .gtable2 td { line-height: 1.35; }
+  .gtable2 td { padding: 7px 6px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+  .gtable2 tbody tr { cursor: pointer; } .gtable2 tbody tr:hover td { background: var(--soft); }
+  .gtable2 tr.saved td { background: var(--t-green); } .gtable2 tr.gdet { cursor: default; } .gtable2 tr.gdet td { background: var(--soft); white-space: normal; }
+  .gtable2 input[type=checkbox] { accent-color: #2457d6; }
+  .gcid { color: #2457d6; font-weight: 700; white-space: nowrap; }
+  .gtt { min-width: 140px; font-weight: 500; }
+  .gty, .gtable2 .prio { font-size: 11.5px; padding: 3px 8px; }
+  .gmod { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; } .gmod .ic { width: 15px; height: 15px; color: #2457d6; }
+  .gty { font-size: 12px; font-weight: 600; padding: 3px 10px; border-radius: 7px; white-space: nowrap; }
+  .gty.tf { background: #ede7fd; color: #5b3fc4; } .gty.tu { background: #e4ecfd; color: #2457d6; } .gty.ti { background: #d7f5ef; color: #0f766e; } .gty.ta { background: #fde9d6; color: #b4530a; }
+  .gty.tr { background: #e0f2fe; color: #0369a1; } .gty.ts { background: #fde3e1; color: #c0322a; } .gty.to { background: var(--grey-bg); color: var(--muted); }
+  .gcov2 { width: 22px; height: 22px; border-radius: 6px; background: #d4f2df; color: #16a34a; display: inline-grid; place-items: center; } .gcov2 .ic { width: 14px; height: 14px; }
+  .gsv { color: #16a34a; } .gsv .ic { width: 16px; height: 16px; }
+  .gpager { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-top: 12px; font-size: 13px; }
+  .gpager .pg { width: 32px; height: 32px; font-size: 13px; } .gpager select { padding: 6px 8px; border-radius: 8px; }
+  /* AI assistant card in the sidebar, and the boxed home icon in the breadcrumb */
+  #aicard { margin-top: auto; } #aicard:empty { display: none; }
+  .aicard { margin: 16px 2px 8px; padding: 14px; border-radius: 14px; background: linear-gradient(160deg, #1f2c63, #161f48); border: 1px solid rgba(255,255,255,.12); color: #fff; }
+  .aicard .row { gap: 10px; align-items: flex-start; flex-wrap: nowrap; }
+  .aicard .bot { width: 40px; height: 40px; border-radius: 10px; background: #3b4b9a; display: grid; place-items: center; flex: none; } .aicard .bot .ic { width: 24px; height: 24px; }
+  .aicard b { font-size: 15px; } .aicard p { margin: 3px 0 0; font-size: 12px; color: #b9c4e6; line-height: 1.35; }
+  .aicard a { display: flex; justify-content: center; align-items: center; gap: 8px; margin-top: 12px; padding: 10px; border-radius: 10px; background: linear-gradient(135deg, #5b4bd6, #8b5cf6); color: #fff; font-weight: 600; font-size: 14px; }
+  .aicard a:hover { text-decoration: none; filter: brightness(1.08); }
+  .crumbs > a:first-child { width: 36px; height: 36px; border-radius: 10px; background: var(--t-blue); display: grid; place-items: center; }
+  @media (max-width: 1300px) { .gengrid { grid-template-columns: 1fr; } .gkpis { grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); } }
+  @media (max-width: 640px) { .gset, .gadvrow { grid-template-columns: 1fr; } .gcov { border-left: 0; padding-left: 0; } .gseg { grid-template-columns: 1fr 1fr; } }
   @media (max-width: 860px) { .shell { grid-template-columns: 1fr; } aside { position: static; height: auto; } main { padding: 18px 14px 80px; } }
 </style>
 </head>
@@ -604,6 +692,7 @@
   <aside>
     <div class="brand" id="brand"></div>
     <nav class="nav" id="nav"></nav>
+    <div id="aicard"></div>
     <div class="me" id="me"></div>
   </aside>
   <main id="main"></main>
@@ -745,6 +834,7 @@ Object.assign(ICONS, {
   trash: '<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>',
   eye: '<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
   eyeoff: '<path d="M3 3l18 18M10.6 5.1A10 10 0 0 1 12 5c6.5 0 10 7 10 7a17 17 0 0 1-3.2 4.2M6.6 6.6C3.8 8.4 2 12 2 12s3.5 7 10 7c1.6 0 3-.4 4.3-1"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/>',
+  bot: '<rect x="4" y="8" width="16" height="11" rx="3"/><path d="M12 4v4M9 13h.01M15 13h.01M2 13v2M22 13v2"/><circle cx="12" cy="3.5" r="1" fill="currentColor"/>',
   upload: '<path d="M12 16V4M7 9l5-5 5 5M5 20h14"/>',
   download: '<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>',
   tag: '<path d="M3 12V4a1 1 0 0 1 1-1h8l9 9-9 9z"/><circle cx="8" cy="8" r="1.5" fill="currentColor"/>',
@@ -801,7 +891,12 @@ async function runApproved(a) {
   const d = await api('/apps/' + a.id + '/cases');
   await startRun(a.id, d.cases.filter((c) => c.state === 'approved').map((c) => c.id));
 }
-function renderMe() { document.getElementById('me').replaceChildren(); }
+function renderMe() {
+  document.getElementById('me').replaceChildren();
+  const c = document.getElementById('aicard');
+  if (c) c.replaceChildren(...(S.user && S.user.canApprove ? [h('div', { class: 'aicard' }, h('div', { class: 'row' }, h('span', { class: 'bot' }, icon('bot')), h('div', null, h('b', null, 'AI Test Assistant'), h('p', null, 'Describe your requirement and get test cases instantly.'))),
+    h('a', { href: '#/generate' }, 'Ask Deemona AI', icon('sparkle')))] : []));
+}
 
 // ---------- top bar shared by every page ----------
 function appBar() {
@@ -1180,7 +1275,7 @@ const GPH = {
 };
 function genState() {
   const apps = S.apps.filter((a) => a.status !== 'archived');
-  if (!S.gen) S.gen = { appId: apps[0] ? apps[0].id : '', src: 'requirements', text: { requirements: '', feature: '', document: '', prompt: '' }, docName: '', instructions: '', types: new Set(['functional', 'ui', 'integration', 'security']), coverage: 'standard', modules: [], format: 'steps', language: 'english', adv: false, est: null, batch: null, sel: new Set(), tab: '', page: 1, open: null, busy: '', batches: null };
+  if (!S.gen) S.gen = { appId: apps[0] ? apps[0].id : '', src: 'requirements', text: { requirements: '', feature: '', document: '', prompt: '' }, docName: '', instructions: '', types: new Set(['functional', 'ui', 'integration', 'security']), coverage: 'standard', modules: [], format: 'steps', language: 'english', adv: true, est: null, batch: null, sel: new Set(), tab: '', page: 1, open: null, busy: '', batches: null };
   if (S.gen.appId && !apps.some((a) => a.id === S.gen.appId)) S.gen.appId = apps[0] ? apps[0].id : '';
   return S.gen;
 }
@@ -1233,112 +1328,127 @@ async function genSave() {
   else toast(r.saved + ' saved to the repository as drafts.');
   genLoadBatches(true); render();
 }
+function modIcon(m) {
+  const t = (m || '').toLowerCase();
+  return /auth|login|sign|account|user|access|role/.test(t) ? 'users' : /dash|home|overview/.test(t) ? 'grid' : /portfolio|asset|invest|stock/.test(t) ? 'layers2' : /transact|payment|invoice|receiv|payable|bill/.test(t) ? 'sparkle' : /report|p&l|analytic|chart/.test(t) ? 'bars' : 'doc';
+}
+const GTYPE_CLS = { functional: 'tf', ui: 'tu', api: 'ta', integration: 'ti', regression: 'tr', security: 'ts', other: 'to' };
 function renderGenerate(main) {
   const g = genState();
   const apps = S.apps.filter((a) => a.status !== 'archived');
   const app = apps.find((a) => a.id === g.appId);
-  main.append(topBar('AI Test Generation', 'Generate test cases with AI from requirements, user stories or a feature description. They are saved as drafts for review.', false, {
+  main.append(topBar('AI Test Generation', 'Generate comprehensive, production-ready test cases using AI from requirements, user stories, or feature description.', false, {
     icon: 'sparkle', action: h('label', { class: 'apppick' }, h('small', null, 'Application'), h('select', { onchange: (e) => { g.appId = e.target.value; g.batch = null; g.batches = null; g.sel.clear(); render(); genLoadBatches(true); } },
       apps.map((a) => h('option', { value: a.id, selected: g.appId === a.id }, a.name + ' (' + a.environment.charAt(0).toUpperCase() + a.environment.slice(1) + ')')))) }));
+  const head = main.lastChild; if (head && head.querySelector) { const pi = head.querySelector('.pico'); if (pi) pi.classList.add('purple'); }
   if (!S.user.canApprove) { main.append(h('div', { class: 'panel muted' }, 'Your role cannot generate test cases. Ask an owner, admin or QA lead.')); return; }
   if (!app) { main.append(h('div', { class: 'panel empty' }, 'Register an application first.')); return; }
   genLoadBatches();
   const b = g.batch;
   const reqN = b ? b.requirements.length : null;
   const covered = b ? new Set(b.cases.flatMap((c) => c.covers)).size : 0;
-  const kp = (ic, bg, fg, n, l) => h('div', { class: 'kpi2' }, h('span', { class: 'ico', style: 'background:' + bg + ';color:' + fg }, icon(ic)), h('div', null, h('div', { class: 'n' }, n), h('div', { class: 'l' }, l)));
-  main.append(h('div', { class: 'kpis' },
-    kp('doc', '#e4ecfd', '#2457d6', reqN == null ? '—' : reqN, 'Requirements Processed'),
-    kp('checkc', '#d4f2df', '#16a34a', b ? b.cases.length : '—', 'Test Cases Generated'),
-    kp('target', '#ede7fd', '#6d4fe0', b && reqN ? Math.round((covered / reqN) * 100) + '%' : '—', 'Coverage (Est.)'),
-    kp('bolt', '#fde9c2', '#c48500', b ? new Set(b.cases.map((c) => c.module)).size : '—', 'Modules Identified'),
-    kp('clock', '#e4ecfd', '#2457d6', b ? fmtDur(Math.round(b.ms / 1000)) : '—', 'Generation Time')));
+  const kp = (cls, ic, fg, n, l) => h('div', { class: 'gk ' + cls }, h('span', { class: 'gki', style: 'color:' + fg }, icon(ic)), h('div', null, h('div', { class: 'n' }, n), h('div', { class: 'l' }, l)));
+  main.append(h('div', { class: 'gkpis' },
+    kp('', 'doc', '#2457d6', reqN == null ? '—' : reqN, 'Requirements Processed'),
+    kp('g', 'layers2', '#16a34a', b ? b.cases.length : '—', 'Test Cases Generated'),
+    kp('p', 'target', '#6d4fe0', b && reqN ? Math.round((covered / reqN) * 100) + '%' : '—', 'Coverage (Est.)'),
+    kp('a', 'bolt', '#ea7a0c', b ? new Set(b.cases.map((c) => c.module)).size : '—', 'Modules Identified'),
+    kp('b', 'gear', '#2457d6', b ? fmtDur(Math.round(b.ms / 1000)).replace(/m /, ' min ').replace(/s$/, ' sec') : '—', 'Generation Time')));
 
   // ---- left: input ----
-  const ta = h('textarea', { class: 'gtext', rows: 7, maxlength: 60000, placeholder: GPH[g.src] || 'Upload a document, or paste its text here.', 'aria-label': 'Input for test generation', oninput: (e) => { g.text[g.src] = e.target.value; const c = document.getElementById('gen-count'); if (c) c.textContent = e.target.value.length.toLocaleString() + ' / 60,000'; const gb = document.getElementById('genbtn'); if (gb) gb.disabled = e.target.value.trim().length < 20 || !g.types.size || !!g.busy; genEstimate(); } });
+  const ta = h('textarea', { class: 'gtext', rows: 4, maxlength: 60000, placeholder: GPH[g.src] || 'Upload a document, or paste its text here.', 'aria-label': 'Input for test generation', oninput: (e) => { g.text[g.src] = e.target.value; const c = document.getElementById('gen-count'); if (c) c.textContent = e.target.value.length.toLocaleString() + ' / 60,000'; const gb = document.getElementById('genbtn'); if (gb) gb.disabled = e.target.value.trim().length < 20 || !g.types.size || !!g.busy; genEstimate(); } });
   ta.value = g.text[g.src] || '';
   const upload = g.src === 'document' && h('div', { class: 'dz small', tabindex: 0, role: 'button', onclick: () => {
     const inp = h('input', { type: 'file', accept: '.docx,.pdf,.md,.txt,.xlsx,.csv', style: 'display:none' });
     inp.onchange = guard(async () => { const f = inp.files[0]; inp.remove(); if (!f) return; g.busy = 'Reading ' + f.name + '…'; render();
       try { const r = await fetch('/api/apps/' + g.appId + '/generate/extract', { method: 'POST', headers: { 'Content-Type': 'application/octet-stream', 'X-QA-Dashboard': '1', 'X-File-Name': encodeURIComponent(f.name) }, body: f }); const j = await r.json().catch(() => ({})); if (!r.ok) throw new Error(j.error || 'Upload failed'); g.text.document = j.text; g.docName = f.name; if (j.cut) toast('Only the first 60,000 characters are used.'); genEstimate(); } finally { g.busy = ''; render(); } });
     document.body.append(inp); inp.click(); } }, icon('upload'), h('b', null, g.busy || (g.docName ? g.docName + ' — choose another file' : 'Upload requirements: Word, PDF, Markdown, text, Excel or CSV')), h('span', { class: 'muted small' }, 'The text appears below so you can trim it before generating.'));
-  const chk = (v, l) => h('label', { class: 'gchk' }, h('input', { type: 'checkbox', checked: g.types.has(v), onchange: (e) => { if (e.target.checked) g.types.add(v); else g.types.delete(v); genEstimate(); render(); } }), l);
-  const rad = (v, l, hint) => h('label', { class: 'grad' }, h('input', { type: 'radio', name: 'gcov', checked: g.coverage === v, onchange: () => { g.coverage = v; genEstimate(); render(); } }), h('span', null, l, h('small', null, hint)));
+  const pill = (v, l) => h('label', { class: 'gpill' + (g.types.has(v) ? ' on' : '') }, h('input', { type: 'checkbox', checked: g.types.has(v), onchange: (e) => { if (e.target.checked) g.types.add(v); else g.types.delete(v); genEstimate(); render(); } }), l);
+  const rad = (v, l, hint) => h('label', { class: 'grad' }, h('input', { type: 'radio', name: 'gcov', checked: g.coverage === v, onchange: () => { g.coverage = v; genEstimate(); render(); } }), h('span', null, l, h('small', { class: 'muted' }, '(' + hint + ')')));
   const knownMods = [...new Set((S.allCases ? S.allCases.rows : []).filter((c) => c.appId === g.appId).map((c) => c.section))].sort();
   if (!S.allCases) ensureAllCases();
-  const modIn = h('input', { type: 'text', list: 'gen-mods', placeholder: g.modules.length ? 'Add another…' : 'Type or pick modules (optional)', onkeydown: (e) => { if ((e.key === 'Enter' || e.key === ',') && e.target.value.trim()) { e.preventDefault(); if (!g.modules.includes(e.target.value.trim()) && g.modules.length < 20) g.modules.push(e.target.value.trim()); render(); setTimeout(() => { const el = document.querySelector('.gmods input'); if (el) el.focus(); }, 0); } }, onchange: (e) => { const v = e.target.value.trim(); if (v && knownMods.includes(v) && !g.modules.includes(v)) { g.modules.push(v); render(); } } });
+  const modIn = h('input', { type: 'text', list: 'gen-mods', placeholder: g.modules.length ? '' : 'Choose or type modules', 'aria-label': 'Add a module', onkeydown: (e) => { if ((e.key === 'Enter' || e.key === ',') && e.target.value.trim()) { e.preventDefault(); if (!g.modules.includes(e.target.value.trim()) && g.modules.length < 20) g.modules.push(e.target.value.trim()); render(); setTimeout(() => { const el = document.querySelector('.gmods input'); if (el) el.focus(); }, 0); } }, onchange: (e) => { const v = e.target.value.trim(); if (v && knownMods.includes(v) && !g.modules.includes(v)) { g.modules.push(v); render(); } } });
   const can = (g.text[g.src] || '').trim().length >= 20 && g.types.size > 0 && !g.busy;
+  const sel = (label, value, opts, on, dis) => h('label', { class: 'gsel' }, h('span', null, label), h('select', { disabled: !!dis, onchange: (e) => on(e.target.value) }, opts.map(([v, l]) => h('option', { value: v, selected: value === v }, l))));
   const left = h('div', { class: 'panel gin' },
     h('div', { class: 'head' }, h('span', { class: 'stepn' }, '1'), h('h3', null, 'Provide Input for Test Generation')),
-    h('div', { class: 'gsrc', role: 'tablist' }, GSRC.map(([v, l]) => h('button', { role: 'tab', class: g.src === v ? 'on' : '', onclick: () => { g.src = v; genEstimate(); render(); } }, l))),
+    h('div', { class: 'gseg', role: 'tablist' }, GSRC.map(([v, l]) => h('button', { role: 'tab', class: g.src === v ? 'on' : '', onclick: () => { g.src = v; genEstimate(); render(); } }, l))),
     upload,
-    h('div', { class: 'row', style: 'justify-content:space-between;margin:10px 0 4px' }, h('b', { class: 'small' }, (GSRC.find(([v]) => v === g.src) || [])[1] + ' *'), h('span', { id: 'gen-count', class: 'muted small' }, (g.text[g.src] || '').length.toLocaleString() + ' / 60,000')),
+    h('div', { class: 'row', style: 'justify-content:space-between;margin:12px 0 6px' }, h('b', { class: 'glabel' }, (GSRC.find(([v]) => v === g.src) || [])[1], h('span', { style: 'color:#e5483d' }, ' *')), h('span', { id: 'gen-count', class: 'muted small' }, (g.text[g.src] || '').length.toLocaleString() + ' / 60,000')),
     ta,
-    h('div', { class: 'muted small', style: 'margin-top:4px' }, 'This text is sent to the AI (Anthropic). Leave out real customer data, passwords and secrets.'),
     h('div', { class: 'gset' },
-      h('div', null, h('b', { class: 'small' }, 'Test Type ', h('span', { class: 'muted' }, '(select one or more)')), h('div', { class: 'gchks' }, GTYPES.map(([v, l]) => chk(v, l)))),
-      h('div', null, h('b', { class: 'small' }, 'Test Coverage Level'), rad('basic', 'Basic', 'Happy paths, about 4–8 cases'), rad('standard', 'Standard', 'Positive + negative, about 8–16'), rad('comprehensive', 'Comprehensive', 'Edge, boundary, permissions, about 16–30'))),
-    h('div', { style: 'margin-top:12px' }, h('b', { class: 'small' }, 'Modules / Features'), h('div', { class: 'gmods' }, g.modules.map((m, i) => h('span', { class: 'mchip' }, m, h('button', { 'aria-label': 'Remove ' + m, onclick: () => { g.modules.splice(i, 1); render(); } }, '×'))), modIn, h('datalist', { id: 'gen-mods' }, knownMods.map((m) => h('option', { value: m }))))),
-    h('button', { class: 'gadv', 'aria-expanded': g.adv ? 'true' : 'false', onclick: () => { g.adv = !g.adv; render(); } }, icon('gear'), 'Advanced Options', h('span', { style: 'margin-left:auto;display:contents' }, icon('chevron'))),
-    g.adv && h('div', { class: 'gadvb' },
-      h('label', { class: 'f' }, 'Test case format', h('select', { onchange: (e) => { g.format = e.target.value; } }, [['steps', 'Standard (step based)'], ['bdd', 'BDD (Given / When / Then)']].map(([v, l]) => h('option', { value: v, selected: g.format === v }, l)))),
-      h('label', { class: 'f' }, 'Output language', h('select', { onchange: (e) => { g.language = e.target.value; genEstimate(); } }, [['english', 'English'], ['hindi', 'Hindi']].map(([v, l]) => h('option', { value: v, selected: g.language === v }, l)))),
-      h('label', { class: 'f' }, 'AI model', h('select', { disabled: true, title: 'Set by ANTHROPIC_MODEL on the server' }, h('option', null, (g.est && g.est.model) || 'The server’s model'))),
-      h('label', { class: 'f', style: 'grid-column:1/-1' }, 'Extra instructions (optional)', h('textarea', { rows: 2, maxlength: 2000, placeholder: 'e.g. Use Indian rupee amounts and GST; include tests for two companies', oninput: (e) => { g.instructions = e.target.value; } }, g.instructions))),
-    h('div', { class: 'row', style: 'margin-top:14px' },
-      h('button', { class: 'btn hbtn', onclick: () => { g.text[g.src] = ''; g.docName = ''; g.est = null; render(); } }, icon('restore'), 'Clear'),
-      h('span', { class: 'spacer' }), h('span', { id: 'gen-est', class: 'muted small', style: 'text-align:right;max-width:240px' }, genEstText(g)),
-      h('button', { id: 'genbtn', class: 'btn genbtn', disabled: !can, onclick: guard(async () => {
+      h('div', null, h('b', { class: 'glabel' }, 'Test Type ', h('span', { class: 'muted small', style: 'font-weight:400' }, '(Select Multiple)')), h('div', { class: 'gpills' }, GTYPES.map(([v, l]) => pill(v, l)))),
+      h('div', { class: 'gcov' }, h('b', { class: 'glabel' }, 'Test Coverage Level ', h('span', { title: 'How many cases, and how far beyond the happy path', class: 'muted', style: 'display:contents' }, icon('info'))), rad('basic', 'Basic', 'Happy Path'), rad('standard', 'Standard', 'Positive + Negative'), rad('comprehensive', 'Comprehensive', 'Edge + Boundary + Error'))),
+    h('b', { class: 'glabel', style: 'display:flex;align-items:center;gap:6px;margin-top:14px' }, 'Modules / Features ', h('span', { title: 'Optional. The AI places each case in one of these.', class: 'muted', style: 'display:contents' }, icon('info'))),
+    h('div', { class: 'gmods' }, g.modules.map((m, i) => h('span', { class: 'mchip' }, m, h('button', { 'aria-label': 'Remove ' + m, onclick: () => { g.modules.splice(i, 1); render(); } }, '×'))), modIn, h('span', { class: 'gmchev' }, icon('chevron')), h('datalist', { id: 'gen-mods' }, knownMods.map((m) => h('option', { value: m })))),
+    h('div', { class: 'gadvbox' },
+      h('button', { class: 'gadv2', 'aria-expanded': g.adv === false ? 'false' : 'true', onclick: () => { g.adv = g.adv === false; render(); } }, icon('gear'), 'Advanced Options', h('span', { class: 'spacer' }), h('span', { style: 'display:contents' }, icon('chevron'))),
+      g.adv !== false && [h('div', { class: 'gadvrow' },
+        sel('Test Case Format', g.format, [['steps', 'Standard (Step Based)'], ['bdd', 'BDD (Given / When / Then)']], (v) => { g.format = v; }),
+        sel('Output Language', g.language, [['english', 'English'], ['hindi', 'Hindi']], (v) => { g.language = v; genEstimate(); }),
+        sel('AI Model', 'm', [['m', '✨ ' + ((g.est && g.est.model) || 'Claude (server setting)')]], () => {}, true)),
+        h('label', { class: 'gsel', style: 'margin-top:10px' }, h('span', null, 'Extra instructions (optional)'), h('textarea', { rows: 2, maxlength: 2000, placeholder: 'e.g. Use Indian rupee amounts and GST; include tests for two companies', oninput: (e) => { g.instructions = e.target.value; } }, g.instructions))]),
+    h('div', { class: 'gfoot' },
+      h('button', { class: 'btn gclear', onclick: () => { g.text[g.src] = ''; g.docName = ''; g.est = null; render(); } }, icon('restore'), 'Clear'),
+      h('div', { class: 'gright' }, h('button', { id: 'genbtn', class: 'genbtn', disabled: !can, onclick: guard(async () => {
         g.busy = 'Generating test cases… this can take up to a minute.'; render();
-        try { const r = await api('/apps/' + g.appId + '/generate', { ...genBody(g), confirm: true }); g.batch = r; g.sel = new Set(r.cases.filter((c) => !c.duplicateOf).map((c) => c.key)); g.tab = ''; g.page = 1; g.open = null; g.lastSaved = null; genLoadBatches(true); }
+        try { const r = await api('/apps/' + g.appId + '/generate', { ...genBody(g), confirm: true }); g.batch = r; g.sel = new Set(); g.tab = ''; g.page = 1; g.open = null; g.lastSaved = null; genLoadBatches(true); }
         finally { g.busy = ''; render(); }
-      }) }, icon('sparkle'), g.busy && g.busy.startsWith('Generating') ? 'Generating…' : 'Generate Test Cases')));
+      }) }, icon('sparkle'), g.busy && g.busy.startsWith('Generating') ? 'Generating…' : 'Generate Test Cases'),
+        h('span', { id: 'gen-est', class: 'muted small' }, genEstText(g)))),
+    h('div', { class: 'muted small', style: 'margin-top:8px' }, 'The text is sent to the AI (Anthropic). Leave out real customer data, passwords and secrets.'));
 
   // ---- right: results ----
   let right;
   if (!b) {
-    right = h('div', { class: 'panel' }, h('div', { class: 'head' }, h('span', { class: 'stepn' }, '2'), h('h3', null, 'Generated Test Cases')),
-      g.busy && g.busy.startsWith('Generating') ? h('div', { class: 'gwait' }, h('span', { class: 'spin' }), g.busy) : h('p', { class: 'muted' }, 'Describe what to test on the left and press Generate. The cases come back here for you to check, edit and save as drafts.'),
-      g.batches && g.batches.length > 0 && [h('div', { class: 'sec' }, 'Earlier generations'), h('div', { class: 'ilist' }, g.batches.map((x) => h('a', { class: 'item', href: '#', onclick: guard(async (e) => { e.preventDefault(); const r = await api('/apps/' + g.appId + '/generate/' + x.id); g.batch = r; g.sel = new Set(r.cases.filter((c) => !r.saved.includes(c.key) && !c.duplicateOf).map((c) => c.key)); g.tab = ''; g.page = 1; render(); }) },
+    right = h('div', { class: 'panel gout' }, h('div', { class: 'head' }, h('span', { class: 'stepn' }, '2'), h('h3', null, 'Generated Test Cases')),
+      g.busy && g.busy.startsWith('Generating') ? h('div', { class: 'gwait' }, h('span', { class: 'spin' }), g.busy) : h('p', { class: 'muted' }, 'Describe what to test on the left and press Generate Test Cases. The cases come back here for you to check, edit and save to the repository as drafts.'),
+      g.batches && g.batches.length > 0 && [h('div', { class: 'sec' }, 'Earlier generations'), h('div', { class: 'ilist' }, g.batches.map((x) => h('a', { class: 'item', href: '#', onclick: guard(async (e) => { e.preventDefault(); const r = await api('/apps/' + g.appId + '/generate/' + x.id); g.batch = r; g.sel = new Set(); g.tab = ''; g.page = 1; render(); }) },
         icon('sparkle'), h('div', { style: 'min-width:0' }, h('b', null, x.cases + ' cases · ' + fmtWhen(x.at)), h('div', { class: 'msg2' }, (x.saved ? x.saved + ' saved · ' : '') + x.preview.slice(0, 120))))))]);
   } else {
-    const types = [...new Set(b.cases.map((c) => c.testType))];
+    const types = GTYPES.map(([v]) => v).filter((t) => b.cases.some((c) => c.testType === t)).concat(b.cases.some((c) => c.testType === 'other') ? ['other'] : []);
     const rows = b.cases.filter((c) => !g.tab || c.testType === g.tab);
-    const per = 8, pages = Math.max(1, Math.ceil(rows.length / per));
+    const per = g.per || 8, pages = Math.max(1, Math.ceil(rows.length / per));
     if (g.page > pages) g.page = pages;
     const shown = rows.slice((g.page - 1) * per, g.page * per);
-    const unsavedSel = b.cases.filter((c) => g.sel.has(c.key) && !b.saved.includes(c.key)).length;
-    right = h('div', { class: 'panel', style: 'min-width:0' },
+    const unsaved = b.cases.filter((c) => !b.saved.includes(c.key));
+    const nSel = unsaved.filter((c) => g.sel.has(c.key)).length;
+    const mods = new Set(b.cases.map((c) => c.module)).size;
+    const go = (n) => { g.page = Math.min(pages, Math.max(1, n)); render(); };
+    const nums = []; for (let i = 1; i <= pages; i++) if (i <= 5 || i === pages || Math.abs(i - g.page) <= 1) nums.push(i); else if (nums[nums.length - 1] !== '…') nums.push('…');
+    right = h('div', { class: 'panel gout' },
       h('div', { class: 'head' }, h('span', { class: 'stepn' }, '2'), h('h3', null, 'Generated Test Cases (' + b.cases.length + ')'), h('span', { class: 'spacer' }),
-        h('button', { class: 'btn outline small', onclick: () => { g.batch = null; render(); } }, 'New'),
-        h('a', { class: 'btn outline small', href: '/api/apps/' + g.appId + '/generate/' + b.id + '/export.xlsx', download: '' }, icon('download'), 'Export'),
-        h('button', { class: 'btn solid', disabled: !unsavedSel, onclick: guard(genSave) }, 'Save to Repository' + (unsavedSel ? ' (' + unsavedSel + ')' : ''))),
-      h('div', { class: 'gok' }, icon('checkc'), h('div', null, h('b', null, b.cases.length + ' test cases generated.'), h('div', { class: 'small' }, 'Coverage across ' + new Set(b.cases.map((c) => c.module)).size + ' modules with ' + types.map((t) => TYPE_L[t] || t).join(', ') + ' cases. ' + (b.model ? 'Written by ' + b.model + '.' : '')))),
+        h('a', { class: 'btn gbtn', href: '/api/apps/' + g.appId + '/generate/' + b.id + '/export.xlsx', download: '' }, icon('download'), 'Export'),
+        h('button', { class: 'btn solid gbtn', disabled: !unsaved.length, title: nSel ? 'Save the ' + nSel + ' selected cases' : 'Save every case not saved yet', onclick: guard(async () => { if (!nSel) unsaved.forEach((c) => g.sel.add(c.key)); await genSave(); }) }, icon('doc'), 'Save to Repository' + (nSel ? ' (' + nSel + ')' : ''))),
+      h('div', { class: 'gok' }, h('span', { class: 'gokc' }, icon('check')), h('div', null, h('b', null, b.cases.length + ' test cases generated successfully!'), h('div', { class: 'small' }, 'Coverage across ' + mods + ' module' + (mods === 1 ? '' : 's') + ' with ' + types.map((t) => { const l = TYPE_L[t] || t; return l.length <= 3 ? l : l.toLowerCase(); }).join(', ') + ' scenarios.'))),
       b.truncated && h('div', { class: 'note' }, 'The AI answer was cut short, so the last case(s) were dropped. Lower the coverage or split the input to get them all.'),
-      g.lastSaved && g.lastSaved.length > 0 && h('div', { class: 'note', style: 'display:flex;gap:10px;align-items:center;flex-wrap:wrap' }, h('span', { style: 'flex:1' }, g.lastSaved.length + ' saved as drafts. Nothing runs until each has a test that a person approved.'),
+      g.lastSaved && g.lastSaved.length > 0 && h('div', { class: 'note', style: 'display:flex;gap:10px;align-items:center;flex-wrap:wrap' }, h('span', { style: 'flex:1' }, g.lastSaved.length + ' saved to the repository as drafts. Nothing runs until each has a test a person approved.'),
         h('button', { class: 'btn small', onclick: guard(() => openCompileDialog(g.appId, g.lastSaved)) }, icon('sparkle'), 'Write their tests with AI'), h('a', { class: 'btn small', href: '#/cases', onclick: () => { S.cf = Object.assign(S.cf || {}, { app: g.appId, tag: 'ai-generated', page: 1 }); } }, 'Open in repository')),
       h('div', { class: 'gtabs', role: 'tablist' }, [['', 'All'], ...types.map((t) => [t, TYPE_L[t] || t])].map(([v, l]) => h('button', { class: g.tab === v ? 'on' : '', onclick: () => { g.tab = v; g.page = 1; render(); } }, l + ' (' + (v ? b.cases.filter((c) => c.testType === v).length : b.cases.length) + ')'))),
-      h('div', { style: 'overflow-x:auto' }, h('table', { class: 'rtable gtable' },
-        h('thead', null, h('tr', null, h('th', null, h('input', { type: 'checkbox', 'aria-label': 'Select all', checked: rows.every((c) => g.sel.has(c.key) || b.saved.includes(c.key)), onchange: (e) => { for (const c of rows) if (!b.saved.includes(c.key)) { if (e.target.checked) g.sel.add(c.key); else g.sel.delete(c.key); } render(); } })),
-          ['Test Case ID', 'Test Case Title', 'Module', 'Type', 'Priority', 'Covers', ''].map((x) => h('th', null, x)))),
+      h('div', { style: 'overflow-x:auto' }, h('table', { class: 'gtable2' },
+        h('thead', null, h('tr', null, h('th', null, h('input', { type: 'checkbox', 'aria-label': 'Select all', checked: rows.some((c) => !b.saved.includes(c.key)) && rows.every((c) => g.sel.has(c.key) || b.saved.includes(c.key)), onchange: (e) => { for (const c of rows) if (!b.saved.includes(c.key)) { if (e.target.checked) g.sel.add(c.key); else g.sel.delete(c.key); } render(); } })),
+          ['Test Case ID', 'Test Case Title', 'Module', 'Type', 'Priority', 'AI Coverage'].map((x) => h('th', null, x)))),
         h('tbody', null, shown.flatMap((c) => {
           const saved = b.saved.includes(c.key);
           const covers = c.covers.map((id) => (b.requirements.find((r) => r.id === id) || {}).text).filter(Boolean);
-          const tr = h('tr', { class: saved ? 'saved' : '' },
-            h('td', null, saved ? h('span', { title: 'Saved', style: 'color:#16a34a' }, icon('check')) : h('input', { type: 'checkbox', checked: g.sel.has(c.key), 'aria-label': 'Select ' + c.title, onchange: (e) => { if (e.target.checked) g.sel.add(c.key); else g.sel.delete(c.key); render(); } })),
-            h('td', null, saved ? h('a', { class: 'cid', href: '#/app/' + g.appId + '/case/' + encodeURIComponent(c.id) }, c.id) : h('input', { class: 'gid', value: c.id, maxlength: 30, 'aria-label': 'Test case ID', onchange: (e) => { c.id = e.target.value.trim().toUpperCase(); e.target.value = c.id; } })),
-            h('td', { class: 'wrapc' }, h('a', { href: '#', onclick: (e) => { e.preventDefault(); g.open = g.open === c.key ? null : c.key; render(); } }, c.title), c.duplicateOf && h('div', { class: 'small', style: 'color:#b07a00' }, 'Looks like existing: ' + c.duplicateOf)),
-            h('td', null, h('span', { class: 'modc' }, icon('doc'), c.module)), h('td', null, h('span', { class: 'cst ' + (c.testType === 'security' ? 'bad' : c.testType === 'functional' ? 'ok' : 'draft') }, TYPE_L[c.testType] || c.testType)),
+          const tr = h('tr', { class: (saved ? 'saved' : '') + (g.open === c.key ? ' open' : ''), onclick: () => { g.open = g.open === c.key ? null : c.key; render(); } },
+            h('td', { onclick: (e) => e.stopPropagation() }, saved ? h('span', { title: 'Saved to the repository', class: 'gsv' }, icon('check')) : h('input', { type: 'checkbox', checked: g.sel.has(c.key), 'aria-label': 'Select ' + c.title, onchange: (e) => { if (e.target.checked) g.sel.add(c.key); else g.sel.delete(c.key); render(); } })),
+            h('td', null, saved ? h('a', { class: 'gcid', href: '#/app/' + g.appId + '/case/' + encodeURIComponent(c.id), onclick: (e) => e.stopPropagation() }, c.id) : h('span', { class: 'gcid' }, c.id)),
+            h('td', { class: 'gtt' }, c.title, c.duplicateOf && h('div', { class: 'small', style: 'color:#b07a00;font-weight:400' }, 'Similar to an existing case')),
+            h('td', null, h('span', { class: 'gmod' }, icon(modIcon(c.module)), c.module)),
+            h('td', null, h('span', { class: 'gty ' + (GTYPE_CLS[c.testType] || 'to') }, TYPE_L[c.testType] || c.testType)),
             h('td', null, prioChip(c.priority)),
-            h('td', { title: covers.join('\n') || 'Not linked to a requirement' }, covers.length ? h('span', { style: 'color:#16a34a' }, icon('checkc')) : h('span', { class: 'muted' }, '—')),
-            h('td', null, !saved && h('button', { class: 'ib', title: 'Edit before saving', onclick: () => genCaseDialog(c) }, icon('edit'))));
-          return g.open === c.key ? [tr, h('tr', { class: 'gdet' }, h('td', { colspan: 8 }, c.preconditions && h('p', { class: 'small' }, h('b', null, 'Preconditions: '), c.preconditions),
+            h('td', { title: covers.join('\n') || 'Not linked to a requirement' }, covers.length ? h('span', { class: 'gcov2' }, icon('check')) : h('span', { class: 'muted' }, '—')));
+          return g.open === c.key ? [tr, h('tr', { class: 'gdet' }, h('td', { colspan: 7 }, c.preconditions && h('p', { class: 'small' }, h('b', null, 'Preconditions: '), c.preconditions),
             h('ol', { class: 'small' }, c.steps.map((s) => h('li', null, s.action, s.data && h('span', { class: 'datac', style: 'margin-left:6px' }, s.data), s.expected && h('span', { class: 'muted' }, ' → ' + s.expected)))),
-            h('p', { class: 'small' }, h('b', null, 'Expected: '), c.expected), covers.length > 0 && h('p', { class: 'small muted' }, 'Covers: ' + covers.join('; '))))] : [tr];
+            h('p', { class: 'small' }, h('b', null, 'Expected: '), c.expected), covers.length > 0 && h('p', { class: 'small muted' }, 'Covers: ' + covers.join('; ')),
+            !saved && h('button', { class: 'btn small', onclick: (e) => { e.stopPropagation(); genCaseDialog(c); } }, icon('edit'), 'Edit before saving')))] : [tr];
         })))),
-      h('div', { class: 'pager', style: 'margin-top:10px' }, h('span', { class: 'muted small' }, 'Showing ' + (rows.length ? (g.page - 1) * per + 1 : 0) + ' – ' + Math.min(rows.length, g.page * per) + ' of ' + rows.length + ' test cases'), h('span', { class: 'spacer' }),
-        h('button', { class: 'pg', disabled: g.page <= 1, onclick: () => { g.page--; render(); } }, '‹'), Array.from({ length: pages }, (_, i) => h('button', { class: 'pg' + (g.page === i + 1 ? ' on' : ''), onclick: () => { g.page = i + 1; render(); } }, String(i + 1))),
-        h('button', { class: 'pg', disabled: g.page >= pages, onclick: () => { g.page++; render(); } }, '›')));
+      h('div', { class: 'gpager pager' }, h('span', null, 'Showing ', h('b', null, (rows.length ? (g.page - 1) * per + 1 : 0) + ' – ' + Math.min(rows.length, g.page * per)), ' of ', h('b', null, rows.length), ' test cases'), h('span', { class: 'spacer' }),
+        h('button', { class: 'pg', disabled: g.page <= 1, 'aria-label': 'First page', onclick: () => go(1) }, '«'), h('button', { class: 'pg', disabled: g.page <= 1, 'aria-label': 'Previous page', onclick: () => go(g.page - 1) }, '‹'),
+        nums.map((n) => (n === '…' ? h('span', { class: 'muted' }, '…') : h('button', { class: 'pg' + (g.page === n ? ' on' : ''), onclick: () => go(n) }, String(n)))),
+        h('button', { class: 'pg', disabled: g.page >= pages, 'aria-label': 'Next page', onclick: () => go(g.page + 1) }, '›'), h('button', { class: 'pg', disabled: g.page >= pages, 'aria-label': 'Last page', onclick: () => go(pages) }, '»'),
+        h('span', { class: 'muted', style: 'margin-left:6px;white-space:nowrap' }, 'Rows:'), h('select', { 'aria-label': 'Rows per page', onchange: (e) => { g.per = Number(e.target.value); g.page = 1; render(); } }, [8, 10, 25, 50].map((v) => h('option', { value: v, selected: per === v }, v)))));
   }
   main.append(h('div', { class: 'gengrid' }, left, right));
 }
@@ -2810,6 +2920,7 @@ function render() {
   main.replaceChildren();
   renderMe();
   main.append(appBar());
+  main.classList.toggle('dense', r.page === 'generate');
   if (r.page === 'home') { renderHome(main); document.getElementById('layer').replaceChildren(); }
   else if (r.page === 'apps') renderApps(main);
   else if (r.page === 'cases') renderAllCases(main);
