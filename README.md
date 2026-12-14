@@ -13,7 +13,7 @@ The browser only talks to this site, so the sign-in cookie stays on this address
 ## Deploy (for example on Render, as a Web Service)
 - Build command: none. Start command: `npm start`.
 - Environment: `QA_BACKEND_URL` = the backend's address, for example `https://qa-api.example.com`.
-- On the **backend**, set `QA_PUBLIC_URL` to **this site's** address (for example `https://qa.example.com`) and add the backend's own host name to `QA_ALLOWED_HOSTS`.
+- On the **backend**, set `QA_PUBLIC_URL` to **this site's** address (for example `https://qa.example.com`) (the backend accepts its own Render address by itself).
 
 ## Files
 - `index.html` – the whole dashboard.

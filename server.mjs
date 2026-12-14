@@ -29,8 +29,10 @@ const server = http.createServer(async (req, res) => {
     const target = new URL(BACKEND + req.url);
     const headers = {};
     for (const [k, v] of Object.entries(req.headers)) if (!HOP.has(k)) headers[k] = v;
-    // Keep the visitor's own Host, so the backend sees this site's address (its QA_PUBLIC_URL).
-    headers.host = req.headers.host;
+    // Send the request to the backend under the backend's own name (Render routes by host name;
+    // keeping this site's name would send the request straight back here and loop).
+    delete headers.host;
+    headers['x-forwarded-host'] = req.headers.host;
     headers['x-forwarded-for'] = [req.headers['x-forwarded-for'], req.socket.remoteAddress].filter(Boolean).join(', ');
     headers['x-forwarded-proto'] = req.headers['x-forwarded-proto'] || 'http';
     await new Promise((resolve, reject) => {
