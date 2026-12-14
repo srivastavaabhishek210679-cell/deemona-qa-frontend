@@ -521,6 +521,44 @@
   .btn.outline .ic { width: 15px; height: 15px; }
   @media (max-width: 1200px) { .cdgrid { grid-template-columns: 1fr; } .cdhead { grid-template-columns: 1fr; } .cdr { border-left: 0; padding-left: 0; } }
   @media (max-width: 700px) { .cdr { grid-template-columns: repeat(2, 1fr); } .strow { grid-template-columns: 1fr; } .rdiff { grid-template-columns: 1fr; } }
+  /* ---- import wizard ---- */
+  .wsteps { display: flex; align-items: center; justify-content: center; gap: 0; margin: 0 0 18px; flex-wrap: wrap; }
+  .ws { display: flex; align-items: center; gap: 10px; background: none; border: 0; font: inherit; font-size: 15px; color: var(--ink); padding: 6px 10px; cursor: pointer; }
+  .ws:not(:last-child)::after { content: ''; width: 90px; height: 2px; background: var(--line); margin-left: 12px; }
+  .ws .n { width: 34px; height: 34px; border-radius: 50%; border: 2px solid var(--line); display: grid; place-items: center; font-weight: 650; background: var(--panel); }
+  .ws.on .n { background: #2457d6; border-color: #2457d6; color: #fff; } .ws.on { color: #2457d6; font-weight: 650; }
+  .ws.done .n { background: #16a34a; border-color: #16a34a; color: #fff; } .ws .n .ic { width: 16px; height: 16px; }
+  .ws:disabled { cursor: default; opacity: .7; }
+  .iwgrid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(300px, 1fr); gap: 16px; margin-bottom: 14px; align-items: stretch; }
+  .iwgrid.wide { grid-template-columns: minmax(0, 1fr) 300px; align-items: start; }
+  .dz { border: 2px dashed #9bb4ee; border-radius: 16px; background: var(--panel); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; padding: 26px 20px; text-align: center; cursor: pointer; }
+  .dz:hover, .dz.over, .dz:focus-visible { background: var(--t-blue); border-color: #2457d6; outline: none; }
+  .dz.busy { opacity: .7; pointer-events: none; }
+  .dzic { color: #2457d6; } .dzic .ic { width: 46px; height: 46px; }
+  .dz .lnk { color: #2457d6; } .dz b { font-size: 16px; }
+  .fmts { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin-top: 6px; }
+  .fmt { display: flex; flex-direction: column; align-items: center; gap: 4px; border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px; font-size: 12.5px; font-weight: 600; min-width: 58px; background: var(--panel); }
+  .fmt i { font-style: normal; color: #fff; border-radius: 5px; padding: 3px 6px; font-size: 11px; font-weight: 800; }
+  .iopts { display: grid; gap: 10px; align-content: start; } .iopts .head { margin-bottom: 4px; } .iopts .head .ic { color: #2457d6; }
+  .iopt { display: flex; gap: 10px; align-items: flex-start; font-size: 14px; cursor: pointer; }
+  .iopt input { margin-top: 3px; width: 17px; height: 17px; accent-color: #2457d6; }
+  .iopt small { display: block; color: var(--muted); font-size: 12px; } .iopt.locked { cursor: default; }
+  .fbar { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; padding: 12px 16px; }
+  .fico { width: 40px; height: 40px; border-radius: 8px; color: #fff; display: grid; place-items: center; font-weight: 800; font-size: 12px; flex: none; }
+  .mtable th { vertical-align: top; padding: 8px 6px; min-width: 130px; }
+  .mth { display: grid; gap: 6px; } .mth .req { color: #e5483d; }
+  .msel { padding: 6px 8px; border-radius: 8px; font-size: 12.5px; max-width: 200px; }
+  .msel.set { border-color: #9bb4ee; background: var(--t-blue); }
+  .mtable td { font-size: 13px; white-space: normal; min-width: 120px; } .cidc { color: #2457d6; font-weight: 650; white-space: nowrap; }
+  .pvcards { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 10px; margin-bottom: 14px; }
+  .pvc { border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; background: var(--panel); text-align: left; font: inherit; display: grid; cursor: pointer; }
+  .pvc b { font-size: 22px; } .pvc span { color: var(--muted); font-size: 12.5px; }
+  .pvc.g { background: var(--t-green); } .pvc.a { background: var(--t-amber); } .pvc.r { background: var(--t-red); }
+  .pvc.on { outline: 2px solid #2457d6; }
+  .rtable td.red { color: #c0322a; }
+  .iwfoot { display: flex; gap: 12px; align-items: center; margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--line); flex-wrap: wrap; }
+  .insights li a { color: #2457d6; font-weight: 600; }
+  @media (max-width: 1100px) { .iwgrid, .iwgrid.wide { grid-template-columns: 1fr; } .ws:not(:last-child)::after { width: 30px; } }
   @media (max-width: 860px) { .shell { grid-template-columns: 1fr; } aside { position: static; height: auto; } main { padding: 18px 14px 80px; } }
 </style>
 </head>
@@ -670,6 +708,7 @@ Object.assign(ICONS, {
   trash: '<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>',
   eye: '<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
   eyeoff: '<path d="M3 3l18 18M10.6 5.1A10 10 0 0 1 12 5c6.5 0 10 7 10 7a17 17 0 0 1-3.2 4.2M6.6 6.6C3.8 8.4 2 12 2 12s3.5 7 10 7c1.6 0 3-.4 4.3-1"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/>',
+  upload: '<path d="M12 16V4M7 9l5-5 5 5M5 20h14"/>',
   download: '<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>',
   tag: '<path d="M3 12V4a1 1 0 0 1 1-1h8l9 9-9 9z"/><circle cx="8" cy="8" r="1.5" fill="currentColor"/>',
   copy: '<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/>',
@@ -713,7 +752,7 @@ function pickApp(then, only) {
       h('div', { class: 'row' }, h('button', { class: 'btn primary', type: 'submit' }, 'Continue'), h('button', { class: 'btn', type: 'button', onclick: close }, 'Cancel')))));
 }
 function goApp(a, tab, filter) { S.nextTab = tab; S.nextFilter = filter || null; S.app = null; location.hash = '#/app/' + a.id; }
-function importCases() { pickApp((a) => goApp(a, 'setup')); }
+function importCases() { location.hash = '#/import'; }
 async function runRegression() {
   const withTests = S.apps.filter((a) => a.approved > 0 && a.status === 'active');
   if (!withTests.length) return;
@@ -778,6 +817,7 @@ function crumbs() {
   const parts = [];
   if (r.page === 'app') { const a = S.apps.find((x) => x.id === r.id); parts.push(['#/apps', 'Applications'], [null, a ? a.name : '…']); }
   else if (r.page === 'case') parts.push(['#/cases', 'Test Cases'], [null, r.case]);
+  else if (r.page === 'import') parts.push([null, 'Import & Generate'], [null, 'Import Test Cases']);
   else if (names[r.page]) parts.push([null, names[r.page]]);
   if (!parts.length) return null;
   return h('nav', { class: 'crumbs', 'aria-label': 'Breadcrumb' }, h('a', { href: '#/', title: 'Dashboard', 'aria-label': 'Dashboard' }, icon('home')),
@@ -1091,9 +1131,191 @@ function renderSoon(main, title, ic, text, links) {
   main.append(topBar(title, '', false, { icon: ic }), h('div', { class: 'panel soonp' }, h('span', { class: 'pico phead', style: 'display:grid;margin:0 auto 14px' }, icon(ic)),
     h('h3', null, 'This screen is being designed'), h('p', { class: 'muted', style: 'max-width:520px;margin:8px auto 16px' }, text), h('div', { class: 'row', style: 'justify-content:center' }, links || null)));
 }
+// ---------- import wizard ----------
+const WF = [['id', 'Test Case ID', true], ['title', 'Test Case Title'], ['module', 'Module'], ['steps', 'Steps', true], ['expected', 'Expected Result', true], ['preconditions', 'Preconditions'], ['testData', 'Test Data'], ['priority', 'Priority'], ['testType', 'Test Type'], ['tags', 'Tags']];
+const FMT = [['xlsx', 'Excel', '#1d6f42', 'X'], ['docx', 'Word', '#2b579a', 'W'], ['pdf', 'PDF', '#d93025', 'PDF'], ['csv', 'CSV', '#7c3aed', 'CSV'], ['md', 'MD', '#475569', 'MD']];
+function iwState() {
+  const apps = S.apps.filter((a) => a.status !== 'archived');
+  if (!S.iw) S.iw = { appId: apps[0] ? apps[0].id : '', step: 1, up: null, table: 0, mapping: {}, options: { updateExisting: true, skipDuplicates: true, autoTags: true }, pv: null, res: null, busy: '', filter: 'all' };
+  if (S.iw.appId && !apps.some((a) => a.id === S.iw.appId)) S.iw.appId = apps[0] ? apps[0].id : '';
+  return S.iw;
+}
+function iwReset(keepApp) { const a = S.iw && S.iw.appId; S.iw = null; const w = iwState(); if (keepApp && a) w.appId = a; return w; }
+async function iwUpload(file) {
+  const w = iwState();
+  if (!w.appId) return toast('Choose an application first.');
+  if (file.size > 20 * 1024 * 1024) return toast('Files can be up to 20 MB.');
+  w.busy = 'Reading ' + file.name + '…'; render();
+  try {
+    const r = await fetch('/api/apps/' + w.appId + '/import/upload', { method: 'POST', headers: { 'Content-Type': 'application/octet-stream', 'X-QA-Dashboard': '1', 'X-File-Name': encodeURIComponent(file.name) }, body: file });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok) { const e = new Error(j.error || 'Upload failed (' + r.status + ')'); e.status = r.status; onUnauthorized(e); throw e; }
+    w.up = j; w.res = null;
+    const best = j.tables.reduce((bi, t, i, all) => ((t.mapping.id && t.mapping.steps ? 1000 : 0) + t.rowCount > (all[bi].mapping.id && all[bi].mapping.steps ? 1000 : 0) + all[bi].rowCount ? i : bi), 0);
+    w.table = j.tables.length ? best : 0;
+    w.mapping = j.tables.length ? { ...j.tables[w.table].mapping } : {};
+    w.step = 2; w.pv = null;
+  } catch (e) { toast(e.message); }
+  w.busy = ''; render(); iwPreview();
+}
+async function iwPreview() {
+  const w = iwState();
+  if (!w.up) return;
+  clearTimeout(S.iwT);
+  S.iwT = setTimeout(async () => {
+    try { w.pv = await api('/apps/' + w.appId + '/import/preview', { token: w.up.token, table: w.table, mapping: w.mapping, options: w.options }); render(); }
+    catch (e) { if (e.status === 404) { toast(e.message); iwReset(true); render(); } else toast(e.message); }
+  }, 200);
+}
+function iwDrop() {
+  const w = iwState();
+  const inp = h('input', { type: 'file', accept: '.xlsx,.csv,.docx,.pdf,.md,.markdown,.xls', style: 'display:none', onchange: (e) => { const f = e.target.files[0]; if (f) iwUpload(f); } });
+  const zone = h('div', { class: 'dz' + (w.busy ? ' busy' : ''), tabindex: 0, role: 'button', 'aria-label': 'Upload a test case file', onclick: () => inp.click(), onkeydown: (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); inp.click(); } } },
+    inp, h('span', { class: 'dzic' }, icon('upload')),
+    w.busy ? h('b', null, w.busy) : h('b', null, 'Drag & drop your file here, or ', h('span', { class: 'lnk' }, 'click to browse')),
+    h('div', { class: 'muted small' }, 'Supported formats: Excel (.xlsx), CSV (.csv), Word (.docx), PDF (.pdf), Markdown (.md). Up to 20 MB.'),
+    h('div', { class: 'fmts' }, FMT.map(([, l, col, t]) => h('span', { class: 'fmt' }, h('i', { style: 'background:' + col }, t), l))));
+  zone.addEventListener('dragover', (e) => { e.preventDefault(); zone.classList.add('over'); });
+  zone.addEventListener('dragleave', () => zone.classList.remove('over'));
+  zone.addEventListener('drop', (e) => { e.preventDefault(); zone.classList.remove('over'); const f = e.dataTransfer.files[0]; if (f) iwUpload(f); });
+  return zone;
+}
+function iwOptions() {
+  const w = iwState();
+  const opt = (k, label, hint, locked) => h('label', { class: 'iopt' + (locked ? ' locked' : '') }, h('input', { type: 'checkbox', checked: locked ? true : w.options[k], disabled: !!locked, onchange: (e) => { w.options[k] = e.target.checked; render(); iwPreview(); } }), h('span', null, label, hint && h('small', null, hint)));
+  return h('div', { class: 'panel iopts' }, h('div', { class: 'head' }, icon('gear'), h('h3', null, 'Import Options')),
+    opt('auto', 'Auto-detect test case fields (ID, Title, Steps…)', null, true),
+    opt('skipDuplicates', 'Skip duplicate IDs in the file', 'The first row with an ID is kept; later copies are listed as skipped.'),
+    opt('updateExisting', 'Update existing test cases (match by Test Case ID)', 'Approved cases keep running their approved test; changed wording needs a new test.'),
+    opt('ver', 'Keep version history for updated cases', 'Always on.', true),
+    opt('autoTags', 'Assign tags automatically (from title, module and keywords)'));
+}
+function iwSourceSelect(f) {
+  const w = iwState();
+  const t = w.up.tables[w.table === 'all' ? 0 : w.table];
+  return h('select', { class: 'msel' + (w.mapping[f] ? ' set' : ''), 'aria-label': 'Column for ' + f, onchange: (e) => { w.mapping[f] = e.target.value; render(); iwPreview(); } },
+    h('option', { value: '' }, '— not mapped —'), t.header.map((c) => h('option', { value: c, selected: w.mapping[f] === c }, c)));
+}
+function iwMapping() {
+  const w = iwState();
+  const up = w.up;
+  if (up.kind === 'text') return h('div', { class: 'panel' }, h('div', { class: 'head' }, icon('doc'), h('h3', null, 'Preview')), h('p', { class: 'muted' }, 'A PDF has no columns to map. The reader found ' + plural(up.textCases || 0, 'test case', 'test cases') + ' by their ID, Steps and Expected labels. Check them in the next step.'));
+  if (!up.tables.length) return h('div', { class: 'panel' }, h('p', { class: 'muted' }, 'No tables were found in this file. Test cases need a table with at least ID, Steps and Expected columns.'));
+  const t = up.tables[w.table === 'all' ? 0 : w.table];
+  const sample = t.sample;
+  const idx = (f) => (w.mapping[f] ? t.header.indexOf(w.mapping[f]) : -1);
+  const missing = WF.filter(([f, , req]) => req && !w.mapping[f]).map(([, l]) => l);
+  const saved = up.savedMappings || [];
+  return h('div', { class: 'panel', style: 'min-width:0' },
+    h('div', { class: 'head' }, icon('list'), h('h3', null, 'Preview & Field Mapping'), h('span', { class: 'spacer' }),
+      w.pv && h('span', { class: 'cst ok' }, icon('checkc'), plural(w.pv.summary.valid, 'test case', 'test cases') + ' found'),
+      h('button', { class: 'btn outline small', disabled: !!w.busy, title: 'Ask the AI which column is which (a few cells are sent; values that look like emails, phone numbers or passwords are hidden)', onclick: guard(async () => {
+        const eng = await loadEngine(w.appId);
+        if (!eng.aiConfigured) return toast('The AI key is not set, so the built-in detection is used instead.');
+        w.busy = 'Asking the AI…'; render();
+        try { const r = await api('/apps/' + w.appId + '/import/ai-map', { token: up.token, table: w.table === 'all' ? 0 : w.table }); w.mapping = { ...r.mapping }; toast('Mapped by ' + r.model + '. Check it below.'); } finally { w.busy = ''; render(); iwPreview(); }
+      }) }, 'Auto Map with AI ', icon('sparkle')),
+      h('select', { class: 'msel', 'aria-label': 'Saved mappings', onchange: (e) => { const m = saved.find((x) => x.id === e.target.value); if (m) { w.mapping = { ...m.mapping }; render(); iwPreview(); } e.target.value = ''; } },
+        h('option', { value: '' }, saved.length ? 'Use a saved mapping…' : 'No saved mappings'), saved.map((m) => h('option', { value: m.id }, m.name)))),
+    up.tables.length > 1 && h('div', { class: 'row', style: 'margin-bottom:10px' }, h('span', { class: 'muted small' }, 'Sheet or table:'),
+      h('select', { onchange: (e) => { const v = e.target.value; w.table = v === 'all' ? 'all' : Number(v); const tt = up.tables[w.table === 'all' ? 0 : w.table]; w.mapping = { ...tt.mapping }; render(); iwPreview(); } },
+        up.tables.map((x, i) => h('option', { value: i, selected: w.table === i }, x.name + ' (' + x.rowCount + ' rows)')), h('option', { value: 'all', selected: w.table === 'all' }, 'All tables (same columns)'))),
+    t.savedMapping && h('div', { class: 'muted small', style: 'margin-bottom:8px' }, 'Using your saved mapping "' + t.savedMapping + '" (same headers).'),
+    missing.length > 0 && h('div', { class: 'msg', style: 'margin-bottom:10px' }, 'Map the required fields: ' + missing.join(', ') + '.'),
+    h('div', { style: 'overflow-x:auto' }, h('table', { class: 'rtable mtable' },
+      h('thead', null, h('tr', null, WF.map(([f, l, req]) => h('th', null, h('div', { class: 'mth' }, h('span', null, l, req && h('b', { class: 'req' }, ' *')), iwSourceSelect(f)))))),
+      h('tbody', null, sample.map((row) => h('tr', null, WF.map(([f]) => { const i = idx(f); const v = i >= 0 ? row[i] || '' : ''; return h('td', { class: f === 'id' ? 'cidc' : '' }, f === 'priority' && v ? prioChip(({ critical: 'critical', high: 'high', medium: 'medium', low: 'low' })[(v || '').toLowerCase()] || 'medium') : v ? (v.length > 48 ? v.slice(0, 46) + '…' : v) : h('span', { class: 'muted' }, '—')); })))))),
+    h('div', { class: 'muted small', style: 'margin-top:8px' }, 'Showing the first ' + sample.length + ' of ' + t.rowCount + ' rows of "' + t.name + '".'));
+}
+function iwInsights() {
+  const w = iwState();
+  const pv = w.pv;
+  const li = (ic, col, text, act) => h('li', null, h('span', { style: 'color:' + col }, icon(ic)), h('span', { style: 'flex:1' }, text), act || null);
+  if (!pv) return h('div', { class: 'panel insights' }, h('div', { class: 'head' }, icon('sparkle'), h('h3', null, 'Import Insights')), h('div', { class: 'muted small' }, w.up ? 'Checking…' : 'Upload a file to see what will be imported.'));
+  const s = pv.summary, i = pv.insights;
+  const typeText = Object.entries(i.types).map(([k, n]) => (TYPE_L[k] || k) + ' ' + n).join(', ');
+  return h('div', { class: 'panel insights' }, h('div', { class: 'head' }, icon('sparkle'), h('h3', null, 'Import Insights')),
+    h('ul', null,
+      li('checkc', '#16a34a', plural(s.willImport, 'test case', 'test cases') + ' will be imported' + (s.update && w.options.updateExisting ? ' (' + s.update + ' updated)' : '')),
+      li('layers2', '#2457d6', plural(i.modules, 'module', 'modules') + ' identified'),
+      typeText && li('tag', '#2457d6', 'Test types: ' + typeText),
+      s.duplicate > 0 && li('warn', '#e0a526', plural(s.duplicate, 'duplicate ID', 'duplicate IDs') + ' in the file', h('a', { href: '#', onclick: (e) => { e.preventDefault(); w.step = 3; w.filter = 'duplicate'; render(); } }, 'Review')),
+      s.invalid > 0 && li('xc', '#e5483d', plural(s.invalid, 'row has', 'rows have') + ' problems and will be skipped', h('a', { href: '#', onclick: (e) => { e.preventDefault(); w.step = 3; w.filter = 'invalid'; render(); } }, 'Review')),
+      i.alreadyInApp > 0 && li('info', '#2457d6', i.alreadyInApp + ' already in the application (' + s.unchanged + ' unchanged, ' + s.update + ' changed)'),
+      i.missingRequired.length ? li('xc', '#e5483d', 'Required fields not mapped: ' + i.missingRequired.join(', ')) : w.up && w.up.kind === 'tables' && li('check', '#16a34a', 'Required fields are mapped')));
+}
+function iwPreviewStep() {
+  const w = iwState();
+  const pv = w.pv;
+  if (!pv) return h('div', { class: 'panel muted' }, 'Checking…');
+  const s = pv.summary;
+  const card = (k, l, n, cls) => h('button', { class: 'pvc ' + cls + (w.filter === k ? ' on' : ''), onclick: () => { w.filter = k; render(); } }, h('b', null, n), h('span', null, l));
+  const STATUS = { new: ['New', 'ok'], update: ['Update', 'wait'], unchanged: ['Unchanged', 'none'], duplicate: ['Duplicate', 'bad'], invalid: ['Problem', 'bad'] };
+  const rows = pv.records.filter((r) => w.filter === 'all' || r.status === w.filter);
+  return h('div', { class: 'panel', style: 'min-width:0' }, h('div', { class: 'head' }, icon('checkc'), h('h3', null, 'Preview & Validate')),
+    h('div', { class: 'pvcards' }, card('all', 'Rows read', s.rows, ''), card('new', 'New', s.new, 'g'), card('update', w.options.updateExisting ? 'Will update' : 'Exist, not updated', s.update, 'a'), card('unchanged', 'Unchanged', s.unchanged, ''), card('duplicate', 'Duplicates', s.duplicate, 'r'), card('invalid', 'Problems', s.invalid, 'r')),
+    h('div', { style: 'overflow-x:auto;max-height:520px;overflow-y:auto' }, h('table', { class: 'rtable' },
+      h('thead', null, h('tr', null, ['Row', 'Test Case ID', 'Title', 'Module', 'Type', 'Priority', 'Status', 'Notes'].map((c) => h('th', null, c)))),
+      h('tbody', null, rows.slice(0, 300).map((r) => h('tr', null, h('td', { class: 'muted' }, (w.table === 'all' ? r.table + ' · ' : '') + r.row), h('td', { class: 'cidc' }, r.id || '—'), h('td', { class: 'wrapc' }, r.title || '—'), h('td', null, r.module || '—'),
+        h('td', null, TYPE_L[r.testType] || '—'), h('td', null, r.priority ? prioChip(r.priority) : '—'), h('td', null, h('span', { class: 'cst ' + STATUS[r.status][1] }, STATUS[r.status][0])),
+        h('td', { class: 'wrapc small' + (r.issues.length ? ' red' : '') }, r.issues.join('; ') || (r.status === 'update' ? 'Steps or expected result changed' : '')))))),
+    rows.length > 300 && h('p', { class: 'muted small' }, 'Showing 300 of ' + rows.length + '.'), !rows.length && h('p', { class: 'muted' }, 'Nothing in this group.')));
+}
+function iwResult() {
+  const w = iwState();
+  const r = w.res;
+  const app = S.apps.find((a) => a.id === w.appId) || {};
+  const box = (n, l, cls) => h('div', { class: 'pvc ' + cls }, h('b', null, n), h('span', null, l));
+  return h('div', { class: 'panel' }, h('div', { class: 'head' }, h('span', { style: 'color:#16a34a' }, icon('checkc')), h('h3', null, 'Import finished: ' + r.file)),
+    h('div', { class: 'pvcards' }, box(r.added, 'Added', 'g'), box(r.updated, 'Updated', 'a'), box(r.unchanged, 'Unchanged', ''), box(r.skipped, 'Skipped', r.skipped ? 'r' : ''), box(r.failed, 'Failed', r.failed ? 'r' : '')),
+    r.updated > 0 && h('p', { class: 'muted small' }, 'Updated cases whose test was approved keep their approved test only if their wording did not change. Changed ones need a new test (In Draft).'),
+    r.skippedRows.length > 0 && [h('div', { class: 'sec' }, 'Skipped rows'), h('div', { style: 'overflow-x:auto;max-height:320px;overflow-y:auto' }, h('table', { class: 'rtable' }, h('thead', null, h('tr', null, ['Row', 'ID', 'Reason'].map((c) => h('th', null, c)))),
+      h('tbody', null, r.skippedRows.map((x) => h('tr', null, h('td', { class: 'muted' }, x.row), h('td', { class: 'cidc' }, x.id || '—'), h('td', { class: 'wrapc' }, x.reason))))))],
+    h('div', { class: 'row', style: 'margin-top:16px;flex-wrap:wrap' },
+      h('button', { class: 'btn solid', onclick: () => { S.cf = Object.assign(S.cf || {}, { app: w.appId, q: '', status: '', page: 1 }); location.hash = '#/cases'; } }, 'Open Test Cases Repository'),
+      S.user.canApprove && r.addedIds && r.addedIds.length > 0 && h('button', { class: 'btn', onclick: guard(() => openCompileDialog(w.appId, r.addedIds)) }, icon('sparkle'), 'Write tests with AI for the ' + r.addedIds.length + ' new case' + (r.addedIds.length === 1 ? '' : 's')),
+      h('button', { class: 'btn', onclick: () => { iwReset(true); render(); } }, 'Import another file'),
+      h('span', { class: 'muted small' }, app.name ? 'Imported into ' + app.name + '.' : '')));
+}
 function renderImportPage(main) {
-  renderSoon(main, 'Import Test Cases', 'import', 'Import is done per application for now: open the application’s Setup tab and upload an Excel or PDF document with ID, Steps and Expected result columns.',
-    S.apps.filter((a) => a.status !== 'archived').map((a) => h('button', { class: 'btn', onclick: () => goApp(a, 'setup') }, 'Import into ' + a.name)));
+  const w = iwState();
+  const apps = S.apps.filter((a) => a.status !== 'archived');
+  const appPick = h('label', { class: 'apppick' }, h('small', null, 'Application'), h('select', { disabled: !!w.up && !w.res, title: w.up && !w.res ? 'Cancel this import to switch application' : '', onchange: (e) => { w.appId = e.target.value; render(); } },
+    apps.map((a) => h('option', { value: a.id, selected: w.appId === a.id }, a.name + ' (' + a.environment.charAt(0).toUpperCase() + a.environment.slice(1) + ')'))));
+  main.append(topBar('Import Test Cases', 'Upload your test cases from popular formats, map the data, preview and import into the repository.', false, { icon: 'upload', action: appPick }));
+  if (!S.user.canApprove) { main.append(h('div', { class: 'panel muted' }, 'Your role cannot import test cases. Ask an owner, admin or QA lead.')); return; }
+  if (!apps.length) { main.append(h('div', { class: 'panel empty' }, 'Register an application first.')); return; }
+  const steps = ['Upload File', 'Map Fields', 'Preview & Validate', 'Import & Results'];
+  const can = (n) => n === 1 || (n === 2 && w.up) || (n === 3 && w.pv && !w.res) || (n === 4 && w.res);
+  main.append(h('div', { class: 'wsteps' }, steps.map((l, i) => h('button', { class: 'ws' + (w.step === i + 1 ? ' on' : w.step > i + 1 ? ' done' : ''), disabled: !can(i + 1), onclick: () => { w.step = i + 1; render(); } }, h('span', { class: 'n' }, w.step > i + 1 ? icon('check') : i + 1), l))));
+  const upBar = w.up && h('div', { class: 'panel fbar' }, h('span', { class: 'fico', style: 'background:' + ((FMT.find(([e]) => w.up.fileName.toLowerCase().endsWith('.' + e)) || FMT[0])[2]) }, (FMT.find(([e]) => w.up.fileName.toLowerCase().endsWith('.' + e)) || FMT[0])[3]),
+    h('div', { style: 'flex:1;min-width:0' }, h('b', null, w.up.fileName), h('div', { class: 'muted small' }, fmtSize(w.up.size) + ' | ' + (w.up.kind === 'text' ? plural(w.up.textCases || 0, 'case', 'cases') + ' found' : w.up.tables.reduce((n, t) => n + t.rowCount, 0) + ' rows in ' + plural(w.up.tables.length, 'table', 'tables')) + (w.res ? '' : ' | Uploaded just now'))),
+    h('span', { class: 'cst ok' }, icon('checkc'), w.res ? 'Imported' : 'File uploaded successfully'),
+    !w.res && h('button', { class: 'ib', title: 'Remove file', onclick: () => { iwReset(true); render(); } }, icon('x')));
+  if (w.step === 4 && w.res) { main.append(upBar, iwResult()); return; }
+  if (w.step === 1) main.append(h('div', { class: 'iwgrid' }, iwDrop(), iwOptions()), upBar || '');
+  if (w.step === 2 && w.up) main.append(h('div', { class: 'iwgrid' }, iwDrop(), iwOptions()), upBar, h('div', { class: 'iwgrid wide' }, iwMapping(), iwInsights()));
+  if (w.step === 3 && w.up) main.append(upBar, h('div', { class: 'iwgrid wide' }, iwPreviewStep(), iwInsights()));
+  const pv = w.pv;
+  const missing = w.up && w.up.kind === 'tables' && WF.some(([f, , req]) => req && !w.mapping[f]);
+  const n = pv ? pv.summary.willImport : 0;
+  main.append(h('div', { class: 'iwfoot' },
+    h('button', { class: 'btn hbtn', onclick: () => { if (w.up && !confirm('Cancel this import? Nothing has been imported yet.')) return; iwReset(true); render(); } }, icon('back'), 'Cancel'),
+    h('span', { class: 'spacer' }),
+    w.up && w.up.kind === 'tables' && h('button', { class: 'btn hbtn', disabled: !w.up.tables.length, onclick: guard(async () => {
+      const t = w.up.tables[w.table === 'all' ? 0 : w.table];
+      const name = prompt('Name for this mapping (it is offered again for files with the same columns):', t.savedMapping || w.up.fileName.replace(/\.[^.]+$/, ''));
+      if (!name) return;
+      await api('/import-mappings', { name, header: t.header, mapping: w.mapping });
+      w.up.savedMappings = [...(w.up.savedMappings || []).filter((m) => m.name !== name), { id: '', name, mapping: { ...w.mapping } }];
+      t.savedMapping = name; toast('Mapping "' + name + '" saved.'); render();
+    }) }, icon('doc'), 'Save Mapping'),
+    w.step === 2 && h('button', { class: 'btn hbtn', disabled: !pv || missing, onclick: () => { w.step = 3; w.filter = 'all'; render(); } }, 'Preview & Validate', icon('arrow')),
+    h('button', { class: 'btn solid big', disabled: !pv || missing || !n || !!w.busy, onclick: guard(async () => {
+      w.busy = 'Importing…'; render();
+      try { w.res = await api('/apps/' + w.appId + '/import/commit', { token: w.up.token, table: w.table, mapping: w.mapping, options: w.options }); w.step = 4; S.allCases = null; S.apps = (await api('/apps')).apps; }
+      finally { w.busy = ''; render(); }
+    }) }, icon('upload'), w.busy === 'Importing…' ? 'Importing…' : 'Import Test Cases' + (pv ? ' (' + n + ')' : ''))));
 }
 function renderNotifications(main) {
   main.append(topBar('Notifications', 'What needs your attention right now.', false, { icon: 'bell' }));
@@ -1672,7 +1894,7 @@ function renderAllCases(main) {
     fsel('module', 'Module', modules.map((m) => [m, m])), fsel('tag', 'Tags', tagsAll.map((t) => [t, '#' + t])),
     anyFilter && h('button', { class: 'linkb', onclick: () => { Object.assign(f, { q: '', prio: '', status: '', module: '', tag: '', page: 1 }); render(); } }, icon('restore'), 'Clear Filters'),
     h('span', { class: 'spacer' }),
-    S.user.canApprove && h('button', { class: 'btn', onclick: needApp((a) => importInto(a.id)) }, icon('import'), 'Import'),
+    S.user.canApprove && h('button', { class: 'btn', onclick: () => { iwState().appId = f.app || iwState().appId; location.hash = '#/import'; } }, icon('import'), 'Import'),
     h('button', { class: 'btn', onclick: needApp((a) => exportCases(a.id, anyFilter || f.tab ? rows.filter((c) => c.appId === a.id).map((c) => c.id) : null)) }, icon('doc'), 'Export'),
     h('div', { style: 'position:relative' }, h('button', { class: 'kebab', title: 'More', onclick: (e) => { e.stopPropagation(); S.kmenu = S.kmenu === 'repo' ? null : 'repo'; render(); } }, icon('kebab')),
       S.kmenu === 'repo' && h('div', { class: 'kmenu', onclick: (e) => e.stopPropagation() },
