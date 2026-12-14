@@ -1298,8 +1298,9 @@ async function genLoadBatches(force) {
   try { g.batches = (await api('/apps/' + g.appId + '/generate/batches')).batches; render(); } catch { g.batches = []; }
 }
 async function genStart(g) {
-  g.busy = 'Generating test cases… this can take up to a minute.'; render();
-  try { const r = await api('/apps/' + g.appId + '/generate', { ...genBody(g), confirm: true }); g.batch = r; g.sel = new Set(); g.tab = ''; g.page = 1; g.open = null; g.lastSaved = null; genLoadBatches(true); }
+  g.busy = 'Generating test cases… this can take up to a minute.'; g.err = ''; render();
+  try { const r = await api('/apps/' + g.appId + '/generate', { ...genBody(g), confirm: true }); g.batch = r; g.sel = new Set(); g.tab = ''; g.page = 1; g.open = null; g.lastSaved = null; genLoadBatches(true); return true; }
+  catch (e) { g.err = e.message || String(e); return false; }
   finally { g.busy = ''; render(); }
 }
 // "Ask Deemona AI": describe a requirement, pick the application, and the cases are generated as drafts on the AI Test Generation page.
@@ -1330,8 +1331,7 @@ function askAI() {
       g.src = 'feature'; g.text.feature = ta.value; g.batch = null; g.sel = new Set();
       close();
       if (location.hash !== '#/generate') location.hash = '#/generate'; else render();
-      await genStart(g);
-      toast('Test cases are ready to review. They are drafts until approved.');
+      if (await genStart(g)) toast('Test cases are ready to review. They are drafts until approved.');
     }) },
       h('p', { class: 'muted', style: 'margin-top:0' }, 'Describe a feature or requirement in plain words. The AI writes test cases as drafts on the AI Test Generation page; nothing is approved or run until you review it.'),
       h('label', { class: 'f' }, 'Application', sel),
@@ -1447,7 +1447,7 @@ function renderGenerate(main) {
   let right;
   if (!b) {
     right = h('div', { class: 'panel gout' }, h('div', { class: 'head' }, h('span', { class: 'stepn' }, '2'), h('h3', null, 'Generated Test Cases')),
-      g.busy && g.busy.startsWith('Generating') ? h('div', { class: 'gwait' }, h('span', { class: 'spin' }), g.busy) : h('p', { class: 'muted' }, 'Describe what to test on the left and press Generate Test Cases. The cases come back here for you to check, edit and save to the repository as drafts.'),
+      g.busy && g.busy.startsWith('Generating') ? h('div', { class: 'gwait' }, h('span', { class: 'spin' }), g.busy) : g.err ? h('div', { class: 'msg err', role: 'alert' }, h('b', null, 'The test cases could not be generated. '), g.err) : h('p', { class: 'muted' }, 'Describe what to test on the left and press Generate Test Cases. The cases come back here for you to check, edit and save to the repository as drafts.'),
       g.batches && g.batches.length > 0 && [h('div', { class: 'sec' }, 'Earlier generations'), h('div', { class: 'ilist' }, g.batches.map((x) => h('a', { class: 'item', href: '#', onclick: guard(async (e) => { e.preventDefault(); const r = await api('/apps/' + g.appId + '/generate/' + x.id); g.batch = r; g.sel = new Set(); g.tab = ''; g.page = 1; render(); }) },
         icon('sparkle'), h('div', { style: 'min-width:0' }, h('b', null, x.cases + ' cases · ' + fmtWhen(x.at)), h('div', { class: 'msg2' }, (x.saved ? x.saved + ' saved · ' : '') + x.preview.slice(0, 120))))))]);
   } else {
