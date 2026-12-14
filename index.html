@@ -285,8 +285,8 @@
   .rtable th { background: var(--soft); color: var(--ink); font-size: 12.5px; padding: 9px 12px; white-space: nowrap; }
   .rtable td { padding: 10px 7px; font-size: 13px; white-space: nowrap; }
   .rtable th { padding: 9px 7px; }
-  .rtable .appn { display: inline-flex; align-items: center; gap: 8px; color: var(--ink); }
-  .rtable .appn i { width: 22px; height: 22px; border-radius: 6px; color: #fff; display: grid; place-items: center; font-size: 11px; font-weight: 700; font-style: normal; }
+  .appn { display: inline-flex; align-items: center; gap: 8px; color: var(--ink); }
+  .appn i { width: 22px; height: 22px; border-radius: 6px; color: #fff; display: grid; place-items: center; font-size: 11px; font-weight: 700; font-style: normal; }
   .rt { font-size: 12px; font-weight: 600; padding: 3px 10px; border-radius: 999px; }
   .rt.manual { background: #e4ecfd; color: #2457d6; } .rt.sched { background: #def4e7; color: #17794a; } .rt.other { background: var(--grey-bg); color: var(--muted); }
   .res { display: inline-flex; align-items: center; gap: 6px; }
@@ -463,6 +463,64 @@
   .ccard .ttl { font-size: 14px; }
   .pager .pg { font-size: 15px; }
   @media (max-width: 1250px) { .kpis6 { grid-template-columns: repeat(3, 1fr); } .repo.withtree { grid-template-columns: 1fr; } .tree { position: static; max-height: 220px; } }
+  /* ---- test case details ---- */
+  .btn.hbtn { display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 10px; font-weight: 550; }
+  .btn.hbtn .ic { width: 17px; height: 17px; }
+  .cdhead { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 24px; margin-bottom: 18px; }
+  .cdhead h2 { margin: 12px 0 6px; font-size: 21px; }
+  .cdhead .cdl p { margin: 0; line-height: 1.5; }
+  .idchip { background: var(--t-blue); color: #2457d6; font-weight: 700; padding: 5px 12px; border-radius: 8px; }
+  .cdr { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px 14px; border-left: 1px solid var(--line); padding-left: 22px; }
+  .mi small { color: var(--muted); display: block; margin-bottom: 6px; font-size: 13px; }
+  .mi > div { font-weight: 600; font-size: 14.5px; }
+  .mi .ic { width: 17px; height: 17px; color: #2457d6; }
+  .cdtabs { display: flex; gap: 4px; flex-wrap: wrap; border-bottom: 1px solid var(--line); margin-bottom: 16px; }
+  .cdtabs button { display: inline-flex; align-items: center; gap: 8px; background: none; border: 0; border-bottom: 3px solid transparent; padding: 10px 14px; font: inherit; font-size: 14.5px; color: var(--ink); cursor: pointer; border-radius: 8px 8px 0 0; }
+  .cdtabs button.on { background: #2457d6; color: #fff; border-color: #2457d6; border-radius: 8px; margin-bottom: 4px; }
+  .cdtabs .ic { width: 17px; height: 17px; }
+  .cdgrid { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 18px; align-items: start; }
+  .cdside { display: grid; gap: 14px; }
+  .cdside .panel { padding: 14px 16px; } .cdside .head { margin-bottom: 10px; } .cdside .head h3 { font-size: 16px; } .cdside .head .ic { color: #2457d6; }
+  .srow { display: grid; grid-template-columns: 18px 1fr auto; gap: 8px; align-items: center; font-size: 13.5px; padding: 5px 0; }
+  .srow .ic { width: 15px; height: 15px; color: var(--muted); } .srow b { font-weight: 600; }
+  .wf { display: flex; justify-content: space-between; position: relative; margin: 6px 4px 0; }
+  .wf::before { content: ''; position: absolute; left: 12px; right: 12px; top: 11px; height: 3px; background: var(--line); }
+  .wfs { display: flex; flex-direction: column; align-items: center; gap: 6px; position: relative; z-index: 1; font-size: 12.5px; }
+  .wfs .dot { width: 24px; height: 24px; border-radius: 50%; background: var(--panel); border: 2px solid #b6bfcc; display: grid; place-items: center; color: #fff; }
+  .wfs .dot .ic { width: 14px; height: 14px; }
+  .wfs.done .dot, .wfs.cur .dot { background: #16a34a; border-color: #16a34a; }
+  .wfs.cur .lbl { background: #def4e7; color: #17794a; padding: 1px 8px; border-radius: 6px; font-weight: 650; }
+  .wfs.bad .dot { background: #e5483d; border-color: #e5483d; } .wfs.bad .lbl { color: #c0322a; font-weight: 650; }
+  .wf.big { margin: 8px 10px 4px; } .wf.big .dot { width: 30px; height: 30px; } .wf.big::before { top: 14px; } .wf.big .wfs { font-size: 14px; }
+  .sttable td { vertical-align: top; } .sttable td.wrapc, .rtable td.wrapc { white-space: normal; min-width: 140px; }
+  .sttable td.red { color: #c0322a; }
+  .datac { display: inline-flex; align-items: center; gap: 6px; background: var(--t-blue); color: #2457d6; padding: 3px 9px; border-radius: 7px; font-size: 12.5px; font-family: ui-monospace, Menlo, monospace; word-break: break-all; }
+  .ib.sm { width: 24px; height: 24px; } .ib.sm .ic { width: 14px; height: 14px; }
+  .att { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; }
+  .att.sm { border: 0; padding: 6px 0; } .att b { font-size: 13.5px; display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .aic { width: 34px; height: 34px; border-radius: 8px; background: var(--t-blue); color: #2457d6; display: grid; place-items: center; flex: none; }
+  .aic .ic { width: 18px; height: 18px; }
+  .cmt { display: flex; gap: 12px; align-items: flex-start; padding: 10px 0; border-bottom: 1px solid var(--line); }
+  .cbody { white-space: pre-wrap; margin-top: 4px; font-size: 14px; }
+  .vitem { padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; }
+  .revbox { border: 1px solid #f0d58a; background: var(--t-amber); border-radius: 12px; padding: 14px 16px; margin-bottom: 16px; }
+  .revbox h4 { margin: 0; font-size: 15px; }
+  .rdiff { display: grid; grid-template-columns: 110px 1fr 1fr; gap: 10px; margin: 8px 0; font-size: 13.5px; }
+  .rdiff .old, .rdiff .new { padding: 8px 10px; border-radius: 8px; background: var(--panel); white-space: pre-wrap; }
+  .rdiff .old { border-left: 3px solid #e5483d; } .rdiff .new { border-left: 3px solid #16a34a; }
+  .rdiff small { display: block; color: var(--muted); margin-bottom: 4px; }
+  .tagchips { display: flex; gap: 8px; flex-wrap: wrap; }
+  .tagchips span { padding: 4px 12px; border-radius: 8px; font-size: 13px; font-weight: 550; text-transform: capitalize; }
+  .tc0 { background: #e4ecfd; color: #2457d6; } .tc1 { background: #ede7fd; color: #5b3fc4; } .tc2 { background: #def4e7; color: #17794a; } .tc3 { background: #fde9d6; color: #b4530a; } .tc4 { background: #fde3e1; color: #c0322a; }
+  .sted { display: grid; gap: 8px; }
+  .strow { display: grid; grid-template-columns: 24px 1.3fr 1fr 1.2fr auto; gap: 8px; align-items: start; }
+  .strow b { margin-top: 10px; color: var(--muted); text-align: right; }
+  .strow textarea, .strow input { width: 100%; font: inherit; font-size: 13.5px; }
+  .stbtn { display: flex; gap: 2px; margin-top: 4px; }
+  .btn.outline { display: inline-flex; align-items: center; gap: 6px; }
+  .btn.outline .ic { width: 15px; height: 15px; }
+  @media (max-width: 1200px) { .cdgrid { grid-template-columns: 1fr; } .cdhead { grid-template-columns: 1fr; } .cdr { border-left: 0; padding-left: 0; } }
+  @media (max-width: 700px) { .cdr { grid-template-columns: repeat(2, 1fr); } .strow { grid-template-columns: 1fr; } .rdiff { grid-template-columns: 1fr; } }
   @media (max-width: 860px) { .shell { grid-template-columns: 1fr; } aside { position: static; height: auto; } main { padding: 18px 14px 80px; } }
 </style>
 </head>
@@ -542,7 +600,8 @@ const S = { user: null, cfg: { allowRegistration: false, emailsPrinted: false },
 const route = () => {
   const p = location.hash.replace(/^#\/?/, '').split('/').filter(Boolean);
   if (['login', 'register', 'forgot', 'reset', 'verify', 'team', 'apps', 'runs', 'cases', 'ai', 'reports', 'settings', 'import', 'recorder', 'integrations', 'schedules', 'notifications'].includes(p[0])) return { page: p[0] };
-  if (p[0] === 'app' && p[1]) return { page: 'app', id: p[1], case: p[2] === 'case' ? decodeURIComponent(p[3] || '') : null };
+  if (p[0] === 'app' && p[1] && p[2] === 'case' && p[3]) return { page: 'case', id: p[1], case: decodeURIComponent(p[3]) };
+  if (p[0] === 'app' && p[1]) return { page: 'app', id: p[1], case: null };
   return { page: 'home' };
 };
 
@@ -609,6 +668,10 @@ Object.assign(ICONS, {
   bars: '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
   layers2: '<path d="M12 3 2.5 8 12 13l9.5-5z"/><path d="m2.5 12.5 9.5 5 9.5-5M2.5 16.5l9.5 5 9.5-5"/>',
   trash: '<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>',
+  eye: '<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+  eyeoff: '<path d="M3 3l18 18M10.6 5.1A10 10 0 0 1 12 5c6.5 0 10 7 10 7a17 17 0 0 1-3.2 4.2M6.6 6.6C3.8 8.4 2 12 2 12s3.5 7 10 7c1.6 0 3-.4 4.3-1"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/>',
+  download: '<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>',
+  tag: '<path d="M3 12V4a1 1 0 0 1 1-1h8l9 9-9 9z"/><circle cx="8" cy="8" r="1.5" fill="currentColor"/>',
   copy: '<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/>',
 });
 
@@ -623,7 +686,7 @@ function renderNav() {
   nav.replaceChildren(...[
     link('#/', r.page === 'home', 'home', 'Dashboard'),
     link('#/apps', r.page === 'apps' || r.page === 'app', 'layers2', 'Applications'),
-    link('#/cases', r.page === 'cases', 'list', 'Test Cases'),
+    link('#/cases', r.page === 'cases' || r.page === 'case', 'list', 'Test Cases'),
     h('button', { class: 'grp' + (ig ? ' open' : ''), 'aria-expanded': ig ? 'true' : 'false', onclick: () => { S.navImport = !ig; renderNav(); } }, icon('import'), h('span', null, 'Import & Generate'), h('span', { class: 'chev', style: 'display:contents' }, icon('chevron', 'chev'))),
     ig && h('div', { class: 'sub' }, link('#/import', r.page === 'import', 'doc', 'Import Test Cases'), link('#/ai', r.page === 'ai', 'sparkle', 'AI Test Generation')),
     link('#/recorder', r.page === 'recorder', 'rec', 'Test Recorder'),
@@ -714,6 +777,7 @@ function crumbs() {
   const names = { apps: 'Applications', cases: 'Test Cases', runs: 'Test Runs', ai: 'AI Analysis', reports: 'Reports & Analytics', team: 'Team & Access', settings: 'Settings', import: 'Import Test Cases', recorder: 'Test Recorder', integrations: 'Integrations', schedules: 'Scheduled Testing', notifications: 'Notifications' };
   const parts = [];
   if (r.page === 'app') { const a = S.apps.find((x) => x.id === r.id); parts.push(['#/apps', 'Applications'], [null, a ? a.name : '…']); }
+  else if (r.page === 'case') parts.push(['#/cases', 'Test Cases'], [null, r.case]);
   else if (names[r.page]) parts.push([null, names[r.page]]);
   if (!parts.length) return null;
   return h('nav', { class: 'crumbs', 'aria-label': 'Breadcrumb' }, h('a', { href: '#/', title: 'Dashboard', 'aria-label': 'Dashboard' }, icon('home')),
@@ -829,6 +893,7 @@ async function refreshData() {
   const r = route();
   S.allCases = null; S.allRuns = null; S.ovAt = 0;
   S.apps = (await api('/apps')).apps;
+  if (r.page === 'case') { try { await loadCase(r.id, r.case); } catch (e) { toast(e.message); } }
   if (r.page === 'app') {
     const d = await api('/apps/' + r.id + '/cases');
     S.app = d.application; S.cases = d.cases;
@@ -1193,6 +1258,257 @@ function ensureAllCases() {
   Promise.all(S.apps.map((a) => api('/apps/' + a.id + '/cases').then((d) => d.cases.map((c) => ({ ...c, appId: a.id, appName: a.name })))))
     .then((lists) => { S.allCases = { at: Date.now(), rows: lists.flat() }; if (['cases', 'ai'].includes(route().page)) render(); }).catch((e) => toast(e.message));
 }
+// ---------- test case details & approval ----------
+function parseStepText(text) {
+  let t = (text || '').trim();
+  let pre = '';
+  const pm = /\s*Preconditions:\s*(.*?)(?=\s*Test data:|$)/i.exec(t);
+  if (pm) { pre = pm[1].trim(); t = t.replace(pm[0], ' ').trim(); }
+  let globalData = '';
+  const dm = /\s*Test data:\s*(.*)$/i.exec(t);
+  if (dm && !/\b\d{1,2}[.)]\s/.test(dm[1])) { globalData = dm[1].trim(); t = t.slice(0, dm.index).trim(); }
+  let parts = t.split(/\s*(?:^|\s)(?=\d{1,2}[.)]\s)/).map((x) => x.trim()).filter(Boolean);
+  if (parts.length < 2) parts = t.split(/(?<=[.!?])\s+(?=[A-Z])/).map((x) => x.trim()).filter(Boolean);
+  const rows = parts.map((p) => {
+    let action = p.replace(/^\d{1,2}[.)]\s*/, '');
+    let data = '', expected = '';
+    const em = /\s*Expected:\s*(.*)$/i.exec(action); if (em) { expected = em[1].trim(); action = action.slice(0, em.index); }
+    const tm = /\s*Test data:\s*(.*?)\.?$/i.exec(action); if (tm) { data = tm[1].trim(); action = action.slice(0, tm.index); }
+    return { action: action.trim(), data, expected };
+  });
+  if (globalData && rows.length) rows[0].data = rows[0].data || globalData;
+  return { pre, rows };
+}
+const SECRETISH = /password|passcode|secret|token|\bpin\b|otp|api key/i;
+async function loadCase(appId, cid) {
+  S.cd = await api('/apps/' + appId + '/cases/' + encodeURIComponent(cid));
+  S.cd.appId = appId;
+  S.cdComments = null; S.cdVersions = null;
+}
+const reloadCase = guard(async () => { const r = route(); if (r.page === 'case') { await loadCase(r.id, r.case); S.apps = (await api('/apps')).apps; S.allCases = null; render(); } });
+function wfStage(d) { return d.state === 'not_compiled' ? 0 : d.state === 'pending_review' || d.state === 'rejected' ? 1 : d.approval && d.approval.published ? 3 : 2; }
+function workflowEl(d, big) {
+  const stage = wfStage(d);
+  const names = ['Draft', 'Review', 'Approved', 'Published'];
+  return h('div', { class: 'wf' + (big ? ' big' : '') }, names.map((n, i) => h('div', { class: 'wfs' + (i < stage ? ' done' : i === stage ? (d.state === 'rejected' && i === 1 ? ' bad' : ' cur') : '') },
+    h('span', { class: 'dot' }, i < stage || (i === stage && !(d.state === 'rejected' && i === 1)) ? icon('check') : d.state === 'rejected' && i === 1 ? icon('x') : null),
+    h('span', { class: 'lbl' }, d.state === 'rejected' && i === 1 ? 'Rejected' : n))));
+}
+function uploadAttachment(appId, cid) {
+  const inp = h('input', { type: 'file', style: 'display:none', accept: '.png,.jpg,.jpeg,.gif,.webp,.pdf,.txt,.csv,.json,.log,.xlsx,.xls,.docx,.zip' });
+  inp.onchange = guard(async () => {
+    const f = inp.files[0]; inp.remove(); if (!f) return;
+    if (f.size > 5 * 1024 * 1024) return toast('Files can be up to 5 MB.');
+    const r = await fetch('/api/apps/' + appId + '/cases/' + encodeURIComponent(cid) + '/attachments', { method: 'POST', headers: { 'Content-Type': 'application/octet-stream', 'X-QA-Dashboard': '1', 'X-File-Name': encodeURIComponent(f.name) }, body: f });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(j.error || 'Upload failed (' + r.status + ')');
+    toast(f.name + ' attached.'); await reloadCase();
+  });
+  document.body.append(inp); inp.click();
+}
+const fmtSize = (n) => (n >= 1048576 ? (n / 1048576).toFixed(1) + ' MB' : Math.max(1, Math.round(n / 1024)) + ' KB');
+const attachUrl = (d, a) => '/api/apps/' + d.appId + '/cases/' + encodeURIComponent(d.id) + '/attachments/' + a.id;
+function attachIcon(a) { return /^image\//.test(a.mime) ? 'rec' : /pdf/.test(a.mime) ? 'doc' : /sheet|excel|csv/.test(a.mime) ? 'bars' : 'doc'; }
+
+function stepsEditor(d) {
+  const start = d.stepRows && d.stepRows.length ? d.stepRows.map((x) => ({ ...x })) : parseStepText(d.steps).rows;
+  const rows = start.length ? start : [{ action: '', data: '', expected: '' }];
+  const willRevise = d.state === 'approved';
+  modal('Test steps of ' + d.id, (close) => {
+    const list = h('div', { class: 'sted' });
+    const msg = h('div', { class: 'msg', hidden: true, role: 'alert' });
+    const draw = () => list.replaceChildren(...rows.map((r, i) => h('div', { class: 'strow' },
+      h('b', null, i + 1),
+      h('textarea', { rows: 2, maxlength: 500, placeholder: 'Step / action', 'aria-label': 'Step ' + (i + 1) + ' action', oninput: (e) => { r.action = e.target.value; } }, r.action),
+      h('input', { type: 'text', maxlength: 300, placeholder: 'Test data (no real passwords)', 'aria-label': 'Step ' + (i + 1) + ' test data', value: r.data, oninput: (e) => { r.data = e.target.value; } }),
+      h('textarea', { rows: 2, maxlength: 500, placeholder: 'Expected result', 'aria-label': 'Step ' + (i + 1) + ' expected result', oninput: (e) => { r.expected = e.target.value; } }, r.expected),
+      h('div', { class: 'stbtn' },
+        h('button', { class: 'ib', title: 'Move up', disabled: i === 0, onclick: () => { [rows[i - 1], rows[i]] = [rows[i], rows[i - 1]]; draw(); } }, '↑'),
+        h('button', { class: 'ib', title: 'Move down', disabled: i === rows.length - 1, onclick: () => { [rows[i + 1], rows[i]] = [rows[i], rows[i + 1]]; draw(); } }, '↓'),
+        h('button', { class: 'ib', title: 'Remove step', disabled: rows.length === 1, onclick: () => { rows.splice(i, 1); draw(); } }, icon('trash'))))));
+    draw();
+    return h('div', null, msg,
+      willRevise && h('div', { class: 'note', style: 'margin-top:0' }, 'This case is approved. Your change is saved as a proposed new version. The approved version and its test keep running until the change is approved.'),
+      list,
+      h('button', { class: 'btn', style: 'margin:8px 0 14px', onclick: () => { rows.push({ action: '', data: '', expected: '' }); draw(); setTimeout(() => { const t = list.querySelectorAll('.strow textarea'); if (t.length) t[t.length - 2].focus(); }, 0); } }, icon('plus'), 'Add step'),
+      h('div', { class: 'row' }, h('button', { class: 'btn primary', onclick: guard(async () => {
+        const clean = rows.map((r) => ({ action: r.action.trim(), data: r.data.trim(), expected: r.expected.trim() })).filter((r) => r.action);
+        if (!clean.length) { msg.textContent = 'Add at least one step.'; msg.hidden = false; return; }
+        if (clean.some((r) => r.action.length < 2)) { msg.textContent = 'Each step needs an action.'; msg.hidden = false; return; }
+        const res = await api('/apps/' + d.appId + '/cases/' + encodeURIComponent(d.id), { stepRows: clean }, 'PATCH');
+        close(); toast(res.revision ? 'Saved as a proposed change. It needs approval (Approval Workflow tab).' : res.wordingChanged ? 'Steps saved. The case needs a new test.' : 'Steps saved.');
+        await reloadCase();
+      }) }, 'Save steps'), h('button', { class: 'btn', onclick: close }, 'Cancel')));
+  });
+}
+
+function renderCaseDetail(main, r) {
+  const d = S.cd && S.cd.id === r.case && S.cd.appId === r.id ? S.cd : null;
+  const can = S.user;
+  const tabsDef = [['steps', 'list', 'Test Steps'], ['history', 'play', 'Execution History'], ['attach', 'clip', 'Attachments' + (d ? ' (' + d.attachments.length + ')' : '')], ['comments', 'doc', 'Comments' + (d ? ' (' + d.comments + ')' : '')], ['versions', 'clock', 'Version History'], ['approval', 'check', 'Approval Workflow']];
+  const tab = S.cdTab || 'steps';
+  const running = busyFor(r.id);
+  const app = S.apps.find((a) => a.id === r.id) || {};
+  const asRow = d && { id: d.id, title: d.title, section: d.section, priority: d.priority, testType: d.testType, tags: d.tags, state: d.state, stepRows: d.stepRows, appId: r.id };
+  main.append(topBar('Test Case Details & Approval', 'View, edit, execute and approve the test case with complete details, steps and history.', false, {
+    icon: 'doc', action: h('div', { class: 'row', style: 'gap:10px' },
+      h('a', { class: 'btn hbtn', href: '#/cases' }, icon('back'), 'Back to Repository'),
+      d && can.canApprove && h('button', { class: 'btn hbtn', onclick: () => caseDialog(r.id, asRow, reloadCase) }, icon('edit'), 'Edit'),
+      d && can.canApprove && h('button', { class: 'btn hbtn', onclick: guard(() => duplicateCase(r.id, asRow)) }, icon('copy'), 'Duplicate'),
+      d && can.canRun && h('button', { class: 'btn solid big', disabled: d.state !== 'approved' || app.status !== 'active' || running, title: d.state !== 'approved' ? 'Only an approved test can run' : app.status !== 'active' ? 'The application is ' + app.status : '', onclick: guard(async () => { await startRun(r.id, [d.id]); toast('Running ' + d.id + '. The result appears under Execution History.'); }) }, icon('play'), 'Run Test')) }),
+    h('div', { id: 'banner-slot' }, bannerEl() || ''));
+  if (!d) { main.append(h('div', { class: 'panel muted' }, 'Loading…')); return; }
+  const st = caseStatus({ state: d.state, last: d.history[0] || null });
+  const meta = (label, value) => h('div', { class: 'mi' }, h('small', null, label), h('div', null, value));
+  const stateChip = h('span', { class: 'cst ' + ({ approved: 'ok', pending_review: 'wait', rejected: 'bad', not_compiled: 'draft' })[d.state] }, d.state === 'approved' && d.approval && d.approval.published ? 'Published' : STATE[d.state] === 'Not compiled' ? 'Draft' : STATE[d.state]);
+  main.append(h('div', { class: 'panel cdhead' },
+    h('div', { class: 'cdl' }, h('div', { class: 'row' }, h('span', { class: 'idchip' }, d.id), stateChip, d.revision && h('span', { class: 'cst wait' }, icon('edit'), 'Change waiting for approval')),
+      h('h2', null, d.title), h('p', { class: 'muted' }, 'Expected: ' + d.expected)),
+    h('div', { class: 'cdr' },
+      meta('Application', h('a', { class: 'appn', href: '#/apps' }, h('i', { style: 'background:' + appColor(r.id) }, d.application.name.charAt(0)), d.application.name)),
+      meta('Module', h('span', { class: 'row', style: 'gap:6px' }, icon('doc'), d.section)),
+      meta('Test Type', h('span', { class: 'row', style: 'gap:6px' }, icon('layers2'), TYPE_L[d.testType] || d.testType)),
+      meta('Priority', prioChip(d.priority)),
+      meta('Status', statusChip({ state: d.state, last: d.history[0] || null })),
+      meta('Created By', h('span', { class: 'row', style: 'gap:6px' }, icon('users'), d.createdBy || '—')),
+      meta('Created On', h('span', { class: 'row', style: 'gap:6px' }, icon('calendar'), new Date(d.createdAt).toLocaleDateString([], { month: 'short', day: '2-digit', year: 'numeric' }))),
+      meta('Updated On', h('span', { class: 'row', style: 'gap:6px' }, icon('calendar'), new Date(d.updatedAt).toLocaleDateString([], { month: 'short', day: '2-digit', year: 'numeric' }))))));
+  main.append(h('div', { class: 'cdtabs', role: 'tablist' }, tabsDef.map(([k, ic, l]) => h('button', { role: 'tab', class: tab === k ? 'on' : '', 'aria-selected': tab === k ? 'true' : 'false', onclick: () => { S.cdTab = k; render(); } }, icon(ic), l))));
+
+  // ---- left: the selected tab ----
+  let left;
+  const latest = d.history[0] || null;
+  if (tab === 'steps') {
+    const parsed = d.stepRows && d.stepRows.length ? { pre: '', rows: d.stepRows } : parseStepText(d.steps);
+    const rep = latest && latest.steps;
+    const byNum = new Map();
+    if (rep) rep.forEach((s, i) => { const m = /^\s*(\d{1,2})[.)]/.exec(s.title); byNum.set(m ? Number(m[1]) : i + 1, s); });
+    const shown = S.cdShow || (S.cdShow = new Set());
+    left = h('div', { class: 'panel' }, h('div', { class: 'head' }, h('h3', null, 'Test Steps (' + parsed.rows.length + ')'), h('span', { class: 'spacer' }),
+        can.canApprove && h('button', { class: 'btn outline', onclick: () => stepsEditor(d) }, icon(d.stepRows ? 'edit' : 'plus'), d.stepRows ? 'Edit Steps' : 'Add Step')),
+      parsed.pre && h('div', { class: 'note', style: 'margin-top:0' }, h('b', null, 'Preconditions: '), parsed.pre),
+      latest && !rep && h('div', { class: 'muted small', style: 'margin-bottom:8px' }, 'The latest run (' + RESULT[latest.status] + ', ' + ago(latest.at) + ') did not report single steps: its test was written before step reporting. Rewrite the test with AI to get a result for every step.'),
+      h('div', { style: 'overflow-x:auto' }, h('table', { class: 'rtable sttable' },
+        h('thead', null, h('tr', null, ['#', 'Test Step / Action', 'Test Data', 'Expected Result', 'Actual Result (Latest Run)', 'Status'].map((c) => h('th', null, c)))),
+        h('tbody', null, parsed.rows.map((row, i) => {
+          const s = byNum.get(i + 1);
+          const secret = SECRETISH.test(row.action + ' ' + row.data) && row.data;
+          const key = d.id + ':' + i;
+          const actual = !rep ? '—' : !s ? (latest.status === 'pass' ? 'Not reported' : 'Not reached') : s.status === 'pass' ? 'As expected' : s.error || 'Failed';
+          const stc = !rep ? null : !s ? (latest.status === 'pass' ? null : 'none') : s.status === 'pass' ? 'ok' : 'bad';
+          return h('tr', null, h('td', { class: 'muted' }, i + 1), h('td', { class: 'wrapc' }, row.action),
+            h('td', null, row.data ? h('span', { class: 'datac' }, secret && !shown.has(key) ? '•'.repeat(Math.min(10, row.data.length)) : row.data,
+              secret && h('button', { class: 'ib sm', title: shown.has(key) ? 'Hide' : 'Show', onclick: () => { if (shown.has(key)) shown.delete(key); else shown.add(key); render(); } }, icon(shown.has(key) ? 'eye' : 'eyeoff'))) : h('span', { class: 'muted' }, '—')),
+            h('td', { class: 'wrapc' }, row.expected || (i === parsed.rows.length - 1 ? d.expected : h('span', { class: 'muted' }, '—'))),
+            h('td', { class: 'wrapc' + (stc === 'bad' ? ' red' : '') }, actual),
+            h('td', null, stc ? h('span', { class: 'cst ' + stc }, icon(stc === 'ok' ? 'check' : stc === 'bad' ? 'x' : 'minusc'), stc === 'ok' ? 'Pass' : stc === 'bad' ? 'Fail' : 'Skipped') : h('span', { class: 'muted' }, '—')));
+        })))),
+      rep && byNum.size && [...byNum.keys()].some((n) => n > parsed.rows.length) && h('p', { class: 'muted small' }, 'The test reported more steps than the case lists. See Execution History for all of them.'));
+  } else if (tab === 'history') {
+    left = h('div', { class: 'panel' }, h('div', { class: 'head' }, h('h3', null, 'Execution History'), h('span', { class: 'muted small' }, plural(d.history.length, 'run', 'runs') + (d.history.length >= 50 ? ' (latest 50)' : ''))),
+      d.history.length ? h('div', { style: 'overflow-x:auto' }, h('table', { class: 'rtable' },
+        h('thead', null, h('tr', null, ['Run', 'Started', 'Type', 'Result', 'Steps', 'Duration', 'Details'].map((c) => h('th', null, c)))),
+        h('tbody', null, d.history.map((x) => { const [k, l] = runType(x.trigger); const ok = x.steps ? x.steps.filter((s) => s.status === 'pass').length : null; return h('tr', null,
+          h('td', null, h('a', { href: '/report/' + x.runId, target: '_blank', rel: 'noopener', class: 'mono' }, 'RUN-' + String(x.run).padStart(4, '0'))),
+          h('td', null, fmtWhen(x.at)), h('td', null, h('span', { class: 'rt ' + k }, l)), h('td', null, chip(x.status, RESULT[x.status])),
+          h('td', null, x.steps ? ok + ' / ' + x.steps.length : '—'), h('td', null, fmtDur(Math.round((x.durationMs || 0) / 1000))),
+          h('td', { class: 'wrapc muted', style: 'max-width:360px' }, x.message ? x.message.slice(0, 220) : '')); })))) : h('div', { class: 'muted' }, 'This case has not run yet.'));
+  } else if (tab === 'attach') {
+    left = h('div', { class: 'panel' }, h('div', { class: 'head' }, h('h3', null, 'Attachments (' + d.attachments.length + ')'), h('span', { class: 'spacer' }), can.canRun && h('button', { class: 'btn outline', onclick: () => uploadAttachment(r.id, d.id) }, icon('plus'), 'Add')),
+      d.attachments.length ? h('div', { class: 'ilist' }, d.attachments.map((a) => h('div', { class: 'att' }, h('span', { class: 'aic' }, icon(attachIcon(a))), h('div', { style: 'flex:1;min-width:0' }, h('b', null, a.name), h('div', { class: 'muted small' }, fmtSize(a.size) + ' · ' + (a.by || '') + ' · ' + fmtWhen(a.at))),
+        h('a', { class: 'ib', href: attachUrl(d, a), download: a.name, title: 'Download' }, icon('download')),
+        (a.by === S.user.email || can.canApprove) && h('button', { class: 'ib', title: 'Remove', onclick: guard(async () => { if (!confirm('Remove ' + a.name + '?')) return; await api('/apps/' + r.id + '/cases/' + encodeURIComponent(d.id) + '/attachments/' + a.id, null, 'DELETE'); await reloadCase(); }) }, icon('trash'))))) : h('div', { class: 'muted' }, 'No attachments. Add screenshots, test data files or specs (up to 5 MB each). Never attach real passwords or customer data.'));
+  } else if (tab === 'comments') {
+    if (!S.cdComments) api('/apps/' + r.id + '/cases/' + encodeURIComponent(d.id) + '/comments').then((x) => { S.cdComments = x.comments; render(); }).catch((e) => toast(e.message));
+    const box = h('textarea', { rows: 3, maxlength: 2000, placeholder: 'Write a comment…', 'aria-label': 'New comment' });
+    left = h('div', { class: 'panel' }, h('div', { class: 'head' }, h('h3', null, 'Comments (' + d.comments + ')')),
+      !S.cdComments ? h('div', { class: 'muted' }, 'Loading…') : h('div', { class: 'ilist' }, S.cdComments.map((c) => h('div', { class: 'cmt' },
+        h('span', { class: 'avatar', style: 'width:34px;height:34px;font-size:12px' }, initials({ fullName: c.name, email: c.author })),
+        h('div', { style: 'flex:1;min-width:0' }, h('div', { class: 'row', style: 'gap:8px' }, h('b', null, c.name || c.author), h('span', { class: 'muted small' }, fmtWhen(c.at)), h('span', { class: 'spacer' }),
+          (c.mine || can.canManage) && h('button', { class: 'ib sm', title: 'Delete comment', onclick: guard(async () => { await api('/apps/' + r.id + '/cases/' + encodeURIComponent(d.id) + '/comments/' + c.id, null, 'DELETE'); await reloadCase(); }) }, icon('trash'))),
+          h('div', { class: 'cbody' }, c.body))))),
+      h('div', { style: 'margin-top:12px' }, box, h('div', { class: 'row', style: 'margin-top:8px' }, h('button', { class: 'btn primary', onclick: guard(async () => { if (!box.value.trim()) return; await api('/apps/' + r.id + '/cases/' + encodeURIComponent(d.id) + '/comments', { body: box.value }); await reloadCase(); }) }, 'Post comment'))));
+  } else if (tab === 'versions') {
+    if (!S.cdVersions) api('/apps/' + r.id + '/cases/' + encodeURIComponent(d.id) + '/versions').then((x) => { S.cdVersions = x.versions; render(); }).catch((e) => toast(e.message));
+    const v = S.cdVersions;
+    const name = { title: 'title', section: 'module', steps: 'steps', expected: 'expected result', priority: 'priority', testType: 'test type', tags: 'tags' };
+    left = h('div', { class: 'panel' }, h('div', { class: 'head' }, h('h3', null, 'Version History')),
+      d.revision && h('div', { class: 'vitem', style: 'border-color:#f0d58a;background:var(--t-amber);margin-bottom:10px' }, h('div', { class: 'row' }, h('b', null, 'Proposed version'), h('span', { class: 'cst wait' }, 'Waiting for approval'), h('span', { class: 'spacer' }), h('span', { class: 'muted small' }, fmtWhen(d.revision.at))),
+        h('div', { class: 'muted small', style: 'margin-top:4px' }, 'By ' + d.revision.proposedBy + '. ', h('a', { href: '#', onclick: (e) => { e.preventDefault(); S.cdTab = 'approval'; render(); } }, 'Review the change'))),
+      !v ? h('div', { class: 'muted' }, 'Loading…') : v.length ? h('div', { class: 'ilist' }, v.map((x, i) => {
+        const prev = v[i + 1];
+        const diffs = prev ? ['title', 'section', 'steps', 'expected', 'priority', 'testType'].filter((k) => x[k] !== prev[k]).concat(String(x.tags) !== String(prev.tags) ? ['tags'] : []) : [];
+        return h('div', { class: 'vitem' }, h('div', { class: 'row' }, h('b', null, 'Version ' + x.version), h('span', { class: 'tag' }, x.change), i === 0 && h('span', { class: 'cst ok' }, 'Current'), h('span', { class: 'spacer' }), h('span', { class: 'muted small' }, fmtWhen(x.at))),
+          h('div', { class: 'muted small', style: 'margin-top:4px' }, (x.changedBy ? 'By ' + x.changedBy + '. ' : '') + (prev ? (diffs.length ? 'Changed: ' + diffs.map((k) => name[k]).join(', ') + '.' : 'No visible change.') : 'First version.')),
+          (diffs.includes('steps') || diffs.includes('expected')) && h('details', { style: 'margin-top:6px' }, h('summary', null, 'Show wording'), h('p', { class: 'small' }, h('b', null, 'Steps: '), x.steps), h('p', { class: 'small' }, h('b', null, 'Expected: '), x.expected)));
+      })) : h('div', { class: 'muted' }, 'No history yet. Cases imported before history was kept start their history at their next change.'));
+  } else {
+    // approval workflow: the stepper, a proposed change, and the test code to review
+    const read = h('input', { type: 'checkbox' });
+    const approveBtn = h('button', { class: 'btn primary', disabled: true, onclick: guard(async () => { await api('/apps/' + r.id + '/cases/status', { ids: [d.id], status: 'approved' }); toast(d.id + ' approved.'); await reloadCase(); }) }, icon('check'), 'Approve test');
+    read.addEventListener('change', () => { approveBtn.disabled = !read.checked; });
+    const rv = d.revision;
+    let revEl = null;
+    if (rv) {
+      const rread = h('input', { type: 'checkbox' });
+      const rApprove = h('button', { class: 'btn primary', disabled: true, onclick: guard(async () => { await api('/apps/' + r.id + '/cases/' + encodeURIComponent(d.id) + '/revision', { revisionId: rv.id, decision: 'approve' }); toast('Change approved. Its new test now runs.'); await reloadCase(); }) }, icon('check'), 'Approve change and its test');
+      rread.addEventListener('change', () => { rApprove.disabled = !rread.checked; });
+      const lineDiff = (label, a, b) => a === b ? null : h('div', { class: 'rdiff' }, h('b', null, label), h('div', { class: 'old' }, h('small', null, 'Approved version'), a), h('div', { class: 'new' }, h('small', null, 'Proposed'), b));
+      revEl = h('div', { class: 'revbox' }, h('div', { class: 'row' }, h('h4', null, 'Proposed change'), h('span', { class: 'muted small' }, 'by ' + rv.proposedBy + ', ' + fmtWhen(rv.at))),
+        h('p', { class: 'muted small', style: 'margin:4px 0 10px' }, 'The approved version and its test keep running until this change is approved. Write and review the new test first, so the case is never left without one.'),
+        lineDiff('Title', d.title, rv.title), lineDiff('Module', d.section, rv.section),
+        d.stepRows && rv.stepRows ? (() => { const n = Math.max(d.stepRows.length, rv.stepRows.length); const out = []; const fmt = (x) => x ? x.action + (x.data ? ' \u00b7 data: ' + x.data : '') + (x.expected ? ' \u2192 ' + x.expected : '') : '(no step)';
+          for (let i = 0; i < n; i++) { const a = d.stepRows[i], b = rv.stepRows[i]; if (JSON.stringify(a) !== JSON.stringify(b)) out.push(lineDiff('Step ' + (i + 1), fmt(a), fmt(b))); } return out; })() : lineDiff('Steps', d.steps, rv.steps),
+        lineDiff('Expected result', d.expected, rv.expected),
+        rv.test ? [h('div', { class: 'sec' }, 'New test for this change' + (rv.test.model ? ' (written by ' + rv.test.model + ')' : '')), h('pre', { class: 'code' }, rv.test.code)] : h('div', { class: 'box' }, 'No test has been written for this change yet.'),
+        can.canApprove && h('div', { class: 'row', style: 'margin-top:10px;flex-wrap:wrap' },
+          h('button', { class: 'btn', disabled: running, onclick: guard(() => openCompileDialog(r.id, [d.id], { revisionOf: d.id })) }, icon('sparkle'), rv.test ? 'Rewrite the new test with AI' : 'Write the new test with AI'),
+          rv.test && h('label', null, rread, ' I have read the new test'), rv.test && rApprove,
+          h('button', { class: 'btn', onclick: guard(async () => { if (!confirm('Approve the change without a test? The case then has no test until one is written and approved, so it stops running.')) return; await api('/apps/' + r.id + '/cases/' + encodeURIComponent(d.id) + '/revision', { revisionId: rv.id, decision: 'approve_without_test' }); toast('Change approved. Write and approve its test to run it again.'); await reloadCase(); }) }, 'Approve without a test'),
+          h('button', { class: 'btn danger', onclick: guard(async () => { await api('/apps/' + r.id + '/cases/' + encodeURIComponent(d.id) + '/revision', { revisionId: rv.id, decision: 'reject' }); toast('Change rejected. The approved version stays.'); await reloadCase(); }) }, 'Reject change')));
+    }
+    left = h('div', { class: 'panel' }, h('div', { class: 'head' }, h('h3', null, 'Approval Workflow')), workflowEl(d, true),
+      h('p', { class: 'muted small', style: 'margin:10px 0 14px' }, 'Draft: no test yet. Review: a test was written and waits for a person. Approved: the test runs in every run. Published: the approved test has passed a run since it was approved.'),
+      revEl,
+      h('div', { class: 'sec' }, (d.kind === 'api' ? 'API test code' : d.kind === 'visual' ? 'Visual test code' : 'Test code') + (d.model ? ' (written by ' + d.model + ', ' + d.attempts + ' attempt' + (d.attempts === 1 ? '' : 's') + ')' : '')),
+      d.code ? [!can.canApprove && h('div', { class: 'box', style: 'margin-bottom:8px' }, 'Your role can read tests but not approve or reject them.'), d.note && h('div', { class: 'box', style: 'margin-bottom:8px' }, d.note),
+        h('div', { class: 'warn' }, 'This code runs against the live site and is not sandboxed. Read every line. Check that it looks only at this case’s own data and that it really proves what the case expects.'), h('pre', { class: 'code' }, d.code),
+        h('div', { class: 'row', style: 'margin-top:12px' }, can.canApprove && d.state !== 'approved' && h('label', null, read, ' I have read this code'), h('span', { class: 'spacer' }), can.canApprove && d.state !== 'approved' && approveBtn,
+          can.canApprove && d.state !== 'rejected' && h('button', { class: 'btn danger', onclick: guard(async () => { await api('/apps/' + r.id + '/cases/status', { ids: [d.id], status: 'rejected' }); toast(d.id + ' rejected.'); await reloadCase(); }) }, 'Reject test'))]
+        : h('div', { class: 'box' }, 'No test has been written for this case yet.'),
+      can.canApprove && h('div', { class: 'row', style: 'margin-top:10px' },
+        h('button', { class: 'btn', disabled: running, onclick: guard(() => openCompileDialog(r.id, [d.id])) }, icon('sparkle'), d.code ? 'Rewrite this test with AI' : 'Write this test with AI'),
+        (!d.kind || d.kind === 'browser') && h('button', { class: 'btn', disabled: running, onclick: guard(() => openRecordDialog(r.id, d.id)) }, icon('rec'), d.recording ? 'Record again by hand' : 'Record by hand')),
+      d.recording && [h('div', { class: 'sec' }, 'Recorded by hand (signed in as ' + d.recording.loginLabel + ')'), h('pre', { class: 'code' }, d.recording.steps)],
+      d.visuals && d.visuals.length > 0 && visualPanel(r.id, d, reloadCase),
+      d.repair && repairPanel(r.id, d, running, reloadCase),
+      can.canApprove && d.code && d.kind === 'browser' && !d.repair && latest && (latest.status === 'fail' || /no longer matches the test/.test(latest.message)) && h('div', { class: 'row', style: 'margin-top:10px' },
+        h('button', { class: 'btn', disabled: running, onclick: guard(async () => { openRepairDialog(r.id, d.id); }) }, icon('sparkle'), 'Suggest a fix')));
+  }
+
+  // ---- right column ----
+  const rate = d.totals.runs ? pct(d.totals.passes, d.totals.runs) : null;
+  const srow = (ic, l, v) => h('div', { class: 'srow' }, icon(ic), h('span', null, l), h('b', null, v));
+  const right = h('div', { class: 'cdside' },
+    h('div', { class: 'panel' }, h('div', { class: 'head' }, icon('bars'), h('h3', null, 'Test Case Summary')),
+      srow('check', 'Approved test', d.state === 'approved' ? 'Yes' : 'No'),
+      srow('play', 'Last run', latest ? fmtWhen(latest.at) : 'Not run yet'),
+      srow('checkc', 'Run result', latest ? chip(latest.status, RESULT[latest.status]) : '—'),
+      srow('restore', 'Total runs', d.totals.runs),
+      srow('bars', 'Pass rate', rate == null ? '—' : rate + '% (' + d.totals.passes + '/' + d.totals.runs + ')')),
+    h('div', { class: 'panel' }, h('div', { class: 'head' }, icon('restore'), h('h3', null, 'Approval Workflow')), workflowEl(d),
+      d.approval ? h('div', { class: 'row muted small', style: 'margin-top:10px;justify-content:space-between' }, h('span', { class: 'row', style: 'gap:6px' }, icon('users'), 'Approved by: ' + (d.approval.by || '—')), d.approval.at && h('span', { class: 'row', style: 'gap:6px' }, icon('calendar'), fmtWhen(d.approval.at)))
+        : h('div', { class: 'muted small', style: 'margin-top:10px' }, d.state === 'not_compiled' ? 'No test yet.' : d.state === 'pending_review' ? 'The test waits for review.' : 'The test was rejected.'),
+      d.revision && h('a', { href: '#', class: 'small', onclick: (e) => { e.preventDefault(); S.cdTab = 'approval'; render(); } }, 'A change waits for approval →')),
+    h('div', { class: 'panel' }, h('div', { class: 'head' }, icon('clip'), h('h3', null, 'Attachments (' + d.attachments.length + ')'), h('span', { class: 'spacer' }), can.canRun && h('button', { class: 'btn outline small', onclick: () => uploadAttachment(r.id, d.id) }, '+ Add')),
+      d.attachments.length ? d.attachments.slice(0, 4).map((a) => h('div', { class: 'att sm' }, h('span', { class: 'aic' }, icon(attachIcon(a))), h('div', { style: 'flex:1;min-width:0' }, h('b', null, a.name), h('div', { class: 'muted small' }, fmtSize(a.size))), h('a', { class: 'ib', href: attachUrl(d, a), download: a.name, title: 'Download' }, icon('download'))))
+        : h('div', { class: 'muted small' }, 'None yet.'),
+      d.attachments.length > 4 && h('a', { href: '#', class: 'small', onclick: (e) => { e.preventDefault(); S.cdTab = 'attach'; render(); } }, 'All ' + d.attachments.length + ' attachments')),
+    h('div', { class: 'panel' }, h('div', { class: 'head' }, icon('tag'), h('h3', null, 'Tags')),
+      (d.tags || []).length ? h('div', { class: 'tagchips' }, d.tags.map((t, i) => h('span', { class: 'tc' + (i % 5) }, t))) : h('div', { class: 'muted small' }, 'No tags.')));
+  main.append(h('div', { class: 'cdgrid' }, left, right));
+}
+
 // ---------- test cases repository ----------
 const TYPES = [['functional', 'Functional'], ['api', 'API'], ['ui', 'UI'], ['integration', 'Integration'], ['regression', 'Regression'], ['other', 'Other']];
 const TYPE_L = Object.fromEntries(TYPES);
@@ -1238,16 +1554,16 @@ function caseDialog(appId, c, onDone) {
       !editing && field('Test case ID', id), field('Title', title),
       h('div', { class: 'two' }, field('Module', sec), field('Priority', prio)),
       h('div', { class: 'two' }, field('Test type', type), field('Tags', tags)),
-      field('Steps', steps), field('Expected result', exp), warn, dl,
+      rowsNote || field('Steps', steps), field('Expected result', exp), warn, dl,
     ].filter(Boolean), editing ? 'Save changes' : 'Create test case', async () => {
       const body = { title: title.value, section: sec.value || 'General', steps: steps.value, expected: exp.value, priority: prio.value, testType: type.value,
         tags: tags.value.split(',').map((t) => t.trim().toLowerCase().replace(/\s+/g, '-')).filter(Boolean) };
       if (editing) {
         if (!full) throw new Error('Still loading the case. Try again in a moment.');
-        if (full.steps === body.steps) delete body.steps;
+        if (full.steps === body.steps || rowsNote) delete body.steps;
         if (full.expected === body.expected) delete body.expected;
         const r = await api('/apps/' + appId + '/cases/' + encodeURIComponent(c.id), body, 'PATCH');
-        toast(r.wordingChanged ? c.id + ' saved. Its wording changed, so it needs a new test.' : c.id + ' saved.');
+        toast(r.revision ? c.id + ': change saved for approval. The approved version keeps running.' : r.wordingChanged ? c.id + ' saved. Its wording changed, so it needs a new test.' : c.id + ' saved.');
       } else {
         await api('/apps/' + appId + '/cases', { id: id.value.trim().toUpperCase(), ...body });
         toast(id.value.trim().toUpperCase() + ' created. Write its test with AI or record it.');
@@ -1630,7 +1946,8 @@ function renderSchedule(main, r) {
 async function loadEngine(appId) { S.engine = await api('/apps/' + appId + '/engine'); return S.engine; }
 const money = (e) => (e.typical.usd == null ? 'not known for this model' : '$' + e.typical.usd.toFixed(2) + ' to $' + e.most.usd.toFixed(2));
 const kTok = (n) => (n >= 1000 ? Math.round(n / 1000) + 'k' : String(n));
-async function openCompileDialog(appId, ids) {
+async function openCompileDialog(appId, ids, extra) {
+  extra = extra || {};
   const eng = await loadEngine(appId);
   if (!eng.aiConfigured) return toast('The AI key is not set. Put ANTHROPIC_API_KEY in the .env file on this computer and restart the dashboard.');
   if (!eng.logins.length) return toast('Save a test login first (Setup tab). Tests sign in with it.');
@@ -1649,7 +1966,7 @@ async function openCompileDialog(appId, ids) {
       go.disabled = true;
       try {
         kindNote.textContent = kind.value === 'api' ? 'The AI only uses endpoints the page map saw (map the pages first) or that the case text names. Needs a saved login; no browser window is needed to run these.' : kind.value === 'visual' ? 'The first run of each check only captures a screenshot. You approve it in the case, and later runs compare against it. Dates and live numbers are masked.' : '';
-        est = (await api('/apps/' + appId + '/compile/estimate', { ids, force: force.checked, trial: trial.checked, kind: kind.value })).estimate;
+        est = (await api('/apps/' + appId + '/compile/estimate', { ids, force: force.checked, trial: trial.checked, kind: kind.value, revisionOf: extra.revisionOf })).estimate;
         body.replaceChildren(...[
           h('p', null, est.toCompile ? [h('b', null, est.toCompile + ' case' + (est.toCompile === 1 ? '' : 's')), ' will get a new test' + (est.upToDate ? ' (' + est.upToDate + ' already have one and are left alone).' : '.')] : 'Every selected case already has a test.'),
           est.toCompile > 0 && h('div', { class: 'box' }, 'Rough AI cost with ' + est.model + ': ' + money(est) + '.\nAbout ' + kTok(est.typical.inputTokens) + ' tokens in and ' + kTok(est.typical.outputTokens) + ' out' + (est.most.usd != null ? ' (up to ' + kTok(est.most.inputTokens) + ' in if every case needs its repair attempts)' : '') + '.\nThis is an estimate from the real prompt sizes. It is billed to the AI key in your .env file.'),
@@ -1661,7 +1978,7 @@ async function openCompileDialog(appId, ids) {
     trial.addEventListener('change', refresh); force.addEventListener('change', refresh); kind.addEventListener('change', refresh);
     go.onclick = guard(async () => {
       go.disabled = true;
-      await api('/apps/' + appId + '/compile', { ids, force: force.checked, trial: trial.checked, kind: kind.value, confirm: true });
+      await api('/apps/' + appId + '/compile', { ids, force: force.checked, trial: trial.checked, kind: kind.value, confirm: true, revisionOf: extra.revisionOf });
       close(); S.sel.clear(); S.dismissed = null; await pollActive(); render();
     });
     refresh();
@@ -2073,6 +2390,7 @@ function render() {
   else if (r.page === 'runs') renderRunsPage(main);
   else if (r.page === 'team') renderTeam(main).catch((e) => toast(e.message));
   else if (r.page === 'app') renderApp(main, r);
+  else if (r.page === 'case') renderCaseDetail(main, r);
   else { location.hash = '#/'; }
 }
 async function onRoute() {
@@ -2090,11 +2408,14 @@ async function onRoute() {
       if (!S.app || S.app.id !== r.id) { S.filter = 'all'; S.section = ''; S.q = ''; S.sel.clear(); S.tab = S.nextTab || 'cases'; S.nextTab = null; if (S.nextFilter) { S.filter = S.nextFilter; S.nextFilter = null; } S.app = null; render(); const d = await api('/apps/' + r.id + '/cases'); S.app = d.application; S.cases = d.cases; if (S.tab === 'setup') S.logins = (await api('/apps/' + r.id + '/logins')).logins; if (S.tab === 'schedule') await loadSchedule(r.id); }
       render();
       if (r.case) await openCase(r.id, r.case); else document.getElementById('layer').replaceChildren();
+    } else if (r.page === 'case') {
+      if (!S.cd || S.cd.id !== r.case || S.cd.appId !== r.id) { S.cd = null; S.cdTab = 'steps'; S.cdShow = null; render(); await loadCase(r.id, r.case); }
+      render();
     } else render();
   } catch (e) { toast(e.message); }
 }
 window.addEventListener('hashchange', onRoute);
-document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && route().case) location.hash = '#/app/' + route().id; });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && route().page === 'app' && route().case) location.hash = '#/app/' + route().id; });
 async function boot() {
   document.body.classList.remove('authing');
   try { const d = await api('/apps'); S.apps = d.apps; S.active = d.active; if (d.maxParallel) S.maxParallel = d.maxParallel; } catch (e) { if (S.user) toast(e.message); }
