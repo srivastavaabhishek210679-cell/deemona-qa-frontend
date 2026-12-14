@@ -1,0 +1,12 @@
+# Render Blueprint for the Deemona QA dashboard (the page and its forwarding server).
+services:
+  - type: web
+    name: deemona-qa-frontend
+    runtime: node
+    plan: starter
+    buildCommand: "true"
+    startCommand: npm start
+    healthCheckPath: /healthz
+    envVars:
+      - key: QA_BACKEND_URL   # the backend's Render address, e.g. https://deemona-qa-backend.onrender.com
+        sync: false
