@@ -315,6 +315,8 @@
   .appbar { display: flex; align-items: center; gap: 14px; margin: -8px 0 22px; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
   .appbar .back { width: 40px; height: 40px; border-radius: 10px; border: 0; background: transparent; display: grid; place-items: center; color: var(--ink); }
   .appbar .back:hover { background: var(--soft); }
+  .crumbs { display: flex; align-items: center; gap: 8px; font-size: 14px; color: var(--ink); }
+  .crumbs a { color: var(--ink); display: inline-flex; } .crumbs .ic { width: 18px; height: 18px; color: #2457d6; } .crumbs .sep { color: var(--muted); }
   .gsearch { position: relative; margin-left: auto; width: min(380px, 40vw); }
   .gsearch input { width: 100%; padding: 10px 12px 10px 38px; border-radius: 12px; background: var(--panel); box-shadow: var(--shadow); }
   .gsearch > .ic { position: absolute; left: 12px; top: 11px; color: var(--muted); }
@@ -410,6 +412,57 @@
   .soonp .pico { margin: 0 auto 14px; }
   @media (max-width: 1250px) { .areg .top1 { grid-template-columns: 72px 1fr; } .areg .right { grid-column: 1 / -1; } .areg .nums { border-left: 0; margin-top: 6px; } .areg .acts { margin-left: 0; } }
   @media (max-width: 700px) { .areg .nums { grid-template-columns: repeat(2, 1fr); row-gap: 14px; } .gsearch { display: none; } }
+  /* ---- test cases repository ---- */
+  .apppick { display: grid; gap: 4px; font-size: 12.5px; color: var(--muted); }
+  .apppick select { min-width: 240px; padding: 11px 12px; border-radius: 10px; font-weight: 600; color: var(--ink); box-shadow: var(--shadow); }
+  .kpis6 { display: grid; grid-template-columns: repeat(5, minmax(130px, 1fr)) minmax(230px, 1.4fr); gap: 14px; margin-bottom: 18px; }
+  .rbar { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-bottom: 14px; }
+  .rbar .srch { position: relative; flex: 1 1 200px; max-width: 320px; }
+  .rbar .srch input { width: 100%; padding: 9px 12px 9px 36px; border-radius: 10px; }
+  .rbar .srch .ic { position: absolute; left: 11px; top: 10px; color: var(--muted); width: 17px; height: 17px; }
+  .rbar .fsel { padding: 9px 10px; border-radius: 10px; font-weight: 550; max-width: 170px; }
+  .rbar .fsel.on { border-color: #2457d6; color: #2457d6; background: var(--t-blue); }
+  .rbar .btn { display: inline-flex; align-items: center; gap: 7px; padding: 9px 14px; border-radius: 10px; }
+  .rbar .btn.on { background: var(--t-blue); color: #2457d6; border-color: #b8ccf6; }
+  .linkb { background: none; border: 0; color: #2457d6; font-weight: 600; display: inline-flex; align-items: center; gap: 6px; font: inherit; cursor: pointer; }
+  .linkb .ic { width: 16px; height: 16px; }
+  .repo { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; align-items: start; }
+  .repo.withtree { grid-template-columns: 230px minmax(0, 1fr); }
+  .tree { padding: 12px; display: grid; gap: 2px; position: sticky; top: 12px; max-height: calc(100vh - 40px); overflow: auto; }
+  .tree .th { display: flex; justify-content: space-between; align-items: center; padding: 2px 8px 8px; }
+  .tree button { display: flex; justify-content: flex-start; align-items: center; gap: 8px; width: 100%; background: none; border: 0; padding: 7px 8px; border-radius: 8px; font: inherit; font-size: 13.5px; color: var(--ink); text-align: left; cursor: pointer; }
+  .tree button span { flex: 1; text-align: left; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .tree button em { font-style: normal; color: var(--muted); font-size: 12px; }
+  .tree button .ic { width: 16px; height: 16px; color: #c48500; }
+  .tree button:hover { background: var(--soft); } .tree button.on { background: var(--t-blue); color: #2457d6; font-weight: 600; }
+  .ctable { border-radius: 16px; }
+  .ctable th { background: var(--soft); }
+  .ctable th.sortable { cursor: pointer; user-select: none; } .ctable .sarr { margin-left: 5px; color: var(--muted); font-size: 10px; }
+  .ctable td { vertical-align: middle; }
+  .ctable td.ttl { white-space: normal; min-width: 200px; max-width: 340px; font-weight: 500; }
+  .ctable td, .ctable th { padding-left: 8px; padding-right: 8px; }
+  .ctable tr.sel td { background: var(--t-blue); }
+  .ctable .cid, .ccard .cid { font-weight: 650; color: #2457d6; }
+  .tags { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 3px; } .tags span { font-size: 11.5px; color: var(--muted); font-weight: 400; }
+  .modc { display: inline-flex; align-items: center; gap: 6px; background: var(--t-blue); color: #24407e; padding: 3px 10px; border-radius: 8px; font-size: 12.5px; max-width: 170px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .modc .ic { width: 14px; height: 14px; color: #2457d6; flex: none; }
+  .prio { font-size: 12px; font-weight: 650; padding: 3px 10px; border-radius: 7px; }
+  .prio.critical { background: #fbd9d6; color: #a1231b; } .prio.high { background: #fde3e1; color: #c0322a; } .prio.medium { background: #fdf0d2; color: #8a5a00; } .prio.low { background: #def4e7; color: #17794a; }
+  .cst { display: inline-flex; align-items: center; gap: 5px; font-size: 12.5px; font-weight: 600; padding: 3px 10px; border-radius: 7px; }
+  .cst .ic { width: 14px; height: 14px; }
+  .cst.ok { background: #def4e7; color: #17794a; } .cst.bad { background: #fde3e1; color: #c0322a; } .cst.wait { background: #fdf0d2; color: #8a5a00; } .cst.none { background: var(--grey-bg); color: var(--muted); } .cst.draft { background: #ede7fd; color: #5b3fc4; }
+  .acts2 { display: flex; gap: 4px; align-items: center; }
+  .ib { width: 32px; height: 32px; border-radius: 8px; border: 0; background: none; display: grid; place-items: center; color: var(--ink); }
+  .ib:hover:not(:disabled) { background: var(--soft); } .ib:disabled { opacity: .35; }
+  .ib .ic { width: 17px; height: 17px; }
+  .acts2 .ib:first-child { color: #2457d6; }
+  .bulk .btn { display: inline-flex; align-items: center; gap: 6px; } .bulk .btn .ic { width: 15px; height: 15px; } .bulk select { padding: 7px 8px; border-radius: 8px; }
+  .cgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
+  .ccard { border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; display: flex; flex-direction: column; gap: 6px; min-height: 150px; cursor: pointer; }
+  .ccard:hover { background: var(--soft); } .ccard.sel { background: var(--t-blue); border-color: #b8ccf6; }
+  .ccard .ttl { font-size: 14px; }
+  .pager .pg { font-size: 15px; }
+  @media (max-width: 1250px) { .kpis6 { grid-template-columns: repeat(3, 1fr); } .repo.withtree { grid-template-columns: 1fr; } .tree { position: static; max-height: 220px; } }
   @media (max-width: 860px) { .shell { grid-template-columns: 1fr; } aside { position: static; height: auto; } main { padding: 18px 14px 80px; } }
 </style>
 </head>
@@ -556,6 +609,7 @@ Object.assign(ICONS, {
   bars: '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
   layers2: '<path d="M12 3 2.5 8 12 13l9.5-5z"/><path d="m2.5 12.5 9.5 5 9.5-5M2.5 16.5l9.5 5 9.5-5"/>',
   trash: '<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>',
+  copy: '<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/>',
 });
 
 // ---------- sidebar ----------
@@ -651,8 +705,19 @@ function appBar() {
       h('button', { onclick: guard(signOut) }, icon('logout'), 'Sign out')));
   return h('div', { class: 'appbar' },
     h('button', { class: 'back', title: 'Back', 'aria-label': 'Back', onclick: () => history.back() }, icon('back')),
+    crumbs(),
     h('div', { class: 'gsearch' }, icon('search'), input, results),
     bell, h('button', { class: 'bareb', title: 'Help', onclick: openHelp }, icon('help')), user);
+}
+function crumbs() {
+  const r = route();
+  const names = { apps: 'Applications', cases: 'Test Cases', runs: 'Test Runs', ai: 'AI Analysis', reports: 'Reports & Analytics', team: 'Team & Access', settings: 'Settings', import: 'Import Test Cases', recorder: 'Test Recorder', integrations: 'Integrations', schedules: 'Scheduled Testing', notifications: 'Notifications' };
+  const parts = [];
+  if (r.page === 'app') { const a = S.apps.find((x) => x.id === r.id); parts.push(['#/apps', 'Applications'], [null, a ? a.name : '…']); }
+  else if (names[r.page]) parts.push([null, names[r.page]]);
+  if (!parts.length) return null;
+  return h('nav', { class: 'crumbs', 'aria-label': 'Breadcrumb' }, h('a', { href: '#/', title: 'Dashboard', 'aria-label': 'Dashboard' }, icon('home')),
+    parts.map(([href, l]) => [h('span', { class: 'sep' }, '/'), href ? h('a', { href }, l) : h('span', { 'aria-current': 'page' }, l)]));
 }
 document.addEventListener('click', () => { if (S.umenu || S.kmenu) { S.umenu = false; S.kmenu = null; render(); } });
 async function signOut() {
@@ -821,8 +886,8 @@ function topBar(title, sub, withRange, opts) {
   opts = opts || {};
   return h('div', { class: 'phead' },
     opts.icon && h('span', { class: 'pico' }, icon(opts.icon)),
-    h('div', null, h('h1', null, title), sub && h('p', { class: 'sub' }, sub)),
-    h('span', { class: 'spacer' }), withRange && rangeSelect(), opts.action || null);
+    h('div', { style: 'flex:1 1 320px;min-width:0' }, h('h1', null, title), sub && h('p', { class: 'sub' }, sub)),
+    withRange && rangeSelect(), opts.action || null);
 }
 
 // ---------- applications registry ----------
@@ -1128,26 +1193,259 @@ function ensureAllCases() {
   Promise.all(S.apps.map((a) => api('/apps/' + a.id + '/cases').then((d) => d.cases.map((c) => ({ ...c, appId: a.id, appName: a.name })))))
     .then((lists) => { S.allCases = { at: Date.now(), rows: lists.flat() }; if (['cases', 'ai'].includes(route().page)) render(); }).catch((e) => toast(e.message));
 }
-function renderAllCases(main) {
-  main.append(topBar('Test Cases', 'Every case from every application. Click one to read its test, approve it or run it.'));
-  ensureAllCases();
-  if (!S.allCases) { main.append(h('div', { class: 'panel muted' }, 'Loading…')); return; }
-  const f = S.cf || (S.cf = { app: '', state: '', q: '' });
-  const q = f.q.trim().toLowerCase();
-  const rows = S.allCases.rows.filter((c) => (!f.app || c.appId === f.app) && (!f.state || (f.state === 'failing' ? failing(c) : c.state === f.state)) && (!q || (c.id + ' ' + c.title + ' ' + c.section).toLowerCase().includes(q)));
-  const search = h('input', { type: 'search', placeholder: 'Search cases…', value: f.q, oninput: (e) => { f.q = e.target.value; clearTimeout(S.cfT); S.cfT = setTimeout(() => { render(); const el = document.querySelector('.tbar input[type=search]'); if (el) { el.focus(); el.setSelectionRange(el.value.length, el.value.length); } }, 250); } });
-  main.append(h('div', { class: 'panel' },
-    h('div', { class: 'tbar' }, search,
-      h('select', { onchange: (e) => { f.app = e.target.value; render(); } }, h('option', { value: '' }, 'All applications'), S.apps.map((a) => h('option', { value: a.id, selected: f.app === a.id }, a.name))),
-      h('select', { onchange: (e) => { f.state = e.target.value; render(); } }, [['', 'Every state'], ['approved', 'Approved'], ['pending_review', 'Pending review'], ['rejected', 'Rejected'], ['not_compiled', 'Not compiled'], ['failing', 'Failing now']].map(([v, l]) => h('option', { value: v, selected: f.state === v }, l))),
-      h('span', { class: 'muted', style: 'align-self:center' }, plural(rows.length, 'case', 'cases'))),
-    h('div', { style: 'overflow-x:auto' }, h('table', { class: 'rtable' }, h('thead', null, h('tr', null, ['Application', 'ID', 'Case', 'Section', 'Test', 'Last result'].map((c) => h('th', null, c)))),
-      h('tbody', null, rows.slice(0, 500).map((c) => h('tr', { class: 'case', onclick: () => { location.hash = '#/app/' + c.appId + '/case/' + encodeURIComponent(c.id); } },
-        h('td', null, h('span', { class: 'appn' }, h('i', { style: 'background:' + appColor(c.appId) }, c.appName.charAt(0)), c.appName)),
-        h('td', { class: 'id' }, c.id), h('td', { style: 'white-space:normal' }, c.title), h('td', { class: 'muted', style: 'white-space:normal' }, c.section),
-        h('td', null, chip(c.state, STATE[c.state])), h('td', null, c.last ? chip(c.last.status, RESULT[c.last.status]) : chip('none', '—'))))))),
-    rows.length > 500 && h('p', { class: 'muted' }, 'Showing the first 500. Narrow the search to see more.')));
+// ---------- test cases repository ----------
+const TYPES = [['functional', 'Functional'], ['api', 'API'], ['ui', 'UI'], ['integration', 'Integration'], ['regression', 'Regression'], ['other', 'Other']];
+const TYPE_L = Object.fromEntries(TYPES);
+const PRIOS = [['critical', 'Critical'], ['high', 'High'], ['medium', 'Medium'], ['low', 'Low']];
+const PRIO_L = Object.fromEntries(PRIOS);
+const PRIO_N = { critical: 0, high: 1, medium: 2, low: 3 };
+const CSTAT = {
+  passed: ['Passed', 'checkc', 'ok'], failed: ['Failed', 'xc', 'bad'], review: ['Needs review', 'warn', 'wait'], notrun: ['Not executed', 'minusc', 'none'],
+  pending: ['Pending Review', 'clock', 'wait'], draft: ['In Draft', 'edit', 'draft'], rejected: ['Rejected', 'x', 'bad'],
+};
+function caseStatus(c) {
+  if (c.state === 'not_compiled') return 'draft';
+  if (c.state === 'pending_review') return 'pending';
+  if (c.state === 'rejected') return 'rejected';
+  if (!c.last) return 'notrun';
+  return c.last.status === 'pass' ? 'passed' : c.last.status === 'needs_review' ? 'review' : 'failed';
 }
+function statusChip(c) { const [l, ic, cls] = CSTAT[caseStatus(c)]; return h('span', { class: 'cst ' + cls }, icon(ic), l); }
+function prioChip(p) { return h('span', { class: 'prio ' + p }, PRIO_L[p] || p); }
+
+function caseDialog(appId, c, onDone) {
+  const editing = !!c;
+  modal(editing ? 'Edit ' + c.id : 'Create test case', (close) => {
+    const msg = h('div', { class: 'msg', hidden: true, role: 'alert' });
+    const modules = [...new Set((S.allCases ? S.allCases.rows : []).filter((x) => x.appId === appId).map((x) => x.section))].sort();
+    const dl = h('datalist', { id: 'mods' }, modules.map((m) => h('option', { value: m })));
+    const id = h('input', { type: 'text', required: true, maxlength: 30, placeholder: 'e.g. TC-FIN-001', style: 'text-transform:uppercase', autocomplete: 'off' });
+    const title = h('input', { type: 'text', required: true, minlength: 3, maxlength: 120, placeholder: 'Verify user can sign in with valid credentials' });
+    const sec = h('input', { type: 'text', maxlength: 80, list: 'mods', placeholder: 'e.g. Authentication' });
+    const steps = h('textarea', { required: true, rows: 6, maxlength: 6000, placeholder: '1. Open the sign-in page.\n2. Enter a valid email and password.\n3. Press Sign in.' });
+    const exp = h('textarea', { required: true, rows: 3, maxlength: 3000, placeholder: 'The dashboard opens and shows the user’s name.' });
+    const prio = h('select', null, PRIOS.map(([v, l]) => h('option', { value: v }, l)));
+    const type = h('select', null, TYPES.map(([v, l]) => h('option', { value: v }, l)));
+    const tags = h('input', { type: 'text', maxlength: 300, placeholder: 'smoke, login (comma separated)' });
+    let full = null;
+    if (editing) {
+      title.value = c.title; sec.value = c.section; prio.value = c.priority || 'medium'; type.value = c.testType || 'functional'; tags.value = (c.tags || []).join(', ');
+      steps.value = 'Loading…'; steps.disabled = exp.disabled = true;
+      api('/apps/' + appId + '/cases/' + encodeURIComponent(c.id)).then((d) => { full = d; steps.value = d.steps || ''; exp.value = d.expected || ''; steps.disabled = exp.disabled = false; }).catch((e) => toast(e.message));
+    } else { prio.value = 'medium'; }
+    const warn = editing && c.state !== 'not_compiled' ? h('div', { class: 'note', style: 'margin:0' }, 'Changing the steps or expected result retires this case’s current test. It then needs a new test, written and approved again. Title, module, priority, type and tags can change freely.') : null;
+    const f = form([
+      !editing && field('Test case ID', id), field('Title', title),
+      h('div', { class: 'two' }, field('Module', sec), field('Priority', prio)),
+      h('div', { class: 'two' }, field('Test type', type), field('Tags', tags)),
+      field('Steps', steps), field('Expected result', exp), warn, dl,
+    ].filter(Boolean), editing ? 'Save changes' : 'Create test case', async () => {
+      const body = { title: title.value, section: sec.value || 'General', steps: steps.value, expected: exp.value, priority: prio.value, testType: type.value,
+        tags: tags.value.split(',').map((t) => t.trim().toLowerCase().replace(/\s+/g, '-')).filter(Boolean) };
+      if (editing) {
+        if (!full) throw new Error('Still loading the case. Try again in a moment.');
+        if (full.steps === body.steps) delete body.steps;
+        if (full.expected === body.expected) delete body.expected;
+        const r = await api('/apps/' + appId + '/cases/' + encodeURIComponent(c.id), body, 'PATCH');
+        toast(r.wordingChanged ? c.id + ' saved. Its wording changed, so it needs a new test.' : c.id + ' saved.');
+      } else {
+        await api('/apps/' + appId + '/cases', { id: id.value.trim().toUpperCase(), ...body });
+        toast(id.value.trim().toUpperCase() + ' created. Write its test with AI or record it.');
+      }
+      close(); await refreshData(); if (onDone) onDone();
+    }, msg);
+    return h('div', null, msg, f, h('button', { class: 'btn small', style: 'margin-top:10px', onclick: close }, 'Cancel'));
+  });
+}
+async function duplicateCase(appId, c) {
+  const all = (S.allCases ? S.allCases.rows : []).filter((x) => x.appId === appId).map((x) => x.id);
+  const m = /^(.*-)(\d+)$/.exec(c.id);
+  let sug = c.id;
+  if (m) { let n = Number(m[2]); do { n++; sug = m[1] + String(n).padStart(m[2].length, '0'); } while (all.includes(sug)); }
+  const newId = prompt('ID for the copy of ' + c.id + ':', sug);
+  if (!newId) return;
+  await api('/apps/' + appId + '/cases/' + encodeURIComponent(c.id) + '/duplicate', { newId: newId.trim().toUpperCase() });
+  toast(newId.trim().toUpperCase() + ' created as a copy. It needs its own test.');
+  await refreshData();
+}
+async function openHistory(appId, c) {
+  const d = await api('/apps/' + appId + '/cases/' + encodeURIComponent(c.id) + '/versions');
+  modal('History of ' + c.id, (close) => h('div', null,
+    d.versions.length ? h('div', { class: 'ilist' }, d.versions.map((v, i) => {
+      const prev = d.versions[i + 1];
+      const diffs = prev ? ['title', 'section', 'steps', 'expected', 'priority', 'testType'].filter((k) => v[k] !== prev[k]).concat(String(v.tags) !== String(prev.tags) ? ['tags'] : []) : [];
+      const name = { title: 'title', section: 'module', steps: 'steps', expected: 'expected result', priority: 'priority', testType: 'test type', tags: 'tags' };
+      return h('div', { class: 'item', style: 'display:block;padding:12px 14px;border:1px solid var(--line);border-radius:12px' },
+        h('div', { class: 'row' }, h('b', null, 'Version ' + v.version), h('span', { class: 'tag' }, v.change), h('span', { class: 'spacer' }), h('span', { class: 'muted small' }, fmtWhen(v.at))),
+        h('div', { class: 'muted small', style: 'margin-top:4px' }, (v.changedBy ? 'By ' + v.changedBy + '. ' : '') + (prev ? (diffs.length ? 'Changed: ' + diffs.map((k) => name[k]).join(', ') + '.' : 'No visible change.') : 'First version.')),
+        diffs.includes('steps') || diffs.includes('expected') ? h('details', { style: 'margin-top:6px' }, h('summary', null, 'Show wording'), h('p', { class: 'small' }, h('b', null, 'Steps: '), v.steps), h('p', { class: 'small' }, h('b', null, 'Expected: '), v.expected)) : null);
+    })) : h('p', { class: 'muted' }, 'No history yet. Cases imported before history was kept start their history at their next change.'),
+    h('div', { class: 'row', style: 'margin-top:14px' }, h('button', { class: 'btn', onclick: close }, 'Close'))));
+}
+async function deleteCases(appId, ids) {
+  if (!confirm('Delete ' + ids.length + ' test case' + (ids.length > 1 ? 's' : '') + ' (' + ids.slice(0, 6).join(', ') + (ids.length > 6 ? '…' : '') + ')? Their past results stay in old reports. If they are still in your document, the next import brings them back.')) return;
+  const d = await api('/apps/' + appId + '/cases/delete', { ids });
+  toast(d.deleted + ' deleted.'); S.rsel.clear(); await refreshData();
+}
+function exportCases(appId, ids) {
+  const q = ids && ids.length && ids.length <= 400 ? '?ids=' + encodeURIComponent(ids.join(',')) : '';
+  const a = h('a', { href: '/api/apps/' + appId + '/export/cases.xlsx' + q, download: '' }); document.body.append(a); a.click(); a.remove();
+}
+function importInto(appId) {
+  const inp = h('input', { type: 'file', accept: '.xlsx,.xls,.pdf', style: 'display:none' });
+  inp.onchange = guard(async () => { const f = inp.files[0]; inp.remove(); if (!f) return; toast('Importing ' + f.name + '…'); const d = await uploadDoc(appId, f); const sm = d.summary || d; toast('Imported: ' + (sm.added ? sm.added.length : 0) + ' new, ' + (sm.changed ? sm.changed.length : 0) + ' changed, ' + (sm.unchanged || 0) + ' unchanged.'); await refreshData(); });
+  document.body.append(inp); inp.click();
+}
+
+function renderAllCases(main) {
+  const apps = S.apps.filter((a) => a.status !== 'archived');
+  const f = S.cf || (S.cf = { app: apps[0] ? apps[0].id : '', tab: '', q: '', prio: '', status: '', module: '', tag: '', sort: 'id', dir: 1, page: 1, per: 10, view: 'list', tree: false });
+  if (f.app && !apps.some((a) => a.id === f.app)) f.app = apps[0] ? apps[0].id : '';
+  S.rsel = S.rsel || new Set();
+  const app = apps.find((a) => a.id === f.app);
+  const appPick = h('label', { class: 'apppick' }, h('small', null, 'Application'),
+    h('select', { onchange: (e) => { f.app = e.target.value; f.page = 1; f.module = ''; S.rsel.clear(); render(); } },
+      h('option', { value: '' }, 'All applications'), apps.map((a) => h('option', { value: a.id, selected: f.app === a.id }, a.name + ' (' + a.environment.charAt(0).toUpperCase() + a.environment.slice(1) + ')'))));
+  const canCreate = S.user.canApprove && apps.length;
+  main.append(topBar('Test Cases Repository', 'Central repository to manage, organize and reuse all test cases across your applications.', false, {
+    icon: 'clip', action: h('div', { class: 'row', style: 'gap:14px;align-items:flex-end' }, appPick,
+      canCreate && h('button', { class: 'btn solid big', onclick: () => { const go = (a) => caseDialog(a.id, null); if (app) go(app); else pickApp(go); } }, icon('plus'), 'Create Test Case')) }), h('div', { id: 'banner-slot' }, bannerEl() || ''));
+  ensureAllCases();
+  if (!apps.length) { main.append(h('div', { class: 'panel empty' }, 'Register an application first.')); return; }
+  if (!S.allCases) { main.append(h('div', { class: 'panel muted' }, 'Loading…')); return; }
+  const scope = S.allCases.rows.filter((c) => !f.app || c.appId === f.app);
+  const cnt = (st) => scope.filter((c) => caseStatus(c) === st).length;
+  const tot = scope.length, approved = scope.filter((c) => c.state === 'approved').length;
+  const cov = tot ? pct(approved, tot) : 0;
+  const k = (cls, ic, bg, fg, n, l, extra, extraCol) => h('div', { class: 'kpi2 ' + cls }, h('span', { class: 'ico', style: 'background:' + bg + ';color:' + fg }, icon(ic)), h('div', { style: 'min-width:0' }, h('div', { class: 'n' }, n.toLocaleString()), h('div', { class: 'l' }, l), extra && h('div', { style: 'font-weight:650;font-size:13px;color:' + extraCol }, extra)));
+  main.append(h('div', { class: 'kpis6' },
+    k('', 'doc', '#e4ecfd', '#2457d6', tot, 'Total Test Cases'),
+    k('green', 'check', '#d4f2df', '#16a34a', cnt('passed'), 'Passed', '(' + pct(cnt('passed'), tot) + '%)', '#16a34a'),
+    k('red', 'x', '#fbd9d6', '#d93a30', cnt('failed'), 'Failed', '(' + pct(cnt('failed'), tot) + '%)', '#d93a30'),
+    k('amber', 'clock', '#fde9c2', '#c48500', cnt('pending'), 'Pending Review'),
+    k('', 'layers2', '#ede7fd', '#6d4fe0', cnt('draft'), 'In Draft'),
+    h('div', { class: 'kpi2' }, ring(cov), h('div', null, h('div', { style: 'font-weight:700' }, 'Test Coverage'), h('div', { class: 'muted small' }, approved + ' / ' + tot + ' cases with an approved test')))));
+
+  // tabs by test type
+  const tabs = [['', 'All Test Cases'], ...TYPES.filter(([v]) => v === 'other' ? scope.some((c) => c.testType === 'other') : true)];
+  // filters
+  const q = f.q.trim().toLowerCase();
+  const modules = [...new Set(scope.map((c) => c.section))].sort();
+  const tagsAll = [...new Set(scope.flatMap((c) => c.tags || []))].sort();
+  let rows = scope.filter((c) => (!f.tab || c.testType === f.tab) && (!f.prio || c.priority === f.prio) && (!f.status || caseStatus(c) === f.status) && (!f.module || c.section === f.module) && (!f.tag || (c.tags || []).includes(f.tag))
+    && (!q || (c.id + ' ' + c.title + ' ' + (c.summary || '') + ' ' + (c.tags || []).join(' ')).toLowerCase().includes(q)));
+  const key = { id: (c) => c.id, title: (c) => c.title.toLowerCase(), priority: (c) => PRIO_N[c.priority] ?? 9, status: (c) => caseStatus(c), executed: (c) => (c.last ? c.last.at : ''), module: (c) => c.section };
+  rows = rows.slice().sort((a, b) => { const x = key[f.sort](a), y = key[f.sort](b); return (x < y ? -1 : x > y ? 1 : a.id < b.id ? -1 : 1) * f.dir; });
+  const pages = Math.max(1, Math.ceil(rows.length / f.per));
+  if (f.page > pages) f.page = pages;
+  const shown = rows.slice((f.page - 1) * f.per, f.page * f.per);
+  const sel = (s) => { f[s.k] = s.v; f.page = 1; render(); };
+  const fsel = (k, label, opts) => h('select', { class: 'fsel' + (f[k] ? ' on' : ''), 'aria-label': label, onchange: (e) => sel({ k, v: e.target.value }) }, h('option', { value: '' }, label), opts.map(([v, l]) => h('option', { value: v, selected: f[k] === v }, l)));
+  const srch = h('input', { type: 'search', placeholder: 'Search by ID, title, description…', value: f.q, 'aria-label': 'Search test cases', oninput: (e) => { f.q = e.target.value; f.page = 1; clearTimeout(S.cfT); S.cfT = setTimeout(() => { render(); const el = document.querySelector('.rbar .srch input'); if (el) { el.focus(); el.setSelectionRange(el.value.length, el.value.length); } }, 250); } });
+  const anyFilter = f.q || f.prio || f.status || f.module || f.tag;
+  const needApp = (fn) => () => (app ? fn(app) : pickApp(fn));
+  main.append(h('div', { class: 'regbar' },
+    h('div', { class: 'tabs2', role: 'tablist' }, tabs.map(([v, l]) => h('button', { role: 'tab', class: f.tab === v ? 'on' : '', onclick: () => { f.tab = v; f.page = 1; render(); } }, l + ' (' + (v ? scope.filter((c) => c.testType === v).length : tot) + ')'))),
+    h('div', { class: 'tools' }, h('div', { class: 'vtog' },
+      h('button', { class: f.view === 'list' ? 'on' : '', title: 'List view', 'aria-label': 'List view', onclick: () => { f.view = 'list'; render(); } }, icon('list')),
+      h('button', { class: f.view === 'grid' ? 'on' : '', title: 'Grid view', 'aria-label': 'Grid view', onclick: () => { f.view = 'grid'; render(); } }, icon('grid'))))));
+  main.append(h('div', { class: 'rbar' },
+    h('button', { class: 'btn ' + (f.tree ? 'on' : ''), title: 'Show or hide modules', 'aria-pressed': f.tree ? 'true' : 'false', onclick: () => { f.tree = !f.tree; render(); } }, icon('layers2')),
+    h('div', { class: 'srch' }, icon('search'), srch),
+    fsel('prio', 'Priority', PRIOS), fsel('status', 'Status', Object.entries(CSTAT).map(([v, [l]]) => [v, l])),
+    fsel('module', 'Module', modules.map((m) => [m, m])), fsel('tag', 'Tags', tagsAll.map((t) => [t, '#' + t])),
+    anyFilter && h('button', { class: 'linkb', onclick: () => { Object.assign(f, { q: '', prio: '', status: '', module: '', tag: '', page: 1 }); render(); } }, icon('restore'), 'Clear Filters'),
+    h('span', { class: 'spacer' }),
+    S.user.canApprove && h('button', { class: 'btn', onclick: needApp((a) => importInto(a.id)) }, icon('import'), 'Import'),
+    h('button', { class: 'btn', onclick: needApp((a) => exportCases(a.id, anyFilter || f.tab ? rows.filter((c) => c.appId === a.id).map((c) => c.id) : null)) }, icon('doc'), 'Export'),
+    h('div', { style: 'position:relative' }, h('button', { class: 'kebab', title: 'More', onclick: (e) => { e.stopPropagation(); S.kmenu = S.kmenu === 'repo' ? null : 'repo'; render(); } }, icon('kebab')),
+      S.kmenu === 'repo' && h('div', { class: 'kmenu', onclick: (e) => e.stopPropagation() },
+        S.user.canApprove && h('button', { onclick: needApp((a) => { S.kmenu = null; const ids = scope.filter((c) => c.appId === a.id && c.state === 'not_compiled').map((c) => c.id); if (!ids.length) return toast('Every case in ' + a.name + ' already has a test.'); openCompileDialog(a.id, ids); }) }, icon('sparkle'), 'Write tests for all drafts'),
+        h('button', { onclick: needApp((a) => { S.kmenu = null; exportCases(a.id, null); }) }, icon('doc'), 'Export every case'),
+        h('button', { onclick: needApp((a) => { S.kmenu = null; goApp(a, 'cases'); }) }, icon('layers2'), 'Open application workspace')))));
+
+  // bulk bar
+  const selIds = [...S.rsel].filter((x) => scope.some((c) => c.appId + '|' + c.id === x));
+  const selRows = scope.filter((c) => S.rsel.has(c.appId + '|' + c.id));
+  const oneApp = new Set(selRows.map((c) => c.appId)).size === 1 ? selRows[0].appId : null;
+  if (selIds.length) {
+    const ids = selRows.map((c) => c.id);
+    const need1 = (fn) => guard(async () => { if (!oneApp) return toast('Select cases from one application at a time for this.'); await fn(oneApp, ids); });
+    const bulkSet = (body, what) => need1(async (a, ids) => { const d = await api('/apps/' + a + '/cases/bulk', { ids, ...body }); toast(d.changed + ' ' + what + '.'); await refreshData(); });
+    main.append(h('div', { class: 'bulk' }, h('b', null, selIds.length + ' selected'),
+      S.user.canApprove && h('button', { class: 'btn', onclick: need1(async (a, ids) => { const p = selRows.filter((c) => c.state === 'pending_review').map((c) => c.id); if (!p.length) return toast('None of the selected cases has a test waiting for review.'); if (!confirm('Approve ' + p.length + ' test(s)?\n\nApproved tests run against the live site and are not sandboxed. Only approve code you have read (open a case to read it).')) return; const d = await api('/apps/' + a + '/cases/status', { ids: p, status: 'approved' }); toast(d.changed + ' approved.'); S.rsel.clear(); await refreshData(); }) }, icon('check'), 'Approve'),
+      S.user.canApprove && h('button', { class: 'btn', onclick: need1(async (a) => { const p = selRows.filter((c) => c.state === 'pending_review' || c.state === 'approved').map((c) => c.id); if (!p.length) return toast('None of the selected cases has a test to reject.'); const d = await api('/apps/' + a + '/cases/status', { ids: p, status: 'rejected' }); toast(d.changed + ' rejected.'); S.rsel.clear(); await refreshData(); }) }, icon('x'), 'Reject'),
+      S.user.canRun && h('button', { class: 'btn', onclick: need1(async (a) => { const p = selRows.filter((c) => c.state === 'approved').map((c) => c.id); if (!p.length) return toast('None of the selected cases has an approved test.'); await startRun(a, p); }) }, icon('play'), 'Run'),
+      S.user.canApprove && h('button', { class: 'btn', onclick: need1(async (a) => { const p = selRows.filter((c) => c.state !== 'approved').map((c) => c.id); await openCompileDialog(a, p.length ? p : ids); }) }, icon('sparkle'), 'Write tests with AI'),
+      S.user.canApprove && h('select', { 'aria-label': 'Set priority', onchange: (e) => { const v = e.target.value; e.target.value = ''; if (v) bulkSet({ priority: v }, 'set to ' + PRIO_L[v])(); } }, h('option', { value: '' }, 'Set priority…'), PRIOS.map(([v, l]) => h('option', { value: v }, l))),
+      S.user.canApprove && h('select', { 'aria-label': 'Set test type', onchange: (e) => { const v = e.target.value; e.target.value = ''; if (v) bulkSet({ testType: v }, 'set to ' + TYPE_L[v])(); } }, h('option', { value: '' }, 'Set type…'), TYPES.map(([v, l]) => h('option', { value: v }, l))),
+      S.user.canApprove && h('button', { class: 'btn', onclick: () => { const t = prompt('Tag to add to ' + selIds.length + ' case(s):'); if (t && t.trim()) bulkSet({ addTags: [t.trim().toLowerCase().replace(/\s+/g, '-')] }, 'tagged')(); } }, '# Add tag'),
+      h('button', { class: 'btn', onclick: need1(async (a, ids) => exportCases(a, ids)) }, 'Export'),
+      S.user.canApprove && h('button', { class: 'btn danger', onclick: need1(async (a, ids) => deleteCases(a, ids)) }, icon('trash'), 'Delete'),
+      h('span', { class: 'spacer' }), h('button', { class: 'btn small', onclick: () => { S.rsel.clear(); render(); } }, 'Clear selection')));
+  }
+
+  // module tree
+  const tree = f.tree && h('div', { class: 'tree panel' }, h('div', { class: 'th' }, h('b', null, 'Modules'), h('span', { class: 'muted small' }, modules.length)),
+    h('button', { class: !f.module ? 'on' : '', onclick: () => sel({ k: 'module', v: '' }) }, icon('layers2'), h('span', null, 'All modules'), h('em', null, scope.length)),
+    modules.map((m) => h('button', { class: f.module === m ? 'on' : '', title: m, onclick: () => sel({ k: 'module', v: m }) }, icon('doc'), h('span', null, m), h('em', null, scope.filter((c) => c.section === m).length))));
+
+  const sortTh = (k2, label) => h('th', { class: 'sortable', 'aria-sort': f.sort === k2 ? (f.dir > 0 ? 'ascending' : 'descending') : 'none', onclick: () => { if (f.sort === k2) f.dir = -f.dir; else { f.sort = k2; f.dir = 1; } render(); } }, label, h('span', { class: 'sarr' }, f.sort === k2 ? (f.dir > 0 ? '▲' : '▼') : '⇅'));
+  const allOnPage = shown.length && shown.every((c) => S.rsel.has(c.appId + '|' + c.id));
+  const open = (c) => { location.hash = '#/app/' + c.appId + '/case/' + encodeURIComponent(c.id); };
+  const actions = (c) => {
+    const a = S.apps.find((x) => x.id === c.appId) || {};
+    const mk = c.appId + '|' + c.id;
+    return h('div', { class: 'acts2', onclick: (e) => e.stopPropagation() },
+      S.user.canRun && h('button', { class: 'ib', title: c.state !== 'approved' ? 'Only approved tests can run' : a.status !== 'active' ? 'The application is ' + a.status : 'Run this test', disabled: c.state !== 'approved' || a.status !== 'active' || busyFor(c.appId), onclick: guard(async () => { await startRun(c.appId, [c.id]); }) }, icon('play')),
+      S.user.canApprove && h('button', { class: 'ib', title: 'Edit', onclick: () => caseDialog(c.appId, c) }, icon('edit')),
+      S.user.canApprove && h('button', { class: 'ib', title: 'Duplicate', onclick: guard(() => duplicateCase(c.appId, c)) }, icon('copy')),
+      h('div', { style: 'position:relative' }, h('button', { class: 'ib', title: 'More', onclick: (e) => { e.stopPropagation(); S.kmenu = S.kmenu === mk ? null : mk; render(); } }, icon('kebab')),
+        S.kmenu === mk && h('div', { class: 'kmenu', onclick: (e) => e.stopPropagation() },
+          h('button', { onclick: () => { S.kmenu = null; open(c); } }, icon('doc'), 'Open details'),
+          S.user.canApprove && h('button', { onclick: guard(async () => { S.kmenu = null; render(); await openCompileDialog(c.appId, [c.id]); }) }, icon('sparkle'), c.state === 'not_compiled' ? 'Write test with AI' : 'Rewrite test with AI'),
+          S.user.canApprove && h('button', { onclick: guard(async () => { S.kmenu = null; render(); await openRecordDialog(c.appId, c.id); }) }, icon('rec'), 'Record by hand'),
+          h('button', { onclick: guard(async () => { S.kmenu = null; render(); await openHistory(c.appId, c); }) }, icon('clock'), 'Version history'),
+          S.user.canApprove && h('button', { class: 'danger', onclick: guard(async () => { S.kmenu = null; await deleteCases(c.appId, [c.id]); }) }, icon('trash'), 'Delete'))));
+  };
+  const check = (c) => h('input', { type: 'checkbox', 'aria-label': 'Select ' + c.id, checked: S.rsel.has(c.appId + '|' + c.id), onclick: (e) => e.stopPropagation(), onchange: (e) => { const k2 = c.appId + '|' + c.id; if (e.target.checked) S.rsel.add(k2); else S.rsel.delete(k2); render(); } });
+  const multi = !f.app;
+  const table = shown.length ? h('div', { style: 'overflow-x:auto' }, h('table', { class: 'rtable ctable' },
+    h('thead', null, h('tr', null,
+      h('th', { style: 'width:34px' }, h('input', { type: 'checkbox', 'aria-label': 'Select all on this page', checked: allOnPage, onchange: (e) => { for (const c of shown) { const k2 = c.appId + '|' + c.id; if (e.target.checked) S.rsel.add(k2); else S.rsel.delete(k2); } render(); } })),
+      sortTh('id', 'Test Case ID'), sortTh('title', 'Test Case Title'), multi && h('th', null, 'Application'), sortTh('module', 'Module'), h('th', null, 'Test Type'), sortTh('priority', 'Priority'), sortTh('status', 'Status'), sortTh('executed', 'Last Executed'), h('th', null, 'Actions'))),
+    h('tbody', null, shown.map((c) => h('tr', { class: 'case' + (S.rsel.has(c.appId + '|' + c.id) ? ' sel' : ''), onclick: () => open(c) },
+      h('td', null, check(c)),
+      h('td', null, h('a', { class: 'cid', href: '#/app/' + c.appId + '/case/' + encodeURIComponent(c.id), onclick: (e) => e.stopPropagation() }, c.id)),
+      h('td', { class: 'ttl' }, c.title, (c.tags || []).length ? h('div', { class: 'tags' }, c.tags.map((t) => h('span', null, '#' + t))) : null),
+      multi && h('td', null, h('span', { class: 'appn' }, h('i', { style: 'background:' + appColor(c.appId) }, c.appName.charAt(0)), c.appName)),
+      h('td', null, h('span', { class: 'modc', title: c.section }, icon('doc'), c.section)),
+      h('td', null, TYPE_L[c.testType] || c.testType),
+      h('td', null, prioChip(c.priority)),
+      h('td', null, statusChip(c)),
+      h('td', { class: 'muted' }, c.last ? h('span', { class: 'res' }, icon('calendar'), fmtWhen(c.last.at)) : h('span', { class: 'res' }, icon('minusc'), 'Not executed yet')),
+      h('td', null, actions(c))))))) : h('div', { class: 'empty', style: 'padding:40px' }, anyFilter || f.tab ? 'No test case matches these filters.' : 'No test cases yet. Import a document or create one.');
+  const grid = shown.length && h('div', { class: 'cgrid' }, shown.map((c) => h('div', { class: 'ccard' + (S.rsel.has(c.appId + '|' + c.id) ? ' sel' : ''), onclick: () => open(c) },
+    h('div', { class: 'row' }, check(c), h('a', { class: 'cid', href: '#/app/' + c.appId + '/case/' + encodeURIComponent(c.id), onclick: (e) => e.stopPropagation() }, c.id), h('span', { class: 'spacer' }), prioChip(c.priority)),
+    h('b', { class: 'ttl' }, c.title), h('div', { class: 'muted small' }, c.section + ' · ' + (TYPE_L[c.testType] || c.testType)),
+    h('div', { class: 'row', style: 'margin-top:auto' }, statusChip(c), h('span', { class: 'spacer' }), actions(c)))));
+  main.append(h('div', { class: 'repo' + (tree ? ' withtree' : '') }, tree, h('div', { class: 'panel', style: 'padding:0;overflow:visible;min-width:0' }, f.view === 'grid' && shown.length ? h('div', { style: 'padding:14px' }, grid) : table)));
+
+  // pager with first/prev/numbers/next/last
+  const nums = [];
+  for (let i = 1; i <= pages; i++) if (i === 1 || i === pages || Math.abs(i - f.page) <= 2) nums.push(i); else if (nums[nums.length - 1] !== '…') nums.push('…');
+  const go = (n) => { f.page = Math.min(pages, Math.max(1, n)); render(); };
+  const pb = (content, n, dis, on, label) => h('button', { class: 'pg' + (on ? ' on' : ''), disabled: dis, 'aria-label': label, onclick: () => go(n) }, content);
+  main.append(h('div', { class: 'pager', style: 'margin-top:16px' },
+    h('span', { class: 'muted' }, 'Showing ', h('b', null, rows.length ? ((f.page - 1) * f.per + 1) + ' – ' + Math.min(rows.length, f.page * f.per) : '0'), ' of ', h('b', null, rows.length.toLocaleString()), ' test cases'),
+    h('span', { class: 'spacer' }),
+    pb('«', 1, f.page <= 1, false, 'First page'), pb('‹', f.page - 1, f.page <= 1, false, 'Previous page'),
+    nums.map((n) => (n === '…' ? h('span', { class: 'muted' }, '…') : pb(String(n), n, false, n === f.page, 'Page ' + n))),
+    pb('›', f.page + 1, f.page >= pages, false, 'Next page'), pb('»', pages, f.page >= pages, false, 'Last page'),
+    h('span', { class: 'muted', style: 'margin-left:10px' }, 'Rows per page:'),
+    h('select', { 'aria-label': 'Rows per page', onchange: (e) => { f.per = Number(e.target.value); f.page = 1; render(); } }, [10, 25, 50, 100].map((v) => h('option', { value: v, selected: f.per === v }, v)))));
+}
+
 function renderAi(main) {
   main.append(topBar('AI Analysis', 'What needs attention, and where the AI can help: fixing broken tests and writing new ones.'), h('div', { id: 'banner-slot' }, bannerEl() || ''));
   ensureAllCases();
