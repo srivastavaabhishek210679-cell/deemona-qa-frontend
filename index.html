@@ -521,6 +521,82 @@
   .btn.outline .ic { width: 15px; height: 15px; }
   @media (max-width: 1200px) { .cdgrid { grid-template-columns: 1fr; } .cdhead { grid-template-columns: 1fr; } .cdr { border-left: 0; padding-left: 0; } }
   @media (max-width: 700px) { .cdr { grid-template-columns: repeat(2, 1fr); } .strow { grid-template-columns: 1fr; } .rdiff { grid-template-columns: 1fr; } }
+
+  /* ---- test recorder ---- */
+  .rsteps { display: flex; align-items: center; gap: 0; margin: 0 0 14px; }
+  .rs { display: flex; align-items: center; gap: 9px; font-size: 13.5px; color: var(--ink); padding: 4px 0; white-space: nowrap; }
+  .rs:not(:last-child) { flex: 1; }
+  .rs:not(:last-child)::after { content: ''; flex: 1; min-width: 20px; height: 2px; background: var(--line); margin: 0 14px; }
+  .rs .n { width: 26px; height: 26px; border-radius: 50%; border: 2px solid var(--line); display: grid; place-items: center; font-weight: 650; font-size: 12.5px; background: var(--panel); }
+  .rs .n .ic { width: 14px; height: 14px; }
+  .rs.on { color: #2457d6; font-weight: 650; } .rs.on .n { background: #2457d6; border-color: #2457d6; color: #fff; }
+  .rs.done .n { background: #2457d6; border-color: #2457d6; color: #fff; } .rs.done:not(:last-child)::after { background: #2457d6; }
+  .recgrid { display: grid; grid-template-columns: 250px minmax(0, 1fr) 315px; gap: 14px; align-items: stretch; }
+  .recgrid > .panel, .recbot > .panel { margin: 0; }
+  .rph { display: flex; align-items: center; gap: 8px; margin: 0 0 12px; } .rph .btn.small { display: inline-flex; align-items: center; gap: 3px; padding: 4px 8px; font-size: 12px; white-space: nowrap; } .rph h3 { white-space: nowrap; } .rph .btn.small .ic { width: 14px; height: 14px; color: inherit; } .rcap .rph { gap: 6px; } .rcap .rph h3 { font-size: 14.5px; min-width: 0; overflow: hidden; text-overflow: ellipsis; } .rcap .rph .spacer { flex: 1; min-width: 0; } .rcapf .muted.small { font-size: 12px; } .rph h3 { margin: 0; font-size: 15px; } .rph .ic { width: 18px; height: 18px; color: #2457d6; }
+  .rset label.f { display: grid; gap: 5px; font-size: 12.5px; font-weight: 600; margin-bottom: 11px; }
+  .rset label.f .req { color: #e5483d; }
+  .rset select { width: 100%; }
+  .rset .inp { width: 100%; box-sizing: border-box; min-width: 0; display: flex; align-items: center; gap: 7px; border: 1px solid var(--line); border-radius: 8px; padding: 0 9px; background: var(--panel); }
+  .rset .inp .ic { width: 15px; height: 15px; color: var(--muted); } .rset .inp input { border: 0; padding: 8px 0; flex: 1; min-width: 0; background: none; font: inherit; font-size: 12.5px; outline: none; }
+  .rset select { padding: 8px 9px; border-radius: 8px; font-size: 12.5px; }
+  .rset .radio, .rset .ck { display: flex; align-items: center; gap: 8px; font-size: 12.5px; font-weight: 400; margin: 5px 0; cursor: pointer; }
+  .rset .ck input:disabled + span { color: var(--ink); }
+  .rset .grp { font-size: 12.5px; font-weight: 600; margin: 12px 0 4px; display: flex; align-items: center; gap: 5px; } .rset .grp .ic { width: 13px; height: 13px; color: var(--muted); }
+  .rset .startb { width: 100%; justify-content: center; margin-top: 12px; background: #e5483d; border-color: #e5483d; color: #fff; display: inline-flex; gap: 8px; align-items: center; font-weight: 650; }
+  .rset .startb .dot { width: 9px; height: 9px; border-radius: 50%; background: #fff; }
+  .rlive { display: flex; flex-direction: column; min-width: 0; }
+  .rlhead { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+  .rbadge { display: inline-flex; align-items: center; gap: 7px; padding: 4px 11px; border-radius: 8px; font-size: 12.5px; font-weight: 600; background: var(--t-red); color: #d23a2f; }
+  .rbadge .dot { width: 8px; height: 8px; border-radius: 50%; background: currentColor; } .rbadge.rec .dot { animation: rblink 1.1s infinite; }
+  .rbadge.paused { background: var(--t-amber); color: #b26b00; } .rbadge.idle { background: var(--soft); color: var(--muted); } .rbadge.done { background: var(--t-green); color: #15803d; }
+  @keyframes rblink { 50% { opacity: .25; } }
+  .rtimer { font-variant-numeric: tabular-nums; font-weight: 650; font-size: 14px; }
+  .rframe { border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: #f1f3f7; display: flex; flex-direction: column; flex: 1; min-height: 300px; }
+  .rbar { display: flex; align-items: center; gap: 8px; padding: 7px 10px; background: var(--panel); border-bottom: 1px solid var(--line); }
+  .rbar .dots { display: flex; gap: 5px; } .rbar .dots i { width: 9px; height: 9px; border-radius: 50%; display: block; } .rbar .dots i:nth-child(1) { background: #ff5f57; } .rbar .dots i:nth-child(2) { background: #febc2e; } .rbar .dots i:nth-child(3) { background: #28c840; }
+  .rbar .nb { background: none; border: 0; padding: 2px; color: var(--muted); cursor: pointer; } .rbar .nb .ic { width: 15px; height: 15px; } .rbar .nb:disabled { opacity: .4; cursor: default; }
+  .rbar .addr { flex: 1; display: flex; align-items: center; gap: 6px; background: var(--soft); border-radius: 6px; padding: 0 9px; } .rbar .addr .ic { width: 13px; height: 13px; color: var(--muted); }
+  .rbar .addr input { flex: 1; border: 0; background: none; font: inherit; font-size: 12px; padding: 5px 0; outline: none; min-width: 0; }
+  .rset .note { font-size: 11.5px; color: var(--muted); line-height: 1.35; }
+  .rview { position: relative; flex: 1; display: flex; align-items: center; justify-content: center; background: #e9ecf2; outline: none; overflow: hidden; }
+  .rview img { display: block; width: 100%; height: auto; cursor: pointer; user-select: none; -webkit-user-drag: none; }
+  .rview.mobile img { width: auto; max-width: 100%; max-height: 520px; }
+  .rview:focus-visible { box-shadow: inset 0 0 0 2px #2457d6; }
+  .rview .hint { position: absolute; bottom: 8px; left: 50%; transform: translateX(-50%); background: rgba(17,24,39,.78); color: #fff; font-size: 11.5px; padding: 4px 10px; border-radius: 6px; pointer-events: none; }
+  .rview:focus .hint { display: none; }
+  .rempty { margin: auto; text-align: center; color: var(--muted); padding: 40px 20px; font-size: 13px; } .rempty .ic { width: 40px; height: 40px; color: #9bb4ee; display: block; margin: 0 auto 8px; }
+  .rempty .spin { margin: 0 auto 10px; }
+  .rctl { display: flex; align-items: center; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+  .rctl .btn { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; padding: 6px 11px; } .rctl .btn .ic { width: 14px; height: 14px; }
+  .rctl .stopb { color: #d23a2f; border-color: #f3c2bd; background: var(--t-red); } .rctl .stopb .ic { color: #e5483d; }
+  .rctl .cnt { margin-left: auto; font-size: 12.5px; color: var(--muted); display: flex; align-items: center; gap: 6px; } .rctl .cnt .dot { width: 8px; height: 8px; border-radius: 50%; background: #16a34a; }
+  .rcap { display: flex; flex-direction: column; min-height: 0; }
+  .rlist { list-style: none; margin: 0; padding: 0; overflow-y: auto; max-height: 470px; flex: 1; }
+  .rlist li { display: grid; grid-template-columns: 20px 22px minmax(0, 1fr) auto; gap: 8px; align-items: start; padding: 7px 6px; border-radius: 8px; font-size: 12.5px; cursor: pointer; }
+  .rlist li:hover { background: var(--soft); } .rlist li.sel { background: var(--t-blue); }
+  .rlist .no { color: var(--muted); text-align: right; padding-top: 1px; } .rlist .ki { color: #2457d6; } .rlist .ki .ic { width: 15px; height: 15px; } .rlist .ki.ok { color: #16a34a; } .rlist .ki.mask { color: #b26b00; }
+  .rlist .lb { overflow-wrap: anywhere; } .rlist .dt { color: var(--muted); font-size: 11.5px; overflow-wrap: anywhere; } .rlist .tm { color: var(--muted); font-variant-numeric: tabular-nums; font-size: 11.5px; }
+  .rlist .ed { display: flex; gap: 2px; margin-top: 4px; } .rlist .ed button { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 2px 5px; cursor: pointer; color: var(--muted); } .rlist .ed .ic { width: 13px; height: 13px; } .rlist .ed button:hover { color: var(--ink); }
+  .rcapf { display: flex; justify-content: space-between; align-items: center; gap: 8px; border-top: 1px solid var(--line); padding-top: 10px; margin-top: 8px; }
+  .rcapf .btn { white-space: nowrap; display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; padding: 6px 10px; } .rcapf .btn .ic { width: 14px; height: 14px; }
+  .recbot { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.75fr); gap: 14px; margin-top: 14px; }
+  .rins { background: linear-gradient(160deg, #f6f3ff, #fbfaff); border-color: #e4dcfb; }
+  .rins .rph .ic { color: #6d4fe0; } .rins .rph .ic.sp { color: #8b5cf6; width: 15px; height: 15px; }
+  .rins ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 7px; font-size: 12.8px; }
+  .rins li { display: flex; gap: 8px; align-items: flex-start; } .rins li > .ic { width: 16px; height: 16px; color: #16a34a; flex: none; margin-top: 1px; }
+  .rins .chip { display: inline-flex; align-items: center; gap: 3px; border: 1px solid #d9cffa; background: #fff; color: #5b3fd0; border-radius: 999px; padding: 1px 8px; font-size: 11.5px; margin: 2px 3px 0 0; cursor: pointer; } .rins .chip .ic { width: 11px; height: 11px; color: inherit; margin: 0; }
+  .rins .chip.added { border-color: #bfe3cb; color: #15803d; cursor: default; }
+  .rprev .tcg { display: grid; grid-template-columns: minmax(0, 2.2fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, .8fr); gap: 10px 14px; }
+  .rprev .tcg label { display: grid; gap: 4px; font-size: 12px; font-weight: 600; } .rprev .tcg .wide { grid-column: 1 / 3; } .rprev .tcg .wide2 { grid-column: 3 / 5; }
+  .rprev input, .rprev select { padding: 7px 9px; border-radius: 8px; font-size: 12.5px; font-weight: 400; }
+  .rprev .acts { display: flex; justify-content: flex-end; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+  .rprev .acts .btn { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; } .rprev .acts .btn .ic { width: 14px; height: 14px; }
+  .rprev .acts .genbtn { padding: 8px 16px; font-size: 13px; box-shadow: none; }
+  .rsaved { margin-top: 10px; }
+  .rcode { background: #0f172a; color: #dbe4f3; border-radius: 8px; padding: 12px; font: 12px/1.5 ui-monospace, Consolas, monospace; white-space: pre-wrap; overflow-wrap: anywhere; max-height: 260px; overflow: auto; }
+  @media (max-width: 1250px) { .recgrid { grid-template-columns: 230px minmax(0, 1fr); } .recgrid .rcap { grid-column: 1 / -1; } .rlist { max-height: 300px; } }
+  @media (max-width: 980px) { .recgrid, .recbot { grid-template-columns: 1fr; } .rprev .tcg { grid-template-columns: 1fr 1fr; } .rprev .tcg .wide, .rprev .tcg .wide2 { grid-column: 1 / -1; } }
   /* ---- import wizard ---- */
   .wsteps { display: flex; align-items: center; justify-content: center; gap: 0; margin: 0 0 18px; flex-wrap: wrap; }
   .ws { display: flex; align-items: center; gap: 10px; background: none; border: 0; font: inherit; font-size: 15px; color: var(--ink); padding: 6px 10px; cursor: pointer; }
@@ -813,6 +889,22 @@ const ICONS = {
   logout: '<path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 16l-4-4 4-4M6 12h10"/>',
   key: '<circle cx="8" cy="15" r="4"/><path d="m11 12 8-8M16 7l3 3"/>',
 };
+Object.assign(ICONS, {
+  link: '<path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1"/>',
+  pointer: '<path d="m5 3 14 7-6 2-2 6z"/><path d="m13 12 5 5"/>',
+  keyboard: '<rect x="2.5" y="6" width="19" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/>',
+  hourglass: '<path d="M6 3h12M6 21h12M7 3c0 5 10 5 10 9s-10 4-10 9M17 3c0 5-10 5-10 9s10 4 10 9"/>',
+  camera: '<path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.5" r="3.5"/>',
+  stopsq: '<rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor"/>',
+  rotate: '<path d="M4 12a8 8 0 1 0 2.4-5.7L4 8.6"/><path d="M4 4v4.6h4.6"/>',
+  shield: '<path d="M12 3 5 6v6c0 4.5 3 7.7 7 9 4-1.3 7-4.5 7-9V6z"/>',
+  globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/>',
+  phone: '<rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 18h2"/>',
+  monitor: '<rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M8 20h8M12 16v4"/>',
+  reload: '<path d="M20 12a8 8 0 1 1-2.4-5.7L20 8.6"/><path d="M20 4v4.6h-4.6"/>',
+  checkok: '<circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/>',
+  save: '<path d="M5 3h11l3 3v13a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2z"/><path d="M8 3v5h7V3M8 21v-7h8v7"/>',
+});
 function icon(name, extra) {
   const s = h('span', { class: 'ic' + (extra ? ' ' + extra : ''), 'aria-hidden': 'true' });
   s.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">' + ICONS[name] + '</svg>';
@@ -1263,6 +1355,335 @@ function renderApps(main) {
     pg('Next page', f.page + 1, f.page >= pages),
     h('span', { class: 'muted', style: 'margin-left:10px' }, 'Rows per page:'),
     h('select', { 'aria-label': 'Rows per page', onchange: (e) => { f.per = Number(e.target.value); f.page = 1; render(); } }, [10, 25, 50].map((v) => h('option', { value: v, selected: f.per === v }, v)))));
+}
+// ---------- Test Recorder ----------
+// A browser runs on the server; its picture is shown here and clicks and typing are sent to it.
+const REC_STEPS = ['Configure Recording', 'Record User Flow', 'Review & Edit Steps', 'Generate Test Case'];
+const REC_KIND_ICON = { goto: 'link', click: 'pointer', fill: 'keyboard', select: 'list', check: 'checkc', press: 'keyboard', wait: 'hourglass', assert: 'checkok' };
+const recLive = (s) => s && (s.state === 'starting' || s.state === 'recording' || s.state === 'paused');
+const hms = (ms) => { const t = Math.floor(ms / 1000); return [Math.floor(t / 3600), Math.floor(t / 60) % 60, t % 60].map((n) => String(n).padStart(2, '0')).join(':'); };
+const mss = (ms) => { const t = Math.floor(ms / 1000); return String(Math.floor(t / 60)).padStart(2, '0') + ':' + String(t % 60).padStart(2, '0'); };
+function recState() {
+  const apps = S.apps.filter((a) => a.status === 'active' || !a.status);
+  if (!S.rec) S.rec = { cfg: { appId: apps[0] ? apps[0].id : '', url: '', browser: 'chrome', mode: 'web', login: '', captureData: true, screenshots: true, waitForLoad: true }, info: null, sess: null, seq: -1, form: null, formFor: null, saved: null, editing: false, sel: null, logins: null, loginsFor: null, q: Promise.resolve(), sig: '' };
+  const r = S.rec;
+  if (r.cfg.appId && !apps.some((a) => a.id === r.cfg.appId) && !recLive(r.sess)) r.cfg.appId = apps[0] ? apps[0].id : '';
+  return r;
+}
+function recSig(s) { return s ? [s.state, s.steps.length, s.steps.map((x) => x.id + x.label).join('|'), s.shots.length, s.url, s.error, !!s.insights].join('#') : ''; }
+function recSet(sess) {
+  const r = S.rec;
+  r.sess = sess;
+  if (sess && sess.insights && r.formFor !== sess.id + ':' + (sess.insights.model || 'basic') + ':' + sess.steps.length && !r.saved) {
+    const t = sess.insights.testCase;
+    r.form = { id: '', title: t.title, module: t.module, testType: t.testType, priority: t.priority, description: t.description, expected: t.expected };
+    r.formFor = sess.id + ':' + (sess.insights.model || 'basic') + ':' + sess.steps.length;
+  }
+}
+async function recLoad() {
+  const r = recState();
+  r.info = await api('/recorder');
+  recSet(r.info.session);
+  if (r.sess) { r.cfg.appId = r.sess.appId; }
+  r.sig = recSig(r.sess);
+  render();
+  recLoops();
+}
+async function recLogins(appId) {
+  const r = S.rec;
+  if (r.loginsFor === appId) return;
+  r.loginsFor = appId; r.logins = null;
+  try { r.logins = (await api('/apps/' + appId + '/engine')).logins; } catch { r.logins = []; }
+  if (route().page === 'recorder') render();
+}
+// Two loops while a recording is open: the picture, and the state (steps, timer).
+function recLoops() {
+  const r = S.rec;
+  if (r.looping || !recLive(r.sess)) return;
+  r.looping = true;
+  const onPage = () => route().page === 'recorder' && S.rec && recLive(S.rec.sess);
+  (async () => {
+    while (onPage()) {
+      try {
+        const res = await fetch('/api/recorder/frame?after=' + r.seq, { credentials: 'same-origin' });
+        if (res.status === 200) {
+          r.seq = Number(res.headers.get('X-Frame-Seq') || r.seq);
+          const url = URL.createObjectURL(await res.blob());
+          const img = recImg();
+          const old = img.src; img.src = url; if (old && old.startsWith('blob:')) setTimeout(() => URL.revokeObjectURL(old), 1000);
+          if (!img.isConnected && route().page === 'recorder') render();
+        } else if (res.status === 404) break;
+      } catch { /* try again */ }
+      await new Promise((ok) => setTimeout(ok, 120));
+    }
+  })();
+  (async () => {
+    while (onPage()) {
+      await new Promise((ok) => setTimeout(ok, 900));
+      try { await recRefresh(); } catch (e) { if (e.status === 404) { r.sess = null; render(); break; } }
+    }
+    r.looping = false;
+    if (route().page === 'recorder' && r.sess && r.sess.state === 'stopped') render();
+  })();
+}
+async function recRefresh() {
+  const r = S.rec;
+  const d = await api('/recorder/state');
+  recSet(d.session);
+  const t = document.getElementById('rec-timer'); if (t && r.sess) t.textContent = hms(r.sess.elapsedMs);
+  const sig = recSig(r.sess);
+  if (sig !== r.sig) { r.sig = sig; recRender(); }
+}
+// Re-draw without losing the keyboard focus on the preview.
+function recRender() {
+  const had = document.activeElement && document.activeElement.classList && document.activeElement.classList.contains('rview');
+  const list = document.querySelector('.rlist'); const top = list ? list.scrollTop : 0; const atEnd = list ? list.scrollTop + list.clientHeight >= list.scrollHeight - 20 : true;
+  render();
+  const l2 = document.querySelector('.rlist'); if (l2) l2.scrollTop = atEnd ? l2.scrollHeight : top;
+  if (had) { const v = document.querySelector('.rview'); if (v) v.focus({ preventScroll: true }); }
+}
+function recImg() {
+  if (!S.recImg) S.recImg = h('img', { alt: 'Live view of the application', draggable: 'false' });
+  return S.recImg;
+}
+// Input is sent in order, one after another.
+function recSend(a) {
+  const r = S.rec;
+  r.q = r.q.then(() => api('/recorder/input', a)).then(() => setTimeout(() => recRefresh().catch(() => undefined), 250)).catch((e) => toast(e.message));
+  return r.q;
+}
+async function recDo(verb, body) {
+  const d = await api('/recorder/' + verb, body || {});
+  if (d.session) recSet(d.session);
+  if (d.warning) toast(d.warning);
+  S.rec.sig = recSig(S.rec.sess);
+  recRender();
+  return d;
+}
+function recPreview(sess) {
+  const r = S.rec;
+  const vp = sess.viewport;
+  let buf = '', bt = null, wheel = 0, wt = null;
+  const flush = () => { clearTimeout(bt); if (buf) { const t = buf; buf = ''; recSend({ t: 'type', text: t }); } };
+  const img = recImg();
+  const live = sess.state === 'recording';
+  const view = h('div', { class: 'rview' + (sess.mode === 'mobile' ? ' mobile' : ''), tabindex: 0, 'aria-label': 'Live application. Click to use it, then type.',
+    onkeydown: (e) => {
+      if (!live) return;
+      if (e.key.length === 1 && !e.ctrlKey && !e.metaKey && !e.altKey) { buf += e.key; clearTimeout(bt); bt = setTimeout(flush, 120); e.preventDefault(); return; }
+      const keys = ['Enter', 'Tab', 'Backspace', 'Delete', 'Escape', 'ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Home', 'End', 'PageUp', 'PageDown'];
+      const combo = (e.ctrlKey || e.metaKey) && /^[a-zA-Z]$/.test(e.key);
+      if (!keys.includes(e.key) && !combo) return;
+      e.preventDefault(); flush();
+      const mods = []; if (e.ctrlKey || e.metaKey) mods.push('Control'); if (e.shiftKey && !combo) mods.push('Shift'); if (e.altKey) mods.push('Alt');
+      recSend({ t: 'key', key: e.key, mods });
+    },
+    onpaste: (e) => { if (!live) return; e.preventDefault(); flush(); const t = (e.clipboardData && e.clipboardData.getData('text')) || ''; if (t) recSend({ t: 'type', text: t.slice(0, 500) }); },
+  }, img, h('span', { class: 'hint' }, live ? 'Click inside the page to use it, then type' : sess.state === 'paused' ? 'Paused: resume to use the page' : 'Starting…'));
+  img.onclick = (e) => {
+    view.focus({ preventScroll: true });
+    if (!live) return;
+    flush();
+    const b = img.getBoundingClientRect();
+    recSend({ t: 'click', x: Math.round((e.clientX - b.left) * vp.width / b.width), y: Math.round((e.clientY - b.top) * vp.height / b.height) });
+  };
+  view.addEventListener('wheel', (e) => {
+    if (!live) return;
+    e.preventDefault(); wheel += e.deltaY; clearTimeout(wt);
+    wt = setTimeout(() => { const dy = Math.round(wheel); wheel = 0; if (dy) recSend({ t: 'wheel', dy }); }, 120);
+  }, { passive: false });
+  return view;
+}
+function recStepper(sess) {
+  const r = S.rec;
+  const at = !sess ? 1 : recLive(sess) ? 2 : r.saved ? 5 : sess.insights ? 4 : 3;
+  return h('div', { class: 'rsteps' }, REC_STEPS.map((l, i) => h('div', { class: 'rs' + (at === i + 1 ? ' on' : at > i + 1 ? ' done' : '') }, h('span', { class: 'n' }, at > i + 1 ? icon('check') : i + 1), l)));
+}
+function recAssertDialog(after, preset) {
+  modal('Add a check', (close) => {
+    const by = h('select', null, h('option', { value: 'text' }, 'Text is displayed on the page'), h('option', { value: 'url' }, 'Page address contains'));
+    const val = h('input', { type: 'text', maxlength: 200, placeholder: 'e.g. Dashboard', value: preset || '' });
+    return h('form', { onsubmit: guard(async (e) => { e.preventDefault(); if (!val.value.trim()) return; await recDo('steps', { op: 'assert', by: by.value, value: val.value.trim(), after: after == null ? undefined : after }); close(); }) },
+      h('p', { class: 'muted', style: 'margin-top:0' }, 'A check proves the flow worked. The test fails if it is not true when the test runs.'),
+      h('label', { class: 'f' }, 'What to check', by), h('label', { class: 'f' }, 'Value', val),
+      h('div', { class: 'row', style: 'gap:8px;margin-top:12px' }, h('button', { class: 'btn primary', type: 'submit' }, 'Add check'), h('button', { class: 'btn', type: 'button', onclick: close }, 'Cancel')));
+  });
+}
+function recPreviewDialog() {
+  const r = S.rec; const s = r.sess; const f = r.form || {};
+  modal('Test case preview', () => h('div', null,
+    h('h3', { style: 'margin:0 0 4px' }, f.title || 'Untitled test case'),
+    h('div', { class: 'muted small', style: 'margin-bottom:10px' }, [f.module, (TYPES.find((t) => t[0] === f.testType) || [0, f.testType])[1], (PRIOS.find((t) => t[0] === f.priority) || [0, f.priority])[1] + ' priority', s.loginLabel ? 'signs in as ' + s.loginLabel : ''].filter(Boolean).join(' · ')),
+    f.description && h('p', null, f.description),
+    h('table', { class: 'tbl' }, h('thead', null, h('tr', null, h('th', null, '#'), h('th', null, 'Step'), h('th', null, 'Details'))),
+      h('tbody', null, s.steps.map((x, i) => h('tr', null, h('td', null, i + 1), h('td', null, x.label), h('td', { class: 'muted small' }, x.detail || ''))))),
+    h('p', null, h('b', null, 'Expected result: '), f.expected || '—'),
+    h('div', { class: 'small', style: 'font-weight:600;margin:12px 0 6px' }, 'Recorded steps as code'),
+    h('pre', { class: 'rcode' }, s.code),
+    h('p', { class: 'muted small' }, 'Sensitive values are saved as ***. When you generate the executable test, the AI writes it from these steps and it waits for your approval like any other test.')));
+}
+async function recSave(compile) {
+  const r = S.rec; const f = r.form;
+  if (!f || (f.title || '').trim().length < 3) return toast('Give the test case a title.');
+  if ((f.expected || '').trim().length < 3) return toast('Write the expected result.');
+  const d = await api('/recorder/save', { id: f.id || undefined, title: f.title, module: f.module || 'General', testType: f.testType, priority: f.priority, description: f.description || '', expected: f.expected });
+  r.saved = { caseId: d.caseId, appId: d.appId };
+  S.allCases = null;
+  toast(d.caseId + ' saved as a draft in the repository.');
+  recRender();
+  if (compile) await openCompileDialog(d.appId, [d.caseId]);
+}
+function renderRecorder(main) {
+  const r = recState();
+  const s = r.sess;
+  const live = recLive(s);
+  const apps = S.apps.filter((a) => a.status === 'active' || !a.status);
+  main.append(topBar('Test Recorder', 'Record your user journey in the application and automatically generate test cases with AI.', false, {
+    icon: 'rec', action: h('label', { class: 'apppick' }, h('small', null, 'Application'), h('select', { disabled: live, onchange: (e) => { r.cfg.appId = e.target.value; r.cfg.url = ''; r.cfg.login = ''; render(); } },
+      apps.map((a) => h('option', { value: a.id, selected: r.cfg.appId === a.id }, a.name + ' (' + a.environment.charAt(0).toUpperCase() + a.environment.slice(1) + ')')))) }));
+  if (!S.user.canApprove) { main.append(h('div', { class: 'panel muted' }, 'Your role cannot record test cases. Ask an owner, admin or QA lead.')); return; }
+  if (!r.info) { main.append(h('div', { class: 'panel muted' }, 'Loading…')); recLoad().catch((e) => toast(e.message)); return; }
+  if (!r.info.available) { main.append(h('div', { class: 'panel muted' }, 'The Test Recorder is not available on this copy.')); return; }
+  const app = S.apps.find((a) => a.id === r.cfg.appId);
+  if (!app) { main.append(h('div', { class: 'panel empty' }, 'Register an application first.')); return; }
+  if (!r.cfg.url) r.cfg.url = app.baseUrl;
+  recLogins(app.id);
+  main.append(recStepper(s));
+
+  // ---- left: setup ----
+  const c = r.cfg;
+  const lock = live;
+  const ck = (key, label, opt) => h('label', { class: 'ck' }, h('input', { type: 'checkbox', checked: opt && opt.fixed ? true : c[key], disabled: lock || (opt && opt.fixed), onchange: (e) => { c[key] = e.target.checked; } }), h('span', null, label));
+  const browsers = r.info.browsers;
+  const setup = h('div', { class: 'panel rset' },
+    h('div', { class: 'rph' }, icon('gear'), h('h3', null, 'Recording Setup')),
+    h('label', { class: 'f' }, h('span', null, 'Target URL ', h('span', { class: 'req' }, '*')), h('div', { class: 'inp' }, icon('link'), h('input', { type: 'url', value: c.url, disabled: lock, maxlength: 2000, 'aria-label': 'Target URL', oninput: (e) => { c.url = e.target.value; } }))),
+    h('label', { class: 'f' }, 'Browser', h('select', { disabled: lock, onchange: (e) => { c.browser = e.target.value; } },
+      [['chrome', 'Chrome (Recommended)'], ['firefox', 'Firefox'], ['webkit', 'Safari (WebKit)']].map(([v, l]) => h('option', { value: v, selected: c.browser === v, disabled: !browsers.includes(v) }, l + (browsers.includes(v) ? '' : ' — not installed'))))),
+    h('div', { class: 'grp' }, 'Recording Mode', h('span', { title: 'Web records at a desktop size (1280 × 800). Mobile records at a phone size (390 × 844) with touch.' }, icon('info'))),
+    [['web', 'Web (Browser)'], ['mobile', 'Mobile (Responsive)']].map(([v, l]) => h('label', { class: 'radio' }, h('input', { type: 'radio', name: 'rmode', checked: c.mode === v, disabled: lock, onchange: () => { c.mode = v; } }), h('span', null, l))),
+    h('label', { class: 'f', style: 'margin-top:10px' }, 'Sign in first as', h('select', { disabled: lock, onchange: (e) => { c.login = e.target.value; } },
+      h('option', { value: '' }, r.logins && r.logins.length ? 'Do not sign in' : r.logins ? 'No saved test logins' : 'Loading…'),
+      (r.logins || []).map((l) => h('option', { value: l, selected: c.login === l }, l)))),
+    h('div', { class: 'note', style: 'margin:-6px 0 6px' }, 'Signs in before recording. The sign-in is never recorded.'),
+    h('div', { class: 'grp' }, 'Capture Options'),
+    ck('actions', 'Capture actions (click, type, select)', { fixed: true }),
+    ck('captureData', 'Capture test data'),
+    ck('screenshots', 'Capture screenshots'),
+    ck('waitForLoad', 'Wait for page load (auto)'),
+    ck('mask', 'Mask sensitive data (password, OTP)', { fixed: true }),
+    h('div', { class: 'note' }, 'Always on: passwords, OTPs, PINs, API keys and card numbers are saved as *** and hidden on screen.'),
+    !live && h('button', { class: 'btn startb', onclick: guard(async () => {
+      if (s && s.state === 'stopped' && !r.saved && s.steps.length > 1 && !confirm('Start a new recording? The current steps are not saved and will be lost.')) return;
+      if (s) await api('/recorder/discard', {});
+      r.saved = null; r.form = null; r.formFor = null; r.seq = -1; r.editing = false; r.sel = null;
+      if (S.recImg) S.recImg.removeAttribute('src');
+      const d = await api('/recorder/start', { appId: c.appId, url: c.url || app.baseUrl, browser: c.browser, mode: c.mode, loginLabel: c.login || undefined, options: { captureData: c.captureData, screenshots: c.screenshots, waitForLoad: c.waitForLoad } });
+      recSet(d.session); r.sig = recSig(r.sess); render(); recLoops();
+      setTimeout(() => { const v = document.querySelector('.rview'); if (v) v.focus({ preventScroll: true }); }, 300);
+    }) }, h('span', { class: 'dot' }), s ? 'Start New Recording' : 'Start Recording'));
+
+  // ---- centre: live view ----
+  const badge = !s ? h('span', { class: 'rbadge idle' }, h('span', { class: 'dot' }), 'Not recording')
+    : s.state === 'starting' ? h('span', { class: 'rbadge idle' }, h('span', { class: 'dot' }), s.loginLabel ? 'Signing in…' : 'Starting…')
+    : s.state === 'recording' ? h('span', { class: 'rbadge rec' }, h('span', { class: 'dot' }), 'Recording in Progress…')
+    : s.state === 'paused' ? h('span', { class: 'rbadge paused' }, h('span', { class: 'dot' }), 'Paused')
+    : s.state === 'failed' ? h('span', { class: 'rbadge' }, h('span', { class: 'dot' }), 'Could not start')
+    : h('span', { class: 'rbadge done' }, h('span', { class: 'dot' }), 'Recording stopped');
+  const addr = h('input', { type: 'text', value: s ? (s.url || s.startUrl) : c.url, disabled: !s || s.state !== 'recording', 'aria-label': 'Address',
+    onkeydown: (e) => { if (e.key === 'Enter' && e.target.value.trim()) { e.preventDefault(); recSend({ t: 'goto', url: e.target.value.trim() }); } } });
+  let screen;
+  if (s && live && s.state !== 'starting') screen = recPreview(s);
+  else if (s && s.state === 'starting') screen = h('div', { class: 'rview' }, h('div', { class: 'rempty' }, h('span', { class: 'spin' }), s.loginLabel ? 'Opening ' + s.appName + ' and signing in as ' + s.loginLabel + '…' : 'Opening ' + s.appName + '…'));
+  else if (s && s.state === 'failed') screen = h('div', { class: 'rview' }, h('div', { class: 'rempty' }, icon('warn'), h('b', null, 'The recording could not start.'), h('div', null, s.error)));
+  else if (s && s.state === 'stopped') screen = h('div', { class: 'rview' }, recImg().src ? recImg() : h('div', { class: 'rempty' }, icon('checkok'), 'Recording stopped. Review the steps on the right.'));
+  else screen = h('div', { class: 'rview' }, h('div', { class: 'rempty' }, icon('rec'), h('b', null, 'Your application appears here'), h('div', null, 'Choose the settings on the left and press Start Recording. Then use the app in this window as a user would; each action becomes a step.')));
+  if (s && s.state === 'stopped') { const im = recImg(); im.onclick = null; }
+  const nsteps = s ? s.steps.length : 0;
+  const centre = h('div', { class: 'panel rlive' },
+    h('div', { class: 'rlhead' }, badge, h('span', { class: 'rtimer', id: 'rec-timer' }, hms(s ? s.elapsedMs : 0))),
+    h('div', { class: 'rframe' },
+      h('div', { class: 'rbar' }, h('span', { class: 'dots' }, h('i'), h('i'), h('i')),
+        h('button', { class: 'nb', title: 'Back', disabled: !s || s.state !== 'recording', onclick: () => recSend({ t: 'back' }) }, icon('back')),
+        h('button', { class: 'nb', title: 'Reload', disabled: !s || s.state !== 'recording', onclick: () => recSend({ t: 'reload' }) }, icon('reload')),
+        h('div', { class: 'addr' }, icon('globe'), addr),
+        s && h('span', { class: 'muted small', title: 'Browser and size' }, icon(s.mode === 'mobile' ? 'phone' : 'monitor'))),
+      screen),
+    h('div', { class: 'rctl' },
+      s && s.state === 'paused'
+        ? h('button', { class: 'btn', onclick: guard(() => recDo('resume')) }, icon('play'), 'Resume')
+        : h('button', { class: 'btn', disabled: !s || s.state !== 'recording', onclick: guard(() => recDo('pause')) }, icon('pause'), 'Pause'),
+      h('button', { class: 'btn stopb', disabled: !live || s.state === 'starting', onclick: guard(async () => { await recDo('stop'); if (S.rec.sess && S.rec.sess.steps.length) await recDo('insights').catch((e) => toast(e.message)); }) }, icon('stopsq'), 'Stop Recording'),
+      h('button', { class: 'btn', disabled: !live || s.state === 'starting', onclick: guard(async () => { if (nsteps > 1 && !confirm('Start over? The steps recorded so far are removed.')) return; await recDo('restart'); }) }, icon('rotate'), 'Restart'),
+      h('span', { class: 'cnt' }, h('span', { class: 'dot', style: live ? '' : 'background:var(--muted)' }), 'Recording Steps: ' + nsteps)));
+
+  // ---- right: captured steps ----
+  const editing = r.editing && s && s.state !== 'starting';
+  const stepEl = (x, i) => {
+    const kic = x.masked ? 'shield' : REC_KIND_ICON[x.kind] || 'pointer';
+    const canValue = x.kind === 'fill' && !x.masked;
+    return h('li', { class: r.sel === x.id || (r.sel == null && i === s.steps.length - 1 && live) ? 'sel' : '', onclick: () => { r.sel = r.sel === x.id ? null : x.id; recRender(); } },
+      h('span', { class: 'no' }, i + 1), h('span', { class: 'ki' + (x.kind === 'assert' ? ' ok' : x.masked ? ' mask' : '') }, icon(kic)),
+      h('div', null, h('div', { class: 'lb' }, x.label), x.detail && h('div', { class: 'dt' }, x.detail),
+        editing && h('div', { class: 'ed', onclick: (e) => e.stopPropagation() },
+          h('button', { title: 'Move up', disabled: i === 0, onclick: guard(() => recDo('steps', { op: 'move', id: x.id, dir: -1 })) }, icon('up')),
+          h('button', { title: 'Move down', disabled: i === s.steps.length - 1, onclick: guard(() => recDo('steps', { op: 'move', id: x.id, dir: 1 })) }, h('span', { style: 'display:inline-block;transform:rotate(180deg)' }, icon('up'))),
+          h('button', { title: 'Rename', onclick: guard(async () => { const v = prompt('Step description', x.label); if (v && v.trim()) await recDo('steps', { op: 'label', id: x.id, label: v.trim() }); }) }, icon('edit')),
+          canValue && h('button', { title: 'Change the typed value', onclick: guard(async () => { const v = prompt('Value to type', x.value); if (v != null) await recDo('steps', { op: 'value', id: x.id, value: v }); }) }, icon('keyboard')),
+          h('button', { title: 'Add a check after this step', onclick: () => recAssertDialog(x.id) }, icon('checkok')),
+          h('button', { title: 'Delete', onclick: guard(() => recDo('steps', { op: 'delete', id: x.id })) }, icon('trash')))),
+      h('span', { class: 'tm' }, mss(x.t)));
+  };
+  const cap = h('div', { class: 'panel rcap' },
+    h('div', { class: 'rph' }, icon('list'), h('h3', null, 'Captured Steps (' + nsteps + ')'), h('span', { class: 'spacer' }),
+      s && s.state !== 'starting' && s.state !== 'failed' && h('button', { class: 'btn small', title: 'Add a check: text that must be shown, or the page address', 'aria-label': 'Add a check', onclick: () => recAssertDialog(r.sel) }, icon('checkok')),
+      s && s.state !== 'starting' && nsteps > 0 && h('button', { class: 'btn small' + (r.editing ? ' primary' : ''), title: r.editing ? 'Finish editing' : 'Edit the steps', 'aria-label': r.editing ? 'Finish editing' : 'Edit the steps', onclick: () => { r.editing = !r.editing; recRender(); } }, icon(r.editing ? 'check' : 'edit'))),
+    nsteps ? h('ol', { class: 'rlist' }, s.steps.map(stepEl)) : h('p', { class: 'muted small' }, s ? 'Steps appear here as you use the application.' : 'Nothing recorded yet.'),
+    h('div', { class: 'rcapf' },
+      h('span', { class: 'muted small' }, s && s.shots.length ? s.shots.length + ' screenshot' + (s.shots.length === 1 ? '' : 's') : ''),
+      h('button', { class: 'btn', disabled: !s || s.state !== 'recording', title: s && s.shots.length ? s.shots.length + ' screenshot' + (s.shots.length === 1 ? '' : 's') + ' so far' : '', onclick: guard(async () => { await recDo('screenshot'); toast('Screenshot ' + S.rec.sess.shots.length + ' captured. It is attached to the test case when you save.'); }) }, icon('camera'), 'Take Screenshot')));
+  main.append(h('div', { class: 'recgrid' }, setup, centre, cap));
+
+  // ---- bottom: insights and the test case ----
+  const ins = s && s.insights;
+  const acts = s ? s.steps.filter((x) => x.kind !== 'goto' && x.kind !== 'wait').length : 0;
+  const have = new Set(s ? s.steps.filter((x) => x.kind === 'assert').map((x) => x.assert.by + ':' + x.assert.value) : []);
+  const li = (ic, ...k) => h('li', null, icon(ic), h('div', null, ...k));
+  const insightsEl = h('div', { class: 'panel rins' },
+    h('div', { class: 'rph' }, icon('bot'), h('h3', null, 'AI Recorder Insights'), icon('sparkle', 'sp')),
+    !s ? h('p', { class: 'muted small' }, 'Start a recording. When you stop it, the AI names the user journey, groups the steps and suggests checks.')
+      : !ins ? h('ul', null,
+        li('checkok', acts + ' user interaction' + (acts === 1 ? '' : 's') + ' captured'),
+        h('li', { class: 'muted' }, icon('info'), h('div', null, live ? 'Stop the recording to get insights.' : 'No insights yet. ', !live && s.steps.length > 0 && h('a', { href: '#', onclick: (e) => { e.preventDefault(); guard(() => recDo('insights'))(); } }, r.info.aiConfigured ? 'Analyse with AI' : 'Summarise the steps'))))
+      : h('ul', null,
+        li('checkok', ins.interactions + ' user interaction' + (ins.interactions === 1 ? '' : 's') + ' captured'),
+        ins.journeys.map((j) => li('checkok', j.name + ' identified')),
+        li('checkok', 'Automatically grouped into 1 test case'),
+        ins.assertions.length ? li('checkok', 'Suggested assertions: ', ins.assertions.map((a) => { const done = have.has(a.by + ':' + a.value); return h('span', { class: 'chip' + (done ? ' added' : ''), title: done ? 'Added as a check' : 'Add this check to the steps', onclick: done ? null : guard(() => recDo('steps', { op: 'assert', by: a.by, value: a.value })) }, icon(done ? 'check' : 'plus'), a.by === 'url' ? 'Address ' + a.value : a.value); }))
+          : li('info', 'No checks suggested. Add one with the check button above the steps.'),
+        li('checkok', r.saved ? 'Saved as ' + r.saved.caseId : 'Ready to generate an executable test case'),
+        h('li', { class: 'muted small' }, h('span'), h('div', null, ins.model ? 'By ' + ins.model + (ins.tokens ? ' · about ' + kTok(ins.tokens.input + ins.tokens.output) + ' tokens' : '') + ' · ' : 'Summarised without the AI · ', h('a', { href: '#', onclick: (e) => { e.preventDefault(); guard(() => recDo('insights'))(); } }, 'Refresh')))));
+  const f = r.form;
+  const ready = s && !live && f;
+  const fld = (label, el, cls) => h('label', { class: cls || '' }, label, el);
+  const inp = (key, max, ph) => h('input', { type: 'text', maxlength: max, value: f ? f[key] || '' : '', placeholder: ph || '', disabled: !ready || !!r.saved, oninput: (e) => { f[key] = e.target.value; } });
+  const selF = (key, opts) => h('select', { disabled: !ready || !!r.saved, onchange: (e) => { f[key] = e.target.value; } }, opts.map(([v, l]) => h('option', { value: v, selected: f && f[key] === v }, l)));
+  const preview = h('div', { class: 'panel rprev' },
+    h('div', { class: 'rph' }, icon('doc'), h('h3', null, 'Test Case Preview (AI Generated)')),
+    !ready ? h('p', { class: 'muted small' }, live ? 'The test case is drafted when you stop the recording.' : 'Record a flow to draft a test case from it.')
+      : h('div', null,
+        h('div', { class: 'tcg' },
+          fld('Test Case Title', inp('title', 120)), fld('Module', inp('module', 80)), fld('Test Type', selF('testType', TYPES)), fld('Priority', selF('priority', PRIOS)),
+          fld('Description', inp('description', 600), 'wide'), fld('Expected Result', inp('expected', 3000), 'wide2')),
+        r.saved && h('div', { class: 'msg ok rsaved' }, 'Saved as draft ', h('a', { href: '#/app/' + r.saved.appId + '/case/' + encodeURIComponent(r.saved.caseId) }, r.saved.caseId), '. It needs a test and your approval before it runs.')),
+    h('div', { class: 'acts' },
+      h('button', { class: 'btn outline', disabled: !s || !nsteps || s.state === 'starting', onclick: () => { r.editing = true; recRender(); const l = document.querySelector('.rlist'); if (l) l.scrollIntoView({ behavior: 'smooth', block: 'center' }); } }, icon('edit'), 'Edit Steps'),
+      h('button', { class: 'btn outline', disabled: !ready, onclick: recPreviewDialog }, icon('eye'), 'Preview Test Case'),
+      r.saved ? h('a', { class: 'btn outline', href: '#/app/' + r.saved.appId + '/case/' + encodeURIComponent(r.saved.caseId) }, icon('doc'), 'Open Test Case')
+        : h('button', { class: 'btn outline', disabled: !ready, onclick: guard(() => recSave(false)) }, icon('save'), 'Save as Draft'),
+      h('button', { class: 'genbtn', disabled: !ready, onclick: guard(() => (r.saved ? openCompileDialog(r.saved.appId, [r.saved.caseId]) : recSave(true))) }, icon('sparkle'), 'Generate Test Case')));
+  main.append(h('div', { class: 'recbot' }, insightsEl, preview));
+  if (live && !r.looping) recLoops();
 }
 function renderSoon(main, title, ic, text, links) {
   main.append(topBar(title, '', false, { icon: ic }), h('div', { class: 'panel soonp' }, h('span', { class: 'pico phead', style: 'display:grid;margin:0 auto 14px' }, icon(ic)),
@@ -2975,7 +3396,7 @@ function render() {
   else if (r.page === 'import') renderImportPage(main);
   else if (r.page === 'generate') renderGenerate(main);
   else if (r.page === 'notifications') renderNotifications(main);
-  else if (r.page === 'recorder') renderSoon(main, 'Test Recorder', 'rec', 'For now, recording is per test case: open a case and press "Record by hand". It works on your own computer, because it needs a visible browser.', [h('a', { class: 'btn', href: '#/cases' }, 'Choose a test case')]);
+  else if (r.page === 'recorder') renderRecorder(main);
   else if (r.page === 'integrations') renderSoon(main, 'Integrations', 'plug', 'Tell me which tools to connect (for example Slack, email, GitHub) and send the design for this screen.');
   else if (r.page === 'schedules') renderSoon(main, 'Scheduled Testing', 'sched', 'Schedules are set per application for now, in its Schedule tab.', S.apps.filter((a) => a.status !== 'archived').map((a) => h('button', { class: 'btn', onclick: () => goApp(a, 'schedule') }, a.name + ' schedules')));
   else if (r.page === 'runs') renderRunsPage(main);

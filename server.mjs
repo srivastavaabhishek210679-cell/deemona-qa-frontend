@@ -11,7 +11,7 @@ const PORT = Number(process.env.PORT || 4200);
 const BACKEND = (process.env.QA_BACKEND_URL || 'http://localhost:4100').replace(/\/+$/, '');
 const PAGE = path.join(path.dirname(fileURLToPath(import.meta.url)), 'index.html');
 const CSP =
-  "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; form-action 'none'; base-uri 'none'; frame-ancestors 'none'";
+  "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; form-action 'none'; base-uri 'none'; frame-ancestors 'none'";
 const HOP = new Set(['connection', 'keep-alive', 'transfer-encoding', 'upgrade']);
 
 const server = http.createServer(async (req, res) => {
