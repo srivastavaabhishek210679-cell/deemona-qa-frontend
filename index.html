@@ -173,87 +173,143 @@
   .invite label.f { display: grid; gap: 4px; font-size: 13px; color: var(--muted); }
   .invite input[type=email] { min-width: 260px; }
 
-  /* ---- shell: dark sidebar, top bar, overview ---- */
-  aside { background: #0e1a3a; border-right: 0; color: #cfd8ee; width: 236px; }
-  aside .brand { color: #fff; align-items: center; padding: 4px 8px 18px; }
-  aside .brand .logo { width: 34px; height: 34px; border-radius: 9px; font-size: 17px; }
-  aside .brand small { display: block; font-weight: 400; font-size: 10.5px; color: #8fa0c8; line-height: 1.2; }
-  .nav a { color: #cfd8ee; padding: 9px 12px; border-radius: 9px; }
-  .nav a:hover { background: rgba(255,255,255,.08); }
-  .nav a.on { background: var(--accent); color: #fff; font-weight: 600; }
-  .nav a .chip { background: rgba(255,255,255,.14); color: #fff; }
-  .nav a .chip.fail { background: #7d2a26; color: #ffd9d6; }
-  .nav .soon { color: #8fa0c8; }
-  .nav-sep { background: rgba(255,255,255,.12); }
-  .nav-h { color: #8fa0c8; padding: 16px 12px 6px; }
-  .nav .qa { display: flex; align-items: center; justify-content: flex-start; gap: 8px; width: 100%; margin: 0 0 8px; padding: 9px 12px; border: 1px solid rgba(255,255,255,.18); background: rgba(255,255,255,.04); color: #e5ebfa; border-radius: 9px; font: inherit; text-align: left; cursor: pointer; }
-  .nav .qa:hover { background: rgba(255,255,255,.1); }
-  .me { background: #0e1a3a; border-top: 1px solid rgba(255,255,255,.12); color: #fff; }
-  .me .where { color: #9aa8cb; }
-  .me .btn { background: transparent; color: #dfe6f7; border-color: rgba(255,255,255,.25); box-shadow: none; }
-  .me .btn:hover { background: rgba(255,255,255,.1); }
-  main { max-width: 1400px; }
-  .top { display: flex; align-items: flex-start; gap: 14px; flex-wrap: wrap; margin-bottom: 18px; }
-  .top h1 { margin: 0; font-size: 26px; }
-  .top .sub { margin: 2px 0 0; }
-  .top select { padding: 8px 12px; border-radius: 10px; background: var(--panel); box-shadow: var(--shadow); }
-  .avatar { width: 38px; height: 38px; border-radius: 50%; background: #8b6cf0; color: #fff; display: grid; place-items: center; font-weight: 650; font-size: 13px; flex: none; }
-  .kpis { display: grid; grid-template-columns: repeat(5, minmax(150px, 1fr)); gap: 14px; margin-bottom: 18px; }
-  .kpi { display: flex; align-items: center; gap: 14px; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; box-shadow: var(--shadow); }
-  .kpi .ico { width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; flex: none; }
-  .kpi .ico svg { width: 22px; height: 22px; }
-  .kpi .l { color: var(--muted); font-size: 13px; }
-  .kpi .n { font-size: 26px; font-weight: 700; line-height: 1.15; }
-  .kpi .s { font-size: 12.5px; font-weight: 600; }
-  .ov { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(300px, 1fr); gap: 16px; align-items: start; }
-  .ov .col { display: grid; gap: 16px; min-width: 0; }
-  .ov .col > * { min-width: 0; }
-  .rtable td, .rtable th { padding: 8px 10px; font-size: 13px; }
-  .rtable td.when { white-space: normal; min-width: 120px; }
-  .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; box-shadow: var(--shadow); }
-  .panel h3 { margin: 0; font-size: 16px; }
-  .panel .head { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+  /* ---- shell: dark sidebar, top bar, overview (matches the product mockup) ---- */
+  :root { --t-green: #effaf3; --t-red: #fdf1f0; --t-amber: #fff7e8; --t-purple: #f3f0fd; --t-blue: #eef3fd; --page: linear-gradient(180deg, #f3f6fc 0%, #f7f8fb 320px); }
+  @media (prefers-color-scheme: dark) { :root { --t-green: #15291f; --t-red: #2d1a19; --t-amber: #2d2614; --t-purple: #221d36; --t-blue: #18223a; --page: var(--bg); } }
+  body { font-family: Inter, "Segoe UI", system-ui, -apple-system, Roboto, sans-serif; }
+  .shell { grid-template-columns: 248px 1fr; background: var(--page); }
+  aside { background: #0d1836; border-right: 0; color: #c9d3ec; padding: 18px 14px 12px; }
+  .ic { width: 18px; height: 18px; flex: none; display: inline-block; vertical-align: middle; }
+  .ic svg { width: 100%; height: 100%; display: block; }
+  aside .brand { color: #fff; gap: 12px; padding: 2px 6px 22px; font-size: 17px; font-weight: 700; line-height: 1.15; }
+  aside .brand .logo { width: 40px; height: 40px; border-radius: 10px; background: #2f6bff; padding: 8px; color: #fff; }
+  aside .brand small { display: block; font-weight: 400; font-size: 11px; color: #8d9cc4; margin-top: 2px; }
+  .nav { display: grid; gap: 3px; }
+  .nav a { display: flex; align-items: center; justify-content: flex-start; gap: 12px; color: #c9d3ec; padding: 10px 14px; border-radius: 10px; font-size: 14.5px; }
+  .nav a:hover { background: rgba(255,255,255,.07); text-decoration: none; }
+  .nav a.on { background: #2f6bff; color: #fff; font-weight: 600; box-shadow: 0 6px 16px rgba(47,107,255,.35); }
+  .nav a .badge { margin-left: auto; background: #5b4bd6; color: #fff; font-size: 10.5px; font-weight: 700; padding: 1px 8px; border-radius: 999px; }
+  .nav a .badge.fail { background: #c23a32; }
+  .nav-sep { height: 1px; background: rgba(255,255,255,.10); margin: 14px 4px; }
+  .nav-h { display: flex; align-items: center; gap: 8px; color: #dfe6f7; font-size: 14px; font-weight: 600; letter-spacing: 0; text-transform: none; padding: 4px 8px 10px; }
+  .nav .qa { display: flex; align-items: center; gap: 10px; width: 100%; padding: 9px 12px; border: 1px solid rgba(255,255,255,.14); background: rgba(255,255,255,.03); color: #e5ebfa; border-radius: 9px; font: inherit; font-size: 13.5px; text-align: left; cursor: pointer; }
+  .nav .qa:hover { background: rgba(255,255,255,.09); }
+  .nav .qa .ic { width: 16px; height: 16px; }
+  .me { margin-top: auto; background: #0d1836; border-top: 1px solid rgba(255,255,255,.10); padding: 14px 4px 4px; position: sticky; bottom: 0; }
+  .prof { display: flex; align-items: center; gap: 10px; width: 100%; background: none; border: 0; color: #fff; padding: 6px; border-radius: 10px; text-align: left; }
+  .prof:hover { background: rgba(255,255,255,.07); }
+  .prof .nm { font-weight: 600; font-size: 14px; line-height: 1.2; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .prof .rl { color: #9aa8cb; font-size: 12px; }
+  .prof > div { min-width: 0; flex: 1; }
+  .pmenu { display: grid; gap: 2px; margin: 6px 0 4px; }
+  .pmenu button, .pmenu a { display: flex; align-items: center; gap: 10px; background: none; border: 0; color: #dfe6f7; padding: 8px 10px; border-radius: 8px; font: inherit; font-size: 13.5px; text-align: left; }
+  .pmenu button:hover, .pmenu a:hover { background: rgba(255,255,255,.08); text-decoration: none; }
+  .avatar { width: 40px; height: 40px; border-radius: 50%; background: #a78bfa; color: #fff; display: grid; place-items: center; font-weight: 650; font-size: 14px; flex: none; }
+  main { max-width: 1500px; padding: 24px 28px 60px; }
+  .top { display: flex; align-items: flex-start; gap: 12px; flex-wrap: wrap; margin-bottom: 20px; }
+  .top h1 { margin: 0; font-size: 30px; font-weight: 750; letter-spacing: -.01em; }
+  .top .sub { margin: 2px 0 0; font-size: 15px; }
+  .ibtn { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line); background: var(--panel); display: grid; place-items: center; position: relative; box-shadow: var(--shadow); color: var(--ink); }
+  .ibtn:hover { background: var(--soft); }
+  .ibtn .ic { width: 20px; height: 20px; }
+  .ibtn .red { position: absolute; top: 9px; right: 11px; width: 8px; height: 8px; border-radius: 50%; background: #e5483d; border: 2px solid var(--panel); }
+  .range { display: flex; align-items: center; gap: 8px; border: 1px solid var(--line); background: var(--panel); border-radius: 12px; padding: 0 12px; height: 44px; box-shadow: var(--shadow); }
+  .range select { border: 0; background: transparent; padding: 0 4px; font-weight: 550; font-size: 14px; box-shadow: none; }
+  .pop { position: absolute; right: 0; top: 52px; width: 340px; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 14px 40px rgba(15,23,42,.18); padding: 12px; z-index: 30; }
+  .pop h4 { margin: 2px 4px 8px; font-size: 14px; }
+  .pop a, .pop div.it { display: flex; gap: 10px; padding: 8px; border-radius: 8px; color: var(--ink); font-size: 13.5px; }
+  .pop a:hover { background: var(--soft); text-decoration: none; }
+  .kpis { display: grid; grid-template-columns: repeat(5, minmax(160px, 1fr)); gap: 16px; margin-bottom: 18px; }
+  .kpi { display: flex; align-items: center; gap: 16px; background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 18px; box-shadow: 0 2px 10px rgba(15,23,42,.05); }
+  .kpi.green { background: var(--t-green); } .kpi.red { background: var(--t-red); } .kpi.amber { background: var(--t-amber); }
+  .kpi .ico { width: 54px; height: 54px; border-radius: 50%; display: grid; place-items: center; flex: none; }
+  .kpi .ico .ic { width: 26px; height: 26px; }
+  .kpi .l { color: var(--ink); font-size: 14px; font-weight: 550; white-space: nowrap; }
+  .kpi { min-width: 0; } .kpi .ico { width: 50px; height: 50px; }
+  .kpi .n { font-size: 28px; font-weight: 750; line-height: 1.15; }
+  .kpi .s { font-size: 13px; font-weight: 600; display: flex; align-items: center; gap: 3px; }
+  .ov { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(320px, 1fr); grid-template-areas: "apps trend" "apps sum" "runs ins"; gap: 18px; }
+  .ov > * { min-width: 0; }
+  .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 18px 20px; box-shadow: 0 2px 10px rgba(15,23,42,.05); }
+  .panel h3 { margin: 0; font-size: 18px; font-weight: 700; }
+  .panel .head { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
   .panel .head .spacer { flex: 1; }
-  .appc { border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; margin-bottom: 12px; }
+  .panel .head a { font-weight: 600; font-size: 13.5px; display: inline-flex; align-items: center; gap: 4px; }
+  .panel .head select { border-radius: 8px; padding: 4px 8px; font-size: 13px; }
+  .appc { border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; margin-bottom: 14px; }
   .appc:last-child { margin-bottom: 0; }
-  .appc .nm { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-  .appc .nm b { font-size: 16px; }
-  .appc .mk { width: 34px; height: 34px; border-radius: 9px; background: #e8eefc; color: var(--accent); display: grid; place-items: center; font-weight: 700; flex: none; }
-  .appc .stats { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin: 12px 0; }
-  .appc .stats div { text-align: left; }
-  .appc .stats b { display: block; font-size: 18px; line-height: 1.2; }
-  .appc .stats span { color: var(--muted); font-size: 12px; }
-  .appc .foot { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 13px; }
-  .bar .rejected { background: var(--red); }
-  .bar .none { background: transparent; }
+  .appc .nm { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .appc .nm b { font-size: 18px; }
+  .mk { width: 44px; height: 44px; border-radius: 10px; color: #fff; display: grid; place-items: center; font-weight: 750; font-size: 19px; flex: none; }
+  .appc .url { display: inline-flex; align-items: center; gap: 6px; color: var(--ink); font-size: 14px; margin-top: 2px; }
+  .appc .url .ic { width: 15px; height: 15px; color: var(--muted); }
+  .env { background: #e4ecfd; color: #2457d6; font-size: 12px; font-weight: 600; padding: 2px 10px; border-radius: 999px; text-transform: capitalize; }
+  .stat { font-size: 12px; font-weight: 600; padding: 3px 10px; border-radius: 999px; }
+  .stat.fail { background: #fde3e1; color: #c0322a; } .stat.ok { background: #def4e7; color: #17794a; } .stat.none { background: var(--grey-bg); color: var(--muted); } .stat.wait { background: #fdf0d2; color: #8a5a00; }
+  .appc .bar { height: 9px; margin: 16px 0 14px; }
+  .appc .stats { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-bottom: 14px; }
+  .appc .stats > div { display: grid; grid-template-columns: auto 1fr; column-gap: 8px; align-items: center; }
+  .appc .stats .si { grid-row: span 2; align-self: start; margin-top: 4px; display: flex; }
+  .appc .stats .ic { width: 18px; height: 18px; }
+  .appc .stats b { font-size: 18px; line-height: 1.2; }
+  .appc .stats span { color: var(--muted); font-size: 12.5px; }
+  .appc .foot { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 13.5px; }
+  .appc .foot .ic { width: 16px; height: 16px; color: var(--muted); }
+  .appc .foot .sepv { width: 1px; height: 14px; background: var(--line); }
+  .btn.outline { border-color: #2457d6; color: #2457d6; background: var(--panel); font-weight: 600; padding: 7px 16px; }
+  .btn.solid { background: #2457d6; color: #fff; border-color: transparent; font-weight: 600; padding: 7px 16px; display: inline-flex; align-items: center; gap: 6px; }
+  .btn.solid .ic { width: 14px; height: 14px; }
+  .btn.solid:disabled { background: #9db5ef; opacity: 1; }
   .chart { width: 100%; height: auto; display: block; }
   .chart text { fill: var(--muted); font-size: 11px; }
   .chart .grid { stroke: var(--line); stroke-width: 1; }
-  .keys { display: flex; gap: 16px; justify-content: center; font-size: 12.5px; color: var(--muted); margin-top: 4px; }
-  .keys i { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 6px; }
-  .donutrow { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
-  .donut { width: 128px; height: 128px; border-radius: 50%; display: grid; place-items: center; flex: none; }
-  .donut div { width: 84px; height: 84px; border-radius: 50%; background: var(--panel); display: grid; place-items: center; text-align: center; line-height: 1.15; }
-  .donut b { font-size: 24px; display: block; } .donut span { font-size: 12px; color: var(--muted); }
-  .sumtab { flex: 1; min-width: 160px; border-collapse: collapse; border: 0; background: none; }
-  .sumtab td { border: 0; padding: 5px 4px; }
-  .sumtab td.r { text-align: right; color: var(--muted); }
-  .insights { background: #f1eefc; border-color: #e4defa; }
-  @media (prefers-color-scheme: dark) { .insights { background: #231f3a; border-color: #343057; } .appc .mk { background: #1d2a4d; } }
-  .insights ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
-  .insights li { display: flex; gap: 10px; align-items: flex-start; }
+  .keys { display: flex; gap: 22px; justify-content: center; font-size: 13px; color: var(--ink); margin-top: 6px; }
+  .keys i { display: inline-block; width: 11px; height: 11px; border-radius: 50%; margin-right: 7px; vertical-align: -1px; }
+  .donutrow { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+  .donut { width: 130px; height: 130px; border-radius: 50%; display: grid; place-items: center; flex: none; }
+  .donut div { width: 90px; height: 90px; border-radius: 50%; background: var(--panel); display: grid; place-items: center; text-align: center; line-height: 1.1; }
+  .donut b { font-size: 30px; display: block; } .donut span { font-size: 13px; font-weight: 600; }
+  .sumtab { flex: 1; min-width: 170px; border-collapse: collapse; border: 0; background: none; }
+  .sumtab td { border: 0; border-bottom: 1px solid var(--line); padding: 8px 4px; font-size: 14px; }
+  .sumtab tr:last-child td { border-bottom: 0; }
+  .sumtab td .ic { width: 18px; height: 18px; margin-right: 8px; }
+  .sumtab td.n { text-align: right; font-weight: 600; } .sumtab td.r { text-align: right; color: var(--muted); width: 52px; }
+  .sumtab td { font-size: 13.5px; }
+  .insights { background: var(--t-purple); border-color: #e7e1fb; }
+  .insights .head .ic { color: #7c5cf0; width: 22px; height: 22px; }
+  .insights ul { list-style: none; margin: 0; padding: 14px 16px; display: grid; gap: 14px; background: color-mix(in srgb, var(--panel) 55%, transparent); border-radius: 12px; }
+  .insights li { display: flex; gap: 12px; align-items: flex-start; font-size: 14px; }
+  .insights li .ic { width: 19px; height: 19px; margin-top: 1px; }
   .insights li a { color: inherit; }
-  .insights li .dotc { width: 18px; height: 18px; flex: none; border-radius: 50%; display: grid; place-items: center; font-size: 11px; font-weight: 700; color: #fff; margin-top: 2px; }
-  .rtable th { white-space: nowrap; } .rtable td { white-space: nowrap; }
-  @media (max-width: 1100px) { .ov { grid-template-columns: 1fr; } .kpis { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); } }
-  @media (max-width: 520px) { .appc .stats { grid-template-columns: repeat(3, 1fr); } }
+  .rtable { border: 0; border-radius: 10px; }
+  .rtable th { background: var(--soft); color: var(--ink); font-size: 12.5px; padding: 9px 12px; white-space: nowrap; }
+  .rtable td { padding: 10px 7px; font-size: 13px; white-space: nowrap; }
+  .rtable th { padding: 9px 7px; }
+  .rtable .appn { display: inline-flex; align-items: center; gap: 8px; color: var(--ink); }
+  .rtable .appn i { width: 22px; height: 22px; border-radius: 6px; color: #fff; display: grid; place-items: center; font-size: 11px; font-weight: 700; font-style: normal; }
+  .rt { font-size: 12px; font-weight: 600; padding: 3px 10px; border-radius: 999px; }
+  .rt.manual { background: #e4ecfd; color: #2457d6; } .rt.sched { background: #def4e7; color: #17794a; } .rt.other { background: var(--grey-bg); color: var(--muted); }
+  .res { display: inline-flex; align-items: center; gap: 6px; }
+  .res .ic { width: 17px; height: 17px; }
+  .res .f { color: #c0322a; }
+  .tbar { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+  .tbar input[type=search] { min-width: 260px; }
+  .cards3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-bottom: 18px; }
+  .ilist { display: grid; gap: 10px; }
+  .ilist a.item { display: flex; gap: 12px; align-items: flex-start; padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; color: var(--ink); }
+  .ilist a.item:hover { background: var(--soft); text-decoration: none; }
+  .ilist .msg2 { color: var(--muted); font-size: 13px; margin-top: 2px; word-break: break-word; }
+  .kv { display: grid; grid-template-columns: 140px 1fr; gap: 8px 14px; font-size: 14px; }
+  .kv span:nth-child(odd) { color: var(--muted); }
+  @media (max-width: 1180px) { .ov { grid-template-columns: 1fr; grid-template-areas: "apps" "trend" "sum" "runs" "ins"; } .kpis { grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); } }
+  @media (max-width: 560px) { .appc .stats { grid-template-columns: repeat(2, 1fr); } }
   @media (max-width: 860px) { .shell { grid-template-columns: 1fr; } aside { position: static; height: auto; } main { padding: 18px 14px 80px; } }
 </style>
 </head>
 <body>
 <div class="shell">
   <aside>
-    <div class="brand"><span class="logo">Q</span><span>Deemona QA<small>AI-Powered QA Automation</small></span></div>
+    <div class="brand" id="brand"></div>
     <nav class="nav" id="nav"></nav>
     <div class="me" id="me"></div>
   </aside>
@@ -325,34 +381,97 @@ const guard = (fn) => async (...a) => { try { await fn(...a); } catch (e) { toas
 const S = { user: null, cfg: { allowRegistration: false, emailsPrinted: false }, resetToken: null, team: [], logins: [], apps: [], active: null, dismissed: null, app: null, cases: [], filter: 'all', section: '', q: '', sel: new Set(), tab: 'cases', runs: [], poll: null, maxParallel: 1, parallel: 1, schedules: [], alerts: null, days: 7, ov: null, ovKey: '', ovAt: 0, allRuns: null };
 const route = () => {
   const p = location.hash.replace(/^#\/?/, '').split('/').filter(Boolean);
-  if (['login', 'register', 'forgot', 'reset', 'verify', 'team', 'apps', 'runs'].includes(p[0])) return { page: p[0] };
+  if (['login', 'register', 'forgot', 'reset', 'verify', 'team', 'apps', 'runs', 'cases', 'ai', 'reports', 'settings'].includes(p[0])) return { page: p[0] };
   if (p[0] === 'app' && p[1]) return { page: 'app', id: p[1], case: p[2] === 'case' ? decodeURIComponent(p[3] || '') : null };
   return { page: 'home' };
 };
 
+// ---------- icons ----------
+const ICONS = {
+  home: '<path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
+  grid: '<rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/>',
+  list: '<path d="M9 6h11M9 12h11M9 18h11"/><path d="m3.5 6 1 1 2-2M3.5 12l1 1 2-2M3.5 18l1 1 2-2"/>',
+  route: '<circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8.5 18H15a3.5 3.5 0 0 0 0-7H9a3.5 3.5 0 0 1 0-7h6.5"/>',
+  bolt: '<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>',
+  file: '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/>',
+  users: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.2a6.5 6.5 0 0 1 3.5 5.8"/>',
+  gear: '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>',
+  plus: '<path d="M12 5v14M5 12h14"/>',
+  import: '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M12 11v6M9 14l3 3 3-3"/>',
+  play: '<path d="M7 4.5v15l12-7.5z"/>',
+  playc: '<circle cx="12" cy="12" r="9"/><path d="m10 8.5 5 3.5-5 3.5z"/>',
+  newcase: '<rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><path d="M17 14v6M14 17h6"/>',
+  chevron: '<path d="m6 9 6 6 6-6"/>',
+  calendar: '<rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
+  bell: '<path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/>',
+  help: '<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6"/><circle cx="12" cy="17" r=".6" fill="currentColor"/>',
+  ext: '<path d="M14 4h6v6M20 4l-9 9"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>',
+  doc: '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/>',
+  check: '<path d="m5 12.5 4.5 4.5L19 7.5"/>',
+  checkc: '<circle cx="12" cy="12" r="9"/><path d="m8 12.2 2.8 2.8L16.2 9.5"/>',
+  x: '<path d="m6 6 12 12M18 6 6 18"/>',
+  xc: '<circle cx="12" cy="12" r="9"/><path d="m9 9 6 6M15 9l-6 6"/>',
+  clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/>',
+  layers: '<path d="M12 3 2.5 8 12 13l9.5-5z"/><path d="m2.5 12.5 9.5 5 9.5-5M2.5 16.5l9.5 5 9.5-5"/>',
+  minusc: '<circle cx="12" cy="12" r="9"/><path d="M8 12h8"/>',
+  trend: '<path d="m3 17 6-6 4 4 8-8"/><path d="M15 7h6v6"/>',
+  warn: '<path d="M10.3 3.9 2.4 18a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4"/><circle cx="12" cy="17" r=".6" fill="currentColor"/>',
+  info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><circle cx="12" cy="8" r=".6" fill="currentColor"/>',
+  target: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/>',
+  sparkle: '<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/>',
+  arrow: '<path d="M5 12h14M13 6l6 6-6 6"/>',
+  up: '<path d="M12 19V5M6 11l6-6 6 6"/>',
+  stack: '<path d="M12 3 3 7.5l9 4.5 9-4.5z"/><path d="m3 12 9 4.5 9-4.5M3 16.5 12 21l9-4.5"/>',
+  clip: '<rect x="5" y="4.5" width="14" height="16.5" rx="2"/><path d="M9 4.5V3h6v1.5M9 10h6M9 14h6M9 18h3"/>',
+  logout: '<path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 16l-4-4 4-4M6 12h10"/>',
+  key: '<circle cx="8" cy="15" r="4"/><path d="m11 12 8-8M16 7l3 3"/>',
+};
+function icon(name, extra) {
+  const s = h('span', { class: 'ic' + (extra ? ' ' + extra : ''), 'aria-hidden': 'true' });
+  s.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">' + ICONS[name] + '</svg>';
+  return s;
+}
+const APP_COLORS = ['#2563eb', '#7c3aed', '#0d9488', '#ea580c', '#db2777', '#0891b2'];
+const appColor = (id) => { const i = S.apps.findIndex((a) => a.id === id); return APP_COLORS[(i < 0 ? 0 : i) % APP_COLORS.length]; };
+const initials = (u) => ((u.fullName || u.email || '?').split(/[\s@.]+/).filter(Boolean).slice(0, 2).map((w) => w[0].toUpperCase()).join('')) || '?';
+
 // ---------- sidebar ----------
 function renderNav() {
   const r = route();
+  document.getElementById('brand').replaceChildren(h('span', { class: 'logo' }, icon('check')), h('span', null, 'Deemona QA', h('small', null, 'AI-Powered QA Automation')));
   const nav = document.getElementById('nav');
-  const link = (href, on, text, extra) => h('a', { href, class: on ? 'on' : '' }, h('span', null, text), extra || null);
+  const failing = S.apps.reduce((n, a) => n + ((a.health && a.health.failing) || 0), 0);
+  const link = (href, on, ic, text, badge) => h('a', { href, class: on ? 'on' : '' }, icon(ic), h('span', null, text), badge || null);
+  const can = S.user || {};
   nav.replaceChildren(...[
-    link('#/', r.page === 'home', 'Overview'),
-    link('#/apps', r.page === 'apps', 'Applications'),
-    link('#/runs', r.page === 'runs', 'Test Runs'),
-    link('#/team', r.page === 'team', 'Team & Access'),
-    S.apps.length && h('div', { class: 'nav-h' }, 'Your applications'),
-    S.apps.map((a) => link('#/app/' + a.id, r.page === 'app' && r.id === a.id, a.name, a.health && a.health.failing > 0 ? h('span', { class: 'chip fail' }, a.health.failing) : null)),
-    h('div', { class: 'nav-h' }, 'Quick actions'),
-    S.user && S.user.canApprove && h('button', { class: 'qa', onclick: openRegisterApp }, '+  Register application'),
-    S.user && S.user.canApprove && S.apps.length > 0 && h('button', { class: 'qa', onclick: guard(importCases) }, 'Import test cases'),
-    S.user && S.user.canRun && S.apps.some((a) => a.approved > 0) && h('button', { class: 'qa', onclick: guard(runRegression) }, 'Run regression'),
+    link('#/', r.page === 'home', 'home', 'Overview'),
+    link('#/apps', r.page === 'apps' || r.page === 'app', 'grid', 'Applications', failing ? h('span', { class: 'badge fail', title: failing + ' failing' }, failing) : null),
+    link('#/cases', r.page === 'cases', 'list', 'Test Cases'),
+    link('#/runs', r.page === 'runs', 'route', 'Test Runs'),
+    link('#/ai', r.page === 'ai', 'bolt', 'AI Analysis', h('span', { class: 'badge' }, 'AI')),
+    link('#/reports', r.page === 'reports', 'file', 'Reports'),
+    link('#/team', r.page === 'team', 'users', 'Team & Access'),
+    link('#/settings', r.page === 'settings', 'gear', 'Settings'),
+    h('div', { class: 'nav-sep' }),
+    h('div', { class: 'nav-h' }, icon('bolt'), 'Quick Actions'),
+    can.canApprove && h('button', { class: 'qa', onclick: openRegisterApp }, icon('plus'), 'Register Application'),
+    can.canApprove && S.apps.length > 0 && h('button', { class: 'qa', onclick: guard(importCases) }, icon('import'), 'Import Test Cases'),
+    can.canRun && h('button', { class: 'qa', disabled: !S.apps.some((a) => a.approved > 0), onclick: guard(runRegression) }, icon('play'), 'Run Regression'),
+    can.canRun && S.apps.length > 0 && h('button', { class: 'qa', onclick: guard(newTestCase) }, icon('newcase'), 'New Test Case'),
   ].flat(Infinity).filter(Boolean));
 }
-function importCases() {
-  if (S.apps.length === 1) { S.nextTab = 'setup'; S.app = null; location.hash = '#/app/' + S.apps[0].id; return; }
-  location.hash = '#/apps';
-  toast('Open the application, then use the Setup tab to import its test cases.');
+function pickApp(then) {
+  if (S.apps.length === 1) return then(S.apps[0]);
+  const layer = document.getElementById('layer');
+  const close = () => layer.replaceChildren();
+  const sel = h('select', null, S.apps.map((a) => h('option', { value: a.id }, a.name)));
+  layer.replaceChildren(h('div', { class: 'overlay', onclick: close }), h('div', { class: 'modal' }, h('h2', null, 'Which application?'),
+    h('form', { onsubmit: (e) => { e.preventDefault(); const a = S.apps.find((x) => x.id === sel.value); close(); then(a); } }, h('label', { class: 'f' }, 'Application', sel),
+      h('div', { class: 'row' }, h('button', { class: 'btn primary', type: 'submit' }, 'Continue'), h('button', { class: 'btn', type: 'button', onclick: close }, 'Cancel')))));
 }
+function goApp(a, tab, filter) { S.nextTab = tab; S.nextFilter = filter || null; S.app = null; location.hash = '#/app/' + a.id; }
+function importCases() { pickApp((a) => goApp(a, 'setup')); }
+function newTestCase() { pickApp((a) => { goApp(a, 'cases', 'not_compiled'); toast('Tick the cases you want, then use "Write tests with AI", or open a case and record it by hand. New cases come from your test case document (Setup tab).'); }); }
 async function runRegression() {
   const withTests = S.apps.filter((a) => a.approved > 0);
   if (!withTests.length) return;
@@ -367,13 +486,16 @@ async function runRegression() {
 function renderMe() {
   const el = document.getElementById('me');
   if (!S.user) { el.replaceChildren(); return; }
+  const role = S.user.role.replace('_', ' ');
   el.replaceChildren(...[
-    h('div', { class: 'who' }, S.user.fullName || S.user.email),
-    S.user.fullName && h('div', { class: 'where', style: 'margin-bottom:0;word-break:break-all' }, S.user.email),
-    h('div', { class: 'where' }, S.user.workspace + ' · ' + S.user.role.replace('_', ' ')),
-    h('div', { class: 'acts' },
-      h('button', { class: 'btn small', onclick: openPasswordDialog }, 'Change password'),
-      h('button', { class: 'btn small', onclick: guard(signOut) }, 'Sign out')),
+    S.menu && h('div', { class: 'pmenu' },
+      h('a', { href: '#/settings', onclick: () => { S.menu = false; } }, icon('gear'), 'Settings'),
+      h('button', { onclick: () => { S.menu = false; renderMe(); openPasswordDialog(); } }, icon('key'), 'Change password'),
+      h('button', { onclick: guard(signOut) }, icon('logout'), 'Sign out')),
+    h('button', { class: 'prof', 'aria-expanded': S.menu ? 'true' : 'false', onclick: () => { S.menu = !S.menu; renderMe(); } },
+      h('span', { class: 'avatar' }, initials(S.user)),
+      h('div', null, h('div', { class: 'nm' }, S.user.fullName || S.user.email), h('div', { class: 'rl' }, S.user.workspace + ' • ' + role.charAt(0).toUpperCase() + role.slice(1))),
+      icon('chevron')),
   ].filter(Boolean));
 }
 async function signOut() {
@@ -483,6 +605,7 @@ async function pollActive() {
 }
 async function refreshData() {
   const r = route();
+  S.allCases = null; S.allRuns = null; S.ovAt = 0;
   S.apps = (await api('/apps')).apps;
   if (r.page === 'app') {
     const d = await api('/apps/' + r.id + '/cases');
@@ -500,18 +623,11 @@ async function startRun(appId, ids) {
 }
 
 // ---------- overview ----------
-const ICONS = {
-  layers: '<path d="M12 3 3 8l9 5 9-5-9-5Zm-9 9 9 5 9-5M3 16l9 5 9-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>',
-  list: '<path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
-  check: '<path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>',
-  x: '<path d="m6 6 12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>',
-  clock: '<circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M12 7.5V12l3 2" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>',
-};
-function icon(name) { const s = h('span', { style: 'display:contents' }); s.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true">' + ICONS[name] + '</svg>'; return s; }
-const fmtDur = (sec) => (sec == null ? '' : sec >= 60 ? Math.floor(sec / 60) + 'm ' + String(sec % 60).padStart(2, '0') + 's' : sec + 's');
-const fmtWhen = (iso) => new Date(iso).toLocaleString([], { month: 'short', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit' });
-const runType = (t) => (!t ? 'Manual' : t.startsWith('schedule') ? 'Scheduled' : t === 'dashboard' || t === 'manual' ? 'Manual' : t === 'cli' ? 'Command line' : t.charAt(0).toUpperCase() + t.slice(1));
+const fmtDur = (sec) => (sec == null ? '—' : sec >= 60 ? Math.floor(sec / 60) + 'm ' + String(sec % 60).padStart(2, '0') + 's' : sec + 's');
+const fmtWhen = (iso) => { const d = new Date(iso); return d.toLocaleDateString([], d.getFullYear() === new Date().getFullYear() ? { month: 'short', day: 'numeric' } : { month: 'short', day: 'numeric', year: 'numeric' }) + ' ' + d.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }); };
+const runType = (t) => (!t || t === 'dashboard' || t === 'manual' ? ['manual', 'Manual'] : t.startsWith('schedule') ? ['sched', 'Scheduled'] : t === 'cli' ? ['other', 'Command line'] : ['other', t.charAt(0).toUpperCase() + t.slice(1)]);
 const pct = (n, d) => (d ? Math.round((n / d) * 1000) / 10 : 0);
+const plural = (n, one, many) => n + ' ' + (n === 1 ? one : many);
 
 function totals() {
   const t = { apps: S.apps.length, cases: 0, passed: 0, failed: 0, notRun: 0, pending: 0, notCompiled: 0, approved: 0 };
@@ -522,31 +638,74 @@ function totals() {
   }
   return t;
 }
-// The overview numbers come from the server; fetched again only when stale or when the range changes.
 function ensureOverview() {
   const key = S.days + ':' + new Date().getTimezoneOffset();
   if (S.ov && S.ovKey === key && Date.now() - S.ovAt < 20000) return;
   S.ovKey = key; S.ovAt = Date.now();
-  api('/overview?days=' + S.days + '&offset=' + -new Date().getTimezoneOffset()).then((d) => { S.ov = d; if (route().page === 'home') render(); }).catch(() => { S.ovAt = 0; });
+  api('/overview?days=' + S.days + '&offset=' + -new Date().getTimezoneOffset()).then((d) => { S.ov = d; if (['home', 'ai'].includes(route().page)) render(); }).catch(() => { S.ovAt = 0; });
 }
+function ensureRuns() {
+  if (S.allRuns && Date.now() - S.allRuns.at < 20000) return;
+  S.allRuns = S.allRuns || null;
+  api('/runs?limit=100').then((d) => { S.allRuns = { at: Date.now(), runs: d.runs }; if (['runs', 'reports'].includes(route().page)) render(); }).catch((e) => toast(e.message));
+}
+function rangeSelect() {
+  return h('label', { class: 'range' }, icon('calendar'), h('select', { 'aria-label': 'Date range', onchange: (e) => { S.days = Number(e.target.value); S.ov = null; render(); } },
+    [[7, 'Last 7 Days'], [30, 'Last 30 Days'], [90, 'Last 90 Days']].map(([v, l]) => h('option', { value: v, selected: v === S.days }, l))));
+}
+function notices() {
+  const t = totals(), out = [];
+  for (const a of S.apps) if (a.health && a.health.failing) out.push(['xc', '#c0322a', plural(a.health.failing, 'test is', 'tests are') + ' failing in ' + a.name, '#/app/' + a.id]);
+  for (const a of S.apps) if (a.pending_review) out.push(['clock', '#b07a00', plural(a.pending_review, 'test waits', 'tests wait') + ' for review in ' + a.name, '#/app/' + a.id]);
+  if (S.active && S.active.state === 'running') out.push(['playc', '#2457d6', 'A run is in progress', S.active.applicationId ? '#/app/' + S.active.applicationId : null]);
+  return out;
+}
+function topBar(title, sub, withRange) {
+  const n = notices();
+  const bell = h('div', { style: 'position:relative' },
+    h('button', { class: 'ibtn', title: 'Notifications', onclick: (e) => { e.stopPropagation(); S.bell = !S.bell; S.help = false; render(); } }, icon('bell'), n.length ? h('span', { class: 'red' }) : null),
+    S.bell && h('div', { class: 'pop', onclick: (e) => e.stopPropagation() }, h('h4', null, 'Notifications'),
+      n.length ? n.map(([ic, col, text, href]) => h(href ? 'a' : 'div', { class: 'it', href, onclick: () => { S.bell = false; } }, h('span', { style: 'color:' + col }, icon(ic)), text)) : h('div', { class: 'it muted' }, 'Nothing needs your attention.')));
+  const help = h('button', { class: 'ibtn', title: 'Help', onclick: openHelp }, icon('help'));
+  return h('div', { class: 'top' },
+    h('div', null, h('h1', null, title), sub && h('p', { class: 'sub' }, sub)),
+    h('span', { class: 'spacer' }), withRange && rangeSelect(), bell, help,
+    h('a', { href: '#/settings', class: 'avatar', title: S.user.email, style: 'text-decoration:none' }, initials(S.user)));
+}
+function openHelp() {
+  const layer = document.getElementById('layer');
+  const close = () => layer.replaceChildren();
+  const step = (n, t, d) => h('div', { style: 'display:flex;gap:12px;margin:10px 0' }, h('b', { style: 'width:24px;height:24px;border-radius:50%;background:var(--t-blue);color:#2457d6;display:grid;place-items:center;flex:none;font-size:12px' }, n), h('div', null, h('b', null, t), h('div', { class: 'muted' }, d)));
+  layer.replaceChildren(h('div', { class: 'overlay', onclick: close }), h('div', { class: 'modal wide' }, h('h2', null, 'How Deemona QA works'),
+    step(1, 'Register an application', 'Its address, and a dedicated test login (never a real customer account).'),
+    step(2, 'Import test cases', 'An Excel or PDF document with ID, Steps and Expected result columns (Setup tab).'),
+    step(3, 'Write tests', 'Tick cases and use "Write tests with AI", or record a case by hand on your own computer.'),
+    step(4, 'Review and approve', 'Read each test before approving it. Approved tests run without AI.'),
+    step(5, 'Run and read the report', 'Run approved tests now or on a schedule. Each run has a report with evidence.'),
+    h('div', { class: 'row', style: 'margin-top:14px' }, h('button', { class: 'btn primary', onclick: close }, 'Got it'))));
+}
+document.addEventListener('click', () => { if (S.bell) { S.bell = false; render(); } });
+
+function appMark(a, size) { return h('span', { class: 'mk', style: 'background:' + appColor(a.id) + (size ? ';width:' + size + 'px;height:' + size + 'px' : '') }, a.name.charAt(0).toUpperCase()); }
 function appCard(a) {
   const t = Math.max(1, a.cases), hl = a.health || { failing: 0, passing: 0, neverRun: 0 }, lr = a.lastRun;
   const canRun = S.user.canRun && a.approved > 0 && !busyFor(a.id);
+  const status = hl.failing ? h('span', { class: 'stat fail' }, hl.failing + ' failing') : !lr ? h('span', { class: 'stat none' }, 'Not Run Yet') : hl.neverRun ? h('span', { class: 'stat wait' }, hl.neverRun + ' not run yet') : h('span', { class: 'stat ok' }, 'All passing');
+  const st = (ic, col, n, l) => h('div', null, h('i', { class: 'si', style: 'color:' + col }, icon(ic)), h('b', null, n), h('span', null, l));
+  const res = lr ? Object.entries(lr.counts).filter(([k]) => k !== 'not_run').map(([k, v]) => v + ' ' + (k === 'pass' ? 'Passed' : k === 'fail' ? 'Failed' : RESULT[k])).join(', ') : '';
   return h('div', { class: 'appc' },
-    h('div', { class: 'nm' }, h('span', { class: 'mk' }, a.name.charAt(0).toUpperCase()), h('b', null, a.name), h('span', { class: 'tag' }, a.environment), h('span', { class: 'spacer' }),
-      hl.failing ? chip('fail', hl.failing + ' failing') : hl.passing && !hl.neverRun ? chip('pass', 'All passing') : hl.neverRun ? chip('needs_review', hl.neverRun + ' not run yet') : chip('none', 'Not run yet')),
-    h('div', { class: 'url', style: 'margin:4px 0 0 44px' }, a.baseUrl),
+    h('div', { class: 'nm' }, appMark(a), h('div', { style: 'min-width:0' }, h('div', { class: 'row', style: 'gap:10px' }, h('b', null, a.name), h('span', { class: 'env' }, a.environment)),
+      h('a', { class: 'url', href: a.baseUrl, target: '_blank', rel: 'noopener' }, a.baseUrl.replace(/\/$/, ''), icon('ext'))), h('span', { class: 'spacer' }), status),
     h('div', { class: 'bar', title: 'Share of cases by test state' }, ['approved', 'pending_review', 'rejected'].map((k) => h('i', { class: k, style: 'width:' + (a[k] / t) * 100 + '%' }))),
-    h('div', { class: 'stats' },
-      [['cases', 'Total cases'], ['approved', 'Approved'], ['pending_review', 'Pending'], ['rejected', 'Rejected'], ['notCompiled', 'Not compiled']].map(([k, l]) => h('div', null, h('b', null, a[k]), h('span', null, l)))),
-    h('div', { class: 'foot' },
-      h('span', { class: 'muted' }, lr ? 'Last run ' + ago(lr.at) + ': ' + (Object.entries(lr.counts).filter(([k]) => k !== 'not_run').map(([k, v]) => v + ' ' + RESULT[k].toLowerCase()).join(', ') || 'no results') : 'Not run yet'),
+    h('div', { class: 'stats' }, st('doc', 'var(--muted)', a.cases, 'Total Cases'), st('check', '#17a35e', a.approved, 'Approved'), st('clock', '#e0a526', a.pending_review, 'Pending'), st('x', '#e0463c', a.rejected, 'Rejected'), st('layers', 'var(--muted)', a.notCompiled, 'Not Compiled')),
+    h('div', { class: 'foot' }, icon('calendar'),
+      lr ? [h('span', null, 'Last Run: ' + ago(lr.at)), h('span', { class: 'sepv' }), h('span', null, 'Result: ' + (res || 'no results'))] : h('span', { class: 'muted' }, 'Not run yet'),
       h('span', { class: 'spacer' }),
-      h('a', { class: 'btn', href: '#/app/' + a.id }, 'Open'),
-      S.user.canRun && h('button', { class: 'btn primary', disabled: !canRun, onclick: guard(async () => { const d = await api('/apps/' + a.id + '/cases'); await startRun(a.id, d.cases.filter((c) => c.state === 'approved').map((c) => c.id)); render(); }) }, 'Run approved (' + a.approved + ')')));
+      h('a', { class: 'btn outline', href: '#/app/' + a.id }, 'Open'),
+      S.user.canRun && h('button', { class: 'btn solid', disabled: !canRun, onclick: guard(async () => { const d = await api('/apps/' + a.id + '/cases'); await startRun(a.id, d.cases.filter((c) => c.state === 'approved').map((c) => c.id)); render(); }) }, icon('play'), 'Run Approved (' + a.approved + ')')));
 }
 function trendChart(trend) {
-  const W = 430, H = 200, L = 26, R = 14, T = 12, B = 28;
+  const W = 430, H = 210, L = 26, R = 14, T = 12, B = 28;
   const max = Math.max(4, ...trend.map((d) => Math.max(d.pass, d.fail)));
   const step = max <= 10 ? 2 : Math.ceil(max / 5 / 5) * 5;
   const top = Math.ceil(max / step) * step;
@@ -555,14 +714,15 @@ function trendChart(trend) {
   const NS = 'http://www.w3.org/2000/svg';
   const el = (tag, at, ...kids) => { const e = document.createElementNS(NS, tag); for (const [k, v] of Object.entries(at || {})) e.setAttribute(k, v); for (const k of kids.flat()) if (k) e.append(k.nodeType ? k : document.createTextNode(k)); return e; };
   const svg = el('svg', { viewBox: '0 0 ' + W + ' ' + H, class: 'chart', role: 'img', 'aria-label': 'Passed and failed results per day' });
-  for (let v = 0; v <= top; v += step) { svg.append(el('line', { x1: L, x2: W - R, y1: y(v), y2: y(v), class: 'grid' }), el('text', { x: L - 6, y: y(v) + 4, 'text-anchor': 'end' }, String(v))); }
+  for (let v = 0; v <= top; v += step) svg.append(el('line', { x1: L, x2: W - R, y1: y(v), y2: y(v), class: 'grid' }), el('text', { x: L - 6, y: y(v) + 4, 'text-anchor': 'end' }, String(v)));
   const every = Math.max(1, Math.ceil(trend.length / 8));
   trend.forEach((d, i) => { if (i % every === 0 || i === trend.length - 1) { const dt = new Date(d.day + 'T00:00:00'); svg.append(el('text', { x: x(i), y: H - 8, 'text-anchor': i === trend.length - 1 && trend.length > 1 ? 'end' : i === 0 && trend.length > 1 ? 'start' : 'middle' }, dt.toLocaleDateString([], { month: 'short', day: 'numeric' }))); } });
   const pts = (k) => trend.map((d, i) => x(i) + ',' + y(d[k])).join(' ');
-  svg.append(el('polygon', { points: x(0) + ',' + y(0) + ' ' + pts('pass') + ' ' + x(trend.length - 1) + ',' + y(0), fill: '#17794a', opacity: '.10' }));
-  for (const [k, col] of [['pass', '#17a35e'], ['fail', '#e0463c']]) {
+  const grad = el('linearGradient', { id: 'pg', x1: 0, y1: 0, x2: 0, y2: 1 }, el('stop', { offset: '0', 'stop-color': '#22c55e', 'stop-opacity': '.28' }), el('stop', { offset: '1', 'stop-color': '#22c55e', 'stop-opacity': '.02' }));
+  svg.append(el('defs', {}, grad), el('polygon', { points: x(0) + ',' + y(0) + ' ' + pts('pass') + ' ' + x(trend.length - 1) + ',' + y(0), fill: 'url(#pg)' }));
+  for (const [k, col] of [['pass', '#16a34a'], ['fail', '#e5483d']]) {
     svg.append(el('polyline', { points: pts(k), fill: 'none', stroke: col, 'stroke-width': 2.2, 'stroke-linejoin': 'round' }));
-    if (trend.length <= 31) trend.forEach((d, i) => svg.append(el('circle', { cx: x(i), cy: y(d[k]), r: 3.2, fill: col }, el('title', {}, d.day + ': ' + d[k] + ' ' + (k === 'pass' ? 'passed' : 'failed')))));
+    if (trend.length <= 31) trend.forEach((d, i) => svg.append(el('circle', { cx: x(i), cy: y(d[k]), r: 4, fill: col, stroke: '#fff', 'stroke-width': 1.5 }, el('title', {}, d.day + ': ' + d[k] + ' ' + (k === 'pass' ? 'passed' : 'failed')))));
   }
   return svg;
 }
@@ -570,87 +730,166 @@ function insights(t) {
   const items = [];
   const failApp = S.apps.find((a) => a.health && a.health.failing > 0);
   const rate = t.passed + t.failed ? pct(t.passed, t.passed + t.failed) : null;
-  if (rate != null) items.push(['#17a35e', '✓', 'Pass rate is ' + rate + '% (' + t.passed + ' of ' + (t.passed + t.failed) + ' approved tests passing).', null]);
-  if (t.failed) items.push(['#e0a526', '!', t.failed + (t.failed === 1 ? ' test is' : ' tests are') + ' failing' + (failApp ? ' in ' + failApp.name : '') + '.', failApp ? '#/app/' + failApp.id : null]);
-  if (t.pending) items.push(['#e0a526', '!', t.pending + (t.pending === 1 ? ' test is' : ' tests are') + ' waiting for your review.', pendingLink()]);
-  if (t.notCompiled) items.push(['#3b82f6', 'i', t.notCompiled + ' test cases are yet to be written.', null]);
-  if (t.notRun) items.push(['#3b82f6', 'i', t.notRun + ' approved ' + (t.notRun === 1 ? 'test has' : 'tests have') + ' not run yet.', null]);
-  const next = t.failed ? 'Look at the failing tests.' : t.pending ? 'Review the tests waiting for approval.' : t.notCompiled ? 'Write tests for the remaining cases.' : t.approved ? 'Run the approved tests.' : 'Register an application and import its cases.';
-  items.push(['#7c5cf0', '→', 'Next recommended action: ' + next, t.failed && failApp ? '#/app/' + failApp.id : t.pending ? pendingLink() : null]);
+  const rr = S.ov && S.ov.recent.filter((x) => (x.counts.pass || 0) + (x.counts.fail || 0) + (x.counts.blocked || 0) > 0);
+  if (rate != null) {
+    let delta = '';
+    if (rr && rr.length >= 2) { const r = (x) => pct(x.counts.pass || 0, (x.counts.pass || 0) + (x.counts.fail || 0) + (x.counts.blocked || 0)); const d = Math.round((r(rr[0]) - r(rr[1])) * 10) / 10; delta = d ? ' (' + (d > 0 ? '↑ +' : '↓ ') + Math.abs(d) + '% from last run)' : ''; }
+    items.push(['trend', '#e5483d', 'Pass rate is ' + rate + '%' + delta + '.', null]);
+  }
+  if (t.failed) items.push(['warn', '#e0a526', plural(t.failed, 'test is', 'tests are') + ' failing' + (failApp ? ' in ' + failApp.name : '') + '.', failApp ? '#/app/' + failApp.id : null]);
+  if (t.pending) items.push(['clock', '#e0a526', plural(t.pending, 'test is', 'tests are') + ' waiting for your review.', pendingLink()]);
+  if (t.notCompiled) items.push(['info', '#2563eb', t.notCompiled + ' test cases are yet to be compiled.', '#/ai']);
+  if (t.notRun) items.push(['info', '#2563eb', plural(t.notRun, 'approved test has', 'approved tests have') + ' not run yet.', null]);
+  const next = t.failed ? 'Fix the failing tests.' : t.pending ? 'Review pending tests.' : t.notCompiled ? 'Compile pending test cases.' : t.approved ? 'Run the approved tests.' : 'Register an application and import its cases.';
+  items.push(['target', '#7c3aed', 'Next recommended action: ' + next, t.failed && failApp ? '#/app/' + failApp.id : t.pending ? pendingLink() : t.notCompiled ? '#/ai' : null]);
   return items;
 }
 function pendingLink() { const a = S.apps.find((x) => x.pending_review > 0); return a ? '#/app/' + a.id : null; }
 
 function renderHome(main) {
   const t = totals();
-  const initials = ((S.user.fullName || S.user.email || '?').split(/[\s@.]+/).filter(Boolean).slice(0, 2).map((w) => w[0].toUpperCase()).join('')) || '?';
   const first = (S.user.fullName || '').split(' ')[0];
-  const range = h('select', { 'aria-label': 'Date range', onchange: (e) => { S.days = Number(e.target.value); S.ov = null; render(); } },
-    [[7, 'Last 7 days'], [30, 'Last 30 days'], [90, 'Last 90 days']].map(([v, l]) => h('option', { value: v, selected: v === S.days }, l)));
-  main.append(h('div', { class: 'top' },
-    h('div', null, h('h1', null, 'Overview'), h('p', { class: 'sub' }, (first ? 'Welcome back, ' + first + '! ' : '') + 'Here’s the quality overview of your applications.')),
-    h('span', { class: 'spacer' }), range, h('span', { class: 'avatar', title: S.user.email }, initials)),
-    h('div', { id: 'banner-slot' }, bannerEl() || ''));
+  main.append(topBar('Overview', (first ? 'Welcome back, ' + first + '! ' : '') + 'Here’s the quality overview of your applications.', true), h('div', { id: 'banner-slot' }, bannerEl() || ''));
   if (!S.apps.length) {
-    main.append(h('div', { class: 'empty' }, h('p', null, 'No applications yet.'), S.user.canApprove ? h('p', null, 'Register the first application you want to test, then add a test login and import your test cases.') : h('p', null, 'Ask an owner, admin or QA lead to register one.'), S.user.canApprove && h('button', { class: 'btn primary', onclick: openRegisterApp }, 'Register application')));
+    main.append(h('div', { class: 'panel empty' }, h('p', null, 'No applications yet.'), S.user.canApprove ? h('p', null, 'Register the first application you want to test, then add a test login and import your test cases.') : h('p', null, 'Ask an owner, admin or QA lead to register one.'), S.user.canApprove && h('button', { class: 'btn primary', onclick: openRegisterApp }, 'Register application')));
     return;
   }
   ensureOverview();
+  const sm = S.ov && S.ov.days === S.days ? S.ov.summary : null;
   const rate = t.passed + t.failed ? pct(t.passed, t.passed + t.failed) : null;
-  const kpi = (ico, bg, fg, label, n, sub, subColor) => h('div', { class: 'kpi' }, h('span', { class: 'ico', style: 'background:' + bg + ';color:' + fg }, icon(ico)), h('div', null, h('div', { class: 'l' }, label), h('div', { class: 'n' }, n), sub && h('div', { class: 's', style: 'color:' + subColor }, sub)));
+  const kpi = (cls, ico, bg, fg, label, n, sub, subColor) => h('div', { class: 'kpi ' + cls }, h('span', { class: 'ico', style: 'background:' + bg + ';color:' + fg }, icon(ico)), h('div', null, h('div', { class: 'l' }, label), h('div', { class: 'n' }, n), sub && h('div', { class: 's', style: 'color:' + subColor }, sub)));
+  const up = (n, word) => (n > 0 ? [h('span', { style: 'display:contents' }, icon('up')), '+' + n + (word ? ' ' + word : '')] : null);
   main.append(h('div', { class: 'kpis' },
-    kpi('layers', '#e3edfd', '#2457d6', 'Applications', t.apps),
-    kpi('list', '#ece6fb', '#6c4fd6', 'Test cases', t.cases),
-    kpi('check', '#e3f4ea', '#17794a', 'Passed', t.passed, rate != null ? rate + '% pass rate' : '', '#17794a'),
-    kpi('x', '#fbe7e5', '#b3261e', 'Failed', t.failed, rate != null ? pct(t.failed, t.passed + t.failed) + '%' : '', '#b3261e'),
-    kpi('clock', '#fdf0d2', '#b07a00', 'Pending review', t.pending)));
+    kpi('', 'stack', '#e4ecfd', '#2457d6', 'Applications', t.apps, sm && up(sm.newApps, 'new'), '#16a34a'),
+    kpi('', 'clip', '#ede7fd', '#6d4fe0', 'Test Cases', t.cases, sm && up(sm.newCases), '#16a34a'),
+    kpi('green', 'checkc', '#d4f2df', '#16a34a', 'Passed', t.passed, rate != null ? rate + '% pass rate' : '', '#16a34a'),
+    kpi('red', 'x', '#fbd9d6', '#d93a30', 'Failed', t.failed, rate != null ? pct(t.failed, t.passed + t.failed) + '%' : '', '#d93a30'),
+    kpi('amber', 'clock', '#fde9c2', '#c48500', 'Pending Review', t.pending)));
+
   const trend = S.ov && S.ov.days === S.days ? S.ov.trend : null;
-  const total = t.passed + t.failed + t.notRun;
-  const deg = (n) => (total ? (n / total) * 360 : 0);
-  const a1 = deg(t.passed), a2 = a1 + deg(t.failed);
-  const donut = h('div', { class: 'donut', style: 'background:' + (total ? 'conic-gradient(#17a35e 0 ' + a1 + 'deg,#e0463c ' + a1 + 'deg ' + a2 + 'deg,#c9d0db ' + a2 + 'deg 360deg)' : 'var(--grey-bg)') }, h('div', null, h('span', null, h('b', null, total), 'Approved tests')));
-  const sumRow = (col, label, n) => h('tr', null, h('td', null, h('i', { style: 'display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:8px;background:' + col }), label), h('td', { style: 'font-weight:600;text-align:right' }, n), h('td', { class: 'r' }, total ? pct(n, total) + '%' : '0%'));
+  const rs = sm ? sm.results : null;
+  const rows = rs ? [['checkc', '#16a34a', 'Passed', rs.pass], ['xc', '#e5483d', 'Failed', rs.fail + rs.blocked], ['clock', '#e0a526', 'Pending', rs.needs_review], ['minusc', '#94a3b8', 'Not Run', rs.not_run]] : [];
+  const tot = rows.reduce((n, r) => n + r[3], 0);
+  let acc = 0;
+  const stops = rows.map(([, col, , n]) => { const a = acc; acc += tot ? (n / tot) * 360 : 0; return col + ' ' + a + 'deg ' + acc + 'deg'; }).join(',');
   const recent = S.ov ? S.ov.recent : null;
   main.append(h('div', { class: 'ov' },
-    h('div', { class: 'col' },
-      h('div', { class: 'panel' }, h('div', { class: 'head' }, h('h3', null, 'Registered applications'), h('span', { class: 'spacer' }), h('a', { href: '#/apps' }, 'View all applications →')), S.apps.map(appCard)),
-      h('div', { class: 'panel' }, h('div', { class: 'head' }, h('h3', null, 'Recent test runs'), h('span', { class: 'spacer' }), h('a', { href: '#/runs' }, 'View all runs →')), recent ? runsTable(recent, false) : h('div', { class: 'muted' }, 'Loading…'))),
-    h('div', { class: 'col' },
-      h('div', { class: 'panel' }, h('div', { class: 'head' }, h('h3', null, 'Test results trend'), h('span', { class: 'spacer' }), h('span', { class: 'muted small' }, 'Last ' + S.days + ' days')),
-        trend ? (trend.some((d) => d.pass || d.fail) ? [trendChart(trend), h('div', { class: 'keys' }, h('span', null, h('i', { style: 'background:#17a35e' }), 'Passed'), h('span', null, h('i', { style: 'background:#e0463c' }), 'Failed'))] : h('div', { class: 'muted', style: 'padding:30px 0;text-align:center' }, 'No test results in this period.')) : h('div', { class: 'muted' }, 'Loading…')),
-      h('div', { class: 'panel' }, h('div', { class: 'head' }, h('h3', null, 'Approved tests: where they stand')),
-        h('div', { class: 'donutrow' }, donut, h('table', { class: 'sumtab' }, h('tbody', null, sumRow('#17a35e', 'Passed', t.passed), sumRow('#e0463c', 'Failed', t.failed), sumRow('#c9d0db', 'Not run yet', t.notRun))))),
-      h('div', { class: 'panel insights' }, h('div', { class: 'head' }, h('h3', null, 'Quick insights')),
-        h('ul', null, insights(t).map(([col, mark, text, href]) => h('li', null, h('span', { class: 'dotc', style: 'background:' + col }, mark), href ? h('a', { href }, text) : h('span', null, text))))))));
+    h('div', { class: 'panel', style: 'grid-area:apps' }, h('div', { class: 'head' }, h('h3', null, 'Registered Applications'), h('span', { class: 'spacer' }), h('a', { href: '#/apps' }, 'View All Applications', icon('arrow'))), S.apps.map(appCard)),
+    h('div', { class: 'panel', style: 'grid-area:trend' }, h('div', { class: 'head' }, h('h3', null, 'Test Results Trend'), h('span', { class: 'spacer' }),
+      h('select', { 'aria-label': 'Trend range', onchange: (e) => { S.days = Number(e.target.value); S.ov = null; render(); } }, [[7, 'Last 7 Days'], [30, 'Last 30 Days'], [90, 'Last 90 Days']].map(([v, l]) => h('option', { value: v, selected: v === S.days }, l)))),
+      trend ? (trend.some((d) => d.pass || d.fail) ? [trendChart(trend), h('div', { class: 'keys' }, h('span', null, h('i', { style: 'background:#16a34a' }), 'Passed'), h('span', null, h('i', { style: 'background:#e5483d' }), 'Failed'))] : h('div', { class: 'muted', style: 'padding:40px 0;text-align:center' }, 'No test results in this period.')) : h('div', { class: 'muted' }, 'Loading…')),
+    h('div', { class: 'panel', style: 'grid-area:sum' }, h('div', { class: 'head' }, h('h3', null, 'Test Execution Summary')),
+      sm ? h('div', { class: 'donutrow' },
+        h('div', { class: 'donut', style: 'background:' + (tot ? 'conic-gradient(' + stops + ')' : 'var(--grey-bg)') }, h('div', null, h('span', null, h('b', null, sm.runs), sm.runs === 1 ? 'Run' : 'Runs'))),
+        h('table', { class: 'sumtab' }, h('tbody', null, rows.map(([ic, col, l, n]) => h('tr', null, h('td', null, h('span', { style: 'color:' + col }, icon(ic)), l), h('td', { class: 'n' }, n), h('td', { class: 'r' }, (tot ? pct(n, tot) : 0) + '%')))))) : h('div', { class: 'muted' }, 'Loading…')),
+    h('div', { class: 'panel', style: 'grid-area:runs' }, h('div', { class: 'head' }, h('h3', null, 'Recent Test Runs'), h('span', { class: 'spacer' }), h('a', { href: '#/runs' }, 'View All Runs', icon('arrow'))), recent ? runsTable(recent) : h('div', { class: 'muted' }, 'Loading…')),
+    h('div', { class: 'panel insights', style: 'grid-area:ins' }, h('div', { class: 'head' }, icon('sparkle'), h('h3', null, 'Quick Insights')),
+      h('ul', null, insights(t).map(([ic, col, text, href]) => h('li', null, h('span', { style: 'color:' + col }, icon(ic)), href ? h('a', { href }, text) : h('span', null, text)))))));
 }
-function runsTable(runs, withApp) {
+function runsTable(runs, opts) {
   if (!runs.length) return h('div', { class: 'muted' }, 'No runs yet.');
-  const result = (x) => x.status === 'running' ? chip('pending_review', 'Running…') : x.status === 'queued' ? chip('none', 'Queued') : [
-    x.counts.pass ? chip('pass', x.counts.pass + ' passed') : null, ' ',
-    (x.counts.fail || 0) + (x.counts.blocked || 0) ? chip('fail', (x.counts.fail || 0) + (x.counts.blocked || 0) + ' failed') : null, ' ',
-    x.counts.needs_review ? chip('needs_review', x.counts.needs_review + ' to review') : null,
-    !Object.keys(x.counts).length ? chip('none', x.status === 'cancelled' ? 'Cancelled' : 'No results') : null];
+  const result = (x) => {
+    if (x.status === 'running') return chip('pending_review', 'Running…');
+    if (x.status === 'queued') return chip('none', 'Queued');
+    const p = x.counts.pass || 0, f = (x.counts.fail || 0) + (x.counts.blocked || 0), r = x.counts.needs_review || 0;
+    if (!p && !f && !r) return h('span', { class: 'muted' }, x.status === 'cancelled' ? 'Cancelled' : 'No results');
+    return h('span', { class: 'res' }, h('span', { style: 'color:' + (f ? '#e0a526' : '#16a34a') }, icon(f ? 'warn' : 'checkc')), h('span', null, p + ' Passed', f ? [', ', h('span', { class: 'f' }, f + ' Failed')] : null, r ? ', ' + r + ' to review' : null));
+  };
+  const cases = (x) => Object.values(x.counts).reduce((n, v) => n + v, 0);
   return h('div', { style: 'overflow-x:auto' }, h('table', { class: 'rtable' },
-    h('thead', null, h('tr', null, ['Run', 'Application', 'Type', 'Started', 'Results', 'Duration', ''].map((c) => h('th', null, c)))),
-    h('tbody', null, runs.map((x) => h('tr', null,
-      h('td', { class: 'id' }, 'RUN-' + String(x.number).padStart(4, '0')),
-      h('td', null, h('a', { href: '#/app/' + x.applicationId }, x.applicationName)),
-      h('td', null, h('span', { class: 'tag' }, runType(x.trigger))),
-      h('td', { class: 'muted when' }, fmtWhen(x.at)),
+    h('thead', null, h('tr', null, ['Run ID', 'Application', 'Run Type', 'Started At', 'Cases', 'Result', 'Duration', opts && opts.report ? '' : null].filter((c) => c !== null).map((c) => h('th', null, c)))),
+    h('tbody', null, runs.map((x) => { const [k, l] = runType(x.trigger); const a = S.apps.find((y) => y.id === x.applicationId) || { id: x.applicationId, name: x.applicationName }; return h('tr', null,
+      h('td', null, h('a', { href: '/report/' + x.id, target: '_blank', rel: 'noopener', class: 'mono', title: 'Open the report' }, 'RUN-' + String(x.number).padStart(4, '0'))),
+      h('td', null, h('a', { class: 'appn', href: '#/app/' + a.id }, h('i', { style: 'background:' + appColor(a.id) }, a.name.charAt(0).toUpperCase()), a.name)),
+      h('td', null, h('span', { class: 'rt ' + k }, l)),
+      h('td', null, fmtWhen(x.at)),
+      h('td', null, cases(x)),
       h('td', null, result(x)),
-      h('td', { class: 'muted' }, fmtDur(x.seconds)),
-      h('td', null, h('a', { href: '/report/' + x.id, target: '_blank', rel: 'noopener' }, 'Report')))))));
+      h('td', null, fmtDur(x.seconds)),
+      opts && opts.report && h('td', null, h('a', { class: 'btn small', href: '/report/' + x.id, target: '_blank', rel: 'noopener' }, 'Open report'))); }))));
 }
+
+// ---------- other top-level pages ----------
 function renderApps(main) {
-  main.append(h('div', { class: 'top' }, h('div', null, h('h1', null, 'Applications'), h('p', { class: 'sub' }, 'Every registered application, with how far its tests are along and what the last run found.')), h('span', { class: 'spacer' }),
-    S.user.canApprove && h('button', { class: 'btn primary', onclick: openRegisterApp }, 'Register application')), h('div', { id: 'banner-slot' }, bannerEl() || ''));
-  if (!S.apps.length) { main.append(h('div', { class: 'empty' }, 'No applications yet.')); return; }
-  main.append(h('div', { class: 'panel' }, S.apps.map(appCard)));
+  main.append(topBar('Applications', 'Every registered application, with how far its tests are along and what the last run found.'), h('div', { id: 'banner-slot' }, bannerEl() || ''));
+  if (!S.apps.length) { main.append(h('div', { class: 'panel empty' }, 'No applications yet.', S.user.canApprove && h('p', null, h('button', { class: 'btn primary', onclick: openRegisterApp }, 'Register application')))); return; }
+  main.append(h('div', { class: 'panel' }, h('div', { class: 'head' }, h('h3', null, plural(S.apps.length, 'application', 'applications')), h('span', { class: 'spacer' }), S.user.canApprove && h('button', { class: 'btn solid', onclick: openRegisterApp }, icon('plus'), 'Register Application')), S.apps.map(appCard)));
 }
 function renderRunsPage(main) {
-  main.append(h('div', { class: 'top' }, h('div', null, h('h1', null, 'Test runs'), h('p', { class: 'sub' }, 'The latest runs across every application.'))), h('div', { id: 'banner-slot' }, bannerEl() || ''));
-  if (!S.allRuns || Date.now() - S.allRuns.at > 20000) api('/runs?limit=100').then((d) => { S.allRuns = { at: Date.now(), runs: d.runs }; if (route().page === 'runs') render(); }).catch((e) => toast(e.message));
-  main.append(h('div', { class: 'panel' }, S.allRuns ? runsTable(S.allRuns.runs, true) : h('div', { class: 'muted' }, 'Loading…')));
+  main.append(topBar('Test Runs', 'The latest runs across every application. Click a run ID for its report.'), h('div', { id: 'banner-slot' }, bannerEl() || ''));
+  ensureRuns();
+  main.append(h('div', { class: 'panel' }, S.allRuns ? runsTable(S.allRuns.runs) : h('div', { class: 'muted' }, 'Loading…')));
+}
+function renderReports(main) {
+  main.append(topBar('Reports', 'Every finished run has a full report with each case, its evidence and screenshots. Open one to read, print or save it as PDF.'));
+  ensureRuns();
+  if (!S.allRuns) { main.append(h('div', { class: 'panel muted' }, 'Loading…')); return; }
+  const done = S.allRuns.runs.filter((x) => x.status === 'completed' || x.status === 'cancelled' || x.status === 'failed').filter((x) => !S.repApp || x.applicationId === S.repApp);
+  main.append(h('div', { class: 'panel' }, h('div', { class: 'tbar' }, h('select', { onchange: (e) => { S.repApp = e.target.value; render(); } }, h('option', { value: '' }, 'All applications'), S.apps.map((a) => h('option', { value: a.id, selected: S.repApp === a.id }, a.name)))),
+    runsTable(done, { report: true })));
+}
+function ensureAllCases() {
+  if (S.allCases && Date.now() - S.allCases.at < 30000) return;
+  S.allCases = S.allCases || null;
+  Promise.all(S.apps.map((a) => api('/apps/' + a.id + '/cases').then((d) => d.cases.map((c) => ({ ...c, appId: a.id, appName: a.name })))))
+    .then((lists) => { S.allCases = { at: Date.now(), rows: lists.flat() }; if (['cases', 'ai'].includes(route().page)) render(); }).catch((e) => toast(e.message));
+}
+function renderAllCases(main) {
+  main.append(topBar('Test Cases', 'Every case from every application. Click one to read its test, approve it or run it.'));
+  ensureAllCases();
+  if (!S.allCases) { main.append(h('div', { class: 'panel muted' }, 'Loading…')); return; }
+  const f = S.cf || (S.cf = { app: '', state: '', q: '' });
+  const q = f.q.trim().toLowerCase();
+  const rows = S.allCases.rows.filter((c) => (!f.app || c.appId === f.app) && (!f.state || (f.state === 'failing' ? failing(c) : c.state === f.state)) && (!q || (c.id + ' ' + c.title + ' ' + c.section).toLowerCase().includes(q)));
+  const search = h('input', { type: 'search', placeholder: 'Search cases…', value: f.q, oninput: (e) => { f.q = e.target.value; clearTimeout(S.cfT); S.cfT = setTimeout(() => { render(); const el = document.querySelector('.tbar input[type=search]'); if (el) { el.focus(); el.setSelectionRange(el.value.length, el.value.length); } }, 250); } });
+  main.append(h('div', { class: 'panel' },
+    h('div', { class: 'tbar' }, search,
+      h('select', { onchange: (e) => { f.app = e.target.value; render(); } }, h('option', { value: '' }, 'All applications'), S.apps.map((a) => h('option', { value: a.id, selected: f.app === a.id }, a.name))),
+      h('select', { onchange: (e) => { f.state = e.target.value; render(); } }, [['', 'Every state'], ['approved', 'Approved'], ['pending_review', 'Pending review'], ['rejected', 'Rejected'], ['not_compiled', 'Not compiled'], ['failing', 'Failing now']].map(([v, l]) => h('option', { value: v, selected: f.state === v }, l))),
+      h('span', { class: 'muted', style: 'align-self:center' }, plural(rows.length, 'case', 'cases'))),
+    h('div', { style: 'overflow-x:auto' }, h('table', { class: 'rtable' }, h('thead', null, h('tr', null, ['Application', 'ID', 'Case', 'Section', 'Test', 'Last result'].map((c) => h('th', null, c)))),
+      h('tbody', null, rows.slice(0, 500).map((c) => h('tr', { class: 'case', onclick: () => { location.hash = '#/app/' + c.appId + '/case/' + encodeURIComponent(c.id); } },
+        h('td', null, h('span', { class: 'appn' }, h('i', { style: 'background:' + appColor(c.appId) }, c.appName.charAt(0)), c.appName)),
+        h('td', { class: 'id' }, c.id), h('td', { style: 'white-space:normal' }, c.title), h('td', { class: 'muted', style: 'white-space:normal' }, c.section),
+        h('td', null, chip(c.state, STATE[c.state])), h('td', null, c.last ? chip(c.last.status, RESULT[c.last.status]) : chip('none', '—'))))))),
+    rows.length > 500 && h('p', { class: 'muted' }, 'Showing the first 500. Narrow the search to see more.')));
+}
+function renderAi(main) {
+  main.append(topBar('AI Analysis', 'What needs attention, and where the AI can help: fixing broken tests and writing new ones.'), h('div', { id: 'banner-slot' }, bannerEl() || ''));
+  ensureAllCases();
+  const t = totals();
+  const card = (cls, ic, bg, fg, l, n, sub) => h('div', { class: 'kpi ' + cls }, h('span', { class: 'ico', style: 'background:' + bg + ';color:' + fg }, icon(ic)), h('div', null, h('div', { class: 'l' }, l), h('div', { class: 'n' }, n), h('div', { class: 's muted', style: 'font-weight:400' }, sub)));
+  main.append(h('div', { class: 'cards3' },
+    card('red', 'xc', '#fbd9d6', '#d93a30', 'Failing tests', t.failed, 'Open one and press "Suggest a fix"'),
+    card('amber', 'clock', '#fde9c2', '#c48500', 'Waiting for review', t.pending, 'Read the test, then approve or reject'),
+    card('', 'sparkle', '#ede7fd', '#6d4fe0', 'Cases without a test', t.notCompiled, 'The AI can write these for you')));
+  if (!S.allCases) { main.append(h('div', { class: 'panel muted' }, 'Loading…')); return; }
+  const rows = S.allCases.rows;
+  const item = (c, ic, col, extra) => h('a', { class: 'item', href: '#/app/' + c.appId + '/case/' + encodeURIComponent(c.id) }, h('span', { style: 'color:' + col }, icon(ic)), h('div', { style: 'min-width:0' }, h('b', null, c.id + ' · ' + c.title), h('div', { class: 'msg2' }, c.appName + (extra ? ' — ' + extra : ''))));
+  const fail = rows.filter(failing);
+  const pend = rows.filter((c) => c.state === 'pending_review');
+  main.append(h('div', { class: 'ov', style: 'grid-template-areas:none;grid-template-columns:minmax(0,1fr) minmax(0,1fr)' },
+    h('div', { class: 'panel' }, h('div', { class: 'head' }, h('h3', null, 'Failing tests')), fail.length ? h('div', { class: 'ilist' }, fail.slice(0, 30).map((c) => item(c, 'xc', '#e5483d', c.last && c.last.message ? c.last.message.slice(0, 180) : ''))) : h('div', { class: 'muted' }, 'No approved test is failing.')),
+    h('div', { class: 'panel' }, h('div', { class: 'head' }, h('h3', null, 'Waiting for review')), pend.length ? h('div', { class: 'ilist' }, pend.slice(0, 30).map((c) => item(c, 'clock', '#e0a526', 'written by AI, not approved yet'))) : h('div', { class: 'muted' }, 'Nothing is waiting for review.')),
+    h('div', { class: 'panel', style: 'grid-column:1/-1' }, h('div', { class: 'head' }, h('h3', null, 'Write tests with AI')),
+      h('div', { class: 'ilist' }, S.apps.map((a) => h('div', { class: 'item', style: 'display:flex;gap:12px;align-items:center;padding:12px 14px;border:1px solid var(--line);border-radius:12px' }, appMark(a, 34), h('div', { style: 'flex:1' }, h('b', null, a.name), h('div', { class: 'msg2' }, plural(a.notCompiled, 'case has', 'cases have') + ' no test yet')),
+        S.user.canRun && h('button', { class: 'btn solid', disabled: !a.notCompiled, onclick: () => { goApp(a, 'cases', 'not_compiled'); toast('Tick the cases, then press "Write tests with AI". The dialog shows the cost before it starts.'); } }, icon('sparkle'), 'Choose cases')))))));
+}
+function renderSettings(main) {
+  main.append(topBar('Settings', 'Your account, and where each setting lives.'));
+  const role = S.user.role.replace('_', ' ');
+  main.append(h('div', { class: 'ov', style: 'grid-template-areas:none;grid-template-columns:minmax(0,1fr) minmax(0,1fr)' },
+    h('div', { class: 'panel' }, h('div', { class: 'head' }, h('h3', null, 'Your account')),
+      h('div', { class: 'row', style: 'margin-bottom:14px' }, h('span', { class: 'avatar', style: 'width:52px;height:52px;font-size:18px' }, initials(S.user)), h('div', null, h('b', { style: 'font-size:16px' }, S.user.fullName || S.user.email), h('div', { class: 'muted' }, S.user.email))),
+      h('div', { class: 'kv' }, h('span', null, 'Workspace'), h('span', null, S.user.workspace), h('span', null, 'Role'), h('span', null, role.charAt(0).toUpperCase() + role.slice(1))),
+      h('div', { class: 'row', style: 'margin-top:16px' }, h('button', { class: 'btn', onclick: openPasswordDialog }, 'Change password'), h('button', { class: 'btn danger', onclick: guard(signOut) }, 'Sign out'))),
+    h('div', { class: 'panel' }, h('div', { class: 'head' }, h('h3', null, 'Running tests')),
+      h('p', { class: 'muted', style: 'margin-top:0' }, 'How many browsers run at once when you start a run from this computer. One is the safest; more is faster.'), parallelPicker()),
+    h('div', { class: 'panel', style: 'grid-column:1/-1' }, h('div', { class: 'head' }, h('h3', null, 'Per application')),
+      h('p', { class: 'muted', style: 'margin-top:0' }, 'Test logins, the case document, schedules and failure alerts are set for each application.'),
+      h('div', { class: 'ilist' }, S.apps.map((a) => h('div', { style: 'display:flex;gap:12px;align-items:center;padding:12px 14px;border:1px solid var(--line);border-radius:12px;flex-wrap:wrap' }, appMark(a, 34), h('b', { style: 'flex:1' }, a.name),
+        h('button', { class: 'btn', onclick: () => goApp(a, 'setup') }, 'Logins and cases'), h('button', { class: 'btn', onclick: () => goApp(a, 'schedule') }, 'Schedules and alerts'))))),
+    S.user.canManage && h('div', { class: 'panel', style: 'grid-column:1/-1' }, h('div', { class: 'head' }, h('h3', null, 'People')), h('p', { class: 'muted', style: 'margin:0' }, 'Invite people and change roles in ', h('a', { href: '#/team' }, 'Team & Access'), '.'))));
 }
 
 // ---------- application ----------
@@ -1186,7 +1425,7 @@ function takeLinkToken() {
 
 // ---------- team ----------
 async function renderTeam(main) {
-  main.append(h('h1', null, 'Team & Access'), h('p', { class: 'sub' }, 'People in ' + S.user.workspace + '. Owners and admins can invite more.'));
+  main.append(topBar('Team & Access', 'People in ' + S.user.workspace + '. Owners and admins can invite more.'));
   const inviteMsg = h('div', { class: 'msg', hidden: true, role: 'alert' });
   if (S.user.canManage) {
     const email = h('input', { type: 'email', required: true, maxlength: 254, autocomplete: 'off' });
@@ -1228,6 +1467,10 @@ function render() {
   renderMe();
   if (r.page === 'home') { renderHome(main); document.getElementById('layer').replaceChildren(); }
   else if (r.page === 'apps') renderApps(main);
+  else if (r.page === 'cases') renderAllCases(main);
+  else if (r.page === 'ai') renderAi(main);
+  else if (r.page === 'reports') renderReports(main);
+  else if (r.page === 'settings') renderSettings(main);
   else if (r.page === 'runs') renderRunsPage(main);
   else if (r.page === 'team') renderTeam(main).catch((e) => toast(e.message));
   else if (r.page === 'app') renderApp(main, r);
@@ -1245,7 +1488,7 @@ async function onRoute() {
   if (['login', 'register', 'forgot', 'reset', 'verify'].includes(r.page)) { location.hash = '#/'; return; }
   try {
     if (r.page === 'app') {
-      if (!S.app || S.app.id !== r.id) { S.filter = 'all'; S.section = ''; S.q = ''; S.sel.clear(); S.tab = S.nextTab || 'cases'; S.nextTab = null; S.app = null; render(); const d = await api('/apps/' + r.id + '/cases'); S.app = d.application; S.cases = d.cases; if (S.tab === 'setup') S.logins = (await api('/apps/' + r.id + '/logins')).logins; }
+      if (!S.app || S.app.id !== r.id) { S.filter = 'all'; S.section = ''; S.q = ''; S.sel.clear(); S.tab = S.nextTab || 'cases'; S.nextTab = null; if (S.nextFilter) { S.filter = S.nextFilter; S.nextFilter = null; } S.app = null; render(); const d = await api('/apps/' + r.id + '/cases'); S.app = d.application; S.cases = d.cases; if (S.tab === 'setup') S.logins = (await api('/apps/' + r.id + '/logins')).logins; if (S.tab === 'schedule') await loadSchedule(r.id); }
       render();
       if (r.case) await openCase(r.id, r.case); else document.getElementById('layer').replaceChildren();
     } else render();
