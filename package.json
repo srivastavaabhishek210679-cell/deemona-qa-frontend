@@ -1,0 +1,9 @@
+{
+  "name": "deemona-qa-frontend",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Dashboard for Deemona QA. Talks only to the Deemona QA backend.",
+  "scripts": { "start": "node server.mjs" },
+  "engines": { "node": ">=20" }
+}

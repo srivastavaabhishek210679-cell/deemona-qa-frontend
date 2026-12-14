@@ -1,0 +1,1049 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deemona QA</title>
+<style>
+  :root {
+    --bg: #f6f7f9; --panel: #ffffff; --ink: #1b2430; --muted: #6b7686; --line: #e3e7ed; --soft: #eef1f5;
+    --accent: #2457d6; --accent-ink: #ffffff;
+    --green: #17794a; --green-bg: #e3f4ea; --red: #b3261e; --red-bg: #fbe7e5;
+    --amber: #8a5a00; --amber-bg: #fdf0d2; --grey-bg: #eceff3;
+    --code-bg: #0f1722; --code-ink: #d7e0ee;
+    --shadow: 0 1px 2px rgba(16,24,40,.06), 0 1px 3px rgba(16,24,40,.08);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #11151b; --panel: #181e26; --ink: #e6ebf2; --muted: #8e9aac; --line: #2a3340; --soft: #212a35;
+      --accent: #6c93ff; --accent-ink: #0b1220;
+      --green: #5cc58f; --green-bg: #17352a; --red: #ff8a80; --red-bg: #3b1d1b;
+      --amber: #f0c36a; --amber-bg: #3a2f14; --grey-bg: #252d38;
+      --code-bg: #0b0f15; --code-ink: #d7e0ee;
+      --shadow: none;
+    }
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 14px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  button { font: inherit; color: inherit; cursor: pointer; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  code, pre, .mono { font-family: ui-monospace, "Cascadia Code", Consolas, Menlo, monospace; }
+
+  .shell { display: grid; grid-template-columns: 236px 1fr; min-height: 100vh; }
+  aside { background: var(--panel); border-right: 1px solid var(--line); padding: 18px 12px; position: sticky; top: 0; height: 100vh; overflow-y: auto; display: flex; flex-direction: column; }
+  .brand { display: flex; align-items: center; gap: 10px; padding: 4px 8px 16px; font-weight: 650; font-size: 15px; }
+  .brand .logo { width: 26px; height: 26px; border-radius: 7px; background: var(--accent); color: var(--accent-ink); display: grid; place-items: center; font-weight: 700; font-size: 14px; }
+  .nav-sep { height: 1px; background: var(--line); margin: 10px 8px; }
+  .nav-h { font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); padding: 14px 10px 6px; }
+  .nav a, .nav .soon { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 7px 10px; border-radius: 7px; color: var(--ink); }
+  .nav a:hover { background: var(--soft); text-decoration: none; }
+  .nav a.on { background: var(--soft); font-weight: 600; }
+  .nav .soon { color: var(--muted); cursor: default; }
+  .tag { font-size: 10.5px; padding: 1px 6px; border-radius: 999px; background: var(--grey-bg); color: var(--muted); }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); display: inline-block; }
+
+  main { padding: 26px 32px 80px; min-width: 0; max-width: 1280px; }
+  h1 { font-size: 22px; margin: 0 0 4px; }
+  h2 { font-size: 15px; margin: 0 0 10px; }
+  .sub { color: var(--muted); margin: 0 0 20px; }
+  .row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .spacer { flex: 1; }
+
+  .btn { border: 1px solid var(--line); background: var(--panel); border-radius: 8px; padding: 6px 12px; box-shadow: var(--shadow); }
+  .btn:hover { background: var(--soft); }
+  .btn.primary { background: var(--accent); color: var(--accent-ink); border-color: transparent; }
+  .btn.primary:hover { filter: brightness(1.08); }
+  .btn.danger { color: var(--red); }
+  .btn:disabled { opacity: .45; cursor: not-allowed; }
+  .btn.small { padding: 3px 9px; font-size: 12.5px; }
+
+  .chip { display: inline-block; padding: 1px 8px; border-radius: 999px; font-size: 12px; font-weight: 550; white-space: nowrap; background: var(--grey-bg); color: var(--muted); }
+  .chip.pass, .chip.approved { background: var(--green-bg); color: var(--green); }
+  .chip.fail, .chip.blocked, .chip.rejected { background: var(--red-bg); color: var(--red); }
+  .chip.needs_review, .chip.pending_review { background: var(--amber-bg); color: var(--amber); }
+  .chip.not_compiled, .chip.none { background: transparent; border: 1px solid var(--line); color: var(--muted); }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 16px; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; box-shadow: var(--shadow); }
+  .card h3 { margin: 0; font-size: 16px; }
+  .card .url { color: var(--muted); font-size: 12.5px; word-break: break-all; }
+  .bar { display: flex; height: 8px; border-radius: 999px; overflow: hidden; background: var(--grey-bg); margin: 14px 0 8px; }
+  .bar i { display: block; height: 100%; }
+  .bar .approved { background: var(--green); } .bar .pending_review { background: #e0a526; } .bar .rejected { background: var(--red); }
+  .legend { display: flex; gap: 12px; flex-wrap: wrap; color: var(--muted); font-size: 12.5px; }
+  .legend b { color: var(--ink); font-weight: 600; }
+
+  .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 12px; margin-bottom: 18px; }
+  .tile { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; text-align: left; box-shadow: var(--shadow); }
+  .tile:hover { background: var(--soft); }
+  .tile.on { outline: 2px solid var(--accent); }
+  .tile .n { font-size: 22px; font-weight: 650; line-height: 1.2; }
+  .tile .l { color: var(--muted); font-size: 12.5px; }
+
+  .tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--line); margin-bottom: 16px; }
+  .tabs button { background: none; border: 0; padding: 8px 14px; border-bottom: 2px solid transparent; color: var(--muted); }
+  .tabs button.on { color: var(--ink); border-color: var(--accent); font-weight: 600; }
+
+  .toolbar { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-bottom: 12px; }
+  input[type=search], select { border: 1px solid var(--line); background: var(--panel); color: var(--ink); border-radius: 8px; padding: 6px 10px; font: inherit; }
+  input[type=search] { min-width: 240px; }
+
+  table { width: 100%; border-collapse: collapse; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+  th { text-align: left; font-size: 12px; color: var(--muted); font-weight: 600; padding: 8px 12px; background: var(--soft); position: sticky; top: 0; }
+  td { padding: 8px 12px; border-top: 1px solid var(--line); vertical-align: top; }
+  tr.case { cursor: pointer; }
+  tr.case:hover td { background: var(--soft); }
+  td.id { font-family: ui-monospace, Consolas, monospace; font-size: 12.5px; white-space: nowrap; }
+  td.muted, .muted { color: var(--muted); }
+  td .small { font-size: 12px; }
+  .selbar { position: sticky; bottom: 14px; margin-top: 14px; background: var(--ink); color: var(--bg); border-radius: 10px; padding: 8px 12px; display: flex; gap: 10px; align-items: center; box-shadow: 0 6px 20px rgba(0,0,0,.25); }
+  .selbar .btn { color: var(--ink); }
+
+  .banner { background: var(--panel); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 10px; padding: 12px 16px; margin-bottom: 18px; box-shadow: var(--shadow); }
+  .banner.ok { border-left-color: var(--green); } .banner.bad { border-left-color: var(--red); }
+  .progress { height: 6px; background: var(--grey-bg); border-radius: 999px; overflow: hidden; margin: 8px 0; }
+  .progress i { display: block; height: 100%; background: var(--accent); transition: width .3s; }
+  .spin { width: 14px; height: 14px; border: 2px solid var(--line); border-top-color: var(--accent); border-radius: 50%; display: inline-block; animation: sp 0.8s linear infinite; vertical-align: -2px; }
+  @keyframes sp { to { transform: rotate(360deg); } }
+
+  .overlay { position: fixed; inset: 0; background: rgba(10,15,22,.45); z-index: 20; }
+  .drawer { position: fixed; top: 0; right: 0; bottom: 0; width: min(760px, 100%); background: var(--panel); z-index: 21; overflow-y: auto; padding: 22px 26px 40px; box-shadow: -8px 0 30px rgba(0,0,0,.25); }
+  .diff { white-space: pre-wrap; } .diff .del { background: #5b1d1d; color: #ffd7d7; } .diff .add { background: #14442a; color: #d6ffe4; } .diff .same { opacity: .75; }
+  .shots { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 8px; } .shot { margin: 0; flex: 1 1 200px; max-width: 100%; } .shot img { width: 100%; border: 1px solid var(--line, #d8dce3); border-radius: 6px; background: #fff; } 
+  .drawer h2.t { font-size: 18px; margin: 4px 0 6px; }
+  .sec { margin: 20px 0 6px; font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+  .box { background: var(--soft); border-radius: 8px; padding: 10px 12px; white-space: pre-wrap; word-break: break-word; }
+  pre.code { background: var(--code-bg); color: var(--code-ink); border-radius: 8px; padding: 12px 14px; overflow-x: auto; font-size: 12.5px; line-height: 1.55; margin: 0; max-height: 420px; overflow-y: auto; }
+  .warn { background: var(--amber-bg); color: var(--amber); border-radius: 8px; padding: 8px 12px; font-size: 13px; margin-bottom: 8px; }
+  .hist td { font-size: 13px; }
+  .toast { position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%); background: var(--ink); color: var(--bg); padding: 10px 16px; border-radius: 10px; z-index: 50; max-width: 80vw; box-shadow: 0 6px 20px rgba(0,0,0,.3); }
+  .empty { text-align: center; color: var(--muted); padding: 40px 10px; }
+  .empty code { background: var(--soft); padding: 2px 6px; border-radius: 5px; }
+  .authing .shell { display: none; }
+  #auth { display: none; }
+  .authing #auth { display: grid; min-height: 100vh; place-items: center; padding: 24px 14px; }
+  .acard { width: min(420px, 100%); background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 26px 28px 24px; box-shadow: var(--shadow); }
+  .acard.wide { width: min(560px, 100%); }
+  .acard .two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  @media (max-width: 520px) { .acard .two { grid-template-columns: 1fr; } }
+  .acard label.check { display: flex; gap: 8px; align-items: flex-start; font-size: 13px; color: var(--ink); }
+  .acard label.check input { margin-top: 3px; }
+  input[type=tel] { border: 1px solid var(--line); background: var(--bg); color: var(--ink); border-radius: 8px; padding: 9px 11px; font: inherit; width: 100%; }
+  .acard .brand { padding: 0 0 14px; }
+  .acard h1 { font-size: 20px; margin-bottom: 4px; }
+  .acard form { display: grid; gap: 12px; margin-top: 14px; }
+  .acard label.f { display: grid; gap: 4px; font-size: 13px; color: var(--muted); }
+  input[type=text], input[type=email], input[type=password] { border: 1px solid var(--line); background: var(--bg); color: var(--ink); border-radius: 8px; padding: 9px 11px; font: inherit; width: 100%; }
+  input:focus-visible, select:focus-visible, button:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .acard .btn.primary { padding: 9px 12px; font-weight: 600; }
+  .acard .links { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-top: 14px; font-size: 13px; }
+  .msg { padding: 8px 12px; border-radius: 8px; font-size: 13px; }
+  .msg.err { background: var(--red-bg); color: var(--red); }
+  .msg.ok { background: var(--green-bg); color: var(--green); }
+  .msg.info { background: var(--amber-bg); color: var(--amber); }
+  .me { margin-top: auto; background: var(--panel); position: sticky; bottom: 0; padding: 12px 10px 4px; border-top: 1px solid var(--line); font-size: 13px; }
+  .me .who { font-weight: 600; word-break: break-all; }
+  .me .where { color: var(--muted); font-size: 12px; margin-bottom: 8px; }
+  .me .acts { display: flex; gap: 10px; flex-wrap: wrap; }
+  .modal { position: fixed; z-index: 22; top: 50%; left: 50%; transform: translate(-50%, -50%); width: min(420px, 94vw); background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 22px 24px; box-shadow: 0 12px 40px rgba(0,0,0,.35); }
+  .modal form { display: grid; gap: 12px; margin-top: 12px; }
+  .modal select, .setup select, .acard select { border: 1px solid var(--line); background: var(--bg); color: var(--ink); border-radius: 8px; padding: 9px 11px; font: inherit; width: 100%; }
+  .modal.wide { width: min(520px, 94vw); max-height: 90vh; overflow-y: auto; }
+  .modal .two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .modal label.f { display: grid; gap: 4px; font-size: 13px; color: var(--muted); }
+  .modal input[type=url], .modal input[type=file] { border: 1px solid var(--line); background: var(--bg); color: var(--ink); border-radius: 8px; padding: 9px 11px; font: inherit; width: 100%; }
+  .setup { max-width: 760px; }
+  .setup h2 { font-size: 16px; margin: 0 0 8px; }
+  .setup .sub-h { font-size: 14px; margin: 18px 0 4px; }
+  .setup form { display: grid; gap: 12px; margin-top: 10px; max-width: 520px; }
+  .setup label.f { display: grid; gap: 4px; font-size: 13px; color: var(--muted); }
+  .setup .two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  [hidden] { display: none !important; }
+  .modal label.check { display: flex; gap: 8px; align-items: flex-start; font-size: 13px; color: var(--ink); margin: 8px 0; }
+  .modal label.check input { margin-top: 3px; }
+  .setup label.check { display: flex; gap: 6px; align-items: center; font-size: 13px; color: var(--ink); }
+  .setup .days { display: flex; gap: 14px; flex-wrap: wrap; }
+  .setup textarea { border: 1px solid var(--line); background: var(--bg); color: var(--ink); border-radius: 8px; padding: 9px 11px; font: inherit; width: 100%; min-height: 70px; resize: vertical; }
+  .setup input[type=time], .setup input[type=number], .setup input[type=url] { border: 1px solid var(--line); background: var(--bg); color: var(--ink); border-radius: 8px; padding: 9px 11px; font: inherit; width: 100%; }
+  .setup input[type=file] { color: var(--ink); }
+  .setup .btn.primary { justify-self: start; }
+  .invite { display: flex; gap: 10px; flex-wrap: wrap; align-items: flex-end; margin: 14px 0 22px; }
+  .invite label.f { display: grid; gap: 4px; font-size: 13px; color: var(--muted); }
+  .invite input[type=email] { min-width: 260px; }
+  @media (max-width: 860px) { .shell { grid-template-columns: 1fr; } aside { position: static; height: auto; } main { padding: 18px 14px 80px; } }
+</style>
+</head>
+<body>
+<div class="shell">
+  <aside>
+    <div class="brand"><span class="logo">Q</span> Deemona QA</div>
+    <nav class="nav" id="nav"></nav>
+    <div class="me" id="me"></div>
+  </aside>
+  <main id="main"></main>
+</div>
+<div id="auth"></div>
+<div id="layer"></div>
+
+<script>
+'use strict';
+// ---------- helpers ----------
+function h(tag, attrs, ...kids) {
+  const el = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs || {})) {
+    if (v == null || v === false) continue;
+    if (k === 'class') el.className = v;
+    else if (k.startsWith('on')) el.addEventListener(k.slice(2), v);
+    else if (k === 'checked' || k === 'disabled' || k === 'value') el[k] = v;
+    else el.setAttribute(k, v === true ? '' : v);
+  }
+  for (const kid of kids.flat(Infinity)) {
+    if (kid == null || kid === false) continue;
+    el.append(kid.nodeType ? kid : document.createTextNode(String(kid)));
+  }
+  return el;
+}
+async function call(url, body, method) {
+  const opt = body === undefined && !method ? undefined : { method: method || 'POST', headers: { 'Content-Type': 'application/json', 'X-QA-Dashboard': '1' }, body: body === undefined ? undefined : JSON.stringify(body) };
+  const r = await fetch(url, opt);
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) { const e = new Error(j.error || 'Request failed (' + r.status + ')'); e.status = r.status; throw e; }
+  return j;
+}
+// The session ended (or the person was signed out elsewhere): go back to the sign-in page.
+function onUnauthorized(e) { if (e.status === 401 && S.user) { S.user = null; S.active = null; location.hash = '#/login'; onRoute(); } }
+async function api(path, body, method) {
+  try { return await call('/api' + path, body, method); }
+  catch (e) { onUnauthorized(e); throw e; }
+}
+async function uploadDoc(appId, file) {
+  const r = await fetch('/api/apps/' + appId + '/import', { method: 'POST', headers: { 'Content-Type': 'application/octet-stream', 'X-QA-Dashboard': '1', 'X-File-Name': encodeURIComponent(file.name) }, body: file });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) { const e = new Error(j.error || 'Upload failed (' + r.status + ')'); e.status = r.status; onUnauthorized(e); throw e; }
+  return j;
+}
+const authCall = (path, body) => call('/auth' + path, body);
+function ago(iso) {
+  if (!iso) return '';
+  const s = Math.max(0, (Date.now() - new Date(iso).getTime()) / 1000);
+  if (s < 60) return 'just now';
+  if (s < 3600) return Math.floor(s / 60) + ' min ago';
+  if (s < 86400) return Math.floor(s / 3600) + ' h ago';
+  return Math.floor(s / 86400) + ' d ago';
+}
+const RESULT = { pass: 'Pass', fail: 'Fail', blocked: 'Blocked', needs_review: 'Needs review', not_run: 'Not run' };
+const STATE = { approved: 'Approved', pending_review: 'Pending review', rejected: 'Rejected', not_compiled: 'Not compiled' };
+const chip = (kind, text) => h('span', { class: 'chip ' + kind }, text);
+let toastTimer;
+function toast(msg) {
+  document.querySelectorAll('.toast').forEach((t) => t.remove());
+  const t = h('div', { class: 'toast' }, msg);
+  document.body.append(t);
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.remove(), 6000);
+}
+const guard = (fn) => async (...a) => { try { await fn(...a); } catch (e) { toast(e.message || String(e)); } };
+
+// ---------- state ----------
+const S = { user: null, cfg: { allowRegistration: false, emailsPrinted: false }, resetToken: null, team: [], logins: [], apps: [], active: null, dismissed: null, app: null, cases: [], filter: 'all', section: '', q: '', sel: new Set(), tab: 'cases', runs: [], poll: null, maxParallel: 1, parallel: 1, schedules: [], alerts: null };
+const route = () => {
+  const p = location.hash.replace(/^#\/?/, '').split('/').filter(Boolean);
+  if (['login', 'register', 'forgot', 'reset', 'verify', 'team'].includes(p[0])) return { page: p[0] };
+  if (p[0] === 'app' && p[1]) return { page: 'app', id: p[1], case: p[2] === 'case' ? decodeURIComponent(p[3] || '') : null };
+  return { page: 'home' };
+};
+
+// ---------- sidebar ----------
+function renderNav() {
+  const r = route();
+  const nav = document.getElementById('nav');
+  nav.replaceChildren(...[
+    h('a', { href: '#/', class: r.page === 'home' ? 'on' : '' }, 'Overview'),
+    h('div', { class: 'nav-sep' }),
+    S.apps.length ? S.apps.map((a) => h('a', { href: '#/app/' + a.id, class: r.page === 'app' && r.id === a.id ? 'on' : '' }, h('span', null, a.name), a.lastRun && (a.lastRun.counts.fail || 0) > 0 ? h('span', { class: 'chip fail' }, a.lastRun.counts.fail) : null)) : h('div', { class: 'soon' }, 'None yet'),
+    h('div', { class: 'nav-sep' }),
+    h('a', { href: '#/team', class: r.page === 'team' ? 'on' : '' }, 'Team'),
+  ].flat(Infinity));
+}
+
+function renderMe() {
+  const el = document.getElementById('me');
+  if (!S.user) { el.replaceChildren(); return; }
+  el.replaceChildren(...[
+    h('div', { class: 'who' }, S.user.fullName || S.user.email),
+    S.user.fullName && h('div', { class: 'where', style: 'margin-bottom:0;word-break:break-all' }, S.user.email),
+    h('div', { class: 'where' }, S.user.workspace + ' · ' + S.user.role.replace('_', ' ')),
+    h('div', { class: 'acts' },
+      h('button', { class: 'btn small', onclick: openPasswordDialog }, 'Change password'),
+      h('button', { class: 'btn small', onclick: guard(signOut) }, 'Sign out')),
+  ].filter(Boolean));
+}
+async function signOut() {
+  try { await authCall('/logout', {}); } catch { /* the cookie is cleared by the server either way */ }
+  S.user = null; S.apps = []; S.app = null; S.cases = []; S.active = null; S.team = [];
+  location.hash = '#/login';
+  await onRoute();
+}
+
+// ---------- run banner ----------
+function bannerEl() {
+  const core = coreBanner();
+  const q = queuedEl();
+  return core || q ? h('div', null, core, q) : null;
+}
+function queuedEl() {
+  const q = (S.active && S.active.queued) || [];
+  if (!q.length) return null;
+  return h('div', { class: 'banner' },
+    h('div', { class: 'muted small', style: 'margin-bottom:6px' }, 'Waiting for the test runner (one run at a time):'),
+    q.map((x, i) => h('div', { class: 'row', style: 'margin:3px 0' }, h('span', { class: 'mono muted' }, (i + 1) + '.'), h('b', null, x.applicationName), h('span', { class: 'muted' }, x.total + ' case' + (x.total === 1 ? '' : 's') + (x.trigger === 'schedule' ? ' · scheduled' + (x.scheduleName ? ': ' + x.scheduleName : '') : '')), h('span', { class: 'spacer' }),
+      S.user.canRun && h('button', { class: 'btn small', onclick: guard(async () => { await api('/queue/' + x.id, undefined, 'DELETE'); await pollActive(); }) }, 'Remove'))));
+}
+// Is this application's run going or waiting? The buttons stay off for it, but another application may queue behind.
+function busyFor(appId) {
+  const a = S.active;
+  if (!a || a.busy) return false;
+  return (a.state === 'running' && a.applicationId === appId) || (a.queued || []).some((q) => q.applicationId === appId);
+}
+// Browsers at once. Cases that change data still run one at a time, after the others.
+function parallelPicker() {
+  if (S.maxParallel < 2 || !S.user.canRun) return null;
+  const sel = h('select', { 'aria-label': 'Browsers at once', title: 'How many browser windows run cases at the same time. Cases that create, edit or delete data still run one at a time.', onchange: () => { S.parallel = Number(sel.value); try { localStorage.setItem('qa_parallel', String(S.parallel)); } catch { /* storage unavailable */ } } },
+    Array.from({ length: S.maxParallel }, (_, i) => h('option', { value: String(i + 1), selected: i + 1 === S.parallel }, (i + 1) + (i === 0 ? ' browser (safest)' : ' browsers'))));
+  return sel;
+}
+function coreBanner() {
+  const a = S.active;
+  if (!a || a.state === 'idle') return null;
+  if (a.busy) return a.state === 'running' ? h('div', { class: 'banner' }, h('div', { class: 'row' }, h('span', { class: 'spin' }), h('span', { class: 'muted' }, 'The test runner is busy with another workspace. Your runs wait in line.'))) : null;
+  if (a.state !== 'running' && S.dismissed === a.startedAt) return null;
+  const counts = {};
+  a.done.forEach((d) => { counts[d.status] = (counts[d.status] || 0) + 1; });
+  const summary = Object.entries(counts).map(([k, v]) => v + ' ' + (RESULT[k] || k.replace(/_/g, ' ')).toLowerCase()).join(' · ');
+  if (a.kind && a.kind !== 'run') return jobBanner(a, summary);
+  if (a.state === 'running') {
+    return h('div', { class: 'banner' },
+      h('div', { class: 'row' }, h('span', { class: 'spin' }), h('b', null, 'Running ' + a.applicationName + (a.trigger === 'schedule' ? ' (scheduled)' : '')), h('span', { class: 'muted' }, a.done.length + ' of ' + a.total + ' done' + (summary ? ' — ' + summary : '') + (a.workers > 1 ? ' · ' + a.workers + ' browsers' : '')), h('span', { class: 'spacer' }),
+        h('button', { class: 'btn small danger', onclick: guard(async () => { await api('/active/cancel', {}); toast('Cancelling after the current case.'); }) }, 'Cancel')),
+      h('div', { class: 'progress' }, h('i', { style: 'width:' + Math.round((a.done.length / Math.max(1, a.total)) * 100) + '%' })),
+      h('div', { class: 'muted small' }, (a.workers > 1 ? a.workers + ' browser windows open on this computer at once. Cases that change data run one at a time. ' : 'A browser window opens on this computer for each case. ') + 'Leave them alone until the run finishes.'));
+  }
+  const bad = a.state === 'failed' || (counts.fail || 0) > 0 || (counts.blocked || 0) > 0;
+  return h('div', { class: 'banner ' + (a.state === 'failed' ? 'bad' : bad ? 'bad' : 'ok') },
+    h('div', { class: 'row' },
+      h('b', null, a.state === 'failed' ? 'Run failed to finish' : a.state === 'cancelled' ? 'Run cancelled' : 'Run finished'), h('span', { class: 'muted' }, a.applicationName + (summary ? ' — ' + summary : '')),
+      h('span', { class: 'spacer' }),
+      a.runId && h('a', { class: 'btn small', href: '/report/' + a.runId, target: '_blank', rel: 'noopener' }, 'Open report'),
+      h('button', { class: 'btn small', onclick: () => { S.dismissed = a.startedAt; render(); } }, 'Dismiss')),
+    a.error && h('div', { class: 'muted', style: 'margin-top:6px' }, a.error));
+}
+const JOB_TITLE = { compile: ['Writing tests', 'Test writing'], explore: ['Mapping the pages', 'Page mapping'], record: ['Recording', 'Recording'], repair: ['Looking for a fix', 'Repair suggestion'] };
+function jobBanner(a, summary) {
+  const [ing, noun] = JOB_TITLE[a.kind] || ['Working', 'Job'];
+  if (a.state === 'running') {
+    const last = a.done.length ? a.done[a.done.length - 1] : null;
+    const detail = a.kind === 'compile' ? a.done.length + ' of ' + a.total + ' cases' + (summary ? ' — ' + summary : '') + (a.note && !/^\d+ of /.test(a.note) ? ' · ' + a.note : '')
+      : a.kind === 'explore' ? (last ? 'Visited ' + last.id + ' (' + a.done.length + ' pages)' : 'Signing in…')
+      : a.kind === 'repair' ? (a.note || 'Working…')
+      : 'A browser window is open on this computer.';
+    return h('div', { class: 'banner' },
+      h('div', { class: 'row' }, h('span', { class: 'spin' }), h('b', null, ing + ' for ' + a.applicationName + (a.caseId ? ' (' + a.caseId + ')' : '')), h('span', { class: 'muted' }, detail), h('span', { class: 'spacer' }),
+        S.user.canApprove && h('button', { class: 'btn small danger', onclick: guard(async () => { await api('/active/cancel', {}); toast('Cancelling.'); }) }, a.kind === 'record' ? 'Stop' : 'Cancel')),
+      a.kind === 'compile' && h('div', { class: 'progress' }, h('i', { style: 'width:' + Math.round((a.done.length / Math.max(1, a.total)) * 100) + '%' })),
+      h('div', { class: 'muted small' }, a.kind === 'record'
+        ? 'Do the steps you want tested in that window, then close it. Nothing is saved until you say what the test must prove. Do not type a password you care about: recordings never keep typed passwords, but record on the QA test company only.'
+        : a.kind === 'explore' ? 'A browser window opens on this computer and visits the app’s pages. Leave it alone until it finishes.'
+        : a.kind === 'repair' ? 'A browser window runs the test again, then the AI proposes a change and tries it. Nothing is changed until you approve it.'
+        : 'The AI is writing one test per case. Nothing runs against your app until you approve each test.' + (a.workers ? '' : '')));
+  }
+  const bad = a.state === 'failed';
+  return h('div', { class: 'banner ' + (bad ? 'bad' : 'ok') },
+    h('div', { class: 'row' }, h('b', null, bad ? noun + ' did not finish' : a.state === 'cancelled' ? noun + ' cancelled' : noun + ' finished'), h('span', { class: 'muted' }, a.applicationName), h('span', { class: 'spacer' }),
+      !bad && a.kind === 'compile' && h('button', { class: 'btn small', onclick: () => { S.tab = 'cases'; S.filter = 'pending_review'; S.dismissed = a.startedAt; location.hash = '#/app/' + a.applicationId; render(); } }, 'Review the tests'),
+      !bad && a.kind === 'repair' && a.state === 'finished' && h('button', { class: 'btn small primary', onclick: () => { S.dismissed = a.startedAt; location.hash = '#/app/' + a.applicationId + '/case/' + encodeURIComponent(a.caseId); } }, 'Open the case'),
+      !bad && a.kind === 'record' && a.state === 'finished' && h('button', { class: 'btn small primary', onclick: () => openRecordingDialog(a.applicationId, a.caseId) }, 'Review recording'),
+      h('button', { class: 'btn small', onclick: () => { S.dismissed = a.startedAt; render(); } }, 'Dismiss')),
+    (a.summary || a.error) && h('div', { class: 'muted', style: 'margin-top:6px' }, a.error || a.summary),
+    a.kind === 'compile' && a.done.filter((d) => d.status !== 'compiled' && d.message).map((d) => h('div', { class: 'small', style: 'margin-top:6px' }, h('b', { class: 'mono' }, d.id + ' '), h('span', { class: 'muted' }, (d.status === 'needs_attention' ? 'needs a person: ' : 'could not be written: ') + d.message))));
+}
+async function pollActive() {
+  clearTimeout(S.poll);
+  if (!S.user) return;
+  try {
+    const before = S.active;
+    const d = await api('/active');
+    S.active = d.active; if (d.maxParallel) S.maxParallel = d.maxParallel;
+    const after = S.active;
+    const wasRunning = before && before.state === 'running' && !before.busy;
+    const nowRunning = after && after.state === 'running' && !after.busy;
+    // A run ended, or the next one in line took its place: the numbers on screen are out of date.
+    if (wasRunning && (!nowRunning || after.startedAt !== before.startedAt)) { await refreshData(); }
+    const slot = document.getElementById('banner-slot');
+    if (slot) slot.replaceChildren(bannerEl() || '');
+    if (nowRunning || (after && after.queued && after.queued.length)) S.poll = setTimeout(pollActive, 1500);
+  } catch { S.poll = setTimeout(pollActive, 4000); }
+}
+async function refreshData() {
+  const r = route();
+  S.apps = (await api('/apps')).apps;
+  if (r.page === 'app') {
+    const d = await api('/apps/' + r.id + '/cases');
+    S.app = d.application; S.cases = d.cases;
+    if (S.tab === 'runs') S.runs = (await api('/apps/' + r.id + '/runs')).runs;
+  }
+  render();
+}
+async function startRun(appId, ids) {
+  const r = await api('/apps/' + appId + '/runs', { ids, parallel: S.parallel });
+  if (r.queued) toast('Another run is in progress. This one is waiting in line.');
+  S.dismissed = null;
+  await pollActive();
+  render();
+}
+
+// ---------- overview ----------
+function renderHome(main) {
+  const registerBtn = S.user.canApprove && h('button', { class: 'btn primary', onclick: openRegisterApp }, 'Register application');
+  main.append(h('div', { class: 'row' }, h('h1', null, 'Overview'), h('span', { class: 'spacer' }), registerBtn), h('p', { class: 'sub' }, 'Every registered application, with how far its tests are along and what the last run found.'), h('div', { id: 'banner-slot' }, bannerEl() || ''));
+  if (!S.apps.length) {
+    main.append(h('div', { class: 'empty' }, h('p', null, 'No applications yet.'), S.user.canApprove ? h('p', null, 'Register the first application you want to test, then add a test login and import your test cases.') : h('p', null, 'Ask an owner, admin or QA lead to register one.'), S.user.canApprove && h('button', { class: 'btn primary', onclick: openRegisterApp }, 'Register application')));
+    return;
+  }
+  const grid = h('div', { class: 'grid' });
+  for (const a of S.apps) {
+    const t = Math.max(1, a.cases);
+    const lr = a.lastRun;
+    // Judged by each approved test's own latest result, not only by the last run (which may have been one case).
+    const hl = a.health || { failing: 0, passing: 0, neverRun: 0 };
+    const failing = hl.failing;
+    grid.append(h('div', { class: 'card' },
+      h('div', { class: 'row' }, h('h3', null, h('a', { href: '#/app/' + a.id }, a.name)), h('span', { class: 'tag' }, a.environment), h('span', { class: 'spacer' }), (failing ? chip('fail', failing + ' failing') : hl.passing && !hl.neverRun ? chip('pass', 'All passing') : hl.passing ? chip('needs_review', hl.neverRun + ' not run yet') : null)),
+      h('div', { class: 'url' }, a.baseUrl),
+      h('div', { class: 'bar', title: 'Share of cases by test state' }, ['approved', 'pending_review', 'rejected'].map((k) => h('i', { class: k, style: 'width:' + (a[k] / t) * 100 + '%' }))),
+      h('div', { class: 'legend' }, h('span', null, h('b', null, a.approved), ' approved'), h('span', null, h('b', null, a.pending_review), ' pending'), h('span', null, h('b', null, a.rejected), ' rejected'), h('span', null, h('b', null, a.notCompiled), ' not compiled'), h('span', null, h('b', null, a.cases), ' cases')),
+      h('div', { class: 'muted', style: 'margin:12px 0' }, lr ? 'Last run ' + ago(lr.at) + ': ' + (Object.entries(lr.counts).filter(([k]) => k !== 'not_run').map(([k, v]) => v + ' ' + RESULT[k].toLowerCase()).join(' · ') || 'no results') : 'Not run yet'),
+      h('div', { class: 'row' }, h('a', { class: 'btn', href: '#/app/' + a.id }, 'Open'),
+        S.user.canRun && h('button', { class: 'btn primary', disabled: a.approved === 0 || busyFor(a.id), onclick: guard(async () => { const d = await api('/apps/' + a.id + '/cases'); await startRun(a.id, d.cases.filter((c) => c.state === 'approved').map((c) => c.id)); render(); }) }, 'Run approved (' + a.approved + ')'))));
+  }
+  main.append(grid);
+}
+
+// ---------- application ----------
+// Only approved tests count: a rejected or unreviewed test's old failure is not a problem in the app.
+const failing = (c) => c.state === 'approved' && c.last && (c.last.status === 'fail' || c.last.status === 'blocked');
+function visibleCases() {
+  const q = S.q.trim().toLowerCase();
+  return S.cases.filter((c) => {
+    if (S.filter === 'failing' ? !failing(c) : S.filter !== 'all' && c.state !== S.filter) return false;
+    if (S.section && c.section !== S.section) return false;
+    return !q || (c.id + ' ' + c.title + ' ' + c.section).toLowerCase().includes(q);
+  });
+}
+function renderApp(main, r) {
+  const a = S.apps.find((x) => x.id === r.id);
+  if (!S.app || S.app.id !== r.id) { main.append(h('p', { class: 'muted' }, 'Loading…')); return; }
+  const count = (f) => S.cases.filter(f).length;
+  const running = busyFor(r.id);
+  main.append(
+    h('div', { class: 'row' }, h('h1', null, S.app.name), h('span', { class: 'tag' }, S.app.environment), h('span', { class: 'spacer' }), parallelPicker(),
+      S.user.canRun && h('button', { class: 'btn primary', disabled: running || !count((c) => c.state === 'approved'), onclick: guard(() => startRun(r.id, S.cases.filter((c) => c.state === 'approved').map((c) => c.id))) }, 'Run all approved (' + count((c) => c.state === 'approved') + ')')),
+    h('p', { class: 'sub' }, h('a', { href: S.app.baseUrl, target: '_blank', rel: 'noopener' }, S.app.baseUrl)),
+    h('div', { id: 'banner-slot' }, bannerEl() || ''));
+  const tiles = [['all', 'All cases', S.cases.length], ['approved', 'Approved', count((c) => c.state === 'approved')], ['pending_review', 'Pending review', count((c) => c.state === 'pending_review')], ['rejected', 'Rejected', count((c) => c.state === 'rejected')], ['not_compiled', 'Not compiled', count((c) => c.state === 'not_compiled')], ['failing', 'Failing now', count(failing)]];
+  main.append(h('div', { class: 'tiles' }, tiles.map(([k, l, n]) => h('button', { class: 'tile' + (S.filter === k ? ' on' : ''), onclick: () => { S.filter = k; render(); } }, h('div', { class: 'n' }, n), h('div', { class: 'l' }, l)))));
+  main.append(h('div', { class: 'tabs' }, h('button', { class: S.tab === 'cases' ? 'on' : '', onclick: guard(async () => { S.tab = 'cases'; render(); }) }, 'Cases'), h('button', { class: S.tab === 'runs' ? 'on' : '', onclick: guard(async () => { S.tab = 'runs'; S.runs = (await api('/apps/' + r.id + '/runs')).runs; render(); }) }, 'Runs'), h('button', { class: S.tab === 'setup' ? 'on' : '', onclick: guard(async () => { S.tab = 'setup'; S.logins = (await api('/apps/' + r.id + '/logins')).logins; render(); }) }, 'Setup'), h('button', { class: S.tab === 'schedule' ? 'on' : '', onclick: guard(async () => { S.tab = 'schedule'; await loadSchedule(r.id); render(); }) }, 'Schedule')));
+  if (S.tab === 'runs') return renderRuns(main);
+  if (S.tab === 'setup') return renderSetup(main, r);
+  if (S.tab === 'schedule') return renderSchedule(main, r);
+
+  const sections = [...new Set(S.cases.map((c) => c.section))].filter(Boolean);
+  const tbody = h('tbody');
+  const selbar = h('div');
+  const draw = () => {
+    const rows = visibleCases();
+    tbody.replaceChildren(...(rows.length ? rows.map((c) => caseRow(c, draw)) : [h('tr', null, h('td', { colspan: 6, class: 'empty' }, S.cases.length ? 'No cases match.' : 'No cases yet. Open the Setup tab to import your test document.'))]));
+    const n = S.sel.size;
+    selbar.replaceChildren(...(n && S.user.canRun ? [h('div', { class: 'selbar' }, h('b', null, n + ' selected'), h('span', { class: 'spacer' }),
+      h('button', { class: 'btn', disabled: running, onclick: guard(async () => { const ok = S.cases.filter((c) => S.sel.has(c.id) && c.state === 'approved'); if (!ok.length) return toast('None of the selected cases is approved, so there is nothing to run.'); if (ok.length < n) toast((n - ok.length) + ' selected case(s) are not approved and were skipped.'); await startRun(r.id, ok.map((c) => c.id)); }) }, 'Run selected'),
+      S.user.canApprove && h('button', { class: 'btn', onclick: guard(async () => { if (!confirm('Approve ' + n + ' test(s)?\n\nApproved tests run against the live site and are not sandboxed. Only approve code you have read (open a case to read it).')) return; const d = await api('/apps/' + r.id + '/cases/status', { ids: [...S.sel], status: 'approved' }); toast(d.changed + ' approved.'); S.sel.clear(); await refreshData(); }) }, 'Approve'),
+      S.user.canApprove && h('button', { class: 'btn', onclick: guard(async () => { const d = await api('/apps/' + r.id + '/cases/status', { ids: [...S.sel], status: 'rejected' }); toast(d.changed + ' rejected.'); S.sel.clear(); await refreshData(); }) }, 'Reject'),
+      S.user.canApprove && h('button', { class: 'btn', disabled: running, onclick: guard(() => openCompileDialog(r.id, [...S.sel])) }, 'Write tests with AI'),
+      h('button', { class: 'btn', onclick: () => { S.sel.clear(); draw(); } }, 'Clear'))] : []));
+  };
+  const allBox = h('input', { type: 'checkbox', title: 'Select all shown', onchange: (e) => { visibleCases().forEach((c) => (e.target.checked ? S.sel.add(c.id) : S.sel.delete(c.id))); draw(); } });
+  main.append(
+    h('div', { class: 'toolbar' },
+      h('input', { type: 'search', placeholder: 'Search cases…', value: S.q, oninput: (e) => { S.q = e.target.value; draw(); } }),
+      h('select', { onchange: (e) => { S.section = e.target.value; draw(); } }, h('option', { value: '' }, 'All sections'), sections.map((s) => h('option', { value: s, selected: s === S.section }, s))),
+      h('span', { class: 'muted' }, 'Click a case to read its test and approve it.')),
+    h('table', null, h('thead', null, h('tr', null, h('th', { style: 'width:34px' }, allBox), h('th', null, 'ID'), h('th', null, 'Case'), h('th', null, 'Section'), h('th', null, 'Test'), h('th', null, 'Last result'))), tbody),
+    selbar);
+  draw();
+}
+function caseRow(c, redraw) {
+  const cb = h('input', { type: 'checkbox', checked: S.sel.has(c.id), onclick: (e) => { e.stopPropagation(); e.target.checked ? S.sel.add(c.id) : S.sel.delete(c.id); redraw(); } });
+  return h('tr', { class: 'case', onclick: () => { location.hash = '#/app/' + S.app.id + '/case/' + encodeURIComponent(c.id); } },
+    h('td', null, cb), h('td', { class: 'id' }, c.id), h('td', null, c.title, c.recorded && h('span', { class: 'tag', style: 'margin-left:8px', title: 'Built from a recording' }, 'recorded'), c.kind && c.kind !== 'browser' && h('span', { class: 'tag', style: 'margin-left:8px', title: c.kind === 'api' ? 'Calls the backend directly' : 'Compares screenshots' }, c.kind === 'api' ? 'API' : 'visual')),
+    h('td', { class: 'muted small' }, c.section), h('td', null, chip(c.state, STATE[c.state])),
+    h('td', null, c.last ? [chip(c.last.status, RESULT[c.last.status]), h('span', { class: 'muted small', style: 'margin-left:6px' }, ago(c.last.at))] : chip('none', '—')));
+}
+function renderRuns(main) {
+  if (!S.runs.length) { main.append(h('div', { class: 'empty' }, 'No runs yet.')); return; }
+  main.append(h('table', null, h('thead', null, h('tr', null, ['When', 'Status', 'Results', 'Took', ''].map((x) => h('th', null, x)))),
+    h('tbody', null, S.runs.map((x) => h('tr', null, h('td', null, ago(x.at), x.trigger && x.trigger.startsWith('schedule') && h('span', { class: 'tag', style: 'margin-left:6px' }, 'scheduled')), h('td', null, chip(x.status === 'completed' ? 'approved' : x.status === 'running' ? 'pending_review' : 'rejected', x.status)),
+      h('td', null, Object.entries(x.counts).filter(([k]) => k !== 'not_run').map(([k, v]) => [chip(k, v + ' ' + RESULT[k].toLowerCase()), ' '])), h('td', { class: 'muted' }, x.seconds != null ? x.seconds + ' s' : ''),
+      h('td', null, h('a', { href: '/report/' + x.id, target: '_blank', rel: 'noopener' }, 'Open report')))))));
+}
+
+
+// ---------- schedule and alerts ----------
+const whenShort = (iso) => (iso ? new Date(iso).toLocaleString([], { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) : '—');
+const LAST = { started: ['pending_review', 'Started'], passing: ['approved', 'Passed'], failing: ['rejected', 'Failed'], failed: ['rejected', 'Did not finish'], cancelled: ['pending_review', 'Cancelled'], skipped: ['pending_review', 'Skipped'], missed: ['pending_review', 'Missed'], finished: ['approved', 'Finished'] };
+async function loadSchedule(appId) {
+  const [s, a] = await Promise.all([api('/apps/' + appId + '/schedules'), api('/alerts')]);
+  S.schedules = s.schedules; S.alerts = a.alerts;
+}
+function renderSchedule(main, r) {
+  const can = S.user.canApprove, canAlerts = S.user.canManage, appId = r.id;
+  const reload = async () => { await loadSchedule(appId); render(); };
+  const table = S.schedules.length
+    ? h('table', null, h('thead', null, h('tr', null, ['Name', 'When', 'Next run', 'Last result', ''].map((x) => h('th', null, x)))),
+        h('tbody', null, S.schedules.map((x) => h('tr', null,
+          h('td', null, h('div', null, x.name), !x.enabled && h('span', { class: 'tag' }, 'paused')),
+          h('td', null, h('div', null, x.when), h('div', { class: 'muted small' }, x.timezone + (x.parallel > 1 ? ' · ' + x.parallel + ' browsers' : ''))),
+          h('td', { class: 'muted' }, x.enabled ? whenShort(x.nextRunAt) : 'Paused'),
+          h('td', null, x.lastStatus ? [chip(LAST[x.lastStatus] ? LAST[x.lastStatus][0] : 'pending_review', LAST[x.lastStatus] ? LAST[x.lastStatus][1] : x.lastStatus), h('div', { class: 'muted small' }, x.lastNote)] : h('span', { class: 'muted' }, 'Not run yet')),
+          h('td', { style: 'text-align:right; white-space:nowrap' }, can && [
+            h('button', { class: 'btn small', onclick: guard(async () => { await api('/schedules/' + x.id, { enabled: !x.enabled }, 'PATCH'); await reload(); }) }, x.enabled ? 'Pause' : 'Resume'), ' ',
+            h('button', { class: 'btn small danger', onclick: guard(async () => { if (!confirm('Remove the schedule ' + x.name + '?')) return; await api('/schedules/' + x.id, undefined, 'DELETE'); await reload(); }) }, 'Remove')])))))
+    : h('div', { class: 'box' }, 'No schedules yet.');
+
+  // ---- add a schedule ----
+  const smsg = h('div', { class: 'msg', hidden: true, role: 'alert' });
+  const name = h('input', { type: 'text', required: true, maxlength: 60, value: 'Nightly run' });
+  const repeat = h('select', null, h('option', { value: 'daily' }, 'Every day'), h('option', { value: 'weekdays' }, 'Monday to Friday'), h('option', { value: 'custom' }, 'Chosen days'), h('option', { value: 'hourly' }, 'Every few hours'));
+  const time = h('input', { type: 'time', required: true, value: '02:00' });
+  const hours = h('input', { type: 'number', min: 1, max: 24, value: 6 });
+  const DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+  const dayBoxes = DAYS.map((d, i) => h('input', { type: 'checkbox', value: String(i), checked: i >= 1 && i <= 5 }));
+  const daysRow = h('div', { class: 'days', hidden: true }, DAYS.map((d, i) => h('label', { class: 'check' }, dayBoxes[i], d)));
+  const timeField = field('At what time', time);
+  const hoursField = field('Every how many hours (1 to 24)', hours); hoursField.hidden = true;
+  const par = h('select', null, Array.from({ length: Math.max(1, S.maxParallel) }, (_, i) => h('option', { value: String(i + 1), selected: i + 1 === Math.min(S.parallel, S.maxParallel) }, (i + 1) + (i === 0 ? ' browser (safest)' : ' browsers'))));
+  const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC';
+  repeat.addEventListener('change', () => { daysRow.hidden = repeat.value !== 'custom'; timeField.hidden = repeat.value === 'hourly'; hoursField.hidden = repeat.value !== 'hourly'; });
+  const addForm = form([field('Name', name), field('Repeat', repeat), daysRow, timeField, hoursField, S.maxParallel > 1 ? field('Browsers at once', par) : null, h('p', { class: 'muted small' }, 'Time zone: ' + tz + ' (from this browser). Each run uses every approved test of ' + S.app.name + '.')].filter(Boolean), 'Add schedule', async () => {
+    const body = { name: name.value, timezone: tz, parallel: Number(par.value) };
+    if (repeat.value === 'hourly') Object.assign(body, { kind: 'hourly', everyHours: Number(hours.value) });
+    else Object.assign(body, { kind: 'daily', timeOfDay: time.value, weekdays: repeat.value === 'weekdays' ? [1, 2, 3, 4, 5] : repeat.value === 'custom' ? dayBoxes.filter((b) => b.checked).map((b) => Number(b.value)) : [] });
+    if (repeat.value === 'custom' && !body.weekdays.length) throw new Error('Choose at least one day.');
+    await api('/apps/' + appId + '/schedules', body);
+    await reload(); toast('Schedule added.');
+  }, smsg);
+
+  // ---- alerts ----
+  const a = S.alerts;
+  const amsg = h('div', { class: 'msg', hidden: true, role: 'alert' });
+  const emails = h('textarea', { placeholder: 'one email address per line', maxlength: 2000 }); emails.value = a.emails.join('\n');
+  const hook = h('input', { type: 'url', placeholder: 'https://hooks.slack.com/services/…', maxlength: 500, autocomplete: 'off' }); hook.value = a.webhookUrl || '';
+  const onFail = h('input', { type: 'checkbox', checked: a.onFailure }), onFix = h('input', { type: 'checkbox', checked: a.onRecovery }), schedOnly = h('input', { type: 'checkbox', checked: a.scheduledOnly });
+  const collect = () => ({ emails: emails.value.split(/[\s,;]+/).map((x) => x.trim()).filter(Boolean), webhookUrl: hook.value.trim() || null, onFailure: onFail.checked, onRecovery: onFix.checked, scheduledOnly: schedOnly.checked });
+  const testBtn = h('button', { class: 'btn', type: 'button', style: 'justify-self:start', onclick: async () => {
+    testBtn.disabled = true; amsg.hidden = true;
+    try { const j = await api('/alerts/test', {}); showMsg(amsg, j.problems.length ? 'err' : 'ok', (j.sent.length ? 'Sent to: ' + j.sent.join(', ') + '. ' : '') + j.problems.join(' ')); await loadSchedule(appId); }
+    catch (err) { showMsg(amsg, 'err', err.message); } finally { testBtn.disabled = false; }
+  } }, 'Send a test alert');
+  const alertForm = form([
+    field('Email these addresses', emails), field('Also post to a webhook (Slack, Teams, Discord)', hook),
+    h('label', { class: 'check' }, onFail, 'Tell me when tests fail'), h('label', { class: 'check' }, onFix, 'Tell me when a failing application passes again'), h('label', { class: 'check' }, schedOnly, 'Only for scheduled runs, not runs started by hand'),
+  ], 'Save alerts', async () => { const j = await api('/alerts', collect(), 'PUT'); S.alerts = j.alerts; showMsg(amsg, 'ok', 'Saved. Use “Send a test alert” to check it arrives.'); }, amsg);
+  alertForm.append(testBtn);
+
+  main.append(h('div', { class: 'setup' },
+    h('div', { class: 'warn' }, 'Scheduled runs start by themselves, but only while this dashboard is running on a computer that is awake (the window from “npm run qa -- dashboard” must stay open). If it is closed at the time, that run is skipped and marked Missed. They wait in line behind any run already going.'),
+    h('h2', { style: 'margin-top:18px' }, 'Schedules for ' + S.app.name), table,
+    can ? [h('h3', { class: 'sub-h' }, 'Add a schedule'), smsg, addForm] : h('p', { class: 'muted' }, 'Your role cannot change schedules.'),
+    h('h2', { style: 'margin-top:28px' }, 'Alerts (for every application in this workspace)'),
+    !a.emailIsReal && h('div', { class: 'warn' }, 'Email is not set up on this computer (RESEND_API_KEY and QA_MAIL_FROM in .env), so alert emails would only be printed in the dashboard window. A webhook works without it.'),
+    a.lastSentAt && h('p', { class: 'muted small' }, 'Last alert sent ' + ago(a.lastSentAt) + '.'),
+    a.lastError && h('div', { class: 'msg err' }, 'The last alert had a problem: ' + a.lastError),
+    canAlerts ? [amsg, alertForm] : h('div', { class: 'box' }, (a.emails.length || a.webhookUrl ? 'Alerts go to ' + [...a.emails, a.webhookUrl ? 'a webhook' : null].filter(Boolean).join(', ') + '. ' : 'No alerts are set up. ') + 'Only owners and admins can change this.')));
+}
+
+// ---------- compile, map and record ----------
+async function loadEngine(appId) { S.engine = await api('/apps/' + appId + '/engine'); return S.engine; }
+const money = (e) => (e.typical.usd == null ? 'not known for this model' : '$' + e.typical.usd.toFixed(2) + ' to $' + e.most.usd.toFixed(2));
+const kTok = (n) => (n >= 1000 ? Math.round(n / 1000) + 'k' : String(n));
+async function openCompileDialog(appId, ids) {
+  const eng = await loadEngine(appId);
+  if (!eng.aiConfigured) return toast('The AI key is not set. Put ANTHROPIC_API_KEY in the .env file on this computer and restart the dashboard.');
+  if (!eng.logins.length) return toast('Save a test login first (Setup tab). Tests sign in with it.');
+  modal('Write tests with AI', (close) => {
+    const body = h('div', null, h('p', { class: 'muted' }, 'Working out the cost…'));
+    const trial = h('input', { type: 'checkbox', checked: eng.canUseBrowser, disabled: !eng.canUseBrowser });
+    const force = h('input', { type: 'checkbox' });
+    const kind = h('select', { 'aria-label': 'Kind of test' },
+      h('option', { value: 'browser' }, 'Browser steps (click through the app)'),
+      h('option', { value: 'api' }, 'API calls (talk to the backend directly, no browser)'),
+      h('option', { value: 'visual' }, 'Visual check (compare a screenshot with an approved one)'));
+    const kindNote = h('div', { class: 'muted small' });
+    const go = h('button', { class: 'btn primary', disabled: true }, 'Write tests');
+    let est = null;
+    const refresh = async () => {
+      go.disabled = true;
+      try {
+        kindNote.textContent = kind.value === 'api' ? 'The AI only uses endpoints the page map saw (map the pages first) or that the case text names. Needs a saved login; no browser window is needed to run these.' : kind.value === 'visual' ? 'The first run of each check only captures a screenshot. You approve it in the case, and later runs compare against it. Dates and live numbers are masked.' : '';
+        est = (await api('/apps/' + appId + '/compile/estimate', { ids, force: force.checked, trial: trial.checked, kind: kind.value })).estimate;
+        body.replaceChildren(...[
+          h('p', null, est.toCompile ? [h('b', null, est.toCompile + ' case' + (est.toCompile === 1 ? '' : 's')), ' will get a new test' + (est.upToDate ? ' (' + est.upToDate + ' already have one and are left alone).' : '.')] : 'Every selected case already has a test.'),
+          est.toCompile > 0 && h('div', { class: 'box' }, 'Rough AI cost with ' + est.model + ': ' + money(est) + '.\nAbout ' + kTok(est.typical.inputTokens) + ' tokens in and ' + kTok(est.typical.outputTokens) + ' out' + (est.most.usd != null ? ' (up to ' + kTok(est.most.inputTokens) + ' in if every case needs its repair attempts)' : '') + '.\nThis is an estimate from the real prompt sizes. It is billed to the AI key in your .env file.'),
+          !est.hasMap && h('div', { class: 'warn' }, 'No page map yet. Tests will be less accurate. Map the pages first in the Setup tab.'),
+        ].filter(Boolean));
+        go.disabled = !est.toCompile;
+      } catch (e) { body.replaceChildren(h('div', { class: 'msg err' }, e.message)); }
+    };
+    trial.addEventListener('change', refresh); force.addEventListener('change', refresh); kind.addEventListener('change', refresh);
+    go.onclick = guard(async () => {
+      go.disabled = true;
+      await api('/apps/' + appId + '/compile', { ids, force: force.checked, trial: trial.checked, kind: kind.value, confirm: true });
+      close(); S.sel.clear(); S.dismissed = null; await pollActive(); render();
+    });
+    refresh();
+    return h('div', null, field('Kind of test', kind), kindNote, body,
+      h('label', { class: 'check' }, trial, h('span', null, eng.canUseBrowser ? 'Try each test against the app before saving it (slower, more reliable)' : 'Trial runs need a browser window, which this copy cannot open')),
+      h('label', { class: 'check' }, force, h('span', null, 'Also rewrite cases that already have a test (replaces their pending or approved test)')),
+      h('p', { class: 'muted small' }, 'Tests are written one case at a time and wait for your approval. You can cancel at any time; cases already written are kept.'),
+      h('div', { class: 'row' }, go, h('button', { class: 'btn', onclick: close }, 'Close')));
+  });
+}
+async function openExploreDialog(appId) {
+  const eng = S.engine || await loadEngine(appId);
+  modal('Map the pages', (close) => {
+    const sel = h('select', null, eng.logins.map((l) => h('option', { value: l }, l)));
+    const max = h('select', null, [15, 30, 60].map((n) => h('option', { value: String(n), selected: n === 30 }, 'up to ' + n + ' pages')));
+    return h('div', null,
+      h('p', null, 'A browser window opens on this computer, signs in and looks at the app’s pages so the AI knows real buttons, headings and fields. It only reads; it does not click Save or Delete.'),
+      h('div', { class: 'two' }, field('Sign in as', sel), field('How many', max)),
+      h('div', { class: 'row' }, h('button', { class: 'btn primary', onclick: guard(async () => { await api('/apps/' + appId + '/explore', { loginLabel: sel.value, maxPages: Number(max.value) }); close(); S.dismissed = null; await pollActive(); render(); }) }, 'Start'), h('button', { class: 'btn', onclick: close }, 'Close')));
+  });
+}
+async function openRecordDialog(appId, cid) {
+  const eng = S.engine || await loadEngine(appId);
+  if (!eng.logins.length) return toast('Save a test login first (Setup tab).');
+  modal('Record ' + cid + ' by hand', (close) => {
+    const sel = h('select', null, eng.logins.map((l) => h('option', { value: l }, l)));
+    return h('div', null,
+      h('div', { class: 'warn' }, 'Record on the QA test company only. Whatever you click is what the test will do later, including creating or deleting data.'),
+      h('p', null, 'A browser window opens, already signed in. Do the steps, then close the window. You then say what must be true at the end.'),
+      field('Sign in as', sel),
+      h('div', { class: 'row' }, h('button', { class: 'btn primary', onclick: guard(async () => { await api('/apps/' + appId + '/cases/' + encodeURIComponent(cid) + '/record', { loginLabel: sel.value }); close(); S.dismissed = null; await pollActive(); render(); }) }, 'Open the window'), h('button', { class: 'btn', onclick: close }, 'Close')));
+  });
+}
+async function openRecordingDialog(appId, cid) {
+  let p;
+  try { p = (await api('/apps/' + appId + '/cases/' + encodeURIComponent(cid) + '/recording/pending')).pending; } catch (e) { return toast(e.message); }
+  if (!p) return toast('That recording is no longer waiting. Record it again.');
+  modal('Recorded steps for ' + cid, (close) => {
+    const must = h('textarea', { rows: 3, maxlength: 600, placeholder: 'e.g. The new invoice appears in the list with total ₹1,18,000' });
+    const msg = h('div', { class: 'msg', hidden: true, role: 'alert' });
+    return h('div', null,
+      h('p', { class: 'muted' }, 'Signed in as ' + p.loginLabel + '. Typed passwords were replaced with ***. Read the steps; they are what the test will do.'),
+      h('pre', { class: 'code' }, p.steps),
+      field('What must be true when it ends? (the test fails if this is not so)', must), msg,
+      h('div', { class: 'row' },
+        h('button', { class: 'btn primary', onclick: guard(async () => {
+          if (must.value.trim().length < 5) return showMsg(msg, 'err', 'Say in a sentence what the test must prove.');
+          try { await api('/apps/' + appId + '/cases/' + encodeURIComponent(cid) + '/recording', { mustProve: must.value }); } catch (e) { return showMsg(msg, 'err', e.message); }
+          close(); toast('Recording saved. Compile this case to turn it into a test.'); await refreshData();
+        }) }, 'Save recording'),
+        h('button', { class: 'btn', onclick: guard(async () => { await api('/apps/' + appId + '/cases/' + encodeURIComponent(cid) + '/recording/pending', undefined, 'DELETE'); close(); }) }, 'Discard'),
+        h('button', { class: 'btn', onclick: close }, 'Decide later')));
+  });
+}
+
+// ---------- repair suggestions ----------
+// Line-by-line difference between two versions of a test. Lines only in the old one are red, only in the new one green.
+function diffLines(a, b) {
+  const x = a.split('\n'), y = b.split('\n');
+  const n = x.length, m = y.length;
+  const t = Array.from({ length: n + 1 }, () => new Array(m + 1).fill(0));
+  for (let i = n - 1; i >= 0; i--) for (let j = m - 1; j >= 0; j--) t[i][j] = x[i] === y[j] ? t[i + 1][j + 1] + 1 : Math.max(t[i + 1][j], t[i][j + 1]);
+  const out = []; let i = 0, j = 0;
+  while (i < n && j < m) {
+    if (x[i] === y[j]) { out.push({ k: ' ', t: x[i] }); i++; j++; }
+    else if (t[i + 1][j] >= t[i][j + 1]) out.push({ k: '-', t: x[i++] });
+    else out.push({ k: '+', t: y[j++] });
+  }
+  while (i < n) out.push({ k: '-', t: x[i++] });
+  while (j < m) out.push({ k: '+', t: y[j++] });
+  return out;
+}
+function diffEl(a, b) {
+  return h('pre', { class: 'code diff' }, diffLines(a, b).map((l) => h('div', { class: l.k === '-' ? 'del' : l.k === '+' ? 'add' : 'same' }, (l.k === ' ' ? '  ' : l.k + ' ') + l.t)));
+}
+function repairPanel(appId, d, running, reopen) {
+  const r = d.repair;
+  const read = h('input', { type: 'checkbox' });
+  const apply = h('button', { class: 'btn primary', disabled: true, onclick: guard(async () => { await api('/apps/' + appId + '/repairs/' + r.id + '/apply', {}); toast(d.id + ' updated and approved.'); await refreshData(); await reopen(); }) }, 'Apply this fix');
+  read.addEventListener('change', () => { apply.disabled = !read.checked; });
+  return h('div', { class: 'repair' },
+    h('div', { class: 'sec' }, 'Suggested fix'),
+    h('div', { class: r.verified ? 'box' : 'warn' }, (r.verified ? 'Tried against the app and it passed. ' : 'Not verified: ') + r.note + ' Lines in red are removed, green are added. Every check is kept; only how elements are found changed.'),
+    h('div', { class: 'muted small', style: 'margin:6px 0' }, 'It failed with: ' + r.failure.slice(0, 300)),
+    diffEl(r.oldCode, r.newCode),
+    S.user.canApprove && h('div', { class: 'row', style: 'margin-top:10px' }, h('label', null, read, ' I have read the changes'), h('span', { class: 'spacer' }), apply,
+      h('button', { class: 'btn', onclick: guard(async () => { await api('/apps/' + appId + '/repairs/' + r.id, undefined, 'DELETE'); toast('Suggestion dismissed.'); await reopen(); }) }, 'Dismiss')));
+}
+function openRepairDialog(appId, cid) {
+  modal('Look for a fix for ' + cid, (close) => h('div', null,
+    h('p', null, 'The test is run again in a browser window on this computer. If it still fails because the page changed, the AI proposes a new version and tries it before showing it to you. You read the difference and decide.'),
+    h('p', { class: 'muted small' }, 'This uses the AI for a few cents. I will not suggest a fix if the app itself is returning errors or showing a different value than the case expects, because changing the test would hide a real problem.'),
+    h('div', { class: 'row' }, h('button', { class: 'btn primary', onclick: guard(async () => { await api('/apps/' + appId + '/cases/' + encodeURIComponent(cid) + '/repair', {}); close(); S.dismissed = null; await pollActive(); render(); }) }, 'Look for a fix'), h('button', { class: 'btn', onclick: close }, 'Close'))));
+}
+
+// ---------- visual checks ----------
+function visualPanel(appId, d, reopen) {
+  const url = (n, which) => '/api/apps/' + appId + '/cases/' + encodeURIComponent(d.id) + '/visuals/' + encodeURIComponent(n) + '/' + which + '.png?t=' + Date.now();
+  const pic = (n, which, label) => h('figure', { class: 'shot' }, h('img', { src: url(n, which), alt: label, loading: 'lazy' }), h('figcaption', { class: 'muted small' }, label));
+  return h('div', null, h('div', { class: 'sec' }, 'Visual checks'), d.visuals.map((v) => {
+    const waiting = v.hasCandidate;
+    return h('div', { class: 'box', style: 'margin-bottom:10px' },
+      h('div', { class: 'row' }, h('b', { class: 'mono' }, v.name), h('span', { class: 'muted small' }, !v.hasBaseline ? 'No approved screenshot yet' : waiting ? (v.ratio != null ? (v.ratio * 100).toFixed(2) + '% of the pixels changed' : 'A new capture is waiting') : 'Matches the approved screenshot'),
+        h('span', { class: 'spacer' }),
+        S.user.canApprove && waiting && h('button', { class: 'btn small primary', onclick: guard(async () => { if (!confirm(v.hasBaseline ? 'Accept the new look? Future runs will compare against it.' : 'Use this screenshot as the approved look?\n\nCheck that the page shows what it should: future runs compare against it.')) return; await api('/apps/' + appId + '/cases/' + encodeURIComponent(d.id) + '/visuals/' + encodeURIComponent(v.name) + '/approve', {}); toast('Approved.'); await refreshData(); await reopen(); }) }, v.hasBaseline ? 'Accept the new look' : 'Approve this screenshot'),
+        S.user.canApprove && waiting && v.hasBaseline && h('button', { class: 'btn small', onclick: guard(async () => { await api('/apps/' + appId + '/cases/' + encodeURIComponent(d.id) + '/visuals/' + encodeURIComponent(v.name) + '/candidate', undefined, 'DELETE'); toast('Kept the old look. The page is broken or the change was not wanted: fix the app and run again.'); await reopen(); }) }, 'Reject the change')),
+      h('div', { class: 'shots' },
+        v.hasBaseline && pic(v.name, 'baseline', 'Approved'),
+        waiting && pic(v.name, 'candidate', v.hasBaseline ? 'Latest run' : 'First capture'),
+        waiting && v.hasDiff && pic(v.name, 'diff', 'Differences in red')));
+  }));
+}
+
+// ---------- case drawer ----------
+async function openCase(appId, cid) {
+  const layer = document.getElementById('layer');
+  const close = () => { layer.replaceChildren(); location.hash = '#/app/' + appId; };
+  layer.replaceChildren(h('div', { class: 'overlay', onclick: close }), h('div', { class: 'drawer' }, h('p', { class: 'muted' }, 'Loading…')));
+  let d;
+  try { d = await api('/apps/' + appId + '/cases/' + encodeURIComponent(cid)); } catch (e) { toast(e.message); return close(); }
+  const read = h('input', { type: 'checkbox' });
+  const approveBtn = h('button', { class: 'btn primary', disabled: true, onclick: guard(async () => { await api('/apps/' + appId + '/cases/status', { ids: [d.id], status: 'approved' }); toast(d.id + ' approved.'); await refreshData(); await openCase(appId, cid); }) }, 'Approve');
+  read.addEventListener('change', () => { approveBtn.disabled = !read.checked; });
+  const rejectBtn = h('button', { class: 'btn danger', onclick: guard(async () => { await api('/apps/' + appId + '/cases/status', { ids: [d.id], status: 'rejected' }); toast(d.id + ' rejected.'); await refreshData(); await openCase(appId, cid); }) }, 'Reject');
+  const running = busyFor(appId);
+  const drawer = h('div', { class: 'drawer' },
+    h('div', { class: 'row' }, chip(d.state, STATE[d.state]), h('span', { class: 'mono muted' }, d.id), h('span', { class: 'muted' }, d.section), h('span', { class: 'spacer' }), h('button', { class: 'btn small', onclick: close }, 'Close')),
+    h('h2', { class: 't' }, d.title),
+    h('div', { class: 'sec' }, 'Steps in the document'), h('div', { class: 'box' }, d.steps || '—'),
+    h('div', { class: 'sec' }, 'Expected result'), h('div', { class: 'box' }, d.expected || '—'),
+    d.recording && [h('div', { class: 'sec' }, 'Recorded by hand (signed in as ' + d.recording.loginLabel + ')'), h('pre', { class: 'code' }, d.recording.steps), h('div', { class: 'sec' }, 'What the person said must be true'), h('div', { class: 'box' }, d.recording.mustProve)],
+    h('div', { class: 'sec' }, (d.kind === 'api' ? 'API test code' : d.kind === 'visual' ? 'Visual test code' : 'Test code') + (d.model ? ' (written by ' + d.model + ', ' + d.attempts + ' attempt' + (d.attempts === 1 ? '' : 's') + ')' : '')),
+    d.code ? [!S.user.canApprove && h('div', { class: 'box', style: 'margin-bottom:8px' }, 'Your role can read tests but not approve or reject them.'), d.note && h('div', { class: 'box', style: 'margin-bottom:8px' }, d.note), h('div', { class: 'warn' }, 'This code runs against the live site and is not sandboxed. Read every line. Check that it looks only at this case’s own data (a unique name, not the whole list) and that it really proves what the case expects.'), h('pre', { class: 'code' }, d.code),
+      h('div', { class: 'row', style: 'margin-top:12px' }, S.user.canApprove && d.state !== 'approved' && h('label', null, read, ' I have read this code'), h('span', { class: 'spacer' }), S.user.canApprove && d.state !== 'approved' && approveBtn, S.user.canApprove && d.state !== 'rejected' && rejectBtn,
+        S.user.canRun && d.state === 'approved' && h('button', { class: 'btn', disabled: running, onclick: guard(() => startRun(appId, [d.id]).then(() => { location.hash = '#/app/' + appId; })) }, 'Run this case'))]
+      : h('div', { class: 'box' }, 'No test has been written for this case yet.'),
+    S.user.canApprove && h('div', { class: 'row', style: 'margin-top:10px' },
+      h('button', { class: 'btn', disabled: running, onclick: guard(() => openCompileDialog(appId, [d.id])) }, d.code ? 'Rewrite this test with AI' : 'Write this test with AI'),
+      (!d.kind || d.kind === 'browser') && h('button', { class: 'btn', disabled: running, onclick: guard(() => openRecordDialog(appId, d.id)) }, d.recording ? 'Record again by hand' : 'Record by hand'),
+      d.recording && h('span', { class: 'muted small' }, 'A saved recording is used when the AI writes this test.')),
+    d.visuals && d.visuals.length > 0 && visualPanel(appId, d, () => openCase(appId, cid)),
+    d.repair && repairPanel(appId, d, running, () => openCase(appId, cid)),
+    S.user.canApprove && d.code && d.kind === 'browser' && !d.repair && (d.history[0] && (d.history[0].status === 'fail' || /no longer matches the test/.test(d.history[0].message))) && h('div', { class: 'row', style: 'margin-top:10px' },
+      d.history[0].status === 'pass' && h('span', { class: 'warn', style: 'flex:1' }, 'This test passed only because close matches were used for some elements. ' + d.history[0].message.slice(0, 300)),
+      h('button', { class: 'btn', disabled: running, onclick: guard(async () => { openRepairDialog(appId, d.id); }) }, 'Suggest a fix')),
+    d.history.length > 0 && [h('div', { class: 'sec' }, 'Recent results'), h('table', { class: 'hist' }, h('tbody', null, d.history.map((x) => h('tr', null, h('td', null, chip(x.status, RESULT[x.status])), h('td', { class: 'muted' }, ago(x.at)), h('td', null, x.message ? x.message.slice(0, 220) : ''), h('td', null, h('a', { href: '/report/' + x.runId, target: '_blank', rel: 'noopener' }, 'Report'))))))]);
+  layer.replaceChildren(h('div', { class: 'overlay', onclick: close }), drawer);
+}
+
+// ---------- setting up an application ----------
+function modal(title, ...kids) {
+  const layer = document.getElementById('layer');
+  const close = () => layer.replaceChildren();
+  layer.replaceChildren(h('div', { class: 'overlay', onclick: close }), h('div', { class: 'modal wide', role: 'dialog', 'aria-label': title }, h('h2', null, title), ...kids.map((k) => (typeof k === 'function' ? k(close) : k))));
+  return close;
+}
+function openRegisterApp() {
+  modal('Register an application', (close) => {
+    const msg = h('div', { class: 'msg', hidden: true, role: 'alert' });
+    const name = h('input', { type: 'text', required: true, minlength: 2, maxlength: 80, placeholder: 'e.g. Finance OS' });
+    const url = h('input', { type: 'url', required: true, maxlength: 500, placeholder: 'https://app.example.com' });
+    const env = h('select', null, ['staging', 'production', 'development', 'other'].map((v) => h('option', { value: v }, v)));
+    const path = h('input', { type: 'text', value: '/login', maxlength: 200 });
+    const ok = h('input', { type: 'text', maxlength: 200, placeholder: 'e.g. /dashboard (optional)' });
+    const f = form([
+      field('Application name', name), field('Address (where the app lives)', url),
+      h('div', { class: 'two' }, field('Environment', env), field('Sign-in page path', path)),
+      field('Part of the address you land on after signing in', ok),
+      h('div', { class: 'muted small' }, 'You add a test login and your test cases next. Nothing is tested yet.'),
+    ], 'Register', async () => {
+      const r = await api('/apps', { name: name.value, baseUrl: url.value, environment: env.value, loginPath: path.value || '/login', successUrlContains: ok.value || undefined });
+      close(); S.apps = (await api('/apps')).apps; S.nextTab = 'setup'; S.app = null; location.hash = '#/app/' + r.id; toast(r.name + ' registered. Add a test login and import your test cases.');
+    }, msg);
+    return h('div', null, msg, f, h('button', { class: 'btn small', style: 'margin-top:10px', onclick: close }, 'Cancel'));
+  });
+}
+function renderSetup(main, r) {
+  const can = S.user.canApprove;
+  const appId = r.id;
+  // ---- test logins ----
+  const lmsg = h('div', { class: 'msg', hidden: true, role: 'alert' });
+  const label = h('input', { type: 'text', required: true, maxlength: 40, placeholder: 'A-owner', autocomplete: 'off' });
+  const user = h('input', { type: 'text', required: true, maxlength: 320, autocomplete: 'off' });
+  const pass = h('input', { type: 'password', required: true, maxlength: 500, autocomplete: 'new-password' });
+  const addForm = form([h('div', { class: 'two' }, field('Label', label), field('Username or email', user)), field('Password', pass)], 'Save test login', async () => {
+    await api('/apps/' + appId + '/logins', { label: label.value, username: user.value, password: pass.value });
+    pass.value = ''; user.value = ''; label.value = '';
+    S.logins = (await api('/apps/' + appId + '/logins')).logins; render(); toast('Saved. The password is encrypted and cannot be shown again.');
+  }, lmsg);
+  const logins = S.logins.length
+    ? h('table', null, h('thead', null, h('tr', null, ['Label', 'Saved', ''].map((x) => h('th', null, x)))), h('tbody', null, S.logins.map((l) => h('tr', null, h('td', { class: 'mono' }, l.label), h('td', { class: 'muted' }, ago(l.createdAt)),
+        h('td', { style: 'text-align:right' }, can && h('button', { class: 'btn small danger', onclick: guard(async () => { if (!confirm('Remove the login ' + l.label + '?')) return; await api('/apps/' + appId + '/logins/' + encodeURIComponent(l.label), undefined, 'DELETE'); S.logins = (await api('/apps/' + appId + '/logins')).logins; render(); }) }, 'Remove'))))))
+    : h('div', { class: 'box' }, 'No test logins yet.');
+  // ---- document ----
+  const imsg = h('div', { class: 'msg', hidden: true, role: 'alert' });
+  const file = h('input', { type: 'file', accept: '.pdf,.docx,.xlsx,.md,.markdown', required: true });
+  const ibtn = h('button', { class: 'btn primary', type: 'submit' }, 'Import cases');
+  const importForm = h('form', { class: 'acard-form', onsubmit: async (e) => {
+    e.preventDefault(); if (!file.files[0]) return; ibtn.disabled = true; imsg.hidden = true;
+    try {
+      const j = await uploadDoc(appId, file.files[0]);
+      showMsg(imsg, 'ok', 'Read ' + j.read + ' cases: ' + j.added + ' new, ' + j.changed + ' changed, ' + j.unchanged + ' unchanged.' + (j.changed ? ' Changed cases need to be compiled and approved again.' : '') + (j.warnings.length ? ' Notes: ' + j.warnings.slice(0, 3).join(' ') : ''));
+      file.value = ''; const d = await api('/apps/' + appId + '/cases'); S.cases = d.cases; S.apps = (await api('/apps')).apps; renderNav();
+    } catch (err) { showMsg(imsg, 'err', err.message); } finally { ibtn.disabled = false; }
+  } }, field('Document (.pdf, .docx, .xlsx or .md, up to 15 MB)', file), ibtn);
+  main.append(
+    h('div', { class: 'setup' },
+      h('h2', null, '1. Test logins'),
+      h('div', { class: 'warn' }, 'Use a dedicated test account for this app, never a real customer’s login. Tests sign in with it and create data, so run them against test companies. Passwords are encrypted when saved and can never be shown again.'),
+      logins,
+      can ? [h('h3', { class: 'sub-h' }, 'Add or replace a login'), h('p', { class: 'muted small' }, 'Use the label A-owner for the main account. If cases compare two companies, add B-owner for the second. Saving with an existing label replaces that login.'), lmsg, addForm]
+          : h('p', { class: 'muted' }, 'Your role cannot change logins.'),
+      h('h2', { style: 'margin-top:28px' }, '2. Test cases'),
+      h('p', { class: 'muted' }, 'Upload the document that lists your test cases. It needs tables with ID, Steps and Expected columns (for example AUTH-01). Importing the same document again only updates what changed.'),
+      can ? [imsg, importForm] : h('p', { class: 'muted' }, 'Your role cannot import documents.'),
+      h('h2', { style: 'margin-top:28px' }, '3. Turn cases into tests'),
+      engineCard(appId, can)));
+}
+function engineCard(appId, can) {
+  const box = h('div');
+  const draw = () => {
+    const e = S.engine;
+    if (!e) return box.replaceChildren(h('p', { class: 'muted' }, 'Loading…'));
+    const notCompiled = S.cases.filter((c) => c.state === 'none' || c.state === 'not_compiled').length;
+    box.replaceChildren(...[
+      !e.aiConfigured && h('div', { class: 'warn' }, 'The AI key is not set on this computer. Put ANTHROPIC_API_KEY in the .env file and restart the dashboard. Never type the key into this page.'),
+      !e.canUseBrowser && h('div', { class: 'warn' }, 'This copy runs on a server with no screen, so it cannot open browser windows to map pages or record. Writing tests without a trial still works.'),
+      h('h3', { class: 'sub-h' }, 'A. Map the pages (optional, makes tests more accurate)'),
+      h('p', { class: 'muted small' }, e.mapPages ? 'Saved a map of ' + e.mapPages + ' pages. Redo it after the app’s screens change.' : 'No map yet. The AI will guess button and field names.'),
+      can ? h('button', { class: 'btn', disabled: !e.canUseBrowser || !e.logins.length || busyFor(appId), onclick: guard(() => openExploreDialog(appId)) }, e.mapPages ? 'Map the pages again' : 'Map the pages') : h('p', { class: 'muted' }, 'Your role cannot do this.'),
+      h('h3', { class: 'sub-h' }, 'B. Write the tests'),
+      h('p', { class: 'muted small' }, S.cases.length ? S.cases.length + ' cases imported' + (notCompiled ? ', ' + notCompiled + ' without a test yet.' : ', all have a test.') + ' You see a cost estimate before anything is sent to the AI.' : 'Import your cases first.'),
+      can ? h('button', { class: 'btn primary', disabled: !S.cases.length || !e.aiConfigured || busyFor(appId), onclick: guard(() => openCompileDialog(appId, notCompiled ? S.cases.filter((c) => c.state === 'none' || c.state === 'not_compiled').map((c) => c.id) : undefined)) }, notCompiled ? 'Write tests for the ' + notCompiled + ' cases without one' : 'Write tests for all cases') : null,
+      h('p', { class: 'muted small', style: 'margin-top:10px' }, 'Or pick cases in the Cases tab and press “Write tests with AI”, or open one case to record it by hand. Then read and approve the tests in the Cases tab.'),
+    ].filter(Boolean));
+  };
+  draw();
+  loadEngine(appId).then(draw).catch((err) => box.replaceChildren(h('div', { class: 'msg err' }, err.message)));
+  return box;
+}
+
+// ---------- sign-in screens ----------
+const field = (label, input) => h('label', { class: 'f' }, label, input);
+const emailBox = (v) => h('input', { type: 'email', required: true, autocomplete: 'username', value: v || '', autofocus: true, maxlength: 254 });
+const passBox = (auto) => h('input', { type: 'password', required: true, autocomplete: auto, maxlength: 200 });
+function showMsg(box, kind, text) { box.className = 'msg ' + kind; box.textContent = text; box.hidden = false; }
+function authCard(title, sub, ...kids) {
+  return h('div', { class: 'acard' }, h('div', { class: 'brand' }, h('span', { class: 'logo' }, 'Q'), ' Deemona QA'), h('h1', null, title), sub && h('p', { class: 'sub', style: 'margin:0' }, sub), ...kids);
+}
+function setAuth(card) {
+  document.body.classList.add('authing');
+  document.getElementById('auth').replaceChildren(card);
+  const first = document.querySelector('#auth input'); if (first) first.focus();
+}
+// A form that disables its button while waiting and shows any error in place.
+function form(fields, submitText, onSubmit, msgBox) {
+  const btn = h('button', { class: 'btn primary', type: 'submit' }, submitText);
+  const f = h('form', { novalidate: false, onsubmit: async (e) => {
+    e.preventDefault(); btn.disabled = true; msgBox.hidden = true;
+    try { await onSubmit(); } catch (err) { showMsg(msgBox, 'err', err.message); } finally { btn.disabled = false; }
+  } }, ...fields, btn);
+  return f;
+}
+function screenLogin(prefill) {
+  const msg = h('div', { class: 'msg', hidden: true, role: 'alert' });
+  const email = emailBox(prefill), pw = passBox('current-password'), extra = h('div');
+  const f = form([field('Email', email), field('Password', pw)], 'Sign in', async () => {
+    try {
+      const r = await authCall('/login', { email: email.value, password: pw.value });
+      S.user = r.user; location.hash = '#/'; await boot();
+    } catch (e) {
+      if (e.status === 403) extra.replaceChildren(h('button', { type: 'button', class: 'btn small', onclick: guard(async () => { const r = await authCall('/resend-verification', { email: email.value }); showMsg(msg, 'ok', r.message); }) }, 'Send the confirmation email again'));
+      throw e;
+    }
+  }, msg);
+  setAuth(authCard('Sign in', 'to your QA workspace', msg, f, extra,
+    h('div', { class: 'links' }, h('a', { href: '#/forgot' }, 'Forgot password?'), S.cfg.allowRegistration && h('a', { href: '#/register' }, 'Create an account'))));
+}
+function screenRegister() {
+  if (!S.cfg.allowRegistration) {
+    return setAuth(authCard('Registration is closed', 'Ask an owner of your workspace to invite you by email.', h('div', { class: 'links' }, h('a', { href: '#/login' }, 'Back to sign in'))));
+  }
+  const msg = h('div', { class: 'msg', hidden: true, role: 'alert' });
+  const txt = (auto, extra) => h('input', Object.assign({ type: 'text', required: true, maxlength: 100, autocomplete: auto }, extra || {}));
+  const name = txt('name'), company = txt('organization'), role = txt('organization-title', { placeholder: 'e.g. QA Lead, Founder' });
+  const phone = txt('tel', { required: false, maxlength: 25, type: 'tel' });
+  const email = emailBox(), pw = passBox('new-password'), pw2 = passBox('new-password');
+  const terms = h('input', { type: 'checkbox', required: true, id: 'terms' });
+  const f = form([
+    field('Full name', name),
+    field('Work email', email),
+    h('div', { class: 'two' }, field('Company name', company), field('Designation', role)),
+    field('Phone (optional)', phone),
+    h('div', { class: 'two' }, field('Password', pw), field('Confirm password', pw2)),
+    h('div', { class: 'muted small', style: 'margin-top:-6px' }, 'At least 10 characters. Avoid common words and your email address.'),
+    h('label', { class: 'check' }, terms, h('span', null, 'I agree to the Terms of Service and Privacy Policy.')),
+  ], 'Create account', async () => {
+    if (pw.value !== pw2.value) throw new Error('The two passwords are different.');
+    const r = await authCall('/register', { fullName: name.value, email: email.value, companyName: company.value, designation: role.value, phone: phone.value, password: pw.value, confirmPassword: pw2.value, acceptTerms: terms.checked });
+    setAuth(authCard('Check your email', r.message, S.cfg.emailsPrinted && h('div', { class: 'msg info' }, 'Email is not set up on this server, so the link was printed in the server window instead.'), h('div', { class: 'links' }, h('a', { href: '#/login' }, 'Back to sign in'))));
+  }, msg);
+  const card = authCard('Create your account', 'This creates a new workspace for your company, with you as its owner.', msg, f, h('div', { class: 'links' }, h('a', { href: '#/login' }, 'I already have an account')));
+  card.classList.add('wide');
+  setAuth(card);
+}
+function screenForgot() {
+  const msg = h('div', { class: 'msg', hidden: true, role: 'alert' });
+  const email = emailBox();
+  const f = form([field('Email', email)], 'Email me a reset link', async () => {
+    const r = await authCall('/forgot', { email: email.value });
+    showMsg(msg, 'ok', r.message + (S.cfg.emailsPrinted ? ' (Email is not set up on this server: the link is printed in the server window.)' : ''));
+  }, msg);
+  setAuth(authCard('Reset your password', 'We will email you a link. It works once and expires in 60 minutes.', msg, f, h('div', { class: 'links' }, h('a', { href: '#/login' }, 'Back to sign in'))));
+}
+function screenReset() {
+  if (!S.resetToken) return setAuth(authCard('This link has expired', 'Ask for a new reset link.', h('div', { class: 'links' }, h('a', { href: '#/forgot' }, 'Send a new link'), h('a', { href: '#/login' }, 'Sign in'))));
+  const msg = h('div', { class: 'msg', hidden: true, role: 'alert' });
+  const pw = passBox('new-password'), pw2 = passBox('new-password');
+  const f = form([field('New password (at least 10 characters)', pw), field('Type it again', pw2)], 'Set password', async () => {
+    if (pw.value !== pw2.value) throw new Error('The two passwords are different.');
+    await authCall('/reset', { token: S.resetToken, password: pw.value });
+    S.resetToken = null;
+    setAuth(authCard('Password saved', 'You can sign in with your new password now.', h('div', { class: 'links' }, h('a', { href: '#/login' }, 'Sign in'))));
+  }, msg);
+  setAuth(authCard('Choose a new password', null, msg, f));
+}
+async function screenVerify() {
+  const token = S.verifyToken; S.verifyToken = null;
+  setAuth(authCard('Confirming your email…', null));
+  try {
+    if (!token) throw new Error('This link has already been used or has expired.');
+    await authCall('/verify', { token });
+    setAuth(authCard('Email confirmed', 'Your account is ready.', h('div', { class: 'links' }, h('a', { href: '#/login' }, 'Sign in'))));
+  } catch (e) {
+    setAuth(authCard('That did not work', e.message, h('div', { class: 'links' }, h('a', { href: '#/login' }, 'Go to sign in'))));
+  }
+}
+function showAuthRoute() {
+  const r = route();
+  if (r.page === 'register') return screenRegister();
+  if (r.page === 'forgot') return screenForgot();
+  if (r.page === 'reset') return screenReset();
+  if (r.page === 'verify') return screenVerify();
+  return screenLogin();
+}
+// Links from emails carry a one-time secret after the #. Take it into memory and remove it from the address bar.
+function takeLinkToken() {
+  const m = /^#\/(reset|verify)\/([A-Za-z0-9_-]{20,200})$/.exec(location.hash);
+  if (!m) return;
+  if (m[1] === 'reset') S.resetToken = m[2]; else S.verifyToken = m[2];
+  history.replaceState(null, '', location.pathname + '#/' + m[1]);
+}
+
+// ---------- team ----------
+async function renderTeam(main) {
+  main.append(h('h1', null, 'Team'), h('p', { class: 'sub' }, 'People in ' + S.user.workspace + '. Owners and admins can invite more.'));
+  const inviteMsg = h('div', { class: 'msg', hidden: true, role: 'alert' });
+  if (S.user.canManage) {
+    const email = h('input', { type: 'email', required: true, maxlength: 254, autocomplete: 'off' });
+    const role = h('select', null, [['viewer', 'Viewer — can read'], ['tester', 'Tester — can run'], ['qa_lead', 'QA lead — can run and approve']].concat(S.user.role === 'owner' ? [['admin', 'Admin — also manages the team']] : []).map(([v, l]) => h('option', { value: v }, l)));
+    const btn = h('button', { class: 'btn primary', type: 'submit' }, 'Send invitation');
+    main.append(h('form', { class: 'invite', onsubmit: async (e) => {
+      e.preventDefault(); btn.disabled = true; inviteMsg.hidden = true;
+      try { await call('/api/team/invite', { email: email.value, role: role.value }); showMsg(inviteMsg, 'ok', 'Invitation sent to ' + email.value + '.'); email.value = ''; await loadTeam(); drawTeam(); }
+      catch (err) { showMsg(inviteMsg, 'err', err.message); } finally { btn.disabled = false; }
+    } }, field('Email', email), field('Role', role), btn), inviteMsg);
+  }
+  const tbody = h('tbody');
+  const drawTeam = () => tbody.replaceChildren(...S.team.map((m) => h('tr', null, h('td', null, m.fullName ? [h('div', null, m.fullName), h('div', { class: 'muted small' }, m.email)] : m.email), h('td', { class: 'muted' }, m.designation || ''), h('td', null, m.role.replace('_', ' ')), h('td', null, chip(m.status === 'active' ? 'approved' : m.status === 'disabled' ? 'rejected' : 'pending_review', { active: 'Active', invited: 'Invited', unverified: 'Email not confirmed', disabled: 'Disabled' }[m.status])))));
+  main.append(h('table', null, h('thead', null, h('tr', null, ['Person', 'Designation', 'Role', 'Status'].map((x) => h('th', null, x)))), tbody));
+  await loadTeam(); drawTeam();
+}
+async function loadTeam() { S.team = (await api('/team')).members; }
+
+function openPasswordDialog() {
+  const layer = document.getElementById('layer');
+  const close = () => layer.replaceChildren();
+  const msg = h('div', { class: 'msg', hidden: true, role: 'alert' });
+  const cur = passBox('current-password'), n1 = passBox('new-password'), n2 = passBox('new-password');
+  const f = form([field('Current password', cur), field('New password (at least 10 characters)', n1), field('Type the new one again', n2)], 'Change password', async () => {
+    if (n1.value !== n2.value) throw new Error('The two new passwords are different.');
+    await authCall('/change-password', { current: cur.value, next: n1.value });
+    close(); toast('Password changed. Your other sign-ins were ended.');
+  }, msg);
+  layer.replaceChildren(h('div', { class: 'overlay', onclick: close }), h('div', { class: 'modal', role: 'dialog', 'aria-label': 'Change password' }, h('h2', null, 'Change password'), msg, f, h('button', { class: 'btn small', style: 'margin-top:10px', onclick: close }, 'Cancel')));
+  cur.focus();
+}
+
+// ---------- main render ----------
+function render() {
+  const r = route();
+  renderNav();
+  const main = document.getElementById('main');
+  main.replaceChildren();
+  renderMe();
+  if (r.page === 'home') { renderHome(main); document.getElementById('layer').replaceChildren(); }
+  else if (r.page === 'team') renderTeam(main).catch((e) => toast(e.message));
+  else if (r.page === 'app') renderApp(main, r);
+  else { location.hash = '#/'; }
+}
+async function onRoute() {
+  takeLinkToken();
+  const r = route();
+  if (!S.user) {
+    // Nothing from a previous session stays in the page.
+    for (const id of ['layer', 'main', 'nav', 'me']) document.getElementById(id).replaceChildren();
+    return showAuthRoute();
+  }
+  document.body.classList.remove('authing');
+  if (['login', 'register', 'forgot', 'reset', 'verify'].includes(r.page)) { location.hash = '#/'; return; }
+  try {
+    if (r.page === 'app') {
+      if (!S.app || S.app.id !== r.id) { S.filter = 'all'; S.section = ''; S.q = ''; S.sel.clear(); S.tab = S.nextTab || 'cases'; S.nextTab = null; S.app = null; render(); const d = await api('/apps/' + r.id + '/cases'); S.app = d.application; S.cases = d.cases; if (S.tab === 'setup') S.logins = (await api('/apps/' + r.id + '/logins')).logins; }
+      render();
+      if (r.case) await openCase(r.id, r.case); else document.getElementById('layer').replaceChildren();
+    } else render();
+  } catch (e) { toast(e.message); }
+}
+window.addEventListener('hashchange', onRoute);
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && route().case) location.hash = '#/app/' + route().id; });
+async function boot() {
+  document.body.classList.remove('authing');
+  try { const d = await api('/apps'); S.apps = d.apps; S.active = d.active; if (d.maxParallel) S.maxParallel = d.maxParallel; } catch (e) { if (S.user) toast(e.message); }
+  try { const v = Number(localStorage.getItem('qa_parallel')); if (v >= 1) S.parallel = Math.min(v, S.maxParallel); } catch { /* storage unavailable */ }
+  await onRoute();
+  if (S.active && ((S.active.state === 'running' && !S.active.busy) || (S.active.queued || []).length)) pollActive();
+}
+(async () => {
+  takeLinkToken();
+  try { S.cfg = await authCall('/config'); } catch { /* defaults */ }
+  try { S.user = (await authCall('/me')).user; } catch { S.user = null; }
+  // An emailed link always wins over an existing session, so the right screen shows.
+  if (S.user && ['reset', 'verify'].includes(route().page)) S.user = null;
+  if (S.user) await boot(); else await onRoute();
+  setInterval(() => { if (!document.hidden && S.user) pollActive(); }, 15000);
+})();
+</script>
+</body>
+</html>
