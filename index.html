@@ -559,6 +559,43 @@
   .iwfoot { display: flex; gap: 12px; align-items: center; margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--line); flex-wrap: wrap; }
   .insights li a { color: #2457d6; font-weight: 600; }
   @media (max-width: 1100px) { .iwgrid, .iwgrid.wide { grid-template-columns: 1fr; } .ws:not(:last-child)::after { width: 30px; } }
+  /* ---- AI test generation ---- */
+  .gengrid { display: grid; grid-template-columns: minmax(360px, 0.72fr) minmax(0, 1.28fr); gap: 16px; align-items: start; }
+  .gtabs { display: flex; gap: 4px; flex-wrap: wrap; border-bottom: 1px solid var(--line); margin: 8px 0 10px; }
+  .gtabs button { background: none; border: 0; border-bottom: 3px solid transparent; padding: 8px 10px; font: inherit; font-size: 13.5px; color: var(--ink); cursor: pointer; }
+  .gtabs button.on { color: #2457d6; border-color: #2457d6; font-weight: 650; }
+  .gtable td, .gtable th { padding-left: 6px; padding-right: 6px; }
+  .gtable .modc { max-width: 120px; } .gtable td.wrapc { min-width: 150px; } .gtable th:last-child, .gtable td:last-child { width: 30px; }
+  .stepn { width: 28px; height: 28px; border-radius: 50%; background: #2457d6; color: #fff; display: grid; place-items: center; font-weight: 700; font-size: 13px; flex: none; }
+  .gsrc { display: flex; gap: 4px; flex-wrap: wrap; border-bottom: 1px solid var(--line); margin-bottom: 10px; }
+  .gsrc button { background: none; border: 0; padding: 8px 10px; font: inherit; font-size: 13px; border-radius: 8px 8px 0 0; color: var(--ink); cursor: pointer; }
+  .gsrc button.on { background: #2457d6; color: #fff; border-radius: 8px; }
+  .gtext { width: 100%; font: inherit; font-size: 14px; line-height: 1.5; border-radius: 10px; padding: 10px 12px; resize: vertical; }
+  .dz.small { padding: 14px; gap: 4px; margin-bottom: 6px; } .dz.small .ic { width: 26px; height: 26px; color: #2457d6; } .dz.small b { font-size: 14px; }
+  .gset { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin-top: 14px; }
+  .gchks { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px 8px; margin-top: 8px; }
+  .gchk, .grad { display: flex; gap: 7px; align-items: flex-start; font-size: 13.5px; cursor: pointer; }
+  .gchk input, .grad input { accent-color: #2457d6; margin-top: 3px; }
+  .grad { margin-top: 7px; } .grad small { display: block; color: var(--muted); font-size: 11.5px; }
+  .gmods { display: flex; flex-wrap: wrap; gap: 6px; border: 1px solid var(--line); border-radius: 10px; padding: 6px; margin-top: 6px; background: var(--panel); }
+  .gmods input { border: 0; flex: 1; min-width: 140px; padding: 4px; font: inherit; font-size: 13.5px; box-shadow: none; background: transparent; }
+  .mchip { background: var(--t-blue); color: #2457d6; border-radius: 7px; padding: 3px 4px 3px 10px; font-size: 13px; display: inline-flex; align-items: center; gap: 4px; }
+  .mchip button { border: 0; background: none; color: #2457d6; font-size: 15px; cursor: pointer; padding: 0 4px; }
+  .gadv { display: flex; align-items: center; gap: 8px; width: 100%; margin-top: 14px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--soft); font: inherit; font-weight: 600; color: var(--ink); cursor: pointer; }
+  .gadv .ic { width: 17px; height: 17px; color: #2457d6; }
+  .gadvb { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; padding: 12px 2px 0; }
+  .genbtn { background: linear-gradient(135deg, #6d4fe0, #8b5cf6); color: #fff; border: 0; padding: 11px 18px; border-radius: 10px; font-weight: 650; display: inline-flex; align-items: center; gap: 8px; }
+  .genbtn:disabled { opacity: .5; }
+  .gok { display: flex; gap: 10px; align-items: flex-start; background: var(--t-green); border: 1px solid #bfe7cd; border-radius: 10px; padding: 10px 12px; color: #17794a; margin-bottom: 8px; }
+  .gok .ic { width: 20px; height: 20px; flex: none; }
+  .gtable td { vertical-align: middle; } .gtable tr.saved td { background: var(--t-green); }
+  .gtable .gid { width: 108px; font-weight: 650; color: #2457d6; padding: 5px 7px; border-radius: 7px; font-size: 12.5px; }
+  .gdet td { background: var(--soft); white-space: normal; } .gdet ol { margin: 4px 0 6px 18px; padding: 0; }
+  .gwait { display: flex; gap: 12px; align-items: center; padding: 40px 10px; color: var(--muted); }
+  .spin { width: 22px; height: 22px; border-radius: 50%; border: 3px solid var(--line); border-top-color: #6d4fe0; animation: sp 1s linear infinite; }
+  @keyframes sp { to { transform: rotate(360deg); } }
+  @media (max-width: 1250px) { .gengrid { grid-template-columns: 1fr; } }
+  @media (max-width: 600px) { .gset, .gadvb { grid-template-columns: 1fr; } .gchks { grid-template-columns: 1fr 1fr; } }
   @media (max-width: 860px) { .shell { grid-template-columns: 1fr; } aside { position: static; height: auto; } main { padding: 18px 14px 80px; } }
 </style>
 </head>
@@ -637,7 +674,7 @@ const guard = (fn) => async (...a) => { try { await fn(...a); } catch (e) { toas
 const S = { user: null, cfg: { allowRegistration: false, emailsPrinted: false }, resetToken: null, team: [], logins: [], apps: [], active: null, dismissed: null, app: null, cases: [], filter: 'all', section: '', q: '', sel: new Set(), tab: 'cases', runs: [], poll: null, maxParallel: 1, parallel: 1, schedules: [], alerts: null, days: 7, ov: null, ovKey: '', ovAt: 0, allRuns: null };
 const route = () => {
   const p = location.hash.replace(/^#\/?/, '').split('/').filter(Boolean);
-  if (['login', 'register', 'forgot', 'reset', 'verify', 'team', 'apps', 'runs', 'cases', 'ai', 'reports', 'settings', 'import', 'recorder', 'integrations', 'schedules', 'notifications'].includes(p[0])) return { page: p[0] };
+  if (['login', 'register', 'forgot', 'reset', 'verify', 'team', 'apps', 'runs', 'cases', 'ai', 'reports', 'settings', 'import', 'generate', 'recorder', 'integrations', 'schedules', 'notifications'].includes(p[0])) return { page: p[0] };
   if (p[0] === 'app' && p[1] && p[2] === 'case' && p[3]) return { page: 'case', id: p[1], case: decodeURIComponent(p[3]) };
   if (p[0] === 'app' && p[1]) return { page: 'app', id: p[1], case: null };
   return { page: 'home' };
@@ -727,10 +764,10 @@ function renderNav() {
     link('#/apps', r.page === 'apps' || r.page === 'app', 'layers2', 'Applications'),
     link('#/cases', r.page === 'cases' || r.page === 'case', 'list', 'Test Cases'),
     h('button', { class: 'grp' + (ig ? ' open' : ''), 'aria-expanded': ig ? 'true' : 'false', onclick: () => { S.navImport = !ig; renderNav(); } }, icon('import'), h('span', null, 'Import & Generate'), h('span', { class: 'chev', style: 'display:contents' }, icon('chevron', 'chev'))),
-    ig && h('div', { class: 'sub' }, link('#/import', r.page === 'import', 'doc', 'Import Test Cases'), link('#/ai', r.page === 'ai', 'sparkle', 'AI Test Generation')),
+    ig && h('div', { class: 'sub' }, link('#/import', r.page === 'import', 'doc', 'Import Test Cases'), link('#/generate', r.page === 'generate', 'sparkle', 'AI Test Generation')),
     link('#/recorder', r.page === 'recorder', 'rec', 'Test Recorder'),
     link('#/runs', r.page === 'runs', 'clock', 'Test Runs'),
-    link('#/ai', r.page === 'ai' && !ig, 'sparkle', 'AI Analysis'),
+    link('#/ai', r.page === 'ai', 'sparkle', 'AI Analysis'),
     link('#/reports', r.page === 'reports', 'bars', 'Reports & Analytics'),
     h('div', { class: 'nav-sep' }),
     link('#/team', r.page === 'team', 'users', 'Team & Access'),
@@ -818,6 +855,7 @@ function crumbs() {
   if (r.page === 'app') { const a = S.apps.find((x) => x.id === r.id); parts.push(['#/apps', 'Applications'], [null, a ? a.name : '…']); }
   else if (r.page === 'case') parts.push(['#/cases', 'Test Cases'], [null, r.case]);
   else if (r.page === 'import') parts.push([null, 'Import & Generate'], [null, 'Import Test Cases']);
+  else if (r.page === 'generate') parts.push([null, 'Import & Generate'], [null, 'AI Test Generation']);
   else if (names[r.page]) parts.push([null, names[r.page]]);
   if (!parts.length) return null;
   return h('nav', { class: 'crumbs', 'aria-label': 'Breadcrumb' }, h('a', { href: '#/', title: 'Dashboard', 'aria-label': 'Dashboard' }, icon('home')),
@@ -1131,6 +1169,180 @@ function renderSoon(main, title, ic, text, links) {
   main.append(topBar(title, '', false, { icon: ic }), h('div', { class: 'panel soonp' }, h('span', { class: 'pico phead', style: 'display:grid;margin:0 auto 14px' }, icon(ic)),
     h('h3', null, 'This screen is being designed'), h('p', { class: 'muted', style: 'max-width:520px;margin:8px auto 16px' }, text), h('div', { class: 'row', style: 'justify-content:center' }, links || null)));
 }
+// ---------- AI test generation ----------
+const GTYPES = [['functional', 'Functional'], ['ui', 'UI'], ['api', 'API'], ['integration', 'Integration'], ['regression', 'Regression'], ['security', 'Security']];
+const GSRC = [['requirements', 'Requirements / User Stories'], ['feature', 'Feature Description'], ['document', 'Upload Document'], ['prompt', 'Use AI Prompt']];
+const GPH = {
+  requirements: 'As a user I want to sign in to Finance OS with my email and password, reset my password if I forget it, and see the dashboard with my portfolio, P&L and recent transactions.',
+  feature: 'Describe the feature: what it does, who uses it, the rules and limits (for example: invoices can be edited only while in Draft; totals include 18% GST).',
+  document: '',
+  prompt: 'Tell the AI what to write, for example: "Write security test cases for role-based access: owners, admins, testers and viewers, across invoices and reports."',
+};
+function genState() {
+  const apps = S.apps.filter((a) => a.status !== 'archived');
+  if (!S.gen) S.gen = { appId: apps[0] ? apps[0].id : '', src: 'requirements', text: { requirements: '', feature: '', document: '', prompt: '' }, docName: '', instructions: '', types: new Set(['functional', 'ui', 'integration', 'security']), coverage: 'standard', modules: [], format: 'steps', language: 'english', adv: false, est: null, batch: null, sel: new Set(), tab: '', page: 1, open: null, busy: '', batches: null };
+  if (S.gen.appId && !apps.some((a) => a.id === S.gen.appId)) S.gen.appId = apps[0] ? apps[0].id : '';
+  return S.gen;
+}
+function genBody(g) { return { source: g.src, text: g.text[g.src], instructions: g.instructions, types: [...g.types], coverage: g.coverage, modules: g.modules, format: g.format, language: g.language }; }
+function genEstimate() {
+  const g = genState();
+  clearTimeout(S.genT);
+  if ((g.text[g.src] || '').trim().length < 20 || !g.types.size) { g.est = null; return; }
+  S.genT = setTimeout(async () => { try { g.est = await api('/apps/' + g.appId + '/generate/estimate', genBody(g)); const el = document.getElementById('gen-est'); if (el) el.textContent = genEstText(g); } catch { g.est = null; } }, 500);
+}
+const genEstText = (g) => (!g.est ? '' : !g.est.aiConfigured ? 'The AI key is not set on the server.' : 'About ' + kTok(g.est.estimate.inputTokens + g.est.estimate.outputTokens) + ' tokens' + (g.est.estimate.usd != null ? ', roughly $' + Math.max(0.01, g.est.estimate.usd).toFixed(2) : '') + ' with ' + g.est.model + '.');
+async function genLoadBatches(force) {
+  const g = genState();
+  if (g.batches && !force && g.batchesFor === g.appId) return;
+  g.batchesFor = g.appId;
+  try { g.batches = (await api('/apps/' + g.appId + '/generate/batches')).batches; render(); } catch { g.batches = []; }
+}
+function genCaseDialog(c) {
+  modal('Edit ' + c.id, (close) => {
+    const msg = h('div', { class: 'msg', hidden: true, role: 'alert' });
+    const title = h('input', { type: 'text', maxlength: 120, value: c.title });
+    const mod = h('input', { type: 'text', maxlength: 80, value: c.module });
+    const type = h('select', null, TYPES.map(([v, l]) => h('option', { value: v, selected: c.testType === v }, l)));
+    const prio = h('select', null, PRIOS.map(([v, l]) => h('option', { value: v, selected: c.priority === v }, l)));
+    const pre = h('input', { type: 'text', maxlength: 500, value: c.preconditions || '' });
+    const steps = h('textarea', { rows: 7, maxlength: 6000 }); steps.value = c.steps.map((s) => s.action + (s.data ? ' | data: ' + s.data : '') + (s.expected ? ' | expect: ' + s.expected : '')).join('\n');
+    const exp = h('textarea', { rows: 3, maxlength: 3000 }); exp.value = c.expected;
+    return h('div', null, msg, form([field('Title', title), h('div', { class: 'two' }, field('Module', mod), field('Priority', prio)), h('div', { class: 'two' }, field('Test type', type), field('Preconditions', pre)),
+      field('Steps (one per line; optional "| data: …" and "| expect: …")', steps), field('Expected result', exp)], 'Save', async () => {
+      const rows = steps.value.split('\n').map((l) => l.trim()).filter(Boolean).map((l) => { const p = l.split('|').map((x) => x.trim()); const get = (k) => (p.find((x) => x.toLowerCase().startsWith(k + ':')) || '').slice(k.length + 1).trim(); return { action: p[0], data: get('data'), expected: get('expect') }; });
+      if (!rows.length) throw new Error('Add at least one step.');
+      Object.assign(c, { title: title.value.trim(), module: mod.value.trim() || 'General', testType: type.value, priority: prio.value, preconditions: pre.value.trim(), steps: rows, expected: exp.value.trim() });
+      close(); render();
+    }, msg), h('button', { class: 'btn small', style: 'margin-top:10px', onclick: close }, 'Cancel'));
+  });
+}
+async function genSave() {
+  const g = genState();
+  const b = g.batch;
+  const list = b.cases.filter((c) => g.sel.has(c.key) && !b.saved.includes(c.key));
+  if (!list.length) return toast('Select the cases to save. Cases already saved are skipped.');
+  const dups = list.filter((c) => c.duplicateOf).length;
+  if (!confirm('Save ' + list.length + ' test case' + (list.length > 1 ? 's' : '') + ' to the repository as drafts?' + (dups ? '\n\n' + dups + ' look like cases you already have.' : '') + '\n\nThey have no test yet: write each test with AI or record it, review it, and approve it before it runs.')) return;
+  const r = await api('/apps/' + g.appId + '/generate/' + b.id + '/save', { cases: list.map((c) => ({ key: c.key, id: c.id.trim().toUpperCase(), title: c.title, module: c.module, testType: c.testType, priority: c.priority, preconditions: c.preconditions || '', steps: c.steps.map((s) => ({ action: s.action, data: s.data || '', expected: s.expected || '' })), expected: c.expected })) });
+  b.saved = [...new Set([...b.saved, ...r.savedKeys])];
+  for (const k of r.savedKeys) g.sel.delete(k);
+  g.lastSaved = list.filter((c) => r.savedKeys.includes(c.key)).map((c) => c.id.trim().toUpperCase());
+  S.allCases = null; S.apps = (await api('/apps')).apps;
+  if (r.skipped.length) toast(r.saved + ' saved, ' + r.skipped.length + ' not saved: ' + r.skipped.slice(0, 2).map((x) => x.id + ' (' + x.reason + ')').join('; '));
+  else toast(r.saved + ' saved to the repository as drafts.');
+  genLoadBatches(true); render();
+}
+function renderGenerate(main) {
+  const g = genState();
+  const apps = S.apps.filter((a) => a.status !== 'archived');
+  const app = apps.find((a) => a.id === g.appId);
+  main.append(topBar('AI Test Generation', 'Generate test cases with AI from requirements, user stories or a feature description. They are saved as drafts for review.', false, {
+    icon: 'sparkle', action: h('label', { class: 'apppick' }, h('small', null, 'Application'), h('select', { onchange: (e) => { g.appId = e.target.value; g.batch = null; g.batches = null; g.sel.clear(); render(); genLoadBatches(true); } },
+      apps.map((a) => h('option', { value: a.id, selected: g.appId === a.id }, a.name + ' (' + a.environment.charAt(0).toUpperCase() + a.environment.slice(1) + ')')))) }));
+  if (!S.user.canApprove) { main.append(h('div', { class: 'panel muted' }, 'Your role cannot generate test cases. Ask an owner, admin or QA lead.')); return; }
+  if (!app) { main.append(h('div', { class: 'panel empty' }, 'Register an application first.')); return; }
+  genLoadBatches();
+  const b = g.batch;
+  const reqN = b ? b.requirements.length : null;
+  const covered = b ? new Set(b.cases.flatMap((c) => c.covers)).size : 0;
+  const kp = (ic, bg, fg, n, l) => h('div', { class: 'kpi2' }, h('span', { class: 'ico', style: 'background:' + bg + ';color:' + fg }, icon(ic)), h('div', null, h('div', { class: 'n' }, n), h('div', { class: 'l' }, l)));
+  main.append(h('div', { class: 'kpis' },
+    kp('doc', '#e4ecfd', '#2457d6', reqN == null ? '—' : reqN, 'Requirements Processed'),
+    kp('checkc', '#d4f2df', '#16a34a', b ? b.cases.length : '—', 'Test Cases Generated'),
+    kp('target', '#ede7fd', '#6d4fe0', b && reqN ? Math.round((covered / reqN) * 100) + '%' : '—', 'Coverage (Est.)'),
+    kp('bolt', '#fde9c2', '#c48500', b ? new Set(b.cases.map((c) => c.module)).size : '—', 'Modules Identified'),
+    kp('clock', '#e4ecfd', '#2457d6', b ? fmtDur(Math.round(b.ms / 1000)) : '—', 'Generation Time')));
+
+  // ---- left: input ----
+  const ta = h('textarea', { class: 'gtext', rows: 7, maxlength: 60000, placeholder: GPH[g.src] || 'Upload a document, or paste its text here.', 'aria-label': 'Input for test generation', oninput: (e) => { g.text[g.src] = e.target.value; const c = document.getElementById('gen-count'); if (c) c.textContent = e.target.value.length.toLocaleString() + ' / 60,000'; const gb = document.getElementById('genbtn'); if (gb) gb.disabled = e.target.value.trim().length < 20 || !g.types.size || !!g.busy; genEstimate(); } });
+  ta.value = g.text[g.src] || '';
+  const upload = g.src === 'document' && h('div', { class: 'dz small', tabindex: 0, role: 'button', onclick: () => {
+    const inp = h('input', { type: 'file', accept: '.docx,.pdf,.md,.txt,.xlsx,.csv', style: 'display:none' });
+    inp.onchange = guard(async () => { const f = inp.files[0]; inp.remove(); if (!f) return; g.busy = 'Reading ' + f.name + '…'; render();
+      try { const r = await fetch('/api/apps/' + g.appId + '/generate/extract', { method: 'POST', headers: { 'Content-Type': 'application/octet-stream', 'X-QA-Dashboard': '1', 'X-File-Name': encodeURIComponent(f.name) }, body: f }); const j = await r.json().catch(() => ({})); if (!r.ok) throw new Error(j.error || 'Upload failed'); g.text.document = j.text; g.docName = f.name; if (j.cut) toast('Only the first 60,000 characters are used.'); genEstimate(); } finally { g.busy = ''; render(); } });
+    document.body.append(inp); inp.click(); } }, icon('upload'), h('b', null, g.busy || (g.docName ? g.docName + ' — choose another file' : 'Upload requirements: Word, PDF, Markdown, text, Excel or CSV')), h('span', { class: 'muted small' }, 'The text appears below so you can trim it before generating.'));
+  const chk = (v, l) => h('label', { class: 'gchk' }, h('input', { type: 'checkbox', checked: g.types.has(v), onchange: (e) => { if (e.target.checked) g.types.add(v); else g.types.delete(v); genEstimate(); render(); } }), l);
+  const rad = (v, l, hint) => h('label', { class: 'grad' }, h('input', { type: 'radio', name: 'gcov', checked: g.coverage === v, onchange: () => { g.coverage = v; genEstimate(); render(); } }), h('span', null, l, h('small', null, hint)));
+  const knownMods = [...new Set((S.allCases ? S.allCases.rows : []).filter((c) => c.appId === g.appId).map((c) => c.section))].sort();
+  if (!S.allCases) ensureAllCases();
+  const modIn = h('input', { type: 'text', list: 'gen-mods', placeholder: g.modules.length ? 'Add another…' : 'Type or pick modules (optional)', onkeydown: (e) => { if ((e.key === 'Enter' || e.key === ',') && e.target.value.trim()) { e.preventDefault(); if (!g.modules.includes(e.target.value.trim()) && g.modules.length < 20) g.modules.push(e.target.value.trim()); render(); setTimeout(() => { const el = document.querySelector('.gmods input'); if (el) el.focus(); }, 0); } }, onchange: (e) => { const v = e.target.value.trim(); if (v && knownMods.includes(v) && !g.modules.includes(v)) { g.modules.push(v); render(); } } });
+  const can = (g.text[g.src] || '').trim().length >= 20 && g.types.size > 0 && !g.busy;
+  const left = h('div', { class: 'panel gin' },
+    h('div', { class: 'head' }, h('span', { class: 'stepn' }, '1'), h('h3', null, 'Provide Input for Test Generation')),
+    h('div', { class: 'gsrc', role: 'tablist' }, GSRC.map(([v, l]) => h('button', { role: 'tab', class: g.src === v ? 'on' : '', onclick: () => { g.src = v; genEstimate(); render(); } }, l))),
+    upload,
+    h('div', { class: 'row', style: 'justify-content:space-between;margin:10px 0 4px' }, h('b', { class: 'small' }, (GSRC.find(([v]) => v === g.src) || [])[1] + ' *'), h('span', { id: 'gen-count', class: 'muted small' }, (g.text[g.src] || '').length.toLocaleString() + ' / 60,000')),
+    ta,
+    h('div', { class: 'muted small', style: 'margin-top:4px' }, 'This text is sent to the AI (Anthropic). Leave out real customer data, passwords and secrets.'),
+    h('div', { class: 'gset' },
+      h('div', null, h('b', { class: 'small' }, 'Test Type ', h('span', { class: 'muted' }, '(select one or more)')), h('div', { class: 'gchks' }, GTYPES.map(([v, l]) => chk(v, l)))),
+      h('div', null, h('b', { class: 'small' }, 'Test Coverage Level'), rad('basic', 'Basic', 'Happy paths, about 4–8 cases'), rad('standard', 'Standard', 'Positive + negative, about 8–16'), rad('comprehensive', 'Comprehensive', 'Edge, boundary, permissions, about 16–30'))),
+    h('div', { style: 'margin-top:12px' }, h('b', { class: 'small' }, 'Modules / Features'), h('div', { class: 'gmods' }, g.modules.map((m, i) => h('span', { class: 'mchip' }, m, h('button', { 'aria-label': 'Remove ' + m, onclick: () => { g.modules.splice(i, 1); render(); } }, '×'))), modIn, h('datalist', { id: 'gen-mods' }, knownMods.map((m) => h('option', { value: m }))))),
+    h('button', { class: 'gadv', 'aria-expanded': g.adv ? 'true' : 'false', onclick: () => { g.adv = !g.adv; render(); } }, icon('gear'), 'Advanced Options', h('span', { style: 'margin-left:auto;display:contents' }, icon('chevron'))),
+    g.adv && h('div', { class: 'gadvb' },
+      h('label', { class: 'f' }, 'Test case format', h('select', { onchange: (e) => { g.format = e.target.value; } }, [['steps', 'Standard (step based)'], ['bdd', 'BDD (Given / When / Then)']].map(([v, l]) => h('option', { value: v, selected: g.format === v }, l)))),
+      h('label', { class: 'f' }, 'Output language', h('select', { onchange: (e) => { g.language = e.target.value; genEstimate(); } }, [['english', 'English'], ['hindi', 'Hindi']].map(([v, l]) => h('option', { value: v, selected: g.language === v }, l)))),
+      h('label', { class: 'f' }, 'AI model', h('select', { disabled: true, title: 'Set by ANTHROPIC_MODEL on the server' }, h('option', null, (g.est && g.est.model) || 'The server’s model'))),
+      h('label', { class: 'f', style: 'grid-column:1/-1' }, 'Extra instructions (optional)', h('textarea', { rows: 2, maxlength: 2000, placeholder: 'e.g. Use Indian rupee amounts and GST; include tests for two companies', oninput: (e) => { g.instructions = e.target.value; } }, g.instructions))),
+    h('div', { class: 'row', style: 'margin-top:14px' },
+      h('button', { class: 'btn hbtn', onclick: () => { g.text[g.src] = ''; g.docName = ''; g.est = null; render(); } }, icon('restore'), 'Clear'),
+      h('span', { class: 'spacer' }), h('span', { id: 'gen-est', class: 'muted small', style: 'text-align:right;max-width:240px' }, genEstText(g)),
+      h('button', { id: 'genbtn', class: 'btn genbtn', disabled: !can, onclick: guard(async () => {
+        g.busy = 'Generating test cases… this can take up to a minute.'; render();
+        try { const r = await api('/apps/' + g.appId + '/generate', { ...genBody(g), confirm: true }); g.batch = r; g.sel = new Set(r.cases.filter((c) => !c.duplicateOf).map((c) => c.key)); g.tab = ''; g.page = 1; g.open = null; g.lastSaved = null; genLoadBatches(true); }
+        finally { g.busy = ''; render(); }
+      }) }, icon('sparkle'), g.busy && g.busy.startsWith('Generating') ? 'Generating…' : 'Generate Test Cases')));
+
+  // ---- right: results ----
+  let right;
+  if (!b) {
+    right = h('div', { class: 'panel' }, h('div', { class: 'head' }, h('span', { class: 'stepn' }, '2'), h('h3', null, 'Generated Test Cases')),
+      g.busy && g.busy.startsWith('Generating') ? h('div', { class: 'gwait' }, h('span', { class: 'spin' }), g.busy) : h('p', { class: 'muted' }, 'Describe what to test on the left and press Generate. The cases come back here for you to check, edit and save as drafts.'),
+      g.batches && g.batches.length > 0 && [h('div', { class: 'sec' }, 'Earlier generations'), h('div', { class: 'ilist' }, g.batches.map((x) => h('a', { class: 'item', href: '#', onclick: guard(async (e) => { e.preventDefault(); const r = await api('/apps/' + g.appId + '/generate/' + x.id); g.batch = r; g.sel = new Set(r.cases.filter((c) => !r.saved.includes(c.key) && !c.duplicateOf).map((c) => c.key)); g.tab = ''; g.page = 1; render(); }) },
+        icon('sparkle'), h('div', { style: 'min-width:0' }, h('b', null, x.cases + ' cases · ' + fmtWhen(x.at)), h('div', { class: 'msg2' }, (x.saved ? x.saved + ' saved · ' : '') + x.preview.slice(0, 120))))))]);
+  } else {
+    const types = [...new Set(b.cases.map((c) => c.testType))];
+    const rows = b.cases.filter((c) => !g.tab || c.testType === g.tab);
+    const per = 8, pages = Math.max(1, Math.ceil(rows.length / per));
+    if (g.page > pages) g.page = pages;
+    const shown = rows.slice((g.page - 1) * per, g.page * per);
+    const unsavedSel = b.cases.filter((c) => g.sel.has(c.key) && !b.saved.includes(c.key)).length;
+    right = h('div', { class: 'panel', style: 'min-width:0' },
+      h('div', { class: 'head' }, h('span', { class: 'stepn' }, '2'), h('h3', null, 'Generated Test Cases (' + b.cases.length + ')'), h('span', { class: 'spacer' }),
+        h('button', { class: 'btn outline small', onclick: () => { g.batch = null; render(); } }, 'New'),
+        h('a', { class: 'btn outline small', href: '/api/apps/' + g.appId + '/generate/' + b.id + '/export.xlsx', download: '' }, icon('download'), 'Export'),
+        h('button', { class: 'btn solid', disabled: !unsavedSel, onclick: guard(genSave) }, 'Save to Repository' + (unsavedSel ? ' (' + unsavedSel + ')' : ''))),
+      h('div', { class: 'gok' }, icon('checkc'), h('div', null, h('b', null, b.cases.length + ' test cases generated.'), h('div', { class: 'small' }, 'Coverage across ' + new Set(b.cases.map((c) => c.module)).size + ' modules with ' + types.map((t) => TYPE_L[t] || t).join(', ') + ' cases. ' + (b.model ? 'Written by ' + b.model + '.' : '')))),
+      b.truncated && h('div', { class: 'note' }, 'The AI answer was cut short, so the last case(s) were dropped. Lower the coverage or split the input to get them all.'),
+      g.lastSaved && g.lastSaved.length > 0 && h('div', { class: 'note', style: 'display:flex;gap:10px;align-items:center;flex-wrap:wrap' }, h('span', { style: 'flex:1' }, g.lastSaved.length + ' saved as drafts. Nothing runs until each has a test that a person approved.'),
+        h('button', { class: 'btn small', onclick: guard(() => openCompileDialog(g.appId, g.lastSaved)) }, icon('sparkle'), 'Write their tests with AI'), h('a', { class: 'btn small', href: '#/cases', onclick: () => { S.cf = Object.assign(S.cf || {}, { app: g.appId, tag: 'ai-generated', page: 1 }); } }, 'Open in repository')),
+      h('div', { class: 'gtabs', role: 'tablist' }, [['', 'All'], ...types.map((t) => [t, TYPE_L[t] || t])].map(([v, l]) => h('button', { class: g.tab === v ? 'on' : '', onclick: () => { g.tab = v; g.page = 1; render(); } }, l + ' (' + (v ? b.cases.filter((c) => c.testType === v).length : b.cases.length) + ')'))),
+      h('div', { style: 'overflow-x:auto' }, h('table', { class: 'rtable gtable' },
+        h('thead', null, h('tr', null, h('th', null, h('input', { type: 'checkbox', 'aria-label': 'Select all', checked: rows.every((c) => g.sel.has(c.key) || b.saved.includes(c.key)), onchange: (e) => { for (const c of rows) if (!b.saved.includes(c.key)) { if (e.target.checked) g.sel.add(c.key); else g.sel.delete(c.key); } render(); } })),
+          ['Test Case ID', 'Test Case Title', 'Module', 'Type', 'Priority', 'Covers', ''].map((x) => h('th', null, x)))),
+        h('tbody', null, shown.flatMap((c) => {
+          const saved = b.saved.includes(c.key);
+          const covers = c.covers.map((id) => (b.requirements.find((r) => r.id === id) || {}).text).filter(Boolean);
+          const tr = h('tr', { class: saved ? 'saved' : '' },
+            h('td', null, saved ? h('span', { title: 'Saved', style: 'color:#16a34a' }, icon('check')) : h('input', { type: 'checkbox', checked: g.sel.has(c.key), 'aria-label': 'Select ' + c.title, onchange: (e) => { if (e.target.checked) g.sel.add(c.key); else g.sel.delete(c.key); render(); } })),
+            h('td', null, saved ? h('a', { class: 'cid', href: '#/app/' + g.appId + '/case/' + encodeURIComponent(c.id) }, c.id) : h('input', { class: 'gid', value: c.id, maxlength: 30, 'aria-label': 'Test case ID', onchange: (e) => { c.id = e.target.value.trim().toUpperCase(); e.target.value = c.id; } })),
+            h('td', { class: 'wrapc' }, h('a', { href: '#', onclick: (e) => { e.preventDefault(); g.open = g.open === c.key ? null : c.key; render(); } }, c.title), c.duplicateOf && h('div', { class: 'small', style: 'color:#b07a00' }, 'Looks like existing: ' + c.duplicateOf)),
+            h('td', null, h('span', { class: 'modc' }, icon('doc'), c.module)), h('td', null, h('span', { class: 'cst ' + (c.testType === 'security' ? 'bad' : c.testType === 'functional' ? 'ok' : 'draft') }, TYPE_L[c.testType] || c.testType)),
+            h('td', null, prioChip(c.priority)),
+            h('td', { title: covers.join('\n') || 'Not linked to a requirement' }, covers.length ? h('span', { style: 'color:#16a34a' }, icon('checkc')) : h('span', { class: 'muted' }, '—')),
+            h('td', null, !saved && h('button', { class: 'ib', title: 'Edit before saving', onclick: () => genCaseDialog(c) }, icon('edit'))));
+          return g.open === c.key ? [tr, h('tr', { class: 'gdet' }, h('td', { colspan: 8 }, c.preconditions && h('p', { class: 'small' }, h('b', null, 'Preconditions: '), c.preconditions),
+            h('ol', { class: 'small' }, c.steps.map((s) => h('li', null, s.action, s.data && h('span', { class: 'datac', style: 'margin-left:6px' }, s.data), s.expected && h('span', { class: 'muted' }, ' → ' + s.expected)))),
+            h('p', { class: 'small' }, h('b', null, 'Expected: '), c.expected), covers.length > 0 && h('p', { class: 'small muted' }, 'Covers: ' + covers.join('; '))))] : [tr];
+        })))),
+      h('div', { class: 'pager', style: 'margin-top:10px' }, h('span', { class: 'muted small' }, 'Showing ' + (rows.length ? (g.page - 1) * per + 1 : 0) + ' – ' + Math.min(rows.length, g.page * per) + ' of ' + rows.length + ' test cases'), h('span', { class: 'spacer' }),
+        h('button', { class: 'pg', disabled: g.page <= 1, onclick: () => { g.page--; render(); } }, '‹'), Array.from({ length: pages }, (_, i) => h('button', { class: 'pg' + (g.page === i + 1 ? ' on' : ''), onclick: () => { g.page = i + 1; render(); } }, String(i + 1))),
+        h('button', { class: 'pg', disabled: g.page >= pages, onclick: () => { g.page++; render(); } }, '›')));
+  }
+  main.append(h('div', { class: 'gengrid' }, left, right));
+}
+
 // ---------- import wizard ----------
 const WF = [['id', 'Test Case ID', true], ['title', 'Test Case Title'], ['module', 'Module'], ['steps', 'Steps', true], ['expected', 'Expected Result', true], ['preconditions', 'Preconditions'], ['testData', 'Test Data'], ['priority', 'Priority'], ['testType', 'Test Type'], ['tags', 'Tags']];
 const FMT = [['xlsx', 'Excel', '#1d6f42', 'X'], ['docx', 'Word', '#2b579a', 'W'], ['pdf', 'PDF', '#d93025', 'PDF'], ['csv', 'CSV', '#7c3aed', 'CSV'], ['md', 'MD', '#475569', 'MD']];
@@ -1732,7 +1944,7 @@ function renderCaseDetail(main, r) {
 }
 
 // ---------- test cases repository ----------
-const TYPES = [['functional', 'Functional'], ['api', 'API'], ['ui', 'UI'], ['integration', 'Integration'], ['regression', 'Regression'], ['other', 'Other']];
+const TYPES = [['functional', 'Functional'], ['api', 'API'], ['ui', 'UI'], ['integration', 'Integration'], ['regression', 'Regression'], ['security', 'Security'], ['other', 'Other']];
 const TYPE_L = Object.fromEntries(TYPES);
 const PRIOS = [['critical', 'Critical'], ['high', 'High'], ['medium', 'Medium'], ['low', 'Low']];
 const PRIO_L = Object.fromEntries(PRIOS);
@@ -2605,6 +2817,7 @@ function render() {
   else if (r.page === 'reports') renderReports(main);
   else if (r.page === 'settings') renderSettings(main);
   else if (r.page === 'import') renderImportPage(main);
+  else if (r.page === 'generate') renderGenerate(main);
   else if (r.page === 'notifications') renderNotifications(main);
   else if (r.page === 'recorder') renderSoon(main, 'Test Recorder', 'rec', 'For now, recording is per test case: open a case and press "Record by hand". It works on your own computer, because it needs a visible browser.', [h('a', { class: 'btn', href: '#/cases' }, 'Choose a test case')]);
   else if (r.page === 'integrations') renderSoon(main, 'Integrations', 'plug', 'Tell me which tools to connect (for example Slack, email, GitHub) and send the design for this screen.');
