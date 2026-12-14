@@ -522,6 +522,53 @@
   @media (max-width: 1200px) { .cdgrid { grid-template-columns: 1fr; } .cdhead { grid-template-columns: 1fr; } .cdr { border-left: 0; padding-left: 0; } }
   @media (max-width: 700px) { .cdr { grid-template-columns: repeat(2, 1fr); } .strow { grid-template-columns: 1fr; } .rdiff { grid-template-columns: 1fr; } }
 
+
+  /* ---- test runs ---- */
+  .trk { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; margin-bottom: 16px; }
+  .trk .kpi2 { padding: 13px 14px; } .trk .kpi2 .n { font-size: 22px; } .trk .kpi2 .ico { width: 42px; height: 42px; }
+  .trgrid { display: grid; grid-template-columns: minmax(0, 1fr) 218px; gap: 14px; align-items: start; }
+  .trmain { padding: 0; overflow: visible; min-width: 0; }
+  .trmain .tabs2 { padding: 0 16px; border-bottom: 1px solid var(--line); }
+  .trmain .rbar { padding: 12px 16px 6px; margin: 0; flex-wrap: wrap; }
+  .trmain .rbar .srch { min-width: 140px; flex: 1 1 160px; max-width: 300px; } .trmain .rbar .srch input { min-width: 0; box-sizing: border-box; }
+  .trmain .tabs2 { display: flex; gap: 2px; overflow-x: auto; }
+  .trmain .tabs2 button { background: none; border: 0; border-bottom: 3px solid transparent; padding: 12px 10px 10px; font: inherit; font-size: 13.5px; color: var(--ink); cursor: pointer; white-space: nowrap; }
+  .trmain .tabs2 button.on { color: #2457d6; border-color: #2457d6; font-weight: 650; }
+  .trmain .rbar { gap: 8px; } .trmain .rbar .fsel { padding: 7px 6px; font-size: 12.5px; border-radius: 8px; max-width: 122px; }
+  .trmain .rbar .srch input { padding: 7px 10px 7px 32px; font-size: 12.5px; border-radius: 8px; } .trmain .rbar .srch .ic { top: 8px; left: 10px; width: 15px; height: 15px; }
+  .trmain .vtog button { padding: 5px 7px; }
+  .trtable td, .trtable th { font-size: 12.5px; } .trtable td { padding-top: 8px; padding-bottom: 8px; }
+  .trtable .acts2 { flex-wrap: nowrap; gap: 2px; } .trtable .acts2 .ib { width: 28px; height: 28px; } .trtable .sub { max-width: 118px; overflow: hidden; text-overflow: ellipsis; } .trtable td:nth-child(3) .sub { display: block; }
+  .trtable td.num, .trtable th.num { padding-left: 3px; padding-right: 3px; } .trtable th { font-size: 12px; }
+  .trtable .sch .ic { width: 12px; height: 12px; } .trtable td:nth-child(4) .sch .ic { display: none; } .trtable td:first-child, .trtable th:first-child { padding-left: 12px; }
+  .trtable .sch { font-size: 11.5px; padding: 2px 7px; }
+  .trtable td, .trtable th { padding-left: 5px; padding-right: 5px; } .trtable td:first-child, .trtable th:first-child { width: 18px; }
+  .trtable td.num { text-align: center; } .trtable th.num { text-align: center; }
+  .trtable .rid { font-weight: 650; color: #2457d6; } .trtable .rnm { max-width: 118px; overflow: hidden; text-overflow: ellipsis; display: block; }
+  .trtable .sub, .trcard .sub, .trside .sub { color: var(--muted); font-size: 11.5px; margin: 0; }
+  .np { display: inline-block; min-width: 26px; padding: 1px 6px; border-radius: 6px; font-weight: 650; font-size: 12px; text-align: center; }
+  .np.g { background: var(--t-green); color: #15803d; } .np.r { background: var(--t-red); color: #d23a2f; } .np.a { background: var(--t-amber); color: #b26b00; } .np.z { color: var(--muted); }
+  .sch { display: inline-flex; align-items: center; gap: 5px; padding: 2px 8px; border-radius: 7px; font-size: 12px; font-weight: 600; white-space: nowrap; }
+  .sch .ic { width: 13px; height: 13px; }
+  .sch.purple { background: #f1ecfe; color: #6d4fe0; } .sch.blue { background: #e8effd; color: #2457d6; } .sch.indigo { background: #eceafd; color: #4f46e5; } .sch.teal { background: #e3f6f5; color: #0f8a83; }
+  .sch.red { background: var(--t-red); color: #d23a2f; } .sch.amber { background: var(--t-amber); color: #b26b00; } .sch.orange { background: #fff0e5; color: #d2600f; } .sch.grey { background: var(--soft); color: var(--muted); } .sch.green { background: var(--t-green); color: #15803d; }
+  .trside { display: grid; gap: 14px; min-width: 0; } .trside .panel { margin: 0; padding: 14px; min-width: 0; } .trside .lrs { gap: 8px; } .trside .lrs ul { font-size: 11px; gap: 4px; } .trside h3 { font-size: 13.5px; white-space: nowrap; }
+  .qa { display: grid; gap: 8px; } .qa .btn { justify-content: center; display: flex; align-items: center; gap: 6px; font-size: 12.5px; padding: 8px 8px; white-space: nowrap; } .qa .btn .ic { width: 15px; height: 15px; }
+  .trside h3 { margin: 0 0 10px; font-size: 14.5px; display: flex; align-items: center; gap: 7px; } .trside h3 .ic { width: 17px; height: 17px; color: #2457d6; }
+  .lrs { display: flex; gap: 14px; align-items: center; }
+  .lrs .donut { width: 80px; height: 80px; } .lrs .donut div { width: 58px; height: 58px; } .lrs .donut b { font-size: 14px; } .lrs .donut span { font-size: 9.5px; } .lrs .donut span { font-size: 10.5px; font-weight: 500; color: var(--muted); }
+  .lrs ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; font-size: 12px; flex: 1; min-width: 0; } .lrs li b { white-space: nowrap; font-weight: 600; }
+  .lrs li { display: flex; align-items: center; gap: 6px; } .lrs li i { width: 8px; height: 8px; border-radius: 50%; display: inline-block; } .lrs li b { margin-left: auto; }
+  .trend7 svg { width: 100%; height: auto; display: block; } .trend7 text { font-size: 10px; fill: var(--muted); } .trend7 .grid { stroke: var(--line); }
+  .trcards { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px; padding: 14px 16px; }
+  .trcard { border: 1px solid var(--line); border-radius: 12px; padding: 12px; display: grid; gap: 7px; cursor: pointer; background: var(--panel); }
+  .trcard:hover { border-color: #9bb4ee; } .trcard .top { display: flex; justify-content: space-between; gap: 8px; align-items: center; }
+  .prodwarn { border: 1px solid #f3c2bd; background: var(--t-red); border-radius: 10px; padding: 10px 12px; font-size: 13px; color: #8a2a22; }
+  .prodwarn input { margin-top: 8px; width: 100%; }
+  .trsel { display: flex; align-items: center; gap: 10px; padding: 8px 16px; background: var(--t-blue); border-bottom: 1px solid var(--line); font-size: 13px; flex-wrap: wrap; }
+  .trfoot { padding: 10px 16px 14px; }
+  @media (max-width: 1400px) { .trk { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (max-width: 1200px) { .trgrid { grid-template-columns: 1fr; } .trside { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); } }
   /* ---- test recorder ---- */
   .rsteps { display: flex; align-items: center; gap: 0; margin: 0 0 14px; }
   .rs { display: flex; align-items: center; gap: 9px; font-size: 13.5px; color: var(--ink); padding: 4px 0; white-space: nowrap; }
@@ -802,7 +849,7 @@ async function call(url, body, method) {
   const opt = body === undefined && !method ? undefined : { method: method || 'POST', headers: { 'Content-Type': 'application/json', 'X-QA-Dashboard': '1' }, body: body === undefined ? undefined : JSON.stringify(body) };
   const r = await fetch(url, opt);
   const j = await r.json().catch(() => ({}));
-  if (!r.ok) { const e = new Error(j.error || 'Request failed (' + r.status + ')'); e.status = r.status; throw e; }
+  if (!r.ok) { const e = new Error(j.error || 'Request failed (' + r.status + ')'); e.status = r.status; e.body = j; throw e; }
   return j;
 }
 // The session ended (or the person was signed out elsewhere): go back to the sign-in page.
@@ -1160,7 +1207,7 @@ async function pollActive() {
 }
 async function refreshData() {
   const r = route();
-  S.allCases = null; S.allRuns = null; S.ovAt = 0;
+  S.allCases = null; S.allRuns = null; S.ovAt = 0; if (S.tr) S.tr.stale = true;
   S.apps = (await api('/apps')).apps;
   if (r.page === 'case') { try { await loadCase(r.id, r.case); } catch (e) { toast(e.message); } }
   if (r.page === 'app') {
@@ -1171,7 +1218,8 @@ async function refreshData() {
   render();
 }
 async function startRun(appId, ids) {
-  const r = await api('/apps/' + appId + '/runs', { ids, parallel: S.parallel });
+  const r = await withProd((c) => api('/apps/' + appId + '/runs', { ids, parallel: S.parallel, confirmProduction: c ? c.name : undefined }));
+  if (!r) return;
   if (r.queued) toast('Another run is in progress. This one is waiting in line.');
   S.dismissed = null;
   await pollActive();
@@ -2249,10 +2297,306 @@ function runsTable(runs, opts) {
 }
 
 // ---------- other top-level pages ----------
+// ---------- Test Runs ----------
+// A production run needs the application's name typed back. fn(confirm) is called again with it.
+async function withProd(fn) {
+  try { return await fn(null); }
+  catch (e) {
+    if (e.status !== 428 || !e.body || !e.body.confirmProduction) throw e;
+    const c = await prodConfirm(e.body.confirmProduction, e.body.confirmProductionIds || []);
+    if (!c) return null;
+    return await fn(c);
+  }
+}
+function prodConfirm(names, ids) {
+  return new Promise((ok) => {
+    const close0 = modal('Run against production?', (close) => {
+      const inputs = names.map((n) => h('input', { type: 'text', placeholder: n, 'aria-label': 'Type ' + n + ' to confirm', autocomplete: 'off' }));
+      const go = h('button', { class: 'btn danger', type: 'submit', disabled: true }, 'Run against production');
+      const check = () => { go.disabled = !inputs.every((i, k) => i.value.trim().toLowerCase() === names[k].toLowerCase()); };
+      inputs.forEach((i) => { i.oninput = check; });
+      setTimeout(() => inputs[0] && inputs[0].focus(), 0);
+      return h('form', { onsubmit: (e) => { e.preventDefault(); if (go.disabled) return; const byId = {}; ids.forEach((id, k) => { byId[id] = inputs[k].value.trim(); }); close(); ok({ name: inputs[0].value.trim(), byId }); } },
+        h('div', { class: 'prodwarn' }, h('b', null, names.join(', ') + (names.length === 1 ? ' is' : ' are') + ' marked Production. '),
+          'Tests will act on the live site with your test accounts. Tests that create data should only run against QA companies.'),
+        names.map((n, k) => h('div', { style: 'margin-top:12px' }, h('div', { style: 'font-size:13px;margin-bottom:5px' }, 'Type ', h('b', null, n), ' to confirm'), inputs[k])),
+        h('div', { class: 'row', style: 'gap:8px;margin-top:14px' }, go, h('button', { class: 'btn', type: 'button', onclick: () => { close(); ok(null); } }, 'Cancel')));
+    });
+    void close0;
+  });
+}
+const SUITE_STYLE = { all: ['purple', 'layers2'], 'type:functional': ['blue', 'checkc'], 'type:api': ['indigo', 'plug'], 'type:ui': ['blue', 'monitor'], 'type:integration': ['teal', 'route'], 'type:regression': ['purple', 'layers2'], 'type:security': ['red', 'shield'], 'tag:smoke': ['amber', 'bolt'], rerun: ['orange', 'rotate'], custom: ['grey', 'list'] };
+const suiteChip = (r) => { const [c, ic] = SUITE_STYLE[r.suite] || (r.suite.startsWith('tag:') ? ['amber', 'tag'] : ['grey', 'layers']); return h('span', { class: 'sch ' + c, title: r.suiteLabel }, icon(ic), r.suite === 'all' ? 'Regression' : r.suiteLabel); };
+const ENV_STYLE = { production: ['green', 'Production'], staging: ['purple', 'Staging'], uat: ['blue', 'UAT'], development: ['grey', 'Development'], other: ['grey', 'Other'] };
+const envChip = (e) => { const [c, l] = ENV_STYLE[e] || ['grey', e || '—']; return h('span', { class: 'sch ' + c }, l); };
+const RSTAT = { completed: ['green', 'checkc', 'Completed'], in_progress: ['blue', 'clock', 'In Progress'], queued: ['grey', 'clock', 'Queued'], scheduled: ['blue', 'calendar', 'Scheduled'], cancelled: ['grey', 'minusc', 'Cancelled'], error: ['red', 'warn', 'Error'] };
+const runStatusChip = (r) => { const [c, ic, l] = RSTAT[r.status] || ['grey', 'info', r.status]; return h('span', { class: 'sch ' + c }, icon(ic), l); };
+const np = (n, cls) => h('span', { class: 'np ' + (n ? cls : 'z') }, n);
+const TR_SUITES = [['all', 'Full Regression'], ['type:functional', 'Functional'], ['type:ui', 'UI'], ['type:api', 'API'], ['type:integration', 'Integration'], ['type:regression', 'Regression'], ['type:security', 'Security'], ['tag:smoke', 'Smoke'], ['rerun', 'Re-run'], ['custom', 'Selected cases']];
+function trState() {
+  if (!S.tr) S.tr = { app: '', tab: 'all', q: '', suite: '', env: '', status: '', by: '', days: 30, page: 1, size: 10, view: 'list', sel: new Map(), data: null, key: '', stale: false };
+  return S.tr;
+}
+function trQuery(t) { return '/test-runs?' + new URLSearchParams({ app: t.app, tab: t.tab, q: t.q, suite: t.suite, env: t.env, status: t.status, by: t.by, days: t.days, page: t.page, size: t.size, offset: -new Date().getTimezoneOffset() }).toString(); }
+async function trLoad(force) {
+  const t = trState();
+  const key = trQuery(t);
+  if (!force && t.data && t.key === key && !t.stale && Date.now() - t.at < 15000) return;
+  t.key = key; t.at = Date.now(); t.stale = false;
+  const d = await api(key);
+  if (t.key !== key) return;
+  t.data = d;
+  if (route().page === 'runs') { const fo = document.activeElement && document.activeElement.id === 'tr-q'; render(); if (fo) { const el = document.getElementById('tr-q'); if (el) { el.focus(); el.setSelectionRange(el.value.length, el.value.length); } } }
+  clearTimeout(S.trPoll);
+  if (d.kpi.inProgress && route().page === 'runs') S.trPoll = setTimeout(() => trLoad(true).catch(() => undefined), 4000);
+}
+const trSet = (patch) => { Object.assign(trState(), patch, patch.page ? {} : { page: 1 }); trLoad(true).catch((e) => toast(e.message)); };
+function openRunReport(r) { if (r.status === 'scheduled' || r.status === 'queued') return; window.open('/report/' + r.id, '_blank', 'noopener'); }
+async function trRerun(ids) {
+  if (!ids.length) return toast('Choose runs that have failed or blocked cases.');
+  const d = await withProd((c) => api('/test-runs/rerun', { runIds: ids, confirmProduction: c ? c.byId : {} }));
+  if (!d) return;
+  const lines = [...d.started.map((x) => x.application + ': ' + plural(x.cases, 'case', 'cases') + ' from ' + x.from.join(', ')), ...d.skipped.map((x) => x.application + ': ' + x.reason)];
+  toast((d.started.length ? 'Re-run started. ' : 'Nothing was re-run. ') + lines.join(' · '));
+  trState().sel.clear(); S.dismissed = null; await pollActive(); await trLoad(true);
+}
+function trRerunDialog() {
+  const t = trState();
+  const chosen = [...t.sel.values()].filter((r) => r.failed + r.blocked > 0);
+  if (chosen.length) return guard(() => trRerun(chosen.map((r) => r.id)))();
+  modal('Re-run failed tests', (close) => {
+    const box = h('div', null, h('p', { class: 'muted' }, 'Loading failed runs…'));
+    const pick = new Set();
+    const go = h('button', { class: 'btn primary', disabled: true, onclick: guard(async () => { close(); await trRerun([...pick]); }) }, icon('rotate'), 'Re-run selected');
+    api('/test-runs?' + new URLSearchParams({ app: t.app, tab: 'failed', days: t.days, size: 20 }).toString()).then((d) => {
+      if (!d.rows.length) { box.replaceChildren(h('p', { class: 'muted' }, 'No run in the last ' + t.days + ' days has failed cases.')); return; }
+      box.replaceChildren(h('div', { style: 'max-height:320px;overflow:auto' }, h('table', { class: 'rtable' }, h('tbody', null, d.rows.map((r) => h('tr', null,
+        h('td', null, h('input', { type: 'checkbox', 'aria-label': 'Re-run ' + r.code, onchange: (e) => { if (e.target.checked) pick.add(r.id); else pick.delete(r.id); go.disabled = !pick.size; } })),
+        h('td', null, h('b', null, r.code), h('div', { class: 'sub' }, r.name)), h('td', null, envChip(r.environment)),
+        h('td', null, np(r.failed, 'r'), ' ', np(r.blocked, 'a')), h('td', { class: 'muted small' }, fmtWhen(r.startedAt))))))));
+    }).catch((e) => box.replaceChildren(h('div', { class: 'msg err' }, e.message)));
+    return h('div', null, h('p', { class: 'muted', style: 'margin-top:0' }, 'Only the failed and blocked cases run again. Each re-run is a new run linked to the original; the original results are kept as they are.'),
+      box, h('div', { class: 'row', style: 'gap:8px;margin-top:14px' }, go, h('button', { class: 'btn', onclick: close }, 'Cancel')));
+  });
+}
+function trCreateDialog(title) {
+  const t = trState();
+  const apps = S.apps.filter((a) => a.status === 'active');
+  if (!apps.length) return toast('No active application. Register one or mark it active.');
+  modal(title || 'Create Test Run', (close) => {
+    let appId = t.app && apps.some((a) => a.id === t.app) ? t.app : apps[0].id;
+    const appSel = h('select', null, apps.map((a) => h('option', { value: a.id, selected: a.id === appId }, a.name + ' (' + (ENV_STYLE[a.environment] || [0, a.environment])[1] + ')')));
+    const name = h('input', { type: 'text', maxlength: 120, placeholder: 'e.g. Release 2.4 regression' });
+    const suite = h('select', null, h('option', { value: 'all' }, 'Loading…'));
+    const par = h('select', null, Array.from({ length: (t.data && t.data.maxParallel) || S.maxParallel || 1 }, (_, i) => h('option', { value: i + 1 }, i + 1 === 1 ? '1 browser' : i + 1 + ' browsers at once')));
+    const info = h('div', { class: 'muted small', style: 'margin-top:8px' });
+    const warn = h('div');
+    const prodIn = h('input', { type: 'text', autocomplete: 'off' });
+    const go = h('button', { class: 'btn primary', type: 'submit', disabled: true }, icon('play'), 'Start Run');
+    let pv = null;
+    const app = () => apps.find((a) => a.id === appId);
+    const refresh = async () => {
+      go.disabled = true;
+      try {
+        pv = await api('/apps/' + appId + '/runs/preview', { suite: suite.value });
+        const a = app();
+        info.replaceChildren(h('b', null, plural(pv.count, 'approved test', 'approved tests')), ' will run against ', envChip(pv.environment), ' ', h('span', null, a.baseUrl), pv.busy ? h('div', { style: 'color:#b26b00;margin-top:4px' }, 'This application already has a run going or waiting.') : '');
+        prodIn.placeholder = 'Type ' + a.name;
+        warn.replaceChildren(...(pv.production ? [h('div', { class: 'prodwarn', style: 'margin-top:10px' },
+          pv.canRunProduction ? [h('b', null, a.name + ' is Production. '), 'Type its name to confirm. Tests act on the live site; run data-creating tests on QA companies only.', prodIn] : [h('b', null, 'Production run not allowed. '), 'Only owners, admins and QA leads can run tests against production.'])] : []));
+        const check = () => { go.disabled = !pv.count || pv.busy || (pv.production && (!pv.canRunProduction || prodIn.value.trim().toLowerCase() !== a.name.toLowerCase())); };
+        prodIn.oninput = check; check();
+      } catch (e) { info.replaceChildren(h('span', { class: 'msg err' }, e.message)); }
+    };
+    const loadSuites = async () => {
+      const s2 = await api('/apps/' + appId + '/suites');
+      const tl = Object.fromEntries(TYPES);
+      suite.replaceChildren(h('option', { value: 'all' }, 'Full Regression — every approved test (' + s2.all + ')'),
+        h('optgroup', { label: 'By test type' }, s2.types.map((x) => h('option', { value: 'type:' + x.value }, (tl[x.value] || x.value) + ' (' + x.count + ')'))),
+        s2.tags.length ? h('optgroup', { label: 'By tag' }, s2.tags.map((x) => h('option', { value: 'tag:' + x.value }, '#' + x.value + ' (' + x.count + ')'))) : '',
+        h('optgroup', { label: 'By module' }, s2.modules.map((x) => h('option', { value: 'module:' + x.value }, x.value + ' (' + x.count + ')'))));
+      await refresh();
+    };
+    appSel.onchange = () => { appId = appSel.value; prodIn.value = ''; loadSuites().catch((e) => toast(e.message)); };
+    suite.onchange = refresh;
+    loadSuites().catch((e) => toast(e.message));
+    return h('form', { onsubmit: guard(async (e) => {
+      e.preventDefault(); if (go.disabled) return;
+      go.disabled = true;
+      const r = await api('/apps/' + appId + '/runs', { suite: suite.value, name: name.value.trim() || undefined, parallel: Number(par.value), confirmProduction: pv && pv.production ? prodIn.value.trim() : undefined });
+      close(); toast(r.queued ? 'The run is waiting in line.' : 'Run started: ' + plural(r.total, 'test', 'tests') + '.');
+      S.dismissed = null; await pollActive(); await trLoad(true);
+    }) },
+      h('label', { class: 'f' }, 'Application', appSel), h('label', { class: 'f' }, 'Run name (optional)', name),
+      h('label', { class: 'f' }, 'Test suite', suite), h('label', { class: 'f' }, 'Parallel browsers', par),
+      info, warn, h('p', { class: 'muted small' }, 'Only approved tests run. Cases without an approved test are left out.'),
+      h('div', { class: 'row', style: 'gap:8px;margin-top:12px' }, go, h('button', { class: 'btn', type: 'button', onclick: close }, 'Cancel')));
+  });
+}
+function trImport() {
+  const inp = h('input', { type: 'file', accept: '.json,application/json', style: 'display:none' });
+  inp.onchange = guard(async () => {
+    const f = inp.files[0]; inp.remove(); if (!f) return;
+    if (f.size > 200000) return toast('That file is too large for a run configuration.');
+    let config; try { config = JSON.parse(await f.text()); } catch { return toast('That file is not valid JSON.'); }
+    const dry = await api('/test-runs/import', { config, dryRun: true });
+    modal('Import run configuration', (close) => h('div', null,
+      h('p', null, h('b', null, f.name)),
+      h('table', { class: 'rtable' }, h('tbody', null,
+        h('tr', null, h('td', null, 'Application'), h('td', null, h('b', null, dry.application.name), ' ', envChip(dry.application.environment))),
+        h('tr', null, h('td', null, 'Run name'), h('td', null, dry.name || '—')), h('tr', null, h('td', null, 'Suite'), h('td', null, dry.suiteLabel)),
+        h('tr', null, h('td', null, 'Cases'), h('td', null, dry.cases)), h('tr', null, h('td', null, 'Parallel browsers'), h('td', null, dry.parallel)))),
+      h('p', { class: 'muted small' }, 'Only cases with an approved test run.'),
+      h('div', { class: 'row', style: 'gap:8px;margin-top:12px' },
+        h('button', { class: 'btn primary', onclick: guard(async () => { const r = await withProd((c) => api('/test-runs/import', { config, appId: dry.application.id, confirmProduction: c ? c.name : undefined })); if (!r) return; close(); toast('Run started from the configuration.'); S.dismissed = null; await pollActive(); await trLoad(true); }) }, icon('play'), 'Start Run'),
+        h('button', { class: 'btn', onclick: close }, 'Cancel'))));
+  });
+  document.body.append(inp); inp.click();
+}
+function trTrend(trend) {
+  const W = 250, H = 120, L = 30, R = 6, T = 8, B = 18;
+  const vals = trend.map((d) => d.rate);
+  const known = vals.filter((v) => v != null);
+  const lo = known.length ? Math.max(0, Math.floor((Math.min(...known) - 5) / 10) * 10) : 0;
+  const x = (i) => L + (i * (W - L - R)) / (trend.length - 1);
+  const y = (v) => T + (H - T - B) * (1 - (v - lo) / (100 - lo || 1));
+  const NS = 'http://www.w3.org/2000/svg';
+  const el = (tag, at, ...kids) => { const e = document.createElementNS(NS, tag); for (const [k, v] of Object.entries(at || {})) e.setAttribute(k, v); for (const k of kids) if (k) e.append(k.nodeType ? k : document.createTextNode(k)); return e; };
+  const svg = el('svg', { viewBox: '0 0 ' + W + ' ' + H, role: 'img', 'aria-label': 'Pass rate per day, last 7 days' });
+  const steps = lo >= 80 ? [lo, 90, 100] : [lo, Math.round((lo + 100) / 2), 100];
+  for (const v of [...new Set(steps)]) svg.append(el('line', { x1: L, x2: W - R, y1: y(v), y2: y(v), class: 'grid' }), el('text', { x: L - 4, y: y(v) + 3, 'text-anchor': 'end' }, v + '%'));
+  trend.forEach((d, i) => { const dt = new Date(d.day + 'T00:00:00'); svg.append(el('text', { x: x(i), y: H - 4, 'text-anchor': i === 0 ? 'start' : 'middle' }, i === 0 || dt.getDate() === 1 ? dt.toLocaleDateString([], { month: 'short', day: 'numeric' }) : String(dt.getDate()))); });
+  const pts = trend.map((d, i) => (d.rate == null ? null : [x(i), y(d.rate), d])).filter(Boolean);
+  if (pts.length) {
+    const grad = el('linearGradient', { id: 'trg', x1: 0, y1: 0, x2: 0, y2: 1 }, el('stop', { offset: '0', 'stop-color': '#22c55e', 'stop-opacity': '.3' }), el('stop', { offset: '1', 'stop-color': '#22c55e', 'stop-opacity': '.02' }));
+    svg.append(el('defs', {}, grad));
+    if (pts.length > 1) svg.append(el('polygon', { points: pts[0][0] + ',' + y(lo) + ' ' + pts.map((p) => p[0] + ',' + p[1]).join(' ') + ' ' + pts[pts.length - 1][0] + ',' + y(lo), fill: 'url(#trg)' }), el('polyline', { points: pts.map((p) => p[0] + ',' + p[1]).join(' '), fill: 'none', stroke: '#16a34a', 'stroke-width': 2 }));
+    pts.forEach((p) => svg.append(el('circle', { cx: p[0], cy: p[1], r: 3, fill: '#16a34a', stroke: '#fff', 'stroke-width': 1.2 }, el('title', {}, p[2].day + ': ' + p[2].rate + '% of ' + p[2].total + ' results passed'))));
+  }
+  return svg;
+}
 function renderRunsPage(main) {
-  main.append(topBar('Test Runs', 'The latest runs across every application. Click a run ID for its report.'), h('div', { id: 'banner-slot' }, bannerEl() || ''));
-  ensureRuns();
-  main.append(h('div', { class: 'panel' }, S.allRuns ? runsTable(S.allRuns.runs) : h('div', { class: 'muted' }, 'Loading…')));
+  const t = trState();
+  const apps = S.apps.filter((a) => a.status !== 'archived');
+  const canRun = S.user.canRun;
+  main.append(topBar('Test Runs', 'Create, manage and monitor test executions across applications, environments and test suites.', false, {
+    icon: 'play', action: h('div', { class: 'row', style: 'gap:14px;align-items:flex-end' },
+      h('label', { class: 'apppick' }, h('small', null, 'Application'), h('select', { onchange: (e) => trSet({ app: e.target.value }) }, h('option', { value: '' }, 'All applications'), apps.map((a) => h('option', { value: a.id, selected: t.app === a.id }, a.name + ' (' + (ENV_STYLE[a.environment] || [0, a.environment])[1] + ')')))),
+      canRun && h('button', { class: 'btn solid big', onclick: () => trCreateDialog() }, icon('plus'), 'Create Test Run')) }), h('div', { id: 'banner-slot' }, bannerEl() || ''));
+  if (!t.data || t.stale) { trLoad(!!t.stale).catch((e) => toast(e.message)); if (!t.data) { main.append(h('div', { class: 'panel muted' }, 'Loading…')); return; } }
+  const d = t.data, k = d.kpi;
+  const kc = (cls, ic, bg, fg, n, l, extra) => h('div', { class: 'kpi2 ' + cls }, h('span', { class: 'ico', style: 'background:' + bg + ';color:' + fg }, icon(ic)), h('div', { style: 'min-width:0' }, h('div', { class: 'n' }, n.toLocaleString()), h('div', { class: 'l' }, l), extra != null && h('div', { style: 'font-weight:650;font-size:12.5px;color:' + fg }, '(' + extra + '%)')));
+  main.append(h('div', { class: 'trk' },
+    kc('', 'layers2', '#e4ecfd', '#2457d6', k.total, 'Total Test Runs'),
+    kc('green', 'check', '#d4f2df', '#16a34a', k.passed, 'Passed', pct(k.passed, k.total)),
+    kc('red', 'x', '#fbd9d6', '#d93a30', k.failed, 'Failed', pct(k.failed, k.total)),
+    kc('amber', 'warn', '#fde9c2', '#c48500', k.blocked, 'Blocked', pct(k.blocked, k.total)),
+    kc('', 'clock', '#ede7fd', '#6d4fe0', k.inProgress, 'In Progress', pct(k.inProgress, k.total)),
+    kc('', 'calendar', '#e4ecfd', '#2457d6', k.scheduled, 'Scheduled')));
+
+  // ---- main panel ----
+  const TABS = [['all', 'All Runs'], ['mine', 'My Runs'], ['scheduled', 'Scheduled'], ['progress', 'In Progress'], ['failed', 'Failed'], ['completed', 'Completed']];
+  const fsel = (key, label, opts) => h('select', { class: 'fsel' + (t[key] ? ' on' : ''), 'aria-label': label, onchange: (e) => trSet({ [key]: e.target.value }) }, h('option', { value: '' }, label), opts.map(([v, l]) => h('option', { value: v, selected: t[key] === v }, l)));
+  const q = h('input', { id: 'tr-q', type: 'search', placeholder: 'Search by Run ID, name, suite…', value: t.q, 'aria-label': 'Search runs', oninput: (e) => { t.q = e.target.value; clearTimeout(S.trQ); S.trQ = setTimeout(() => trSet({ q: t.q }), 300); } });
+  const anyF = t.q || t.suite || t.env || t.status || t.by;
+  const selRows = [...t.sel.values()];
+  const selFailed = selRows.filter((r) => r.failed + r.blocked > 0);
+  const rowsel = (r) => r.status !== 'scheduled' && r.status !== 'queued';
+  const check = (r) => h('input', { type: 'checkbox', 'aria-label': 'Select ' + r.code, checked: t.sel.has(r.id), disabled: !rowsel(r), onclick: (e) => e.stopPropagation(), onchange: (e) => { if (e.target.checked) t.sel.set(r.id, r); else t.sel.delete(r.id); render(); } });
+  const selectable = d.rows.filter(rowsel);
+  const allOn = selectable.length && selectable.every((r) => t.sel.has(r.id));
+  const kebab = (r) => {
+    const mk = 'tr-' + r.id;
+    const items = r.status === 'scheduled' ? [
+      h('button', { onclick: () => { S.kmenu = null; const a = S.apps.find((x) => x.id === r.appId); if (a) goApp(a, 'schedule'); } }, icon('calendar'), 'Open schedule')]
+      : r.status === 'queued' ? [h('button', { onclick: guard(async () => { S.kmenu = null; await api('/queue/' + r.queueId, undefined, 'DELETE'); toast('Removed from the line.'); await pollActive(); await trLoad(true); }) }, icon('x'), 'Remove from the line')]
+      : [
+        h('button', { onclick: () => { S.kmenu = null; render(); openRunReport(r); } }, icon('eye'), 'View results'),
+        canRun && r.failed + r.blocked > 0 && h('button', { onclick: guard(async () => { S.kmenu = null; await trRerun([r.id]); }) }, icon('rotate'), 'Re-run failed (' + (r.failed + r.blocked) + ')'),
+        r.status === 'in_progress' && canRun && h('button', { class: 'danger', onclick: guard(async () => { S.kmenu = null; if (!confirm('Cancel this run? Cases already started finish first.')) return; await api('/active/cancel', {}); await pollActive(); await trLoad(true); }) }, icon('x'), 'Cancel run'),
+        h('a', { href: '/api/test-runs/' + r.id + '/config', download: '' }, icon('download'), 'Download configuration'),
+        h('button', { onclick: () => { S.kmenu = null; const a = S.apps.find((x) => x.id === r.appId); if (a) goApp(a, 'cases'); } }, icon('layers2'), 'Open application')];
+    return h('div', { style: 'position:relative;display:inline-block' }, h('button', { class: 'ib', title: 'More', 'aria-label': 'More actions for ' + r.code, onclick: (e) => { e.stopPropagation(); S.kmenu = S.kmenu === mk ? null : mk; render(); } }, icon('kebab')),
+      S.kmenu === mk && h('div', { class: 'kmenu', style: 'right:0', onclick: (e) => e.stopPropagation() }, items.filter(Boolean)));
+  };
+  const playBtn = (r) => {
+    const a = S.apps.find((x) => x.id === r.appId);
+    const busy = r.status === 'in_progress' || r.status === 'queued';
+    const run = r.status === 'scheduled'
+      ? guard(async () => { const x = await withProd((c) => api('/apps/' + r.appId + '/runs', { suite: 'all', name: r.name, confirmProduction: c ? c.name : undefined })); if (!x) return; toast('Run started.'); S.dismissed = null; await pollActive(); await trLoad(true); })
+      : guard(async () => { const x = await withProd((c) => api('/test-runs/' + r.id + '/repeat', { confirmProduction: c ? c.name : undefined })); if (!x) return; toast('Run started again with the same cases.'); S.dismissed = null; await pollActive(); await trLoad(true); });
+    return h('button', { class: 'ib', title: busy ? 'Running' : r.status === 'scheduled' ? 'Run now' : 'Run again with the same cases', disabled: !canRun || busy || !a || a.status !== 'active', onclick: (e) => { e.stopPropagation(); run(); } }, icon('play'));
+  };
+  const when = (r) => { const dt = new Date(r.startedAt); return h('div', null, h('div', null, dt.toLocaleDateString([], dt.getFullYear() === new Date().getFullYear() ? { month: 'short', day: 'numeric' } : { month: 'short', day: 'numeric', year: 'numeric' })), h('div', { class: 'sub' }, dt.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }))); };
+  const nameCell = (r) => h('div', null, h('span', { class: 'rnm', title: r.name }, r.name), h('div', { class: 'sub' }, r.appName + (r.rerunOf ? ' · re-run of ' + r.rerunOf.code : '') + (r.triggeredBy ? ' · ' + (r.triggeredBy.startsWith('schedule') ? 'scheduled' : r.triggeredBy === S.user.email ? 'you' : r.triggeredBy.split('@')[0]) : '')));
+  const table = d.rows.length ? h('div', { style: 'overflow-x:auto' }, h('table', { class: 'rtable trtable' },
+    h('thead', null, h('tr', null, h('th', null, h('input', { type: 'checkbox', 'aria-label': 'Select all on this page', checked: allOn, disabled: !selectable.length, onchange: (e) => { for (const r of selectable) { if (e.target.checked) t.sel.set(r.id, r); else t.sel.delete(r.id); } render(); } })),
+      ['Run ID', 'Run Name', 'Test Suite', 'Environment'].map((x) => h('th', null, x)), ['Total', 'Passed', 'Failed', 'Blocked'].map((x) => h('th', { class: 'num' }, x)), ['Status', 'Started On', 'Duration', 'Actions'].map((x) => h('th', null, x)))),
+    h('tbody', null, d.rows.map((r) => h('tr', { class: 'case' + (t.sel.has(r.id) ? ' sel' : ''), style: rowsel(r) ? '' : 'cursor:default', onclick: () => openRunReport(r) },
+      h('td', null, check(r)),
+      h('td', null, rowsel(r) ? h('a', { class: 'rid', href: '/report/' + r.id, target: '_blank', rel: 'noopener', onclick: (e) => e.stopPropagation() }, r.code) : h('span', { class: 'muted' }, r.code)),
+      h('td', null, nameCell(r)), h('td', null, suiteChip(r)), h('td', null, envChip(r.environment)),
+      h('td', { class: 'num' }, r.status === 'scheduled' ? '—' : r.total), h('td', { class: 'num' }, np(r.passed, 'g')), h('td', { class: 'num' }, np(r.failed, 'r')), h('td', { class: 'num' }, np(r.blocked, 'a')),
+      h('td', null, runStatusChip(r)), h('td', null, when(r)), h('td', null, r.status === 'scheduled' || r.status === 'queued' ? '—' : fmtDur(r.seconds)),
+      h('td', { onclick: (e) => e.stopPropagation() }, h('div', { class: 'acts2' }, playBtn(r), kebab(r))))))))
+    : h('div', { class: 'empty', style: 'padding:30px' }, t.tab === 'scheduled' ? 'No scheduled runs. Use "Schedule a Test Run" to add one.' : anyF ? 'No runs match these filters.' : 'No runs in the last ' + t.days + ' days.');
+  const cards = h('div', { class: 'trcards' }, d.rows.map((r) => h('div', { class: 'trcard', onclick: () => openRunReport(r) },
+    h('div', { class: 'top' }, h('b', { class: 'rid' }, r.code), runStatusChip(r)), h('div', { class: 'rnm' }, r.name), h('div', { class: 'row', style: 'gap:6px' }, suiteChip(r), envChip(r.environment)),
+    h('div', { class: 'row', style: 'gap:6px;font-size:12px' }, 'Total ', h('b', null, r.total), ' ', np(r.passed, 'g'), np(r.failed, 'r'), np(r.blocked, 'a'), h('span', { class: 'spacer' }), h('span', { class: 'muted' }, fmtWhen(r.startedAt))))));
+  const pages = Math.max(1, Math.ceil(d.total / t.size));
+  const nums = []; for (let i = 1; i <= pages; i++) if (i === 1 || i === pages || Math.abs(i - t.page) <= 2) nums.push(i); else if (nums[nums.length - 1] !== '…') nums.push('…');
+  const pb = (content, n, dis, on, label) => h('button', { class: 'pg' + (on ? ' on' : ''), disabled: dis, 'aria-label': label, onclick: () => trSet({ page: Math.min(pages, Math.max(1, n)) }) }, content);
+  const mainP = h('div', { class: 'panel trmain' },
+    h('div', { class: 'tabs2', role: 'tablist' }, TABS.map(([v, l]) => h('button', { role: 'tab', class: t.tab === v ? 'on' : '', onclick: () => { t.sel.clear(); trSet({ tab: v }); } }, l + ' (' + (d.counts[v] || 0).toLocaleString() + ')'))),
+    h('div', { class: 'rbar' },
+      h('div', { class: 'srch' }, icon('search'), q),
+      fsel('suite', 'Test Suite', TR_SUITES), fsel('env', 'Environment', [['production', 'Production'], ['staging', 'Staging'], ['uat', 'UAT'], ['development', 'Development']]),
+      fsel('status', 'Status', [['completed', 'Completed'], ['in_progress', 'In Progress'], ['queued', 'Queued'], ['passed', 'Passed'], ['failed', 'Failed'], ['blocked', 'Blocked'], ['cancelled', 'Cancelled'], ['error', 'Error']]),
+      fsel('by', 'Triggered By', [['manual', 'Manual'], ['schedule', 'Schedule'], ['rerun', 'Re-run']]),
+      h('label', { class: 'fsel on', style: 'display:inline-flex;align-items:center;gap:6px;padding-top:0;padding-bottom:0' }, icon('calendar'), h('select', { 'aria-label': 'Date range', style: 'border:0;background:none;padding:7px 0;font:inherit', onchange: (e) => trSet({ days: Number(e.target.value) }) }, [[1, 'Last 24 Hours'], [7, 'Last 7 Days'], [30, 'Last 30 Days'], [90, 'Last 90 Days'], [365, 'Last 12 Months']].map(([v, l]) => h('option', { value: v, selected: t.days === v }, l)))),
+      anyF && h('button', { class: 'linkb', onclick: () => trSet({ q: '', suite: '', env: '', status: '', by: '' }) }, icon('restore'), 'Clear'),
+      h('span', { class: 'spacer' }),
+      h('div', { class: 'vtog' },
+        h('button', { class: t.view === 'list' ? 'on' : '', title: 'List view', 'aria-label': 'List view', onclick: () => { t.view = 'list'; render(); } }, icon('list')),
+        h('button', { class: t.view === 'grid' ? 'on' : '', title: 'Grid view', 'aria-label': 'Grid view', onclick: () => { t.view = 'grid'; render(); } }, icon('grid')))),
+    selRows.length > 0 && h('div', { class: 'trsel' }, h('b', null, selRows.length + ' selected'),
+      canRun && h('button', { class: 'btn small', disabled: !selFailed.length, title: selFailed.length ? '' : 'None of the selected runs has failed or blocked cases', onclick: guard(() => trRerun(selFailed.map((r) => r.id))) }, icon('rotate'), 'Re-run failed (' + selFailed.reduce((n, r) => n + r.failed + r.blocked, 0) + ' cases in ' + plural(selFailed.length, 'run', 'runs') + ')'),
+      h('span', { class: 'spacer' }), h('button', { class: 'btn small', onclick: () => { t.sel.clear(); render(); } }, 'Clear selection')),
+    t.view === 'grid' && d.rows.length ? cards : table,
+    h('div', { class: 'pager trfoot' },
+      h('span', { class: 'muted' }, 'Showing ', h('b', null, d.total ? ((t.page - 1) * t.size + 1) + ' – ' + Math.min(d.total, t.page * t.size) : '0'), ' of ', h('b', null, d.total.toLocaleString()), ' test runs'),
+      h('span', { class: 'spacer' }),
+      pb('«', 1, t.page <= 1, false, 'First page'), pb('‹', t.page - 1, t.page <= 1, false, 'Previous page'),
+      nums.map((n) => (n === '…' ? h('span', { class: 'muted' }, '…') : pb(String(n), n, false, n === t.page, 'Page ' + n))),
+      pb('›', t.page + 1, t.page >= pages, false, 'Next page'), pb('»', pages, t.page >= pages, false, 'Last page'),
+      h('span', { class: 'muted', style: 'margin-left:10px' }, 'Rows per page:'),
+      h('select', { 'aria-label': 'Rows per page', onchange: (e) => trSet({ size: Number(e.target.value) }) }, [10, 25, 50, 100].map((v) => h('option', { value: v, selected: t.size === v }, v)))));
+
+  // ---- right column ----
+  const appFor = (fn) => () => { const a = t.app && S.apps.find((x) => x.id === t.app); if (a) fn(a); else pickApp(fn, (x) => x.status === 'active'); };
+  const quick = h('div', { class: 'panel' }, h('h3', null, icon('bolt'), 'Quick Actions'), h('div', { class: 'qa' },
+    h('button', { class: 'btn solid', disabled: !canRun, onclick: () => trCreateDialog() }, icon('plus'), 'Create Test Run'),
+    h('button', { class: 'btn', disabled: !S.user.canApprove, title: S.user.canApprove ? '' : 'Owners, admins and QA leads schedule runs', onclick: appFor((a) => goApp(a, 'schedule')) }, icon('calendar'), 'Schedule a Test Run'),
+    h('button', { class: 'btn', disabled: !canRun, onclick: trRerunDialog }, icon('rotate'), 'Re-Run Failed Tests'),
+    h('button', { class: 'btn', disabled: !canRun, onclick: () => trCreateDialog('Run Test Suite') }, icon('play'), 'Run Test Suite'),
+    h('button', { class: 'btn', disabled: !canRun, onclick: trImport }, icon('upload'), 'Import Run Configuration')));
+  const lr = d.lastRun;
+  const tot = lr ? lr.passed + lr.failed + lr.blocked : 0;
+  const rate = tot ? pct(lr.passed, tot) : 0;
+  const deg = (n) => (tot ? (n / tot) * 360 : 0);
+  const last = h('div', { class: 'panel' }, h('h3', null, icon('trend'), 'Last Run Summary'),
+    !lr ? h('p', { class: 'muted small' }, 'No completed run yet.') : [
+      h('div', { class: 'muted small', style: 'margin:-6px 0 10px' }, h('a', { href: '/report/' + lr.id, target: '_blank', rel: 'noopener' }, lr.code), ' • ', lr.name),
+      h('div', { class: 'lrs' },
+        h('div', { class: 'donut', style: 'background:conic-gradient(#16a34a 0 ' + deg(lr.passed) + 'deg, #e5483d ' + deg(lr.passed) + 'deg ' + deg(lr.passed + lr.failed) + 'deg, #e0a526 ' + deg(lr.passed + lr.failed) + 'deg 360deg' + (tot ? '' : ', var(--grey-bg) 0 360deg') + ')' }, h('div', null, h('b', null, rate + '%'), h('span', null, 'Pass Rate'))),
+        h('ul', null,
+          h('li', null, h('i', { style: 'background:#16a34a' }), 'Passed', h('b', null, lr.passed + ' (' + pct(lr.passed, tot) + '%)')),
+          h('li', null, h('i', { style: 'background:#e5483d' }), 'Failed', h('b', null, lr.failed + ' (' + pct(lr.failed, tot) + '%)')),
+          h('li', null, h('i', { style: 'background:#e0a526' }), 'Blocked', h('b', null, lr.blocked + ' (' + pct(lr.blocked, tot) + '%)')),
+          h('li', null, h('i', { style: 'background:var(--muted)' }), 'Total', h('b', null, lr.total))))]);
+  const trendP = h('div', { class: 'panel trend7' }, h('h3', null, icon('trend'), 'Run Trend (Last 7 Days)'),
+    d.trend.some((x) => x.rate != null) ? trTrend(d.trend) : h('p', { class: 'muted small' }, 'No results in the last 7 days.'));
+  main.append(h('div', { class: 'trgrid' }, mainP, h('div', { class: 'trside' }, quick, last, trendP)));
 }
 function renderReports(main) {
   main.append(topBar('Reports', 'Every finished run has a full report with each case, its evidence and screenshots. Open one to read, print or save it as PDF.'));
