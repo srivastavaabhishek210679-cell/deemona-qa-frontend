@@ -899,7 +899,7 @@ function renderMe() {
   document.getElementById('me').replaceChildren();
   const c = document.getElementById('aicard');
   if (c) c.replaceChildren(...(S.user && S.user.canApprove ? [h('div', { class: 'aicard' }, h('div', { class: 'row' }, h('span', { class: 'bot' }, icon('bot')), h('div', null, h('b', null, 'AI Test Assistant'), h('p', null, 'Describe your requirement and get test cases instantly.'))),
-    h('a', { href: '#/generate' }, 'Ask Deemona AI', icon('sparkle')))] : []));
+    h('a', { href: '#/generate', onclick: (e) => { e.preventDefault(); askAI(); } }, 'Ask Deemona AI', icon('sparkle')))] : []));
 }
 
 // ---------- top bar shared by every page ----------
@@ -1297,6 +1297,51 @@ async function genLoadBatches(force) {
   g.batchesFor = g.appId;
   try { g.batches = (await api('/apps/' + g.appId + '/generate/batches')).batches; render(); } catch { g.batches = []; }
 }
+async function genStart(g) {
+  g.busy = 'Generating test cases… this can take up to a minute.'; render();
+  try { const r = await api('/apps/' + g.appId + '/generate', { ...genBody(g), confirm: true }); g.batch = r; g.sel = new Set(); g.tab = ''; g.page = 1; g.open = null; g.lastSaved = null; genLoadBatches(true); }
+  finally { g.busy = ''; render(); }
+}
+// "Ask Deemona AI": describe a requirement, pick the application, and the cases are generated as drafts on the AI Test Generation page.
+function askAI() {
+  const apps = S.apps.filter((a) => a.status !== 'archived');
+  if (!apps.length) { toast('Register an application first.'); location.hash = '#/apps'; return; }
+  const g = genState();
+  modal('Ask Deemona AI', (close) => {
+    const msg = h('div', { class: 'msg', hidden: true, role: 'alert' });
+    const sel = h('select', null, apps.map((a) => h('option', { value: a.id, selected: a.id === g.appId }, a.name)));
+    const est = h('div', { class: 'muted small' }, ' ');
+    const go = h('button', { class: 'genbtn', type: 'submit', disabled: true }, icon('sparkle'), 'Generate test cases');
+    const ta = h('textarea', { rows: 6, maxlength: 60000, style: 'font: inherit; padding: 10px; border-radius: 8px; width: 100%; box-sizing: border-box', placeholder: GPH.feature, 'aria-label': 'Describe your requirement' });
+    ta.value = g.text.feature || '';
+    let t;
+    const check = () => {
+      go.disabled = ta.value.trim().length < 20;
+      clearTimeout(t); est.textContent = go.disabled ? 'Write at least 20 characters.' : ' ';
+      if (go.disabled) return;
+      t = setTimeout(async () => { try { const e = await api('/apps/' + sel.value + '/generate/estimate', { ...genBody(g), source: 'feature', text: ta.value }); est.textContent = genEstText({ ...g, est: e }); } catch { /* estimate is optional */ } }, 500);
+    };
+    ta.oninput = check; sel.onchange = check;
+    setTimeout(() => { ta.focus(); check(); }, 0);
+    return h('form', { onsubmit: guard(async (e) => {
+      e.preventDefault();
+      if (ta.value.trim().length < 20) return;
+      if (g.appId !== sel.value) { g.appId = sel.value; g.batches = null; }
+      g.src = 'feature'; g.text.feature = ta.value; g.batch = null; g.sel = new Set();
+      close();
+      if (location.hash !== '#/generate') location.hash = '#/generate'; else render();
+      await genStart(g);
+      toast('Test cases are ready to review. They are drafts until approved.');
+    }) },
+      h('p', { class: 'muted', style: 'margin-top:0' }, 'Describe a feature or requirement in plain words. The AI writes test cases as drafts on the AI Test Generation page; nothing is approved or run until you review it.'),
+      h('label', { class: 'f' }, 'Application', sel),
+      h('label', { class: 'f' }, 'Requirement', ta),
+      h('div', { class: 'muted small' }, 'Leave out customer data and passwords: this text is sent to the AI.'),
+      msg,
+      h('div', { class: 'row', style: 'justify-content:space-between;align-items:center;margin-top:14px;gap:10px' }, est,
+        h('div', { class: 'row', style: 'gap:8px' }, h('button', { class: 'btn', type: 'button', onclick: close }, 'Cancel'), go)));
+  });
+}
 function genCaseDialog(c) {
   modal('Edit ' + c.id, (close) => {
     const msg = h('div', { class: 'msg', hidden: true, role: 'alert' });
@@ -1394,11 +1439,7 @@ function renderGenerate(main) {
         h('label', { class: 'gsel', style: 'margin-top:10px' }, h('span', null, 'Extra instructions (optional)'), h('textarea', { rows: 2, maxlength: 2000, placeholder: 'e.g. Use Indian rupee amounts and GST; include tests for two companies', oninput: (e) => { g.instructions = e.target.value; } }, g.instructions))]),
     h('div', { class: 'gfoot' },
       h('button', { class: 'btn gclear', onclick: () => { g.text[g.src] = ''; g.docName = ''; g.est = null; render(); } }, icon('restore'), 'Clear'),
-      h('div', { class: 'gright' }, h('button', { id: 'genbtn', class: 'genbtn', disabled: !can, onclick: guard(async () => {
-        g.busy = 'Generating test cases… this can take up to a minute.'; render();
-        try { const r = await api('/apps/' + g.appId + '/generate', { ...genBody(g), confirm: true }); g.batch = r; g.sel = new Set(); g.tab = ''; g.page = 1; g.open = null; g.lastSaved = null; genLoadBatches(true); }
-        finally { g.busy = ''; render(); }
-      }) }, icon('sparkle'), g.busy && g.busy.startsWith('Generating') ? 'Generating…' : 'Generate Test Cases'),
+      h('div', { class: 'gright' }, h('button', { id: 'genbtn', class: 'genbtn', disabled: !can, onclick: guard(() => genStart(g)) }, icon('sparkle'), g.busy && g.busy.startsWith('Generating') ? 'Generating…' : 'Generate Test Cases'),
         h('span', { id: 'gen-est', class: 'muted small' }, genEstText(g)))),
     h('div', { class: 'muted small', style: 'margin-top:8px' }, 'The text is sent to the AI (Anthropic). Leave out real customer data, passwords and secrets.'));
 
