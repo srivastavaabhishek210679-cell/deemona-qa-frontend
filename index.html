@@ -525,6 +525,47 @@
 
 
 
+
+  /* ---- reports & analytics ---- */
+  .repf { display: flex; gap: 8px; align-items: flex-end; flex-wrap: wrap; justify-content: flex-end; } .repf .apppick select { min-width: 0; width: 136px; font-size: 12.5px; padding-left: 9px; padding-right: 22px; }
+  .reppan label.f, .reppan .f { display: grid; gap: 4px; font-weight: 600; font-size: 12.5px; margin-bottom: 8px; } .reppan label.f input, .reppan label.f select { padding: 7px 9px; border-radius: 8px; font-weight: 400; }
+  .rngb { display: flex; align-items: center; gap: 6px; border: 1px solid var(--line); border-radius: 10px; padding: 3px 10px; background: var(--panel); } .rngb .ic { width: 16px; height: 16px; color: var(--muted); }
+  .rngb select { border: 0; background: none; padding: 2px 0; font: inherit; font-weight: 600; font-size: 13px; min-width: 0 !important; } .rngt { font-size: 10.5px; color: var(--muted); margin-top: -2px; white-space: nowrap; }
+  .repf .btn.small { display: inline-flex; gap: 5px; align-items: center; }
+  .repmore { display: flex; gap: 14px; flex-wrap: wrap; align-items: flex-end; padding: 12px 14px; margin-bottom: 12px; } .repmore .f { display: grid; gap: 4px; font-size: 12.5px; font-weight: 600; } .repmore input, .repmore select { padding: 7px 9px; border-radius: 8px; }
+  .repkpis { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; margin-bottom: 12px; }
+  .repk { display: flex; gap: 10px; align-items: flex-start; border: 1px solid var(--line); border-radius: 12px; padding: 12px; background: var(--panel); }
+  .repk .ico { width: 36px; height: 36px; border-radius: 10px; display: grid; place-items: center; flex: none; } .repk .ico .ic { width: 18px; height: 18px; }
+  .repk .n { font-size: 20px; font-weight: 700; line-height: 1.15; } .repk .l { font-size: 12px; color: var(--muted); } .repk .sp { font-weight: 650; }
+  .repk.blue .ico { background: #e4ecfd; color: #2457d6; } .repk.green { background: #f3fbf5; } .repk.green .ico { background: #d4f2df; color: #16a34a; } .repk.green .sp { color: #16a34a; }
+  .repk.red { background: #fff6f5; } .repk.red .ico { background: #fbd9d6; color: #d93a30; } .repk.red .sp { color: #d93a30; } .repk.amber { background: #fffaf0; } .repk.amber .ico { background: #fde9c2; color: #c48500; } .repk.amber .sp { color: #c48500; }
+  .repk.purple .ico { background: #ede7fd; color: #6d4fe0; }
+  .dl { font-size: 11.5px; font-weight: 650; margin-top: 3px; white-space: nowrap; } .dl span { font-weight: 400; color: var(--muted); } .dl.up { color: #16a34a; } .dl.down { color: #d23a2f; }
+  .repg1 { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr) minmax(0, 1fr); gap: 12px; margin-bottom: 12px; }
+  .repg2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; }
+  .repg3 { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 12px; }
+  .reppan, .repg3 > .panel { margin: 0; padding: 14px; min-width: 0; }
+  .reph { display: flex; align-items: center; gap: 7px; margin-bottom: 10px; } .reph h3 { margin: 0; font-size: 14px; } .reph > .ic { width: 17px; height: 17px; color: #2457d6; } .reph .ic.sp { color: #8b5cf6; width: 14px; height: 14px; } .reph a { font-size: 12.5px; }
+  .reph .btn.small { display: inline-flex; align-items: center; gap: 5px; } .reph .btn.small .ic { width: 14px; height: 14px; }
+  .leg { display: inline-flex; gap: 5px; align-items: center; font-size: 11.5px; color: var(--muted); } .leg i { width: 9px; height: 9px; border-radius: 2px; display: inline-block; margin-left: 6px; }
+  .repsvg { width: 100%; height: auto; display: block; } .repsvg text { font-size: 10px; fill: var(--muted); } .repsvg .gl { stroke: var(--line); }
+  .repdon { display: flex; align-items: center; gap: 14px; } .repdon .donut { width: 112px; height: 112px; flex: none; } .repdon .donut div { width: 78px; height: 78px; } .repdon .donut b { font-size: 18px; } .repdon .donut span { font-size: 10.5px; color: var(--muted); font-weight: 500; }
+  .repdon ul, .dsum { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 7px; font-size: 12.5px; flex: 1; min-width: 0; }
+  .repdon li, .dsum li { display: flex; align-items: center; gap: 7px; } .repdon li i, .dsum li i { width: 9px; height: 9px; border-radius: 50%; flex: none; } .repdon li b, .dsum li b { margin-left: auto; font-weight: 650; white-space: nowrap; }
+  .repdon li.tot, .dsum li.tot { border-top: 1px solid var(--line); padding-top: 7px; font-weight: 600; }
+  .envbars, .covl { display: grid; gap: 12px; } .eb { display: grid; grid-template-columns: 96px minmax(0, 1fr) auto; gap: 10px; align-items: center; font-size: 12.5px; } .eb .el { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .eb b { font-size: 12px; font-weight: 600; white-space: nowrap; }
+  .bar { height: 9px; border-radius: 5px; background: var(--soft); overflow: hidden; } .bar i { display: block; height: 100%; border-radius: 5px; }
+  .cbar { display: grid; grid-template-columns: 110px auto; gap: 8px; align-items: center; }
+  .repai { background: linear-gradient(160deg, #f6f3ff, #fbfaff); border-color: #e4dcfb; } .repai .reph > .ic:first-child { color: #6d4fe0; }
+  .aig { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 16px; }
+  .obs { list-style: none; margin: 0; padding: 0; display: grid; gap: 7px; font-size: 12.5px; } .obs li { display: flex; gap: 7px; align-items: flex-start; } .obs .ic { width: 15px; height: 15px; flex: none; margin-top: 1px; }
+  .obs li.good .ic { color: #16a34a; } .obs li.bad .ic { color: #e0a526; } .obs li.info .ic { color: #2457d6; }
+  .acts { margin: 0 0 6px; padding-left: 18px; display: grid; gap: 6px; font-size: 12.5px; } .pr { font-size: 10px; font-weight: 700; text-transform: uppercase; border-radius: 4px; padding: 0 5px; } .pr.high { background: var(--t-red); color: #d23a2f; } .pr.medium { background: var(--t-amber); color: #b26b00; } .pr.low { background: var(--soft); color: var(--muted); }
+  .qrep { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; } .qrep .btn { display: flex; gap: 7px; align-items: center; justify-content: flex-start; font-size: 12.5px; } .qrep .btn .ic { width: 15px; height: 15px; color: #2457d6; }
+  .chipc { display: inline-flex; gap: 5px; align-items: center; border: 1px solid var(--line); border-radius: 999px; padding: 4px 10px; font-size: 12px; cursor: pointer; } .chipc.on { background: var(--t-blue); border-color: #9bb4ee; color: #2457d6; } .chipc input { margin: 0; }
+  .wdb { display: inline-flex; gap: 4px; align-items: center; border: 1px solid var(--line); border-radius: 8px; padding: 4px 8px; font-size: 12px; } .recl { max-height: 170px; overflow: auto; border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px; }
+  @media (max-width: 1400px) { .repkpis { grid-template-columns: repeat(3, minmax(0, 1fr)); } .repg1 { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .repg1 > :first-child { grid-column: 1 / -1; } }
+  @media (max-width: 1000px) { .repg1, .repg2, .repg3, .aig { grid-template-columns: 1fr; } }
   /* ---- AI failure analysis ---- */
   .fakpis { grid-template-columns: repeat(7, minmax(0, 1fr)); } .fakpis .rrk:last-child { border-right: 0; }
   .fagrid { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.45fr) 260px; gap: 12px; align-items: start; }
@@ -1047,6 +1088,7 @@ Object.assign(ICONS, {
   save: '<path d="M5 3h11l3 3v13a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2z"/><path d="M8 3v5h7V3M8 21v-7h8v7"/>',
 });
 Object.assign(ICONS, {
+  filter: '<path d="M4 5h16l-6 7.5V19l-4 1.5v-8z"/>',
   flag: '<path d="M5 21V4"/><path d="M5 4h11l-2 4 2 4H5"/>',
   skip: '<path d="m5 5 8 7-8 7z"/><path d="m13 5 8 7-8 7z"/>',
   bug: '<rect x="7" y="8" width="10" height="12" rx="5"/><path d="M9 8a3 3 0 0 1 6 0M3 13h4M17 13h4M4 7l3 2M20 7l-3 2M4 19l3-2M20 19l-3-2M12 11v9"/>',
@@ -2992,13 +3034,264 @@ function rrAiTab(s) {
         h('td', null, h('b', { class: 'rid' }, x.caseId)), h('td', null, x.title), h('td', null, resChip(x.status)), h('td', null, x.failedStep ? 'Step ' + x.failedStep : '—'),
         h('td', null, x.analysed ? h('span', { class: 'sch purple' }, icon('sparkle'), 'Analysed') : h('span', { class: 'muted small' }, 'Not yet')), h('td', null, icon('arrow')))))));
 }
+// ---------- Reports & Analytics ----------
+const TYPE_COL = { functional: '#2457d6', regression: '#8b5cf6', integration: '#0f8a83', api: '#e0a526', ui: '#16a34a', security: '#e5483d', other: '#9aa3b2' };
+const ENV_COL = { production: '#2457d6', uat: '#8b5cf6', staging: '#14b8a6', development: '#e0a526', other: '#9aa3b2' };
+const QUICK = [['execution', 'doc', 'Execution Summary'], ['coverage', 'target', 'Coverage Report'], ['trend', 'trend', 'Trend Analysis'], ['regression', 'rotate', 'Regression Report']];
+function repState() { if (!S.rp) S.rp = { app: '', suite: '', env: '', person: '', release: '', days: 30, from: '', to: '', more: false, tab: 'overview', data: null, key: '', ai: null, cust: { name: 'Custom report', groupBy: 'application', metrics: ['runs', 'passRate', 'failedRuns', 'avgSeconds'] }, custRes: null, saved: null }; return S.rp; }
+function repParams(p) { const o = { app: p.app, suite: p.suite, env: p.env, person: p.person, release: p.release, offset: -new Date().getTimezoneOffset() }; if (p.from && p.to) { o.from = p.from; o.to = p.to; } else o.days = p.days; return o; }
+const repQs = (p, extra) => new URLSearchParams({ ...repParams(p), ...(extra || {}) }).toString();
+async function repLoad() {
+  const p = repState(); const key = repQs(p);
+  if (p.data && p.key === key) return;
+  p.key = key; p.ai = null; p.custRes = null;
+  const d = await api('/reports?' + key);
+  if (p.key !== key) return;
+  p.data = d; render();
+}
+const repSet = (patch) => { Object.assign(repState(), patch); S.rp.data = null; render(); };
+const svgEl = (tag, at, ...kids) => { const e = document.createElementNS('http://www.w3.org/2000/svg', tag); for (const [k, v] of Object.entries(at || {})) e.setAttribute(k, v); for (const c of kids) if (c != null && c !== false) e.append(c.nodeType ? c : document.createTextNode(String(c))); return e; };
+function repBars(days) {
+  const W = 560, H = 190, L = 32, B = 20, T = 8;
+  const max = Math.max(1, ...days.map((d) => d.pass + d.fail + d.blocked));
+  const nice = max <= 5 ? 5 : Math.ceil(max / 4 / 5) * 20 || 20;
+  const top = Math.max(nice, Math.ceil(max / (nice / 4)) * (nice / 4));
+  const bw = (W - L) / days.length;
+  const svg = svgEl('svg', { viewBox: '0 0 ' + W + ' ' + H, class: 'repsvg', role: 'img', 'aria-label': 'Case results per day' });
+  for (let i = 0; i <= 4; i++) { const v = (top / 4) * i; const y = H - B - (v / top) * (H - B - T); svg.append(svgEl('line', { x1: L, x2: W, y1: y, y2: y, class: 'gl' }), svgEl('text', { x: L - 5, y: y + 3, 'text-anchor': 'end' }, Math.round(v))); }
+  const step = Math.max(1, Math.ceil(days.length / 9));
+  days.forEach((d, i) => {
+    let y = H - B;
+    for (const [k, c] of [['pass', '#22c55e'], ['fail', '#ef4444'], ['blocked', '#f59e0b']]) { const n = d[k]; if (!n) continue; const hh = (n / top) * (H - B - T); y -= hh; svg.append(svgEl('rect', { x: L + i * bw + bw * 0.15, y, width: Math.max(1.5, bw * 0.7), height: hh, fill: c }, svgEl('title', {}, d.day + ': ' + d.pass + ' passed, ' + d.fail + ' failed, ' + d.blocked + ' blocked'))); }
+    if (i % step === 0) svg.append(svgEl('text', { x: L + i * bw + bw / 2, y: H - 5, 'text-anchor': 'middle' }, new Date(d.day + 'T00:00:00').toLocaleDateString([], { month: 'short', day: 'numeric' })));
+  });
+  return svg;
+}
+function repLine(days) {
+  const W = 560, H = 170, L = 34, B = 20, T = 10;
+  const pts = days.map((d, i) => [i, d.passRate]).filter((x) => x[1] != null);
+  const svg = svgEl('svg', { viewBox: '0 0 ' + W + ' ' + H, class: 'repsvg', role: 'img', 'aria-label': 'Pass rate per day' });
+  const lo = pts.length ? Math.max(0, Math.floor((Math.min(...pts.map((p) => p[1])) - 5) / 10) * 10) : 0;
+  const x = (i) => L + (i * (W - L - 8)) / Math.max(1, days.length - 1);
+  const y = (v) => T + (H - B - T) * (1 - (v - lo) / (100 - lo || 1));
+  for (const v of [lo, Math.round((lo + 100) / 2), 100]) svg.append(svgEl('line', { x1: L, x2: W, y1: y(v), y2: y(v), class: 'gl' }), svgEl('text', { x: L - 5, y: y(v) + 3, 'text-anchor': 'end' }, v + '%'));
+  const step = Math.max(1, Math.ceil(days.length / 9));
+  days.forEach((d, i) => { if (i % step === 0) svg.append(svgEl('text', { x: x(i), y: H - 5, 'text-anchor': 'middle' }, new Date(d.day + 'T00:00:00').toLocaleDateString([], { month: 'short', day: 'numeric' }))); });
+  if (pts.length) {
+    svg.append(svgEl('defs', {}, svgEl('linearGradient', { id: 'prg', x1: 0, y1: 0, x2: 0, y2: 1 }, svgEl('stop', { offset: '0', 'stop-color': '#8b5cf6', 'stop-opacity': '.35' }), svgEl('stop', { offset: '1', 'stop-color': '#8b5cf6', 'stop-opacity': '.02' }))));
+    const line = pts.map((p) => x(p[0]) + ',' + y(p[1])).join(' ');
+    if (pts.length > 1) svg.append(svgEl('polygon', { points: x(pts[0][0]) + ',' + y(lo) + ' ' + line + ' ' + x(pts[pts.length - 1][0]) + ',' + y(lo), fill: 'url(#prg)' }), svgEl('polyline', { points: line, fill: 'none', stroke: '#7c3aed', 'stroke-width': 2 }));
+    pts.forEach((p) => svg.append(svgEl('circle', { cx: x(p[0]), cy: y(p[1]), r: 2.6, fill: '#7c3aed' }, svgEl('title', {}, days[p[0]].day + ': ' + p[1] + '%'))));
+    const last = pts[pts.length - 1];
+    svg.append(svgEl('rect', { x: Math.min(W - 52, x(last[0]) - 24), y: y(last[1]) - 22, width: 46, height: 16, rx: 4, fill: '#7c3aed' }), svgEl('text', { x: Math.min(W - 29, x(last[0]) - 1), y: y(last[1]) - 11, 'text-anchor': 'middle', fill: '#fff', style: 'fill:#fff;font-weight:700' }, last[1] + '%'));
+  }
+  return svg;
+}
+function repDonut(entries, center, sub) {
+  const tot = entries.reduce((n, e) => n + e[1], 0);
+  let acc = 0;
+  const stops = entries.filter((e) => e[1]).map(([, n, c]) => { const a = acc; acc += (n / tot) * 360; return c + ' ' + a + 'deg ' + acc + 'deg'; });
+  return h('div', { class: 'donut', style: 'background:conic-gradient(' + (stops.join(',') || '#e5e7eb 0 360deg') + ')' }, h('div', null, h('b', null, center), h('span', null, sub)));
+}
+const delta = (v, unit, goodWhenUp, label) => (v == null ? h('div', { class: 'dl muted' }, 'no earlier data') : h('div', { class: 'dl ' + ((v > 0) === goodWhenUp ? (v === 0 ? 'muted' : 'up') : 'down') }, (v > 0 ? '▲ +' : v < 0 ? '▼ ' : '') + v + unit, h('span', null, ' ' + label)));
+function repScheduleDialog(preset) {
+  const p = repState();
+  const editing = preset && preset.id;
+  api('/saved-reports').then((sv) => {
+    modal(editing ? 'Edit scheduled report' : 'Schedule report', (close) => {
+      const name = h('input', { type: 'text', maxlength: 80, value: (preset && preset.name) || (preset && preset.reportType ? (QUICK.find((q) => q[0] === preset.reportType) || [0, 0, 'Quality report'])[2] : 'Quality report') });
+      const type = h('select', null, [['full', 'Full quality report'], ...QUICK.map((q) => [q[0], q[2]]), ['custom', 'Custom report (current columns)']].map(([v, l]) => h('option', { value: v, selected: v === ((preset && preset.reportType) || 'full') }, l)));
+      const time = h('input', { type: 'time', value: (preset && preset.schedule && preset.schedule.timeOfDay) || '09:00' });
+      const days = h('select', null, [[7, 'Last 7 days'], [30, 'Last 30 days'], [90, 'Last 90 days']].map(([v, l]) => h('option', { value: v, selected: v === ((preset && preset.filters && preset.filters.days) || (p.days > 90 ? 90 : p.days)) }, l)));
+      const wd = preset && preset.schedule ? preset.schedule.weekdays : [1];
+      const dayBoxes = ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'].map((l, i) => { const c = h('input', { type: 'checkbox', value: i, checked: wd.includes(i) }); return [c, h('label', { class: 'wdb' }, c, l)]; });
+      const rec = new Set((preset && preset.schedule && preset.schedule.recipients) || [S.user.email]);
+      const recBoxes = sv.recipients.map((e) => { const c = h('input', { type: 'checkbox', value: e, checked: rec.has(e) }); return [c, h('label', { class: 'row small', style: 'gap:6px;margin:3px 0' }, c, e)]; });
+      const filters = (preset && preset.filters) || { app: p.app || null, suite: p.suite || null, environment: p.env || null, person: p.person || null, release: p.release || null };
+      return h('form', { onsubmit: guard(async (e) => {
+        e.preventDefault();
+        const body = { name: name.value.trim(), reportType: type.value, filters: { ...filters, days: Number(days.value) }, custom: type.value === 'custom' ? p.cust : (preset && preset.custom) || undefined,
+          schedule: { enabled: true, timeOfDay: time.value, weekdays: dayBoxes.filter(([c]) => c.checked).map(([c]) => Number(c.value)), timezone: Intl.DateTimeFormat().resolvedOptions().timeZone || 'Asia/Kolkata', recipients: recBoxes.filter(([c]) => c.checked).map(([c]) => c.value) } };
+        if (editing) await api('/saved-reports/' + preset.id, body, 'PUT'); else await api('/saved-reports', body);
+        close(); toast('Scheduled. It is emailed as an Excel file' + (sv.mail ? '.' : ', once email is set up on the server.')); p.saved = null; render();
+      }) },
+        !sv.mail && h('div', { class: 'msg err', style: 'display:block' }, 'Email is not set up on this server (RESEND_API_KEY and QA_MAIL_FROM), so scheduled reports cannot be delivered yet.'),
+        h('label', { class: 'f' }, 'Name', name), h('label', { class: 'f' }, 'Report', type),
+        h('div', { class: 'muted small', style: 'margin:-4px 0 8px' }, 'Uses the filters on screen now: ' + (S.rp.data ? S.rp.data.scope : '')),
+        h('div', { class: 'row', style: 'gap:10px' }, h('label', { class: 'f', style: 'flex:1' }, 'Period covered', days), h('label', { class: 'f', style: 'flex:1' }, 'Send at', time)),
+        h('div', { class: 'f' }, h('span', null, 'On these days (none ticked = every day)'), h('div', { class: 'row', style: 'gap:4px;flex-wrap:wrap' }, dayBoxes.map(([, l]) => l))),
+        h('div', { class: 'f' }, h('span', null, 'Send to'), h('div', { class: 'recl' }, recBoxes.map(([, l]) => l)), h('div', { class: 'muted small' }, 'Only people of this workspace and its alert list can receive reports.')),
+        h('div', { class: 'row', style: 'gap:8px;margin-top:12px' }, h('button', { class: 'btn primary', type: 'submit' }, editing ? 'Save' : 'Schedule'), h('button', { class: 'btn', type: 'button', onclick: close }, 'Cancel')));
+    });
+  }).catch((e) => toast(e.message));
+}
 function renderReports(main) {
-  main.append(topBar('Reports', 'Every finished run has a full report with each case, its evidence and screenshots. Open one to read, print or save it as PDF.'));
-  ensureRuns();
-  if (!S.allRuns) { main.append(h('div', { class: 'panel muted' }, 'Loading…')); return; }
-  const done = S.allRuns.runs.filter((x) => x.status === 'completed' || x.status === 'cancelled' || x.status === 'failed').filter((x) => !S.repApp || x.applicationId === S.repApp);
-  main.append(h('div', { class: 'panel' }, h('div', { class: 'tbar' }, h('select', { onchange: (e) => { S.repApp = e.target.value; render(); } }, h('option', { value: '' }, 'All applications'), S.apps.map((a) => h('option', { value: a.id, selected: S.repApp === a.id }, a.name)))),
-    runsTable(done, { report: true })));
+  const p = repState();
+  const apps = S.apps.filter((a) => a.status !== 'archived');
+  const d = p.data;
+  const periodSel = h('select', { 'aria-label': 'Period', onchange: (e) => { if (e.target.value === 'custom') { p.from = p.from || new Date(Date.now() - 29 * 864e5).toISOString().slice(0, 10); p.to = p.to || new Date().toISOString().slice(0, 10); repSet({}); } else repSet({ days: Number(e.target.value), from: '', to: '' }); } },
+    [[7, 'Last 7 Days'], [30, 'Last 30 Days'], [90, 'Last 90 Days'], [180, 'Last 6 Months'], [365, 'Last 12 Months'], ['custom', 'Custom range']].map(([v, l]) => h('option', { value: v, selected: v === 'custom' ? Boolean(p.from) : !p.from && p.days === v }, l)));
+  const rng = d ? new Date(d.report.filters.from).toLocaleDateString([], { month: 'short', day: 'numeric', year: 'numeric' }) + ' – ' + new Date(new Date(d.report.filters.to).getTime() - 1).toLocaleDateString([], { month: 'short', day: 'numeric', year: 'numeric' }) : '';
+  main.append(topBar('Reports & Analytics', 'Comprehensive test insights, quality trends, coverage and AI-driven recommendations.', false, {
+    icon: 'chart', action: h('div', { class: 'repf' },
+      h('label', { class: 'apppick' }, h('small', null, 'Application'), h('select', { onchange: (e) => repSet({ app: e.target.value }) }, h('option', { value: '' }, 'All Applications'), apps.map((a) => h('option', { value: a.id, selected: p.app === a.id }, a.name)))),
+      h('label', { class: 'apppick' }, h('small', null, 'Test Suite'), h('select', { onchange: (e) => repSet({ suite: e.target.value }) }, h('option', { value: '' }, 'All Test Suites'), (d ? d.suites : []).map((x) => h('option', { value: x.value, selected: p.suite === x.value }, x.label)))),
+      h('label', { class: 'apppick' }, h('small', null, 'Environment'), h('select', { onchange: (e) => repSet({ env: e.target.value }) }, h('option', { value: '' }, 'All Environments'), [['production', 'Production'], ['uat', 'UAT'], ['staging', 'Staging'], ['development', 'Development']].map(([v, l]) => h('option', { value: v, selected: p.env === v }, l)))),
+      h('label', { class: 'apppick rngp' }, h('small', null, 'Period'), h('div', { class: 'rngb' }, icon('calendar'), h('div', null, periodSel, rng && h('div', { class: 'rngt' }, rng)))),
+      h('button', { class: 'btn small' + (p.person || p.release ? ' primary' : ''), title: 'Team member and release filters', onclick: () => { p.more = !p.more; render(); } }, icon('filter'), p.person || p.release ? 'More (on)' : 'More')) }));
+  if (p.more || p.from) main.append(h('div', { class: 'panel repmore' },
+    p.from && h('label', { class: 'f' }, 'From', h('input', { type: 'date', value: p.from, onchange: (e) => repSet({ from: e.target.value }) })), p.from && h('label', { class: 'f' }, 'To', h('input', { type: 'date', value: p.to, onchange: (e) => repSet({ to: e.target.value }) })),
+    h('label', { class: 'f' }, 'Team member (who started the runs)', h('select', { onchange: (e) => repSet({ person: e.target.value }) }, h('option', { value: '' }, 'Everyone'), (d ? d.people : []).map((x) => h('option', { value: x, selected: p.person === x }, x)))),
+    h('label', { class: 'f' }, 'Release (part of the run name)', h('input', { type: 'text', maxlength: 80, value: p.release, placeholder: 'e.g. 2.4', onchange: (e) => repSet({ release: e.target.value.trim() }) })),
+    (p.person || p.release || p.from) && h('button', { class: 'linkb', onclick: () => repSet({ person: '', release: '', from: '', to: '' }) }, 'Clear')));
+  const TABS = [['overview', 'grid', 'Overview'], ['exec', 'play', 'Test Execution'], ['coverage', 'target', 'Coverage'], ['defects', 'bug', 'Defects'], ['trends', 'trend', 'Trends & Insights'], ['ai', 'sparkle', 'AI Analysis'], ['custom', 'list', 'Custom Reports']];
+  main.append(h('div', { class: 'rrtabs', role: 'tablist' }, TABS.map(([v, ic, l]) => h('button', { role: 'tab', class: p.tab === v ? 'on' : '', onclick: () => { p.tab = v; render(); } }, icon(ic), l))));
+  if (!d) { main.append(h('div', { class: 'panel muted' }, 'Loading…')); repLoad().catch((e) => toast(e.message)); return; }
+  const r = d.report, k = r.kpi, per = p.from ? 'vs previous period' : 'vs prev ' + p.days + ' days';
+  if (p.tab === 'overview' || p.tab === 'exec') {
+    const kc = (cls, ic, n, l, sub, dl) => h('div', { class: 'repk ' + cls }, h('span', { class: 'ico' }, icon(ic)), h('div', { style: 'min-width:0' }, h('div', { class: 'n' }, n), h('div', { class: 'l' }, l, sub != null && h('span', { class: 'sp' }, ' (' + sub + '%)')), dl));
+    main.append(h('div', { class: 'repkpis' },
+      kc('blue', 'layers2', k.runs.toLocaleString(), 'Total Test Runs', null, delta(k.change.runsPct, '%', true, per)),
+      kc('green', 'check', k.passed.toLocaleString(), 'Passed', k.passedPct, delta(k.change.passedPp, ' pp', true, '')),
+      kc('red', 'x', k.failed.toLocaleString(), 'Failed', k.failedPct, delta(k.change.failedPp, ' pp', false, '')),
+      kc('amber', 'warn', k.blocked.toLocaleString(), 'Blocked', k.blockedPct, delta(k.change.blockedPp, ' pp', false, '')),
+      kc('purple', 'clock', fmtDur(k.avgSeconds), 'Avg. Execution Time', null, delta(k.change.avgSecondsPct, '%', false, '')),
+      kc('blue', 'target', k.passRate + '%', 'Overall Pass Rate', null, delta(k.change.passRatePp, ' pp', true, ''))));
+  }
+  if (p.tab === 'overview') main.append(repOverview(p, r, d));
+  else if (p.tab === 'exec') main.append(repExec(r));
+  else if (p.tab === 'coverage') main.append(repCoverage(r));
+  else if (p.tab === 'defects') main.append(repDefects(r));
+  else if (p.tab === 'trends') main.append(repTrends(r));
+  else if (p.tab === 'ai') main.append(repAi(p, d));
+  else main.append(repCustom(p, d));
+}
+const covEntries = (r) => [['Covered Tests', r.coverage.covered, '#16a34a'], ['Not Covered', r.coverage.notCovered, '#e5e7eb']];
+function repOverview(p, r, d) {
+  const typeOrder = ['functional', 'regression', 'integration', 'api', 'ui', 'security', 'other'];
+  const types = typeOrder.map((t) => [t, r.types[t] || 0]).filter((x) => x[1]);
+  const tTot = types.reduce((n, x) => n + x[1], 0);
+  const envs = r.byEnvironment.slice().sort((a, b) => b.results - a.results);
+  const eTot = envs.reduce((n, e) => n + e.results, 0);
+  const dTot = r.defects.total;
+  const panel = (title, ic, link, ...kids) => h('div', { class: 'panel reppan' }, h('div', { class: 'reph' }, icon(ic), h('h3', null, title), h('span', { class: 'spacer' }), link), ...kids);
+  const vlink = (tab, l) => h('a', { href: '#', onclick: (e) => { e.preventDefault(); p.tab = tab; render(); } }, l + ' →');
+  return h('div', null,
+    h('div', { class: 'repg1' },
+      panel('Test Execution Trend', 'trend', h('span', { class: 'leg' }, h('i', { style: 'background:#22c55e' }), 'Passed', h('i', { style: 'background:#ef4444' }), 'Failed', h('i', { style: 'background:#f59e0b' }), 'Blocked'), r.days.some((x) => x.pass + x.fail + x.blocked) ? repBars(r.days) : h('p', { class: 'muted small' }, 'No case results in this period.')),
+      panel('Test Coverage', 'target', vlink('coverage', 'View Coverage'), h('div', { class: 'repdon' }, repDonut(covEntries(r).map(([l, n, c]) => [l, n, c]), r.coverage.pct + '%', 'Coverage'),
+        h('ul', null, h('li', null, h('i', { style: 'background:#16a34a' }), 'Covered Tests', h('b', null, r.coverage.covered.toLocaleString())), h('li', null, h('i', { style: 'background:#d1d5db' }), 'Not Covered', h('b', null, r.coverage.notCovered.toLocaleString())), h('li', { class: 'tot' }, 'Total Tests', h('b', null, r.coverage.total.toLocaleString())))),
+        h('div', { class: 'muted small' }, 'Covered = the case has an approved test.')),
+      panel('Defect Summary', 'bug', vlink('defects', 'View Defects'), h('ul', { class: 'dsum' },
+        [['Open', r.defects.open, '#ef4444'], ['In Progress', r.defects.inProgress, '#f59e0b'], ['Resolved', r.defects.resolved, '#2457d6'], ['Closed', r.defects.closed, '#16a34a']].map(([l, n, c]) => h('li', null, h('i', { style: 'background:' + c }), l, h('b', null, n))),
+        h('li', { class: 'tot' }, 'Total Defects', h('b', null, dTot))), r.failureProne[0] && h('div', { class: 'muted small', style: 'margin-top:8px' }, 'Most failure-prone: ', h('b', { style: 'color:var(--ink)' }, r.failureProne[0].module), ' (' + r.failureProne[0].failRate + '% failed)'))),
+    h('div', { class: 'repg1' },
+      panel('Pass Rate Trend', 'trend', null, r.days.some((x) => x.passRate != null) ? repLine(r.days) : h('p', { class: 'muted small' }, 'No case results in this period.')),
+      panel('Tests by Type', 'layers2', null, h('div', { class: 'repdon' }, repDonut(types.map(([t, n]) => [t, n, TYPE_COL[t]]), tTot.toLocaleString(), 'Tests'),
+        h('ul', null, types.map(([t, n]) => h('li', null, h('i', { style: 'background:' + TYPE_COL[t] }), (TYPES.find((x) => x[0] === t) || [0, t])[1], h('b', null, Math.round((n / tTot) * 100) + '% (' + n + ')')))))),
+      panel('Execution by Environment', 'globe', null, envs.length ? h('div', { class: 'envbars' }, envs.map((e) => h('div', { class: 'eb' }, h('span', { class: 'el' }, (ENV_STYLE[e.name] || [0, e.name])[1]), h('div', { class: 'bar' }, h('i', { style: 'width:' + pct(e.results, eTot) + '%;background:' + (ENV_COL[e.name] || '#9aa3b2') })), h('b', null, pct(e.results, eTot) + '% (' + e.results.toLocaleString() + ')'))))
+        : h('p', { class: 'muted small' }, 'No runs in this period.'))),
+    h('div', { class: 'repg3' },
+      h('div', { class: 'panel repai' }, h('div', { class: 'reph' }, icon('bot'), h('h3', null, 'AI Insights & Recommendations'), icon('sparkle', 'sp')),
+        h('div', { class: 'aig' },
+          h('div', null, h('div', { class: 'small', style: 'font-weight:650;margin-bottom:6px' }, 'Quality observations', h('span', { class: 'muted', style: 'font-weight:400' }, ' · computed from your data')), h('ul', { class: 'obs' }, d.observations.map((o) => h('li', { class: o.kind }, icon(o.kind === 'good' ? 'checkc' : o.kind === 'bad' ? 'warn' : 'info'), h('span', null, o.text))))),
+          h('div', null, h('div', { class: 'small', style: 'font-weight:650;margin-bottom:6px' }, 'Recommended Actions', h('span', { class: 'aitag', style: 'margin-left:6px' }, 'AI')), repAiActions(p, d, true)))),
+      h('div', { class: 'panel' }, h('div', { class: 'reph' }, icon('doc'), h('h3', null, 'Quick Reports'), h('span', { class: 'spacer' }),
+        h('a', { class: 'btn small', href: '/api/reports/export.xlsx?' + repQs(p, { type: 'full' }), download: '' }, icon('download'), 'Export'),
+        S.user.canApprove && h('button', { class: 'btn small primary', onclick: () => repScheduleDialog() }, icon('calendar'), 'Schedule Report')),
+        h('div', { class: 'qrep' }, QUICK.map(([t, ic, l]) => h('a', { class: 'btn', href: '/api/reports/export.xlsx?' + repQs(p, { type: t }), download: '', title: 'Download as Excel' }, icon(ic), l)),
+          h('button', { class: 'btn', onclick: () => { p.tab = 'custom'; render(); } }, icon('list'), 'Custom Report')),
+        h('div', { class: 'muted small', style: 'margin-top:8px' }, 'Each report is an Excel file for the filters above: ' + d.scope + '.'))));
+}
+function repAiActions(p, d, compact) {
+  if (p.ai && p.ai.actions) return h('div', null, h('ol', { class: 'acts' }, p.ai.actions.map((a) => h('li', null, h('span', { class: 'pr ' + a.priority }, a.priority), ' ', a.text))),
+    h('div', { class: 'muted small' }, 'By ' + p.ai.model + ' from the totals only (no test steps or data).', compact ? '' : (p.ai.cost != null ? ' About $' + p.ai.cost.toFixed(4) + '.' : '')));
+  if (!d.ai) return h('p', { class: 'muted small' }, 'The AI key is not set on the server. The observations on the left are still computed from your data.');
+  return h('div', null, h('p', { class: 'small', style: 'margin-top:0' }, 'Ask the AI for testing priorities. Only the totals above are sent: no test steps, messages or customer data.'),
+    h('button', { class: 'btn primary small', onclick: guard(async (e) => { e.currentTarget.disabled = true; p.ai = await api('/reports/ai', repParams(p)); render(); }) }, icon('sparkle'), 'Get recommendations'));
+}
+function repTable(cols, rows, empty) {
+  if (!rows.length) return h('p', { class: 'muted small', style: 'padding:0 14px 14px' }, empty || 'Nothing in this period.');
+  return h('div', { style: 'overflow-x:auto' }, h('table', { class: 'rtable' }, h('thead', null, h('tr', null, cols.map(([, l]) => h('th', null, l)))), h('tbody', null, rows.map((x) => h('tr', null, cols.map(([key, , fmt]) => h('td', null, fmt ? fmt(x[key], x) : x[key] == null ? '—' : x[key])))))));
+}
+const tpanel = (title, ic, body, right) => h('div', { class: 'panel', style: 'padding:0;margin-top:12px' }, h('div', { class: 'reph', style: 'padding:14px 14px 8px' }, icon(ic), h('h3', null, title), h('span', { class: 'spacer' }), right), body);
+const pctF = (v) => (v == null ? '—' : v + '%');
+const durF = (v) => fmtDur(v == null ? null : Math.round(v));
+const grpCols = (first) => [['name', first], ['runs', 'Runs'], ['failedRuns', 'Runs with failures'], ['passRate', 'Pass rate', pctF], ['avgSeconds', 'Avg time', durF], ['results', 'Case results']];
+function repExec(r) {
+  return h('div', null,
+    h('div', { class: 'panel reppan' }, h('div', { class: 'reph' }, icon('trend'), h('h3', null, 'Daily execution'), h('span', { class: 'spacer' }), h('span', { class: 'leg' }, h('i', { style: 'background:#22c55e' }), 'Passed', h('i', { style: 'background:#ef4444' }), 'Failed', h('i', { style: 'background:#f59e0b' }), 'Blocked')), repBars(r.days)),
+    tpanel('By application', 'layers2', repTable([...grpCols('Application'), ['coverage', 'Coverage', pctF]], r.byApplication)),
+    tpanel('By team member', 'user', repTable(grpCols('Started by'), r.byPerson)),
+    tpanel('By release / run name', 'flag', repTable(grpCols('Run name'), r.byRelease)),
+    tpanel('By environment', 'globe', repTable(grpCols('Environment').map((c) => (c[0] === 'name' ? ['name', 'Environment', (v) => envChip(v)] : c)), r.byEnvironment)),
+    tpanel('Runs (latest 500)', 'list', repTable([['code', 'Run', (v, x) => h('a', { class: 'rid', href: '#/run/' + x.id }, v)], ['name', 'Name'], ['application', 'Application'], ['environment', 'Environment', (v) => envChip(v)], ['at', 'Started', (v) => fmtWhen(v)], ['seconds', 'Duration', durF], ['pass', 'Passed'], ['fail', 'Failed'], ['blocked', 'Blocked']], r.runs.slice(0, 100))));
+}
+function repCoverage(r) {
+  const bar = (v) => h('div', { class: 'cbar' }, h('div', { class: 'bar' }, h('i', { style: 'width:' + (v || 0) + '%;background:' + (v >= 80 ? '#16a34a' : v >= 50 ? '#e0a526' : '#e5483d') })), h('b', null, pctF(v)));
+  return h('div', null,
+    h('div', { class: 'repg2' },
+      h('div', { class: 'panel reppan' }, h('div', { class: 'reph' }, icon('target'), h('h3', null, 'Overall coverage')), h('div', { class: 'repdon' }, repDonut(covEntries(r), r.coverage.pct + '%', 'Coverage'),
+        h('ul', null, h('li', null, h('i', { style: 'background:#16a34a' }), 'With approved test', h('b', null, r.coverage.covered)), h('li', null, h('i', { style: 'background:#d1d5db' }), 'Without', h('b', null, r.coverage.notCovered)), h('li', { class: 'tot' }, 'Total cases', h('b', null, r.coverage.total)))),
+        h('p', { class: 'muted small' }, 'A case counts as covered when its current wording has an approved test. Drafts, tests waiting for review and rejected tests do not count.')),
+      h('div', { class: 'panel reppan' }, h('div', { class: 'reph' }, icon('layers2'), h('h3', null, 'By application')), h('div', { class: 'covl' }, r.coverage.byApplication.map((a) => h('div', { class: 'eb' }, h('span', { class: 'el' }, a.name), bar(a.pct), h('span', { class: 'muted small' }, a.covered + '/' + a.total)))))),
+    tpanel('By module', 'list', repTable([['name', 'Module'], ['cases', 'Cases'], ['coverage', 'Coverage', bar], ['results', 'Results in period'], ['failRate', 'Fail rate', pctF], ['defects', 'Defects']], r.byModule)));
+}
+function repDefects(r) {
+  const sev = Object.entries(r.defects.bySeverity);
+  const max = Math.max(1, ...sev.map((x) => x[1]));
+  return h('div', null,
+    h('div', { class: 'repg2' },
+      h('div', { class: 'panel reppan' }, h('div', { class: 'reph' }, icon('bug'), h('h3', null, 'Defects raised in this period')), h('ul', { class: 'dsum' },
+        [['Open', r.defects.open, '#ef4444'], ['In Progress', r.defects.inProgress, '#f59e0b'], ['Resolved', r.defects.resolved, '#2457d6'], ['Closed', r.defects.closed, '#16a34a']].map(([l, n, c]) => h('li', null, h('i', { style: 'background:' + c }), l, h('b', null, n))), h('li', { class: 'tot' }, 'Total', h('b', null, r.defects.total)))),
+      h('div', { class: 'panel reppan' }, h('div', { class: 'reph' }, icon('warn'), h('h3', null, 'By severity')), h('div', { class: 'envbars' }, sev.map(([s, n]) => h('div', { class: 'eb' }, h('span', { class: 'el' }, s), h('div', { class: 'bar' }, h('i', { style: 'width:' + (n / max) * 100 + '%;background:' + ({ S1: '#e5483d', S2: '#f97316', S3: '#e0a526', S4: '#9aa3b2' }[s]) })), h('b', null, n)))))),
+    tpanel('Defects by module', 'layers2', repTable([['module', 'Module'], ['defects', 'Defects']], r.defects.byModule, 'No defects raised in this period.')),
+    tpanel('Failure-prone modules', 'warn', repTable([['module', 'Module'], ['results', 'Results'], ['failed', 'Failed or blocked'], ['failRate', 'Fail rate', pctF]], r.failureProne, 'No failures in this period.')));
+}
+function repTrends(r) {
+  const wk = (() => { const m = new Map(); for (const x of r.days) { const dt = new Date(x.day + 'T00:00:00Z'); dt.setUTCDate(dt.getUTCDate() - ((dt.getUTCDay() + 6) % 7)); const key = dt.toISOString().slice(0, 10); const w = m.get(key) || { week: key, runs: 0, pass: 0, fail: 0, blocked: 0 }; w.runs += x.runs; w.pass += x.pass; w.fail += x.fail; w.blocked += x.blocked; m.set(key, w); } return [...m.values()].map((w) => ({ ...w, rate: w.pass + w.fail + w.blocked ? pct(w.pass, w.pass + w.fail + w.blocked) : null })); })();
+  return h('div', null,
+    h('div', { class: 'panel reppan' }, h('div', { class: 'reph' }, icon('trend'), h('h3', null, 'Pass rate trend')), repLine(r.days)),
+    tpanel('Week by week', 'calendar', repTable([['week', 'Week starting', (v) => new Date(v + 'T00:00:00').toLocaleDateString([], { month: 'short', day: 'numeric' })], ['runs', 'Runs'], ['pass', 'Passed'], ['fail', 'Failed'], ['blocked', 'Blocked'], ['rate', 'Pass rate', pctF]], wk)),
+    tpanel('Flaky tests', 'rotate', repTable([['caseId', 'Case', (v, x) => h('a', { class: 'rid', href: '#/app/' + x.appId + '/case/' + encodeURIComponent(v) }, v)], ['application', 'Application'], ['runs', 'Results'], ['flips', 'Pass/fail changes'], ['passRate', 'Pass rate', pctF]], r.flaky, 'No flaky tests: none passed and failed in turn.')),
+    tpanel('Failure-prone modules', 'warn', repTable([['module', 'Module'], ['results', 'Results'], ['failed', 'Failed'], ['failRate', 'Fail rate', pctF]], r.failureProne)));
+}
+function repAi(p, d) {
+  return h('div', { class: 'repg2' },
+    h('div', { class: 'panel reppan' }, h('div', { class: 'reph' }, icon('checkc'), h('h3', null, 'Quality observations')), h('p', { class: 'muted small', style: 'margin-top:0' }, 'Computed from your data, not by the AI. Each can be checked in the other tabs.'), h('ul', { class: 'obs' }, d.observations.map((o) => h('li', { class: o.kind }, icon(o.kind === 'good' ? 'checkc' : o.kind === 'bad' ? 'warn' : 'info'), h('span', null, o.text))))),
+    h('div', { class: 'panel reppan repai' }, h('div', { class: 'reph' }, icon('bot'), h('h3', null, 'AI recommendations'), icon('sparkle', 'sp')),
+      p.ai && p.ai.observations && p.ai.observations.length > 0 && h('ul', { class: 'obs' }, p.ai.observations.map((o) => h('li', { class: 'info' }, icon('sparkle'), h('span', null, o)))), repAiActions(p, d, false),
+      h('p', { class: 'small', style: 'margin-top:12px' }, 'For the cause of individual failures, open ', h('a', { href: '#/ai' }, 'AI Failure Analysis'), '.')));
+}
+const CUST_METRICS = [['runs', 'Runs'], ['results', 'Case results'], ['passRate', 'Pass rate %'], ['failedRuns', 'Runs with failures'], ['avgSeconds', 'Avg run time'], ['cases', 'Test cases'], ['coverage', 'Coverage %'], ['failed', 'Failed results'], ['failRate', 'Fail rate %'], ['defects', 'Defects'], ['pass', 'Passed'], ['fail', 'Failed'], ['blocked', 'Blocked']];
+const CUST_GROUP = [['application', 'Application'], ['module', 'Module'], ['environment', 'Environment'], ['suite', 'Test suite'], ['person', 'Team member'], ['release', 'Release / run name'], ['day', 'Day'], ['week', 'Week']];
+const CUST_OK = { application: ['runs', 'results', 'passRate', 'failedRuns', 'avgSeconds', 'coverage'], person: ['runs', 'results', 'passRate', 'failedRuns', 'avgSeconds'], release: ['runs', 'results', 'passRate', 'failedRuns', 'avgSeconds'], suite: ['runs', 'results', 'passRate', 'failedRuns', 'avgSeconds'], environment: ['runs', 'results', 'passRate', 'failedRuns', 'avgSeconds'], module: ['cases', 'coverage', 'results', 'failed', 'failRate', 'defects'], day: ['runs', 'results', 'passRate', 'pass', 'fail', 'blocked'], week: ['runs', 'results', 'passRate', 'pass', 'fail', 'blocked'] };
+function repCustom(p, d) {
+  const c = p.cust;
+  const ok = CUST_OK[c.groupBy];
+  c.metrics = c.metrics.filter((m) => ok.includes(m)); if (!c.metrics.length) c.metrics = ok.slice(0, 3);
+  if (!p.saved) api('/saved-reports').then((x) => { p.saved = x; render(); }).catch(() => undefined);
+  const run = guard(async () => { p.custRes = await api('/reports/custom', { def: c, filters: repParams(p) }); render(); });
+  const res = p.custRes;
+  const builder = h('div', { class: 'panel reppan' }, h('div', { class: 'reph' }, icon('list'), h('h3', null, 'Build a report')),
+    h('div', { class: 'row', style: 'gap:10px;flex-wrap:wrap;align-items:flex-end' },
+      h('label', { class: 'f' }, 'Name', h('input', { type: 'text', maxlength: 80, value: c.name, oninput: (e) => { c.name = e.target.value; } })),
+      h('label', { class: 'f' }, 'One row per', h('select', { onchange: (e) => { c.groupBy = e.target.value; p.custRes = null; render(); } }, CUST_GROUP.map(([v, l]) => h('option', { value: v, selected: c.groupBy === v }, l))))),
+    h('div', { class: 'f' }, h('span', null, 'Columns'), h('div', { class: 'row', style: 'gap:6px;flex-wrap:wrap' }, CUST_METRICS.filter(([v]) => ok.includes(v)).map(([v, l]) => h('label', { class: 'chipc' + (c.metrics.includes(v) ? ' on' : '') }, h('input', { type: 'checkbox', checked: c.metrics.includes(v), onchange: (e) => { c.metrics = e.target.checked ? [...c.metrics, v] : c.metrics.filter((x) => x !== v); p.custRes = null; render(); } }), l)))),
+    h('div', { class: 'muted small' }, 'Uses the filters at the top: ' + d.scope + '. Application-, team-, release- and environment-wise reports are rows per application, team member, release or environment.'),
+    h('div', { class: 'row', style: 'gap:8px;margin-top:10px' }, h('button', { class: 'btn primary', onclick: run }, icon('play'), 'Run report'),
+      h('a', { class: 'btn', href: '/api/reports/export.xlsx?' + repQs(p, { type: 'custom', def: JSON.stringify(c) }), download: '' }, icon('download'), 'Export Excel'),
+      S.user.canApprove && h('button', { class: 'btn', onclick: () => repScheduleDialog({ reportType: 'custom', name: c.name, custom: c }) }, icon('calendar'), 'Save & schedule')),
+    res && h('div', { style: 'margin-top:12px' }, repTable(res.columns.map((col) => [col.key, col.label, col.key === 'passRate' || col.key === 'coverage' || col.key === 'failRate' ? pctF : col.key === 'avgSeconds' ? durF : col.key === 'name' && c.groupBy === 'environment' ? (v) => envChip(v) : null]), res.rows)));
+  const sv = p.saved;
+  const savedP = tpanel('Saved & scheduled reports', 'calendar', !sv ? h('p', { class: 'muted small', style: 'padding:0 14px 14px' }, 'Loading…') : !sv.reports.length ? h('p', { class: 'muted small', style: 'padding:0 14px 14px' }, 'None yet. Use "Save & schedule" or "Schedule Report" on the Overview.') :
+    repTable([['name', 'Name', (v) => h('b', null, v)], ['reportType', 'Report', (v) => (v === 'full' ? 'Full quality report' : v === 'custom' ? 'Custom' : (QUICK.find((q) => q[0] === v) || [0, 0, v])[2])], ['schedule', 'When', (s) => (s.enabled ? s.timeOfDay + ' ' + (s.weekdays.length ? s.weekdays.map((i) => ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][i]).join(', ') : 'every day') : 'Not scheduled')],
+      ['schedule', 'To', (s) => h('span', { class: 'small' }, s.recipients.join(', ') || '—')], ['lastSentAt', 'Last sent', (v, x) => h('span', { class: 'small' }, v ? fmtWhen(v) : '—', x.lastError && h('div', { style: 'color:#d23a2f' }, x.lastError))],
+      ['id', '', (id, x) => S.user.canApprove && h('div', { class: 'row', style: 'gap:4px' },
+        h('button', { class: 'btn small', onclick: guard(async () => { const o = await api('/saved-reports/' + id + '/send', {}); toast(o.sent.length ? 'Sent to ' + o.sent.join(', ') + '.' : 'Not sent: ' + o.problems.join(' ')); p.saved = null; render(); }) }, 'Send now'),
+        h('button', { class: 'btn small', onclick: () => repScheduleDialog(x) }, 'Edit'),
+        h('button', { class: 'btn small danger', onclick: guard(async () => { if (!confirm('Delete ' + x.name + '?')) return; await api('/saved-reports/' + id, null, 'DELETE'); p.saved = null; render(); }) }, 'Delete'))]], sv.reports));
+  return h('div', null, builder, savedP);
 }
 function ensureAllCases() {
   if (S.allCases && Date.now() - S.allCases.at < 30000) return;
