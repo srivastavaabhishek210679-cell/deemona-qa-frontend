@@ -524,6 +524,39 @@
 
 
 
+
+  /* ---- AI failure analysis ---- */
+  .fakpis { grid-template-columns: repeat(7, minmax(0, 1fr)); } .fakpis .rrk:last-child { border-right: 0; }
+  .fagrid { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.45fr) 260px; gap: 12px; align-items: start; }
+  .fagrid > .panel { margin: 0; padding: 14px; min-width: 0; }
+  .falist .srch input { padding: 7px 10px 7px 32px; font-size: 12.5px; width: 100%; box-sizing: border-box; } .falist .srch .ic { position: absolute; top: 8px; left: 10px; width: 15px; height: 15px; color: var(--muted); } .falist .fsel { padding: 6px; font-size: 12px; flex: 1; }
+  .facases { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; max-height: 620px; overflow-y: auto; }
+  .facases li { padding: 8px 9px; border-radius: 8px; cursor: pointer; border: 1px solid transparent; } .facases li:hover { background: var(--soft); } .facases li.sel { background: #fff4f3; border-color: #f3c2bd; }
+  .facases .l1 { display: flex; gap: 6px; align-items: center; } .facases .l1 .rid { font-size: 12px; } .facases .l2 { display: flex; gap: 6px; align-items: center; margin-top: 2px; font-size: 12px; color: var(--muted); }
+  .facases .ttl { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .facases .sch { font-size: 10.5px; padding: 1px 6px; max-width: 110px; overflow: hidden; text-overflow: ellipsis; }
+  .pp { font-size: 10.5px; font-weight: 700; padding: 1px 6px; border-radius: 5px; } .pp.P1 { background: var(--t-red); color: #d23a2f; } .pp.P2 { background: var(--t-amber); color: #b26b00; } .pp.P3 { background: var(--soft); color: var(--muted); }
+  .grp { display: inline-flex; align-items: center; gap: 2px; font-size: 10.5px; color: #6d4fe0; } .grp .ic { width: 11px; height: 11px; }
+  .famid .rph h3 { font-size: 14px; }
+  .famet { display: flex; gap: 14px; flex-wrap: wrap; font-size: 12px; color: var(--muted); margin: -4px 0 10px; } .famet > span { display: inline-flex; gap: 4px; align-items: center; } .famet .ic { width: 13px; height: 13px; } .famet b { color: var(--ink); font-weight: 600; }
+  .fasech { display: flex; align-items: center; margin-bottom: 8px; } .fasech h3 { font-size: 13.5px; }
+  .facause { background: linear-gradient(160deg, #f6f3ff, #fbfaff); border: 1px solid #e4dcfb; border-radius: 10px; padding: 10px 12px; font-size: 13px; margin-bottom: 10px; } .facause p { margin: 4px 0; }
+  .fa2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; margin-bottom: 10px; }
+  .fabox { border: 1px solid var(--line); border-radius: 10px; padding: 10px; font-size: 12.5px; min-width: 0; }
+  .cf { font-size: 10px; font-weight: 700; border-radius: 4px; padding: 0 4px; text-transform: uppercase; } .cf.ok { background: var(--t-green); color: #15803d; } .cf.ai { background: #f1ecfe; color: #6d4fe0; }
+  .fafix { background: #f3fbf5; border: 1px solid #c9ead3; border-radius: 10px; padding: 10px 12px; font-size: 12.5px; } .fafix .btn.small { display: inline-flex; gap: 5px; align-items: center; }
+  .fixl { list-style: none; padding: 0; margin: 6px 0; display: grid; gap: 5px; } .fixl li { display: flex; gap: 6px; align-items: flex-start; } .fixl .ic { width: 15px; height: 15px; color: #16a34a; flex: none; margin-top: 1px; }
+  .fadon { display: flex; gap: 12px; align-items: center; } .fadon .donut { width: 84px; height: 84px; flex: none; } .fadon .donut div { width: 58px; height: 58px; } .fadon .donut b { font-size: 16px; } .fadon .donut span { font-size: 10px; color: var(--muted); font-weight: 500; }
+  .fadon ul { list-style: none; padding: 0; margin: 0; font-size: 11.5px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; flex: 1; min-width: 0; } .fadon li { display: flex; gap: 5px; align-items: center; } .fadon li span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .fadon li i { width: 8px; height: 8px; border-radius: 2px; flex: none; } .fadon li b { margin-left: auto; font-weight: 600; white-space: nowrap; }
+  .faacts { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; font-size: 12.5px; } .faacts li { display: flex; gap: 8px; align-items: flex-start; }
+  .faacts .ck { width: 16px; height: 16px; border: 1.5px solid #b8c1d1; border-radius: 4px; flex: none; display: grid; place-items: center; margin-top: 1px; } .faacts li.done .ck { background: #2457d6; border-color: #2457d6; color: #fff; } .faacts .ck .ic { width: 12px; height: 12px; }
+  .faacts .btn.small { padding: 3px 8px; font-size: 11.5px; flex: none; }
+  .fasim { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; font-size: 12.5px; } .fasim li { display: flex; gap: 8px; align-items: center; justify-content: space-between; }
+  .fagroups { display: grid; grid-template-columns: repeat(auto-fill, minmax(380px, 1fr)); gap: 12px; } .fagroup { margin: 0; font-size: 13px; }
+  .dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; flex: none; }
+  .fatrend { width: 100%; height: auto; } .fatrend text { font-size: 10px; fill: var(--muted); }
+  @media (max-width: 1400px) { .fakpis { grid-template-columns: repeat(4, minmax(0, 1fr)); } .fakpis .rrk:nth-child(4n) { border-right: 0; } }
+  @media (max-width: 1250px) { .fagrid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); } .fagrid .rrside { grid-column: 1 / -1; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); } .fa2 { grid-template-columns: 1fr; } }
+  @media (max-width: 1000px) { .fagrid { grid-template-columns: 1fr; } }
   /* ---- run results ---- */
   .rracts { gap: 8px; flex-wrap: wrap; justify-content: flex-end; } .rracts .btn { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; padding: 7px 11px; } .rracts .btn .ic { width: 15px; height: 15px; }
   .rracts .btn.redo { color: #d23a2f; border-color: #f3c2bd; } .rracts .btn.redo .ic { color: #e5483d; }
@@ -1014,6 +1047,7 @@ Object.assign(ICONS, {
   save: '<path d="M5 3h11l3 3v13a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2z"/><path d="M8 3v5h7V3M8 21v-7h8v7"/>',
 });
 Object.assign(ICONS, {
+  flag: '<path d="M5 21V4"/><path d="M5 4h11l-2 4 2 4H5"/>',
   skip: '<path d="m5 5 8 7-8 7z"/><path d="m13 5 8 7-8 7z"/>',
   bug: '<rect x="7" y="8" width="10" height="12" rx="5"/><path d="M9 8a3 3 0 0 1 6 0M3 13h4M17 13h4M4 7l3 2M20 7l-3 2M4 19l3-2M20 19l-3-2M12 11v9"/>',
   bulb: '<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.4 1.1 2.2h5c0-.8.4-1.6 1.1-2.2A6 6 0 0 0 12 3z"/>',
@@ -1158,7 +1192,7 @@ function appBar() {
 }
 function crumbs() {
   const r = route();
-  const names = { apps: 'Applications', cases: 'Test Cases', runs: 'Test Runs', ai: 'AI Analysis', reports: 'Reports & Analytics', team: 'Team & Access', settings: 'Settings', import: 'Import Test Cases', recorder: 'Test Recorder', integrations: 'Integrations', schedules: 'Scheduled Testing', notifications: 'Notifications' };
+  const names = { apps: 'Applications', cases: 'Test Cases', runs: 'Test Runs', ai: 'AI Failure Analysis', reports: 'Reports & Analytics', team: 'Team & Access', settings: 'Settings', import: 'Import Test Cases', recorder: 'Test Recorder', integrations: 'Integrations', schedules: 'Scheduled Testing', notifications: 'Notifications' };
   const parts = [];
   if (r.page === 'app') { const a = S.apps.find((x) => x.id === r.id); parts.push(['#/apps', 'Applications'], [null, a ? a.name : '…']); }
   else if (r.page === 'case') parts.push(['#/cases', 'Test Cases'], [null, r.case]);
@@ -3476,26 +3510,273 @@ function renderAllCases(main) {
     h('select', { 'aria-label': 'Rows per page', onchange: (e) => { f.per = Number(e.target.value); f.page = 1; render(); } }, [10, 25, 50, 100].map((v) => h('option', { value: v, selected: f.per === v }, v)))));
 }
 
+// ---------- AI Failure Analysis ----------
+// The AI investigates and recommends. Every action here is a button a person presses; nothing changes a test on its own.
+const AREA_COL = { configuration: '#2457d6', api_service: '#e5483d', test_data: '#e0a526', ui_validation: '#16a34a', environment: '#0f8a83', test_logic: '#8b5cf6', other: '#9aa3b2' };
+const PRIO_P = { critical: 'P1', high: 'P1', medium: 'P2', low: 'P3' };
+const RISK_CLS = { low: 'green', medium: 'amber', high: 'red', critical: 'red' };
+function faState() { if (!S.fa) S.fa = { app: '', run: '', data: null, sel: null, res: null, ins: null, q: '', mod: '', prio: '', tab: 'analysis', sub: 'ai', trends: null }; return S.fa; }
+async function faLoad(reset) {
+  const f = faState();
+  const d = await api('/failure-analysis?' + new URLSearchParams({ app: f.app, run: f.run }).toString());
+  f.data = d;
+  if (d.run && !f.run) f.run = d.run.id;
+  if (reset || !f.sel || !d.failed.some((x) => x.id === f.sel)) {
+    const gs = Object.fromEntries(d.groups.map((g) => [g.id, g.results.length]));
+    const rank = { critical: 0, high: 1, medium: 2, low: 3 };
+    const first = [...d.failed].sort((x, y) => (gs[y.group] - gs[x.group]) || ((rank[x.priority] ?? 2) - (rank[y.priority] ?? 2)) || x.caseId.localeCompare(y.caseId))[0];
+    f.sel = first ? first.id : null;
+  }
+  if (f.sel) await faSelect(f.sel, true);
+  render();
+}
+async function faSelect(id, quiet) {
+  const f = S.fa; f.sel = id; f.res = null; f.ins = null;
+  if (!quiet) render();
+  const [res, ins] = await Promise.all([api('/run-results/' + id), api('/run-results/' + id + '/insight')]);
+  if (S.fa !== f || f.sel !== id) return;
+  f.res = res; f.ins = ins;
+  if (!quiet) render();
+}
+const faReload = async () => { const f = S.fa; await faLoad(); if (f.sel) await faSelect(f.sel); };
+function faDefect(res, preset, runCode) {
+  modal('Create defect with root cause & evidence', (close) => {
+    const title = h('input', { type: 'text', maxlength: 140, value: (preset && preset.title) || (res.caseId + ' fails: ' + res.title).slice(0, 140) });
+    const sev = h('select', null, [['S1', 'S1 – Critical'], ['S2', 'S2 – Major'], ['S3', 'S3 – Moderate'], ['S4', 'S4 – Minor']].map(([v, l]) => h('option', { value: v, selected: v === ((preset && preset.severity) || 'S3') }, l)));
+    const shot = res.evidence.find((e) => e.kind === 'screenshot' && e.stored);
+    const a = res.analysis;
+    const desc = h('textarea', { rows: 12, maxlength: 5000, style: 'font:inherit;width:100%;box-sizing:border-box;padding:9px;border-radius:8px' });
+    desc.value = [(preset && preset.description) || ('Test case ' + res.caseId + ': ' + res.title), '', 'Confirmed from the evidence:', ...res.facts.map((x) => '- ' + x.text),
+      ...(a ? ['', 'Probable root cause (AI, not confirmed): ' + a.probableCause.summary] : []), '',
+      'Evidence: run ' + runCode + (shot ? ', failure screenshot' : '') + (res.evidence.some((e) => e.kind === 'network') ? ', network log' : '') + (res.evidence.some((e) => e.kind === 'console') ? ', browser console' : '') + '.'].join('\n');
+    return h('form', { onsubmit: guard(async (e) => {
+      e.preventDefault();
+      const d = await api('/run-results/' + res.id + '/defects', { title: title.value.trim(), description: desc.value, severity: sev.value, source: a ? 'ai' : 'manual' });
+      close(); toast('Defect DEF-' + String(d.defect.number).padStart(4, '0') + ' created. The evidence stays linked to it in the run.'); await faReload();
+    }) },
+      a && h('div', { class: 'muted small', style: 'margin-bottom:8px' }, 'Check it before saving: the root cause from the AI is probable, not confirmed.'),
+      h('label', { class: 'f' }, 'Title', title), h('label', { class: 'f' }, 'Severity', sev), h('label', { class: 'f' }, 'Description', desc),
+      h('div', { class: 'row', style: 'gap:8px;margin-top:10px' }, h('button', { class: 'btn primary', type: 'submit' }, 'Create defect'), h('button', { class: 'btn', type: 'button', onclick: close }, 'Cancel')));
+  });
+}
+function faNotify(res, ins) {
+  modal('Notify team', (close) => {
+    const t = ins.team;
+    const boxes = [['qa', 'QA team (QA leads and testers)', t.qa], ['admins', 'Owners and admins', t.admins], ['alerts', 'Alert list of this workspace (developers, release)', t.alerts + (t.webhook ? ' + webhook' : '')]].map(([v, l, n]) => {
+      const c = h('input', { type: 'checkbox', value: v, disabled: !n || n === '0', checked: v === 'qa' && t.qa > 0 });
+      return [c, h('label', { class: 'row', style: 'gap:8px;margin:6px 0;font-size:13px' }, c, l, h('span', { class: 'muted small' }, '(' + n + ')'))];
+    });
+    const note = h('textarea', { rows: 3, maxlength: 1000, placeholder: 'Optional note, e.g. what to check first', style: 'font:inherit;width:100%;box-sizing:border-box;padding:9px;border-radius:8px' });
+    return h('form', { onsubmit: guard(async (e) => {
+      e.preventDefault();
+      const audiences = boxes.filter(([c]) => c.checked).map(([c]) => c.value);
+      if (!audiences.length) return toast('Choose who to tell.');
+      const d = await api('/run-results/' + res.id + '/notify', { audiences, note: note.value.trim() });
+      close(); toast(d.sent.length ? 'Sent to ' + plural(d.sent.length, 'recipient', 'recipients') + '.' + (d.problems.length ? ' Problems: ' + d.problems.join(' ') : '') : 'Nothing was sent: ' + d.problems.join(' '));
+      await faSelect(res.id);
+    }) },
+      !t.mail ? h('div', { class: 'msg err' }, 'Email is not set up on this copy.') : '',
+      h('p', { class: 'muted', style: 'margin-top:0' }, 'They get the case, the confirmed facts and, if analysed, the probable cause marked as AI, with a link to the run. Nothing else changes.'),
+      boxes.map(([, l]) => l), h('label', { class: 'f', style: 'margin-top:8px' }, 'Note', note),
+      h('div', { class: 'row', style: 'gap:8px;margin-top:10px' }, h('button', { class: 'btn primary', type: 'submit', disabled: !t.mail }, 'Send'), h('button', { class: 'btn', type: 'button', onclick: close }, 'Cancel')));
+  });
+}
+async function faRerun(runId, cases) {
+  if (!confirm('Re-run ' + plural(cases.length, 'failed case', 'failed cases') + ' (' + cases.join(', ') + ')? Do this after the fix is deployed. It is a new run; the original results are kept.')) return;
+  const d = await withProd((c) => api('/test-runs/rerun', { runIds: [runId], cases, confirmProduction: c ? c.byId : {} }));
+  if (!d) return;
+  toast(d.started.length ? 'Re-run started: ' + plural(d.started[0].cases, 'case', 'cases') + '.' : 'Nothing was re-run: ' + d.skipped.map((x) => x.reason).join(' '));
+  S.dismissed = null; await pollActive();
+}
+function faDonut(d) {
+  const tot = d.failed.length;
+  const entries = Object.entries(d.insights).sort((a, b) => b[1] - a[1]);
+  let acc = 0;
+  const stops = entries.map(([k, n]) => { const a0 = acc; acc += (n / tot) * 360; return AREA_COL[k] + ' ' + a0 + 'deg ' + acc + 'deg'; });
+  return h('div', { class: 'fadon' },
+    h('div', { class: 'donut', style: 'background:conic-gradient(' + (stops.join(',') || '#e5e7eb 0 360deg') + ')' }, h('div', null, h('b', null, tot), h('span', null, tot === 1 ? 'Failure' : 'Failures'))),
+    h('ul', null, entries.map(([k, n]) => h('li', { title: n + ' of ' + tot }, h('i', { style: 'background:' + AREA_COL[k] }), h('span', null, d.areaLabels[k] || k), h('b', null, Math.round((n / tot) * 100) + '%')))));
+}
 function renderAi(main) {
-  main.append(topBar('AI Analysis', 'What needs attention, and where the AI can help: fixing broken tests and writing new ones.'), h('div', { id: 'banner-slot' }, bannerEl() || ''));
-  ensureAllCases();
-  const t = totals();
-  const card = (cls, ic, bg, fg, l, n, sub) => h('div', { class: 'kpi ' + cls }, h('span', { class: 'ico', style: 'background:' + bg + ';color:' + fg }, icon(ic)), h('div', null, h('div', { class: 'l' }, l), h('div', { class: 'n' }, n), h('div', { class: 's muted', style: 'font-weight:400' }, sub)));
-  main.append(h('div', { class: 'cards3' },
-    card('red', 'xc', '#fbd9d6', '#d93a30', 'Failing tests', t.failed, 'Open one and press "Suggest a fix"'),
-    card('amber', 'clock', '#fde9c2', '#c48500', 'Waiting for review', t.pending, 'Read the test, then approve or reject'),
-    card('', 'sparkle', '#ede7fd', '#6d4fe0', 'Cases without a test', t.notCompiled, 'The AI can write these for you')));
-  if (!S.allCases) { main.append(h('div', { class: 'panel muted' }, 'Loading…')); return; }
-  const rows = S.allCases.rows;
-  const item = (c, ic, col, extra) => h('a', { class: 'item', href: '#/app/' + c.appId + '/case/' + encodeURIComponent(c.id) }, h('span', { style: 'color:' + col }, icon(ic)), h('div', { style: 'min-width:0' }, h('b', null, c.id + ' · ' + c.title), h('div', { class: 'msg2' }, c.appName + (extra ? ' — ' + extra : ''))));
-  const fail = rows.filter(failing);
-  const pend = rows.filter((c) => c.state === 'pending_review');
-  main.append(h('div', { class: 'ov', style: 'grid-template-areas:none;grid-template-columns:minmax(0,1fr) minmax(0,1fr)' },
-    h('div', { class: 'panel' }, h('div', { class: 'head' }, h('h3', null, 'Failing tests')), fail.length ? h('div', { class: 'ilist' }, fail.slice(0, 30).map((c) => item(c, 'xc', '#e5483d', c.last && c.last.message ? c.last.message.slice(0, 180) : ''))) : h('div', { class: 'muted' }, 'No approved test is failing.')),
-    h('div', { class: 'panel' }, h('div', { class: 'head' }, h('h3', null, 'Waiting for review')), pend.length ? h('div', { class: 'ilist' }, pend.slice(0, 30).map((c) => item(c, 'clock', '#e0a526', 'written by AI, not approved yet'))) : h('div', { class: 'muted' }, 'Nothing is waiting for review.')),
-    h('div', { class: 'panel', style: 'grid-column:1/-1' }, h('div', { class: 'head' }, h('h3', null, 'Write tests with AI')),
-      h('div', { class: 'ilist' }, S.apps.map((a) => h('div', { class: 'item', style: 'display:flex;gap:12px;align-items:center;padding:12px 14px;border:1px solid var(--line);border-radius:12px' }, appMark(a, 34), h('div', { style: 'flex:1' }, h('b', null, a.name), h('div', { class: 'msg2' }, plural(a.notCompiled, 'case has', 'cases have') + ' no test yet')),
-        S.user.canRun && h('button', { class: 'btn solid', disabled: !a.notCompiled, onclick: () => { goApp(a, 'cases', 'not_compiled'); toast('Tick the cases, then press "Write tests with AI". The dialog shows the cost before it starts.'); } }, icon('sparkle'), 'Choose cases')))))));
+  const f = faState();
+  const apps = S.apps.filter((a) => a.status !== 'archived');
+  const d = f.data;
+  main.append(topBar('AI Failure Analysis', 'Use AI to analyze test failures, find root causes, group similar issues, and get actionable fix recommendations.', false, {
+    icon: 'sparkle', action: h('div', { class: 'row', style: 'gap:12px;align-items:flex-end;flex-wrap:wrap' },
+      h('label', { class: 'apppick' }, h('small', null, 'Application'), h('select', { onchange: (e) => { f.app = e.target.value; f.run = ''; f.sel = null; f.data = null; f.trends = null; render(); } }, h('option', { value: '' }, 'All applications'), apps.map((a) => h('option', { value: a.id, selected: f.app === a.id }, a.name + ' (' + (ENV_STYLE[a.environment] || [0, a.environment])[1] + ')')))),
+      h('label', { class: 'apppick' }, h('small', null, 'Run'), h('select', { disabled: !d || !d.runs.length, onchange: (e) => { f.run = e.target.value; f.sel = null; f.data = null; render(); } },
+        d && d.runs.length ? d.runs.map((r) => h('option', { value: r.id, selected: f.run === r.id }, r.code + ' (' + new Date(r.at).toLocaleDateString([], { month: 'short', day: 'numeric', year: 'numeric' }) + ')' + (r.fails ? ' · ' + r.fails + ' failed' : ''))) : h('option', null, 'No runs')))) }));
+  if (!d) { main.append(h('div', { class: 'panel muted' }, 'Loading…')); faLoad(true).catch((e) => toast(e.message)); return; }
+  if (!d.run) { main.append(h('div', { class: 'panel empty' }, 'No finished runs yet. Run some tests first; failures show up here.')); return; }
+  const k = d.kpi;
+  const kc = (cls, ic, n, l, p) => h('div', { class: 'rrk ' + cls }, h('span', { class: 'ico' }, icon(ic)), h('div', null, h('div', { class: 'n' }, n), h('div', { class: 'l' }, l), p != null && h('div', { class: 'p' }, '(' + p + '%)')));
+  main.append(h('div', { class: 'panel rrkpis fakpis' },
+    kc('blue', 'layers2', k.total, 'Total Tests'), kc('green', 'check', k.passed, 'Passed', pct(k.passed, k.total)), kc('red', 'x', k.failed, 'Failed', pct(k.failed, k.total)), kc('amber', 'warn', k.blocked, 'Blocked', pct(k.blocked, k.total)),
+    kc('purple', 'target', k.groups, 'Unique Failure Groups'), kc('blue', 'bulb', k.rootCauses, 'Probable Root Causes'),
+    kc('purple', 'sparkle', k.confidence == null ? '—' : k.confidence + '%', k.confidence == null ? 'AI Confidence (none analysed yet)' : 'AI Confidence (Avg. of ' + k.analysed + ')')));
+  const TABS = [['analysis', 'list', 'Failure Analysis'], ['groups', 'target', 'Failure Groups'], ['trends', 'trend', 'Root Cause Trends'], ['similar', 'layers2', 'Similar Failures'], ['fixes', 'wrench', 'Fix Recommendations'], ['impact', 'chart', 'Regression Impact']];
+  main.append(h('div', { class: 'rrtabs', role: 'tablist' }, TABS.map(([v, ic, l]) => h('button', { role: 'tab', class: f.tab === v ? 'on' : '', onclick: () => { f.tab = v; render(); } }, icon(ic), l))));
+  if (!d.failed.length) { main.append(h('div', { class: 'panel empty' }, 'Nothing failed in ' + d.run.code + '. Choose another run above.')); if (f.tab !== 'trends') return; }
+  if (f.tab === 'analysis' && d.failed.length) main.append(faAnalysisTab(f));
+  else if (f.tab === 'groups') main.append(faGroupsTab(f));
+  else if (f.tab === 'trends') main.append(faTrendsTab(f));
+  else if (f.tab === 'similar') main.append(faSimilarTab(f));
+  else if (f.tab === 'fixes') main.append(faFixesTab(f));
+  else if (f.tab === 'impact') main.append(faImpactTab(f));
+}
+function faList(f) {
+  const d = f.data;
+  const q = f.q.trim().toLowerCase();
+  const mods = [...new Set(d.failed.map((x) => x.module).filter(Boolean))].sort();
+  const gsize = Object.fromEntries(d.groups.map((g) => [g.id, g.results.length]));
+  const rank = { critical: 0, high: 1, medium: 2, low: 3 };
+  const list = [...d.failed].sort((x, y) => (gsize[y.group] - gsize[x.group]) || ((rank[x.priority] ?? 2) - (rank[y.priority] ?? 2)) || x.caseId.localeCompare(y.caseId)).filter((x) => (!q || (x.caseId + ' ' + x.title + ' ' + x.module).toLowerCase().includes(q)) && (!f.mod || x.module === f.mod) && (!f.prio || PRIO_P[x.priority] === f.prio));
+  return h('div', { class: 'panel falist' },
+    h('div', { class: 'rph' }, icon('list'), h('h3', null, 'Failed Test Cases (' + d.failed.length + ')')),
+    h('div', { class: 'srch', style: 'position:relative;margin-bottom:6px' }, icon('search'), h('input', { id: 'fa-q', type: 'search', placeholder: 'Search failed tests (ID, title, module)…', value: f.q, oninput: (e) => { f.q = e.target.value; clearTimeout(S.faQ); S.faQ = setTimeout(() => { render(); const el = document.getElementById('fa-q'); if (el) { el.focus(); el.setSelectionRange(el.value.length, el.value.length); } }, 200); } })),
+    h('div', { class: 'row', style: 'gap:6px;margin-bottom:8px' },
+      h('select', { class: 'fsel' + (f.mod ? ' on' : ''), 'aria-label': 'Module', onchange: (e) => { f.mod = e.target.value; render(); } }, h('option', { value: '' }, 'All modules'), mods.map((m) => h('option', { value: m, selected: f.mod === m }, m))),
+      h('select', { class: 'fsel' + (f.prio ? ' on' : ''), 'aria-label': 'Priority', onchange: (e) => { f.prio = e.target.value; render(); } }, h('option', { value: '' }, 'All priorities'), ['P1', 'P2', 'P3'].map((p) => h('option', { value: p, selected: f.prio === p }, p)))),
+    list.length ? h('ul', { class: 'facases' }, list.map((x) => h('li', { class: f.sel === x.id ? 'sel' : '', onclick: () => faSelect(x.id).catch((e) => toast(e.message)) },
+      h('div', { class: 'l1' }, h('b', { class: 'rid' }, x.caseId), h('span', { class: 'spacer' }), x.module && h('span', { class: 'sch grey' }, x.module), h('span', { class: 'pp ' + (PRIO_P[x.priority] || 'P2') }, PRIO_P[x.priority] || 'P2')),
+      h('div', { class: 'l2' }, h('span', { class: 'ttl', title: x.title }, x.title), gsize[x.group] > 1 && h('span', { class: 'grp', title: 'Same kind of failure as ' + (gsize[x.group] - 1) + ' other case(s) in this run' }, icon('target'), '×' + gsize[x.group]), x.analysed && h('span', { class: 'grp ai', title: 'Analysed by AI' }, icon('sparkle'))))))
+      : h('p', { class: 'muted small' }, 'No failed case matches.'));
+}
+function faAnalysisTab(f) {
+  const d = f.data, r = f.res, ins = f.ins;
+  let mid;
+  if (!r || !ins) mid = h('div', { class: 'panel famid muted' }, 'Loading…');
+  else {
+    const a = r.analysis;
+    const SUB = [['ai', 'AI Analysis'], ['exec', 'Execution Details'], ['logs', 'Logs'], ['evidence', 'Evidence (' + r.evidence.filter((e) => e.stored || e.kind === 'console' || e.kind === 'network').length + ')'], ['related', 'Related Tests']];
+    let body;
+    if (f.sub === 'ai') {
+      const conf = a ? (a.confidencePct != null ? a.confidencePct : { low: 40, medium: 70, high: 90 }[a.probableCause.confidence]) : null;
+      body = h('div', null,
+        h('div', { class: 'fasech' }, h('span', { class: 'rph', style: 'margin:0' }, icon('bot'), h('h3', null, 'AI Root Cause Analysis')), h('span', { class: 'spacer' }), conf != null && h('span', { class: 'sch green' }, 'Confidence: ' + conf + '%')),
+        a ? h('div', { class: 'facause' }, h('div', { class: 'aih' }, icon('bulb'), h('span', null, 'Probable Root Cause'), h('span', { class: 'aitag', style: 'margin-left:auto' }, 'AI · probable, not confirmed')), h('p', null, a.probableCause.summary))
+          : h('div', { class: 'facause' }, h('div', { class: 'aih' }, icon('bulb'), h('span', null, 'Probable Root Cause')),
+            d.ai ? [h('p', { class: 'small' }, 'Not analysed yet. The AI reads the steps, the error, the network and console logs and the test code, and says what probably went wrong.'), S.user.canRun && h('button', { class: 'btn primary', onclick: guard(async () => { await api('/run-results/' + r.id + '/analysis', {}); toast('Analysed.'); await faReload(); }) }, icon('sparkle'), 'Analyse with AI')]
+              : h('p', { class: 'muted small' }, 'The AI key is not set on the server. The confirmed facts below still come from the evidence.')),
+        h('div', { class: 'fa2' },
+          h('div', { class: 'fabox' }, h('div', { class: 'aih' }, icon('warn'), h('span', null, 'Contributing Factors')),
+            h('ul', { class: 'facts' }, r.facts.map((x) => h('li', null, h('span', { class: 'cf ok', title: 'Confirmed from the evidence' }, 'confirmed'), ' ', x.text)), ...(a && a.contributingFactors ? a.contributingFactors.map((x) => h('li', null, h('span', { class: 'cf ai', title: 'Suggested by the AI' }, 'AI'), ' ', x)) : []))),
+          h('div', { class: 'fabox' }, h('div', { class: 'aih' }, icon('chart'), h('span', null, 'Impact Analysis')),
+            h('dl', { class: 'rrdl' },
+              h('dt', null, 'Affected Tests:'), h('dd', null, h('b', null, ins.impact.affectedTests.length), ' in this run', ins.impact.affectedTests.length > 1 ? ' (' + ins.impact.affectedTests.join(', ') + ')' : ''),
+              h('dt', null, 'Affected Modules:'), h('dd', null, ins.impact.modules.join(', ') || '—'),
+              h('dt', null, 'Risk Level:'), h('dd', null, h('span', { class: 'sch ' + RISK_CLS[ins.impact.risk] }, ins.impact.risk.charAt(0).toUpperCase() + ins.impact.risk.slice(1))),
+              h('dt', null, 'Regression Impact:'), h('dd', null, h('span', { class: 'sch ' + RISK_CLS[ins.impact.regressionImpact] }, ins.impact.regressionImpact.charAt(0).toUpperCase() + ins.impact.regressionImpact.slice(1)), h('span', { class: 'muted small' }, ' · ' + plural(ins.impact.approvedInModules, 'approved test', 'approved tests') + ' in these modules')),
+              ins.history.occurrences > 0 && h('dt', null, 'Seen before:'), ins.history.occurrences > 0 && h('dd', null, plural(ins.history.runs, 'earlier run', 'earlier runs') + ' since ' + fmtWhen(ins.history.firstSeen))))),
+        a && (a.recommendedFix || a.recommendations || []).length > 0 && h('div', { class: 'fafix' },
+          h('div', { class: 'row' }, h('div', { class: 'aih' }, icon('checkc'), h('span', null, 'AI Recommended Fix')), h('span', { class: 'spacer' }), S.user.canRun && h('button', { class: 'btn small', onclick: () => faDefect(r, a.defect, d.run.code) }, icon('bug'), 'Create Defect')),
+          h('ul', { class: 'fixl' }, [...(a.recommendedFix || []), ...a.recommendations].slice(0, 6).map((x) => h('li', null, icon('checkc'), h('span', null, x)))),
+          h('div', { class: 'muted small' }, 'Recommendations only. The approved test, its sign-in steps and its checks are never changed by the AI.')));
+    } else if (f.sub === 'exec') body = h('table', { class: 'rtable rrsteps' }, h('thead', null, h('tr', null, h('th', null, '#'), h('th', null, 'Step'), h('th', null, 'Expected'), h('th', null, 'Actual'), h('th', null, ''), h('th', null, 'Time'))),
+      h('tbody', null, r.steps.map((x) => h('tr', { class: x.status === 'fail' ? 'bad' : '' }, h('td', { class: 'muted' }, x.n), h('td', null, x.description), h('td', null, x.expected || '—'), h('td', { class: x.status === 'fail' ? 'red' : x.status === 'not_run' ? 'muted' : '' }, x.actual), h('td', null, stepIcon(x.status)), h('td', { class: 'muted' }, secs(x.ms))))));
+    else if (f.sub === 'logs') body = h('pre', { class: 'rrlog' }, [...r.steps.filter((x) => x.reported).map((x) => (x.status === 'pass' ? 'PASS ' : x.status === 'fail' ? 'FAIL ' : 'SKIP ') + x.reported + (x.error ? '\n     ' + x.error : '')), '', r.message || '', ...r.evidence.filter((e) => e.kind === 'console' || e.kind === 'network').map((e) => '\n' + (e.kind === 'console' ? 'Browser console:\n' : 'Network:\n') + e.detail)].join('\n'));
+    else if (f.sub === 'evidence') { const shot = r.evidence.find((e) => e.kind === 'screenshot' && e.stored); const vid = r.evidence.find((e) => e.kind === 'video' && e.stored);
+      body = h('div', { class: 'rrev' }, shot ? h('a', { href: evUrl(r.id, shot.id), target: '_blank', rel: 'noopener' }, h('img', { src: evUrl(r.id, shot.id), alt: 'Failure screenshot' })) : h('p', { class: 'muted small' }, 'No screenshot stored.'), vid && h('video', { src: evUrl(r.id, vid.id), controls: true, preload: 'metadata' }),
+        h('p', null, h('a', { href: '#/run/' + d.run.id }, 'Open the full run results'), ' for trace, attachments and every step.')); }
+    else body = h('div', null, h('div', { class: 'small', style: 'font-weight:650;margin-bottom:6px' }, 'Same kind of failure in this run'),
+      h('ul', { class: 'rrfiles' }, d.failed.filter((x) => x.group === ins.group.id).map((x) => h('li', null, icon('target'), h('a', { href: '#', onclick: (e) => { e.preventDefault(); f.sub = 'ai'; faSelect(x.id).catch((er) => toast(er.message)); } }, x.caseId), h('span', null, x.title)))),
+      h('div', { class: 'small', style: 'font-weight:650;margin:10px 0 6px' }, 'Similar earlier failures'), faSimilarList(ins, 20));
+    mid = h('div', { class: 'panel famid' },
+      h('div', { class: 'rph' }, h('h3', null, r.caseId + ' — ' + r.title), resChip(r.status), h('span', { class: 'spacer' }), h('a', { class: 'btn small', href: '#/app/' + r.appId + '/case/' + encodeURIComponent(r.caseId), title: 'Open the test case' }, icon('arrow'))),
+      h('div', { class: 'famet' }, h('span', null, icon('layers2'), 'Module: ', h('b', null, r.module || '—')), h('span', null, icon('tag'), 'Type: ', h('b', null, (TYPES.find((t) => t[0] === r.testType) || [0, r.testType || '—'])[1])), h('span', null, icon('flag'), 'Priority: ', h('b', null, PRIO_P[r.priority] || '—')), h('span', null, icon('target'), 'Group: ', h('b', null, ins.group.label))),
+      h('div', { class: 'rrsub' }, SUB.map(([v, l]) => h('button', { class: f.sub === v ? 'on' : '', onclick: () => { f.sub = v; render(); } }, l))), body);
+  }
+  return h('div', { class: 'fagrid' }, faList(f), mid, faSide(f));
+}
+function faSimilarList(ins, n) {
+  if (!ins.similar.length) return h('p', { class: 'muted small' }, 'No similar failure in the last 90 days.');
+  return h('ul', { class: 'fasim' }, ins.similar.slice(0, n).map((s) => h('li', null,
+    h('div', null, h('a', { class: 'rid', href: '#/run/' + s.runId }, s.caseId), h('div', { class: 'muted small' }, s.runCode + ' · ' + fmtWhen(s.at) + (s.next ? ' · next run: ' + (s.next.status === 'pass' ? 'passed' : s.next.status) : ''))),
+    h('span', { class: 'sch ' + (s.match >= 85 ? 'green' : s.match >= 65 ? 'amber' : 'grey'), title: s.sameGroup ? 'Same kind of failure' : 'Similar message' }, s.match + '%'))));
+}
+function faSide(f) {
+  const d = f.data, r = f.res, ins = f.ins;
+  const acts = ins && ins.actions;
+  const can = S.user.canRun;
+  const groupCases = ins ? d.failed.filter((x) => x.group === ins.group.id).map((x) => x.caseId) : [];
+  const item = (done, label, btn, sub) => h('li', { class: done ? 'done' : '' }, h('span', { class: 'ck' }, done ? icon('check') : ''), h('div', { style: 'min-width:0;flex:1' }, h('div', null, label), sub && h('div', { class: 'muted small' }, sub)), btn);
+  return h('div', { class: 'rrside' },
+    h('div', { class: 'panel' }, h('h3', { class: 'rrh3' }, icon('chart'), 'Failure Insights'), faDonut(d), h('p', { class: 'muted small', style: 'margin:8px 0 0' }, 'Areas come from the evidence; the AI\'s view is used once a case is analysed.')),
+    h('div', { class: 'panel' }, h('h3', { class: 'rrh3' }, icon('checkc'), 'AI Suggested Actions'),
+      !r || !ins ? h('p', { class: 'muted small' }, 'Choose a failed case.') : h('ul', { class: 'faacts' },
+        item(acts.defects > 0, 'Create defect with root cause & evidence', can && h('button', { class: 'btn small', onclick: () => faDefect(r, r.analysis && r.analysis.defect, d.run.code) }, acts.defects ? 'Another' : 'Create'), acts.defects ? plural(acts.defects, 'defect', 'defects') + ' raised' : ''),
+        item(false, 'Add / update test data or configuration', h('a', { class: 'btn small', href: '#/app/' + r.appId + '/case/' + encodeURIComponent(r.caseId) }, 'Open'), 'Done by your team; editing an approved case creates a new version for approval.'),
+        item(Boolean(acts.rerun), 'Re-run after fix (failed tests only)', can && h('button', { class: 'btn small', onclick: guard(() => faRerun(d.run.id, groupCases)) }, 'Re-run'), acts.rerun ? 'Ran again in ' + acts.rerun.runCode + ': ' + (acts.rerun.status === 'pass' ? 'passed' : acts.rerun.status) : plural(groupCases.length, 'case', 'cases') + ' of this group'),
+        item(acts.regression, 'Add related tests to regression suite', S.user.canApprove && !acts.regression && h('button', { class: 'btn small', onclick: guard(async () => { if (!confirm('Add the "regression" tag to ' + groupCases.join(', ') + '? Only the tag changes.')) return; await api('/apps/' + d.run.appId + '/cases/bulk', { ids: groupCases, addTags: ['regression'] }); toast('Added to the Regression suite.'); await faSelect(r.id); }) }, 'Add'), acts.regression ? 'In the Regression suite' : ''),
+        item(Boolean(acts.notified), 'Notify team (Dev / QA / Release)', can && h('button', { class: 'btn small', onclick: () => faNotify(r, ins) }, acts.notified ? 'Again' : 'Notify'), acts.notified ? 'Told ' + acts.notified.to.join(', ') + ' · ' + fmtWhen(acts.notified.at) : ''))),
+    h('div', { class: 'panel' }, h('h3', { class: 'rrh3' }, icon('layers2'), 'Similar Failures' + (ins ? ' (' + ins.similar.length + ')' : '')), ins ? faSimilarList(ins, 4) : h('p', { class: 'muted small' }, '…'),
+      ins && ins.similar.length > 4 && h('a', { href: '#', class: 'small', onclick: (e) => { e.preventDefault(); f.tab = 'similar'; render(); } }, 'See all')));
+}
+function faGroupsTab(f) {
+  const d = f.data;
+  return h('div', { class: 'fagroups' }, d.groups.map((g) => h('div', { class: 'panel fagroup' },
+    h('div', { class: 'row', style: 'gap:8px;flex-wrap:wrap' }, h('span', { class: 'dot', style: 'background:' + AREA_COL[g.area] }), h('b', null, g.label), h('span', { class: 'sch grey' }, d.areaLabels[g.area] || g.area), h('span', { class: 'sch ' + RISK_CLS[g.risk] }, g.risk + ' risk'), h('span', { class: 'spacer' }), h('span', { class: 'muted small' }, plural(g.results.length, 'case', 'cases'))),
+    h('div', { class: 'small', style: 'margin:8px 0' }, g.cases.map((c, i) => h('a', { href: '#', class: 'rid', style: 'margin-right:10px', onclick: (e) => { e.preventDefault(); f.tab = 'analysis'; faSelect(g.results[i]).catch((er) => toast(er.message)); } }, c))),
+    h('div', { class: 'muted small' }, 'Modules: ' + (g.modules.join(', ') || '—') + ' · Error type: ' + g.errorType),
+    g.recurring ? h('div', { class: 'small', style: 'margin-top:6px;color:#b26b00' }, icon('rotate'), ' Recurring: seen in ' + plural(g.recurring.runs, 'earlier run', 'earlier runs') + ' since ' + fmtWhen(g.recurring.firstSeen)) : h('div', { class: 'muted small', style: 'margin-top:6px' }, 'New in this run.'),
+    g.probable ? h('div', { class: 'facause', style: 'margin-top:8px' }, h('span', { class: 'aitag' }, 'AI · probable' + (g.confidence != null ? ' · ' + g.confidence + '%' : '')), h('p', { class: 'small', style: 'margin:4px 0 0' }, g.probable)) : null,
+    h('div', { class: 'row', style: 'gap:6px;margin-top:10px' },
+      !g.probable && d.ai && S.user.canRun && h('button', { class: 'btn small', onclick: guard(async () => { await api('/run-results/' + g.results[0] + '/analysis', {}); toast('Analysed ' + g.cases[0] + '.'); await faReload(); }) }, icon('sparkle'), 'Analyse ' + g.cases[0]),
+      S.user.canRun && h('button', { class: 'btn small', onclick: guard(() => faRerun(d.run.id, g.cases)) }, icon('rotate'), 'Re-run group')))));
+}
+function faTrendsTab(f) {
+  if (!f.trends) { api('/failure-trends?' + new URLSearchParams({ app: f.app, days: 30, offset: -new Date().getTimezoneOffset() }).toString()).then((t) => { f.trends = t; render(); }).catch((e) => toast(e.message)); return h('div', { class: 'panel muted' }, 'Loading…'); }
+  const t = f.trends;
+  const max = Math.max(1, ...t.days.map((x) => t.areas.reduce((n, a) => n + (x[a] || 0), 0)));
+  const W = 900, H = 200, L = 28, B = 22, bw = (W - L) / t.days.length;
+  const NS = 'http://www.w3.org/2000/svg';
+  const el = (tag, at, ...kids) => { const e = document.createElementNS(NS, tag); for (const [k2, v] of Object.entries(at)) e.setAttribute(k2, v); for (const c of kids) e.append(c.nodeType ? c : document.createTextNode(c)); return e; };
+  const svg = el('svg', { viewBox: '0 0 ' + W + ' ' + H, class: 'fatrend', role: 'img', 'aria-label': 'Failures per day by area' });
+  for (const v of [0, Math.ceil(max / 2), max]) { const y = H - B - (v / max) * (H - B - 10); svg.append(el('line', { x1: L, x2: W, y1: y, y2: y, stroke: 'var(--line)' }), el('text', { x: L - 4, y: y + 3, 'text-anchor': 'end' }, String(v))); }
+  t.days.forEach((x, i) => {
+    let y = H - B;
+    for (const a of t.areas) { const n = x[a] || 0; if (!n) continue; const hgt = (n / max) * (H - B - 10); y -= hgt; svg.append(el('rect', { x: L + i * bw + 2, y, width: Math.max(2, bw - 4), height: hgt, fill: AREA_COL[a], rx: 2 }, el('title', {}, x.day + ': ' + n + ' ' + t.areaLabels[a]))); }
+    if (i % 5 === 0 || i === t.days.length - 1) svg.append(el('text', { x: L + i * bw + bw / 2, y: H - 6, 'text-anchor': 'middle' }, new Date(x.day + 'T00:00:00').toLocaleDateString([], { month: 'short', day: 'numeric' })));
+  });
+  return h('div', null,
+    h('div', { class: 'panel' }, h('h3', { class: 'rrh3' }, icon('trend'), 'Failures per day by root-cause area (last 30 days)'), t.total ? svg : h('p', { class: 'muted small' }, 'No failures in the last 30 days.'),
+      h('div', { class: 'row', style: 'gap:14px;flex-wrap:wrap;margin-top:8px' }, t.areas.map((a) => h('span', { class: 'small row', style: 'gap:5px' }, h('i', { class: 'dot', style: 'background:' + AREA_COL[a] }), t.areaLabels[a])))),
+    h('div', { class: 'panel', style: 'padding:0;margin-top:12px' }, h('h3', { class: 'rrh3', style: 'padding:14px 14px 0' }, icon('rotate'), 'Recurring failures'),
+      t.recurring.length ? h('table', { class: 'rtable' }, h('thead', null, h('tr', null, ['Failure', 'Area', 'Runs', 'Occurrences', 'Cases', 'Last seen'].map((x) => h('th', null, x)))),
+        h('tbody', null, t.recurring.map((g) => h('tr', null, h('td', null, h('b', null, g.label)), h('td', null, h('span', { class: 'row small', style: 'gap:5px' }, h('i', { class: 'dot', style: 'background:' + AREA_COL[g.area] }), t.areaLabels[g.area])), h('td', null, g.runs), h('td', null, g.occurrences), h('td', null, g.cases), h('td', { class: 'muted small' }, g.lastRun + ' · ' + fmtWhen(g.lastSeen))))))
+        : h('p', { class: 'muted small', style: 'padding:0 14px 14px' }, 'Nothing recurring.')));
+}
+function faSimilarTab(f) {
+  const r = f.res, ins = f.ins;
+  if (!r || !ins) return h('div', { class: 'panel muted' }, 'Choose a failed case on the Failure Analysis tab.');
+  return h('div', { class: 'panel' }, h('h3', { class: 'rrh3' }, icon('layers2'), 'Failures like ' + r.caseId + ' in the last 90 days'),
+    h('p', { class: 'muted small', style: 'margin-top:0' }, 'Matched by error type, the failing endpoint or element, and the words of the error. ', ins.history.occurrences ? 'The same kind of failure happened in ' + plural(ins.history.runs, 'earlier run', 'earlier runs') + ' (' + plural(ins.history.cases, 'case', 'cases') + ').' : 'The same kind of failure has not happened before.'),
+    ins.similar.length ? h('table', { class: 'rtable' }, h('thead', null, h('tr', null, ['Case', 'Title', 'Run', 'When', 'Error', 'Next run', 'Match'].map((x) => h('th', null, x)))),
+      h('tbody', null, ins.similar.map((s) => h('tr', null, h('td', null, h('a', { class: 'rid', href: '#/run/' + s.runId }, s.caseId)), h('td', null, s.title), h('td', null, s.runCode), h('td', { class: 'muted small' }, fmtWhen(s.at)), h('td', { class: 'small', style: 'white-space:normal;max-width:320px' }, s.message),
+        h('td', null, s.next ? (s.next.status === 'pass' ? h('span', { class: 'sch green' }, 'Passed in ' + s.next.runCode) : h('span', { class: 'sch red' }, 'Still failing')) : '—'), h('td', null, h('span', { class: 'sch ' + (s.match >= 85 ? 'green' : s.match >= 65 ? 'amber' : 'grey') }, s.match + '%'))))))
+      : h('p', { class: 'muted small' }, 'No similar failure found.'));
+}
+function faFixesTab(f) {
+  const d = f.data;
+  return h('div', { class: 'fagroups' }, d.groups.map((g) => {
+    const rows = d.failed.filter((x) => x.group === g.id && x.analysed);
+    const fixes = [...new Set(rows.flatMap((x) => [...x.recommendedFix, ...x.recommendations]))];
+    const reg = [...new Set(rows.flatMap((x) => x.regressionSuggestions))];
+    return h('div', { class: 'panel fagroup' }, h('div', { class: 'row', style: 'gap:8px' }, h('span', { class: 'dot', style: 'background:' + AREA_COL[g.area] }), h('b', null, g.label), h('span', { class: 'spacer' }), h('span', { class: 'muted small' }, g.cases.join(', '))),
+      fixes.length ? [h('div', { class: 'aih', style: 'margin-top:8px' }, icon('wrench'), h('span', null, 'Recommended corrective actions')), h('ul', { class: 'fixl' }, fixes.slice(0, 8).map((x) => h('li', null, icon('checkc'), h('span', null, x))))] : h('p', { class: 'muted small' }, 'Not analysed yet.'),
+      reg.length ? [h('div', { class: 'aih', style: 'margin-top:8px' }, icon('layers2'), h('span', null, 'Regression updates to consider')), h('ul', { class: 'recs' }, reg.map((x) => h('li', { class: 'small' }, x)))] : null,
+      h('div', { class: 'muted small', style: 'margin-top:6px' }, 'Configuration, API and data fixes are done by your team. Test changes go through a new version and approval.'),
+      !fixes.length && d.ai && S.user.canRun && h('button', { class: 'btn small', style: 'margin-top:8px', onclick: guard(async () => { await api('/run-results/' + g.results[0] + '/analysis', {}); toast('Analysed.'); await faReload(); }) }, icon('sparkle'), 'Analyse ' + g.cases[0]));
+  }));
+}
+function faImpactTab(f) {
+  const d = f.data;
+  return h('div', { class: 'panel', style: 'padding:0' }, h('p', { class: 'muted small', style: 'padding:14px 14px 0;margin:0' }, 'Modules with failures in ' + d.run.code + ', and how many approved tests in them a fix could affect. Re-runs are new runs; nothing starts until you press a button.'),
+    h('table', { class: 'rtable' }, h('thead', null, h('tr', null, ['Module', 'Failed in this run', 'Failure groups', 'Approved tests in module', 'Regression impact', ''].map((x) => h('th', null, x)))),
+      h('tbody', null, d.modules.map((m) => h('tr', null, h('td', null, h('b', null, m.module)), h('td', null, m.failed), h('td', null, m.groups), h('td', null, m.approvedTests), h('td', null, h('span', { class: 'sch ' + RISK_CLS[m.level] }, m.level)),
+        h('td', null, S.user.canRun && h('div', { class: 'row', style: 'gap:6px' },
+          h('button', { class: 'btn small', onclick: guard(() => faRerun(d.run.id, d.failed.filter((x) => x.module === m.module).map((x) => x.caseId))) }, icon('rotate'), 'Re-run failed'),
+          h('button', { class: 'btn small', onclick: guard(async () => { if (!confirm('Run every approved test in ' + m.module + ' (' + m.approvedTests + ')?')) return; const x = await withProd((c) => api('/apps/' + d.run.appId + '/runs', { suite: 'module:' + m.module, name: d.run.appName + ' – ' + m.module + ' after fix', confirmProduction: c ? c.name : undefined })); if (x) { toast('Module run started.'); S.dismissed = null; await pollActive(); } }) }, icon('play'), 'Run module'))))))));
 }
 function renderSettings(main) {
   main.append(topBar('Settings', 'Your account, and where each setting lives.'));
