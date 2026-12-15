@@ -1647,7 +1647,7 @@ function regCard(a) {
       h('button', { class: 'btn', onclick: () => goApp(a, 'cases') }, icon('doc'), 'Test Cases'),
       runBtn,
       h('button', { class: 'btn', onclick: () => { S.repApp = a.id; location.hash = '#/reports'; } }, icon('bars'), 'Reports'),
-      h('button', { class: 'btn', onclick: () => goApp(a, 'setup') }, icon('gear'), 'Settings')));
+      h('button', { class: 'btn', onclick: () => (location.hash = '#/setup/' + a.id) }, icon('gear'), 'Settings')));
 }
 function renderApps(main) {
   const f = S.af || (S.af = { tab: 'all', q: '', health: '', view: 'list', page: 1, per: 10 });
@@ -4744,7 +4744,7 @@ function stEnvMenu(d, e, a) {
   const mk = 'env-' + e.id;
   const items = [
     d.can.environments && h('button', { onclick: () => { S.kmenu = null; stEnvDialog(d, e); } }, icon('edit'), 'Edit'),
-    a && h('button', { onclick: () => { S.kmenu = null; goApp(a, 'setup'); } }, icon('key'), 'Test logins'),
+    a && h('button', { onclick: () => { S.kmenu = null; (location.hash = '#/setup/' + a.id); } }, icon('key'), 'Test logins'),
     a && h('a', { href: e.baseUrl, target: '_blank', rel: 'noopener noreferrer', onclick: () => { S.kmenu = null; } }, icon('ext'), 'Open the site'),
     d.can.environments && !e.primary && h('button', { class: 'danger', onclick: guard(async () => { S.kmenu = null; if (!confirm('Delete the ' + e.name + ' environment of ' + e.applicationName + '? Past runs keep their results.')) return; await api('/settings/environments/' + e.id, undefined, 'DELETE'); toast('Environment deleted.'); await stLoad(); }) }, icon('trash'), 'Delete'),
   ].filter(Boolean);
@@ -4988,7 +4988,7 @@ function renderApp(main, r) {
     h('div', { id: 'banner-slot' }, bannerEl() || ''));
   const tiles = [['all', 'All cases', S.cases.length], ['approved', 'Approved', count((c) => c.state === 'approved')], ['pending_review', 'Pending review', count((c) => c.state === 'pending_review')], ['rejected', 'Rejected', count((c) => c.state === 'rejected')], ['not_compiled', 'Not compiled', count((c) => c.state === 'not_compiled')], ['failing', 'Failing now', count(failing)]];
   main.append(h('div', { class: 'tiles' }, tiles.map(([k, l, n]) => h('button', { class: 'tile' + (S.filter === k ? ' on' : ''), onclick: () => { S.filter = k; render(); } }, h('div', { class: 'n' }, n), h('div', { class: 'l' }, l)))));
-  main.append(h('div', { class: 'tabs' }, h('button', { class: S.tab === 'cases' ? 'on' : '', onclick: guard(async () => { S.tab = 'cases'; render(); }) }, 'Cases'), h('button', { class: S.tab === 'runs' ? 'on' : '', onclick: guard(async () => { S.tab = 'runs'; S.runs = (await api('/apps/' + r.id + '/runs')).runs; render(); }) }, 'Runs'), h('button', { class: S.tab === 'setup' ? 'on' : '', onclick: guard(async () => { S.tab = 'setup'; S.logins = (await api('/apps/' + r.id + '/logins')).logins; render(); }) }, 'Setup'), h('button', { class: S.tab === 'schedule' ? 'on' : '', onclick: guard(async () => { S.tab = 'schedule'; await loadSchedule(r.id); render(); }) }, 'Schedule')));
+  main.append(h('div', { class: 'tabs' }, h('button', { class: S.tab === 'cases' ? 'on' : '', onclick: guard(async () => { S.tab = 'cases'; render(); }) }, 'Cases'), h('button', { class: S.tab === 'runs' ? 'on' : '', onclick: guard(async () => { S.tab = 'runs'; S.runs = (await api('/apps/' + r.id + '/runs')).runs; render(); }) }, 'Runs'), h('button', { onclick: () => { location.hash = '#/setup/' + r.id; } }, 'Setup'), h('button', { class: S.tab === 'setup' ? 'on' : '', onclick: guard(async () => { S.tab = 'setup'; S.logins = (await api('/apps/' + r.id + '/logins')).logins; render(); }) }, 'Import & AI'), h('button', { class: S.tab === 'schedule' ? 'on' : '', onclick: guard(async () => { S.tab = 'schedule'; await loadSchedule(r.id); render(); }) }, 'Schedule')));
   if (S.tab === 'runs') return renderRuns(main);
   if (S.tab === 'setup') return renderSetup(main, r);
   if (S.tab === 'schedule') return renderSchedule(main, r);
@@ -5331,16 +5331,11 @@ function renderSetup(main, r) {
   } }, field('Document (.pdf, .docx, .xlsx or .md, up to 15 MB)', file), ibtn);
   main.append(
     h('div', { class: 'setup' },
-      h('div', { class: 'box', style: 'margin-bottom:14px' }, 'Environments, test logins per environment, test data and access are set in ', h('a', { href: '#/setup/' + appId }, 'Application setup'), '. Logins added here are used in every environment except production.'),
-      h('h2', null, '1. Test logins'),
-      h('div', { class: 'warn' }, 'Use a dedicated test account for this app, never a real customer’s login. Tests sign in with it and create data, so run them against test companies. Passwords are encrypted when saved and can never be shown again.'),
-      logins,
-      can ? [h('h3', { class: 'sub-h' }, 'Add or replace a login'), h('p', { class: 'muted small' }, 'Use the label A-owner for the main account. If cases compare two companies, add B-owner for the second. Saving with an existing label replaces that login.'), lmsg, addForm]
-          : h('p', { class: 'muted' }, 'Your role cannot change logins.'),
-      h('h2', { style: 'margin-top:28px' }, '2. Test cases'),
+      h('div', { class: 'box', style: 'margin-bottom:14px' }, 'Environments, test logins, test data and access are in ', h('a', { href: '#/setup/' + appId }, 'Setup'), '.'),
+      h('h2', null, '1. Test cases'),
       h('p', { class: 'muted' }, 'Upload the document that lists your test cases. It needs tables with ID, Steps and Expected columns (for example AUTH-01). Importing the same document again only updates what changed.'),
       can ? [imsg, importForm] : h('p', { class: 'muted' }, 'Your role cannot import documents.'),
-      h('h2', { style: 'margin-top:28px' }, '3. Turn cases into tests'),
+      h('h2', { style: 'margin-top:28px' }, '2. Turn cases into tests'),
       engineCard(appId, can)));
 }
 function engineCard(appId, can) {
