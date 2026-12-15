@@ -657,6 +657,49 @@
   .rrmedia figcaption { padding: 8px 10px; font-size: 12.5px; display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
   @media (max-width: 1250px) { .rrkpis { grid-template-columns: repeat(3, minmax(0, 1fr)); } .rrk:nth-child(3n) { border-right: 0; } .rrgrid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); } .rrside { grid-column: 1 / -1; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); } }
   @media (max-width: 1000px) { .rrgrid { grid-template-columns: 1fr; } .rrfail { grid-template-columns: 1fr; } }
+  /* ---- team & access ---- */
+  .acgrid { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 14px; align-items: start; }
+  .acleft { display: grid; gap: 14px; min-width: 0; }
+  .acbottom { display: grid; grid-template-columns: minmax(0, 1fr) 230px; gap: 14px; } .acbottom .panel { margin: 0; padding: 14px; min-width: 0; }
+  .acbottom h3 { margin: 0 0 10px; font-size: 14.5px; display: flex; align-items: center; gap: 7px; } .acbottom h3 .ic { width: 17px; height: 17px; color: #2457d6; }
+  .acmain { margin: 0; }
+  .acpad { padding: 14px 16px 16px; }
+  .actable td, .actable th { font-size: 12.5px; padding: 9px 6px; vertical-align: middle; } .actable th { font-size: 12px; white-space: nowrap; }
+  .actable td:first-child, .actable th:first-child { padding-left: 16px; }
+  .actable .un { font-weight: 600; max-width: 175px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .actable .sub, .acside .sub, .acbottom .sub, .acpad .sub, .alist .sub { color: var(--muted); font-size: 11.5px; margin: 0; }
+  .actable .sub { max-width: 175px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; display: block; }
+  .actable .sch .ic { width: 12px; height: 12px; } .actable .tm { max-width: 100px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; display: block; } .actable td:last-child { width: 34px; padding-right: 10px; }
+  .av { width: 32px; height: 32px; border-radius: 50%; color: #fff; display: inline-grid; place-items: center; font-size: 12.5px; font-weight: 700; flex: none; letter-spacing: .3px; }
+  .av.more { background: var(--soft); color: var(--muted); width: 26px; height: 26px; font-size: 10.5px; }
+  .avs { display: flex; align-items: center; } .avs > * { margin-left: -6px; } .avs > *:first-child { margin-left: 0; } .avs .av { border: 2px solid var(--panel); box-sizing: content-box; }
+  .rsum { display: grid; gap: 9px; } .rsx .sub { margin-top: 3px !important; } .rsx b { font-size: 13px; } .rsx .row { flex-wrap: nowrap; }
+  .acrow { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 9px 0; border-top: 1px solid var(--line); }
+  .acrow:first-of-type { border-top: 0; } .acrow .lb { font-weight: 600; font-size: 13px; } .acrow.big { padding: 12px 0; } .acrow.big .lb { font-size: 14px; } .acrow.big .sub { max-width: 720px; }
+  .sw { position: relative; display: inline-block; width: 38px; height: 22px; flex: none; } .sw input { opacity: 0; width: 0; height: 0; position: absolute; }
+  .sw span { position: absolute; inset: 0; background: #cbd5e1; border-radius: 22px; transition: .15s; cursor: pointer; }
+  .sw span::before { content: ''; position: absolute; width: 16px; height: 16px; left: 3px; top: 3px; background: #fff; border-radius: 50%; transition: .15s; box-shadow: 0 1px 2px rgba(0,0,0,.2); }
+  .sw input:checked + span { background: #2457d6; } .sw input:checked + span::before { transform: translateX(16px); } .sw input:focus-visible + span { outline: 2px solid #2457d6; outline-offset: 2px; } .sw input:disabled + span { opacity: .6; }
+  .alist { display: grid; gap: 10px; } .aline { display: flex; gap: 9px; align-items: flex-start; min-width: 0; } .aline .at { font-size: 12.5px; overflow: hidden; text-overflow: ellipsis; } .aline > div { min-width: 0; }
+  .aic { width: 28px; height: 28px; border-radius: 8px; display: grid; place-items: center; flex: none; } .aic .ic { width: 15px; height: 15px; } .aic.sm { width: 22px; height: 22px; border-radius: 6px; } .aic.sm .ic { width: 12px; height: 12px; }
+  .acside .acrow .sub { max-width: 190px; }
+  .tcards { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+  .tcard { border: 1px solid var(--line); border-radius: 12px; padding: 11px; display: grid; gap: 6px; cursor: pointer; background: var(--panel); min-width: 0; } .tcard:hover { border-color: #9bb4ee; }
+  .tcard .tn { font-weight: 650; font-size: 13.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .pmatrix { table-layout: fixed; width: 100%; } .pmatrix th.c, .pmatrix td.c { text-align: center; width: 76px; } .pmatrix td, .pmatrix th { font-size: 12.5px; padding: 9px 4px; } .pmatrix td:first-child, .pmatrix th:first-child { padding-left: 10px; } .pmatrix th .sch { font-size: 10.5px; padding: 2px 5px; } .pmatrix .yes { color: #16a34a; } .pmatrix .yes .ic { width: 17px; height: 17px; } .pmatrix .no { color: #cbd5e1; }
+  .pmatrix tfoot td { border-top: 1px solid var(--line); }
+  .rcards { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; margin-top: 14px; } .rcard { border: 1px solid var(--line); border-radius: 12px; padding: 11px; } .rcard p { margin: 7px 0 0; font-size: 12.5px; color: var(--muted); }
+  .gh { margin: 18px 0 8px; font-size: 13.5px; } .acpad > .gh:first-child { margin-top: 0; }
+  .ggrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px; }
+  .gcard { border: 1px solid var(--line); border-radius: 12px; padding: 11px; display: grid; gap: 7px; align-content: start; } .glist { display: grid; gap: 6px; } .gn { font-size: 12.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .appchk { display: grid; gap: 7px; max-height: 230px; overflow: auto; border: 1px solid var(--line); border-radius: 10px; padding: 10px; }
+  .qr { width: 168px; height: 168px; border: 1px solid var(--line); border-radius: 8px; flex: none; image-rendering: pixelated; }
+  .mkey { display: inline-block; font-size: 15px; letter-spacing: 1px; background: var(--soft); padding: 6px 9px; border-radius: 6px; word-break: break-all; max-width: 260px; }
+  .mfasteps { padding-left: 20px; display: grid; gap: 14px; margin: 0; } .mfasteps li { font-size: 13.5px; }
+  .rcodes { background: var(--soft); border-radius: 8px; padding: 10px 14px; columns: 2; font-size: 14px; letter-spacing: 1px; }
+  .acard .mfabox { margin-top: 14px; } .acard .qr { width: 150px; height: 150px; }
+  @media (max-width: 1250px) { .acgrid { grid-template-columns: 1fr; } .acside { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); } }
+  @media (max-width: 800px) { .acbottom { grid-template-columns: 1fr; } }
   /* ---- test runs ---- */
   .trk { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; margin-bottom: 16px; }
   .trk .kpi2 { padding: 13px 14px; } .trk .kpi2 .n { font-size: 22px; } .trk .kpi2 .ico { width: 42px; height: 42px; }
@@ -987,7 +1030,10 @@ async function call(url, body, method) {
   return j;
 }
 // The session ended (or the person was signed out elsewhere): go back to the sign-in page.
-function onUnauthorized(e) { if (e.status === 401 && S.user) { S.user = null; S.active = null; location.hash = '#/login'; onRoute(); } }
+function onUnauthorized(e) {
+  if (e.status === 401 && S.user) { S.user = null; S.active = null; S.ac = null; location.hash = '#/login'; onRoute(); }
+  else if (e.status === 403 && e.body && e.body.mfaSetupRequired && S.user) { S.user.mfaSetupRequired = true; showMfaGate(); }
+}
 async function api(path, body, method) {
   try { return await call('/api' + path, body, method); }
   catch (e) { onUnauthorized(e); throw e; }
@@ -1072,6 +1118,8 @@ const ICONS = {
   key: '<circle cx="8" cy="15" r="4"/><path d="m11 12 8-8M16 7l3 3"/>',
 };
 Object.assign(ICONS, {
+  lock: '<rect x="4.5" y="10.5" width="15" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15.5" r="1.2" fill="currentColor"/>',
+  mail: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/>',
   link: '<path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1"/>',
   pointer: '<path d="m5 3 14 7-6 2-2 6z"/><path d="m13 12 5 5"/>',
   keyboard: '<rect x="2.5" y="6" width="19" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/>',
@@ -1217,13 +1265,15 @@ function appBar() {
     S.bell && h('div', { class: 'pop', onclick: (e) => e.stopPropagation() }, h('h4', null, 'Notifications'),
       n.length ? n.map(([ic, col, text, href]) => h(href ? 'a' : 'div', { class: 'it', href, onclick: () => { S.bell = false; } }, h('span', { style: 'color:' + col }, icon(ic)), text)) : h('div', { class: 'it muted' }, 'Nothing needs your attention.'),
       h('a', { class: 'it', href: '#/notifications', style: 'color:#2457d6;font-weight:600' }, 'All notifications')));
-  const role = S.user.role.replace('_', ' ');
+  const role = roleLabel(S.user.role);
   const user = h('div', { style: 'position:relative' },
     h('button', { class: 'user', 'aria-expanded': S.umenu ? 'true' : 'false', onclick: (e) => { e.stopPropagation(); S.umenu = !S.umenu; S.bell = false; render(); } },
       h('span', { class: 'avatar' }, initials(S.user)), h('span', null, h('b', null, S.user.fullName || S.user.email), h('small', null, S.user.workspace, icon('chevron')))),
     S.umenu && h('div', { class: 'pop umenu', onclick: (e) => e.stopPropagation() },
-      h('div', { class: 'muted small', style: 'padding:4px 10px 8px' }, S.user.email, h('br'), role.charAt(0).toUpperCase() + role.slice(1)),
+      h('div', { class: 'muted small', style: 'padding:4px 10px 8px' }, S.user.email, h('br'), role + (S.user.mfa ? ' · two-step on' : '')),
       h('a', { href: '#/settings', onclick: () => { S.umenu = false; } }, icon('gear'), 'Settings'),
+      h('a', { href: '#/team', onclick: () => { S.umenu = false; } }, icon('users'), 'Team & Access'),
+      h('button', { onclick: () => { S.umenu = false; render(); openSecurityDialog(); } }, icon('shield'), 'Security & sign-ins'),
       h('button', { onclick: () => { S.umenu = false; render(); openPasswordDialog(); } }, icon('key'), 'Change password'),
       h('button', { onclick: guard(signOut) }, icon('logout'), 'Sign out')));
   return h('div', { class: 'appbar' },
@@ -1249,7 +1299,7 @@ function crumbs() {
 document.addEventListener('click', () => { if (S.umenu || S.kmenu) { S.umenu = false; S.kmenu = null; render(); } });
 async function signOut() {
   try { await authCall('/logout', {}); } catch { /* the cookie is cleared by the server either way */ }
-  S.user = null; S.apps = []; S.app = null; S.cases = []; S.active = null; S.team = [];
+  S.user = null; S.apps = []; S.app = null; S.cases = []; S.active = null; S.team = []; S.ac = null;
   location.hash = '#/login';
   await onRoute();
 }
@@ -4537,6 +4587,7 @@ function screenLogin(prefill) {
   const f = form([field('Email', email), field('Password', pw)], 'Sign in', async () => {
     try {
       const r = await authCall('/login', { email: email.value, password: pw.value });
+      if (r.mfaRequired) { screenMfa(r.ticket, email.value); return; }
       S.user = r.user; location.hash = '#/'; await boot();
     } catch (e) {
       if (e.status === 403) extra.replaceChildren(h('button', { type: 'button', class: 'btn small', onclick: guard(async () => { const r = await authCall('/resend-verification', { email: email.value }); showMsg(msg, 'ok', r.message); }) }, 'Send the confirmation email again'));
@@ -4622,25 +4673,571 @@ function takeLinkToken() {
 }
 
 // ---------- team ----------
-async function renderTeam(main) {
-  main.append(topBar('Team & Access', 'People in ' + S.user.workspace + '. Owners and admins can invite more.'));
-  const inviteMsg = h('div', { class: 'msg', hidden: true, role: 'alert' });
-  if (S.user.canManage) {
-    const email = h('input', { type: 'email', required: true, maxlength: 254, autocomplete: 'off' });
-    const role = h('select', null, [['viewer', 'Viewer — can read'], ['tester', 'Tester — can run'], ['qa_lead', 'QA lead — can run and approve']].concat(S.user.role === 'owner' ? [['admin', 'Admin — also manages the team']] : []).map(([v, l]) => h('option', { value: v }, l)));
-    const btn = h('button', { class: 'btn primary', type: 'submit' }, 'Send invitation');
-    main.append(h('form', { class: 'invite', onsubmit: async (e) => {
-      e.preventDefault(); btn.disabled = true; inviteMsg.hidden = true;
-      try { await call('/api/team/invite', { email: email.value, role: role.value }); showMsg(inviteMsg, 'ok', 'Invitation sent to ' + email.value + '.'); email.value = ''; await loadTeam(); drawTeam(); }
-      catch (err) { showMsg(inviteMsg, 'err', err.message); } finally { btn.disabled = false; }
-    } }, field('Email', email), field('Role', role), btn), inviteMsg);
-  }
-  const tbody = h('tbody');
-  const drawTeam = () => tbody.replaceChildren(...S.team.map((m) => h('tr', null, h('td', null, m.fullName ? [h('div', null, m.fullName), h('div', { class: 'muted small' }, m.email)] : m.email), h('td', { class: 'muted' }, m.designation || ''), h('td', null, m.role.replace('_', ' ')), h('td', null, chip(m.status === 'active' ? 'approved' : m.status === 'disabled' ? 'rejected' : 'pending_review', { active: 'Active', invited: 'Invited', unverified: 'Email not confirmed', disabled: 'Disabled' }[m.status])))));
-  main.append(h('table', null, h('thead', null, h('tr', null, ['Person', 'Designation', 'Role', 'Status'].map((x) => h('th', null, x)))), tbody));
-  await loadTeam(); drawTeam();
+// ---------- Team & Access Management ----------
+const ROLE_CHIP = { owner: ['indigo', 'Owner'], admin: ['purple', 'Admin'], qa_manager: ['blue', 'QA Manager'], qa_lead: ['teal', 'Test Lead'], qa_engineer: ['orange', 'QA Engineer'], tester: ['green', 'Tester'], viewer: ['grey', 'Viewer'] };
+const ROLE_ORDER = ['owner', 'admin', 'qa_manager', 'qa_lead', 'qa_engineer', 'tester', 'viewer'];
+const ENV_NAMES = { production: 'Production', uat: 'UAT', staging: 'Staging', development: 'Development', other: 'Other' };
+const roleChip = (r) => { const [c, l] = ROLE_CHIP[r] || ['grey', r]; return h('span', { class: 'sch ' + c }, l); };
+const roleLabel = (r) => (ROLE_CHIP[r] || [0, r])[1];
+const AV_COLORS = ['#2457d6', '#6d4fe0', '#0f8a83', '#d2600f', '#15803d', '#c0267a', '#4f46e5', '#b26b00'];
+function avatar(name, email, size) {
+  const s = (name || email || '?').trim();
+  const parts = s.split(/[\s@._-]+/).filter(Boolean);
+  const ini = ((parts[0] || '?')[0] + (parts[1] ? parts[1][0] : '')).toUpperCase();
+  let hsh = 0; for (const ch of email || s) hsh = (hsh * 31 + ch.charCodeAt(0)) >>> 0;
+  return h('span', { class: 'av', style: 'background:' + AV_COLORS[hsh % AV_COLORS.length] + (size ? ';width:' + size + 'px;height:' + size + 'px;font-size:' + Math.round(size * 0.4) + 'px' : '') }, ini);
 }
-async function loadTeam() { S.team = (await api('/team')).members; }
+const AUDIT_TEXT = {
+  'auth.login': 'Signed in', 'auth.login_failed': 'Failed sign-in', 'auth.logout': 'Signed out', 'auth.mfa_failed': 'Wrong two-step code',
+  'session.revoked': 'Ended a sign-in', 'session.revoked_all': 'Ended all sign-ins', 'user.invited': 'Invited', 'user.invite_resent': 'Invitation sent again',
+  'user.role_changed': 'Role changed', 'user.updated': 'Profile updated', 'user.deactivated': 'Deactivated', 'user.reactivated': 'Reactivated', 'user.removed': 'Removed',
+  'policy.changed': 'Access policies changed', 'grant.changed': 'Application access changed', 'team.created': 'Team created', 'team.updated': 'Team updated',
+  'team.deleted': 'Team deleted', 'team.members_changed': 'Team members changed', 'mfa.enabled': 'Two-step sign-in on', 'mfa.disabled': 'Two-step sign-in off',
+  'mfa.reset': 'Two-step sign-in reset', 'mfa.recovery_used': 'Recovery code used', 'approval.requested': 'Approval requested', 'approval.approved': 'Approved',
+  'approval.rejected': 'Rejected', 'approval.cancelled': 'Request cancelled', 'approval.failed': 'Approval failed', 'audit.exported': 'Audit log exported', 'password.changed': 'Password changed',
+};
+const auditIcon = (a) => a.startsWith('auth.login_failed') || a === 'auth.mfa_failed' || a === 'approval.failed' ? ['warn', '#d93a30', '#fbd9d6']
+  : a.startsWith('auth.') || a.startsWith('session.') ? ['key', '#2457d6', '#e4ecfd'] : a.startsWith('user.') ? ['users', '#6d4fe0', '#ede7fd']
+  : a.startsWith('mfa.') ? ['shield', '#0f8a83', '#e3f6f5'] : a.startsWith('approval.') ? ['checkc', '#b26b00', '#fde9c2'] : ['gear', '#475569', '#eef2f7'];
+function auditLine(e) {
+  const [ic, fg, bg] = auditIcon(e.action);
+  const who = e.actor === S.user.email ? 'You' : e.actor.split('@')[0];
+  return h('div', { class: 'aline' }, h('span', { class: 'aic', style: 'background:' + bg + ';color:' + fg }, icon(ic)),
+    h('div', { style: 'min-width:0' }, h('div', { class: 'at' }, h('b', null, AUDIT_TEXT[e.action] || e.action), e.target && e.target !== e.actor ? [' · ', h('span', { title: e.target }, e.target)] : ''),
+      h('div', { class: 'sub' }, who + ' · ' + ago(e.at))));
+}
+
+function acState() {
+  if (!S.ac) S.ac = { tab: 'users', q: '', role: '', status: '', team: '', page: 1, size: 10, data: null, audit: { q: '', group: '', days: 30, page: 1, data: null }, approvals: null, apprAll: false, policyDraft: null };
+  return S.ac;
+}
+async function acLoad() {
+  const a = acState();
+  a.data = await api('/access');
+  if (a.data.can.manage) {
+    const [ap] = await Promise.all([api('/access/approvals' + (a.apprAll ? '?status=all' : ''))]);
+    a.approvals = ap.approvals;
+  }
+  render();
+}
+async function acAudit() {
+  const a = acState(), q = a.audit;
+  q.data = await api('/access/audit?' + new URLSearchParams({ q: q.q, group: q.group, days: String(q.days), page: String(q.page), size: '25' }));
+  render();
+}
+/** Critical changes may come back as "sent for approval". */
+function acDone(r, okText) {
+  toast(r && r.pending ? r.message : okText);
+  return acLoad();
+}
+
+async function renderTeam(main) {
+  const a = acState();
+  const d = a.data;
+  const can = d ? d.can : { manage: S.user.canManage, teams: S.user.canTeams };
+  main.append(topBar('Team & Access Management', 'Manage users, teams, roles and permissions across applications and environments.', false, {
+    icon: 'users', action: h('div', { class: 'row', style: 'gap:10px' },
+      can.teams && h('button', { class: 'btn big', onclick: () => acTeamDialog() }, icon('users'), 'Create Team'),
+      can.manage && h('button', { class: 'btn solid big', onclick: () => acInviteDialog() }, icon('plus'), 'Invite User')) }));
+  if (!d) { main.append(h('div', { class: 'panel muted' }, 'Loading…')); return acLoad(); }
+  const k = d.kpi;
+  const kc = (ic, bg, fg, n, l, sub) => h('div', { class: 'kpi2' }, h('span', { class: 'ico', style: 'background:' + bg + ';color:' + fg }, icon(ic)), h('div', { style: 'min-width:0' }, h('div', { class: 'n' }, Number(n).toLocaleString()), h('div', { class: 'l' }, l), sub && h('div', { class: 'sub', style: 'font-size:11.5px;color:var(--muted)' }, sub)));
+  main.append(h('div', { class: 'trk' },
+    kc('users', '#e4ecfd', '#2457d6', k.users, 'Total Users', k.invited ? k.invited + ' invited' : ''),
+    kc('layers', '#ede7fd', '#6d4fe0', k.teams, 'Teams'),
+    kc('shield', '#e3f6f5', '#0f8a83', k.roles, 'Roles'),
+    kc('layers2', '#fff0e5', '#d2600f', k.applications, 'Applications'),
+    kc('globe', '#eceafd', '#4f46e5', k.environments, 'Environments'),
+    kc('checkc', '#d4f2df', '#16a34a', k.active, 'Active Users', 'last 30 days')));
+
+  const TABS = [['users', 'Users'], ['roles', 'Roles & Permissions'], ['teams', 'Teams'], ['groups', 'User Groups']]
+    .concat(can.manage ? [['policies', 'Access Policies'], ['approvals', 'Approval Workflows' + (k.pendingApprovals ? ' (' + k.pendingApprovals + ')' : '')], ['audit', 'Audit & Activity']] : []);
+  if (!TABS.some(([v]) => v === a.tab)) a.tab = 'users';
+  const body = a.tab === 'users' ? acUsers(d) : a.tab === 'roles' ? acRoles(d) : a.tab === 'teams' ? acTeams(d) : a.tab === 'groups' ? acGroups(d)
+    : a.tab === 'policies' ? acPolicies(d) : a.tab === 'approvals' ? acApprovals() : acAuditTab();
+  const mainP = h('div', { class: 'panel trmain acmain' },
+    h('div', { class: 'tabs2', role: 'tablist' }, TABS.map(([v, l]) => h('button', { role: 'tab', class: a.tab === v ? 'on' : '', onclick: () => { a.tab = v; a.page = 1; render(); if (v === 'audit' && !a.audit.data) acAudit().catch((e) => toast(e.message)); } }, l))),
+    body);
+
+  // ---- right column ----
+  const roleSum = h('div', { class: 'panel' }, h('h3', null, icon('shield'), 'Role & Permission Summary'),
+    h('div', { class: 'rsum' }, d.roles.map((r) => h('div', { class: 'rsx' }, h('div', { class: 'row', style: 'gap:8px' }, roleChip(r.id), h('span', { class: 'spacer' }), h('b', null, r.users), h('span', { class: 'muted small' }, r.users === 1 ? 'user' : 'users')), h('div', { class: 'sub' }, r.summary)))),
+    h('button', { class: 'linkb', style: 'margin-top:8px', onclick: () => { a.tab = 'roles'; render(); } }, 'View all permissions', icon('arrow')));
+  const p = d.policy;
+  const tg = (on, label, sub, key) => h('div', { class: 'acrow' }, h('div', { style: 'min-width:0' }, h('div', { class: 'lb' }, label), h('div', { class: 'sub' }, sub)),
+    can.manage && key ? h('label', { class: 'sw' }, h('input', { type: 'checkbox', checked: on, 'aria-label': label, onchange: guard(async (e) => { e.target.disabled = true; try { await acSavePolicy({ [key]: e.target.checked }); } finally { e.target.disabled = false; } }) }), h('span')) : h('span', { class: 'sch ' + (on ? 'green' : 'grey') }, on ? 'On' : 'Off'));
+  const controls = h('div', { class: 'panel' }, h('h3', null, icon('lock'), 'Access Controls'),
+    tg(p.appScoped, 'Application-level access', 'People see only the applications granted to them or their teams', 'appScoped'),
+    h('div', { class: 'acrow' }, h('div', null, h('div', { class: 'lb' }, 'Environment-level access'), h('div', { class: 'sub' }, can.manage && p.envRun ? 'Production: ' + p.envRun.production.map(roleLabel).join(', ') : 'Who may run in each environment')), can.manage ? h('button', { class: 'linkb', onclick: () => { a.tab = 'policies'; render(); } }, 'Edit') : h('span', { class: 'sch blue' }, 'Set')),
+    tg(p.criticalApproval, 'Approval for critical actions', 'A second owner or admin approves role changes, deactivation and policy changes', 'criticalApproval'),
+    h('div', { class: 'acrow' }, h('div', null, h('div', { class: 'lb' }, 'Two-step sign-in (MFA)'), h('div', { class: 'sub' }, { off: 'Optional for everyone', admins: 'Required for owners and admins', all: 'Required for everyone' }[p.mfaRequired] + ' · ' + k.mfa + ' of ' + k.users + ' use it')), can.manage ? h('button', { class: 'linkb', onclick: () => { a.tab = 'policies'; render(); } }, 'Edit') : ''),
+    h('div', { class: 'acrow' }, h('div', null, h('div', { class: 'lb' }, 'Single Sign-On (SSO)'), h('div', { class: 'sub' }, 'SAML / OIDC — not set up on this copy')), h('span', { class: 'sch grey' }, 'Not set up')));
+  const recent = can.manage && h('div', { class: 'panel' }, h('h3', null, icon('clock'), 'Recent Access Activity'),
+    d.activity.length ? h('div', { class: 'alist' }, d.activity.map(auditLine)) : h('p', { class: 'muted small' }, 'Nothing yet.'),
+    h('button', { class: 'linkb', style: 'margin-top:8px', onclick: () => { a.tab = 'audit'; render(); if (!a.audit.data) acAudit().catch((e) => toast(e.message)); } }, 'View full audit log', icon('arrow')));
+
+  // ---- bottom row ----
+  const people = new Map(d.users.map((u) => [u.id, u]));
+  const teamsP = h('div', { class: 'panel' }, h('div', { class: 'row', style: 'margin-bottom:10px' }, h('h3', { style: 'margin:0' }, icon('layers'), 'Teams'), h('span', { class: 'spacer' }), h('button', { class: 'linkb', onclick: () => { a.tab = 'teams'; render(); } }, 'View all teams', icon('arrow'))),
+    d.teams.length ? h('div', { class: 'tcards' }, d.teams.slice(0, 5).map((t) => h('div', { class: 'tcard', onclick: can.teams ? () => acTeamDialog(t) : null, style: can.teams ? '' : 'cursor:default' },
+      h('div', { class: 'tn' }, t.name), h('div', { class: 'sub' }, plural(t.members.length, 'member', 'members')),
+      h('div', { class: 'avs' }, t.members.slice(0, 4).map((m) => { const u = people.get(m); return u ? avatar(u.fullName, u.email, 26) : ''; }), t.members.length > 4 && h('span', { class: 'av more' }, '+' + (t.members.length - 4))),
+      t.leadId && people.get(t.leadId) && h('div', { class: 'sub' }, 'Lead: ' + (people.get(t.leadId).fullName || people.get(t.leadId).email))))) : h('p', { class: 'muted small' }, can.teams ? 'No teams yet. Create teams such as QA Leadership, Functional QA, Automation QA, API Testing or Regression QA.' : 'No teams yet.'));
+  const quick = h('div', { class: 'panel' }, h('h3', null, icon('bolt'), 'Quick Actions'), h('div', { class: 'qa' },
+    h('button', { class: 'btn solid', disabled: !can.manage, onclick: () => acInviteDialog() }, icon('plus'), 'Invite User'),
+    h('button', { class: 'btn', disabled: !can.teams, onclick: () => acTeamDialog() }, icon('users'), 'Create Team'),
+    h('button', { class: 'btn', onclick: () => { a.tab = 'roles'; render(); } }, icon('shield'), 'Roles & Permissions'),
+    h('button', { class: 'btn', disabled: !can.manage, onclick: () => { a.tab = 'policies'; render(); } }, icon('lock'), 'Access Policies'),
+    h('button', { class: 'btn', disabled: !can.manage, onclick: () => { a.tab = 'audit'; render(); if (!a.audit.data) acAudit().catch((e) => toast(e.message)); } }, icon('clip'), 'View Audit Logs'),
+    h('button', { class: 'btn', onclick: () => openSecurityDialog() }, icon('key'), 'My Security & Sign-ins')));
+  main.append(h('div', { class: 'acgrid' }, h('div', { class: 'acleft' }, mainP, h('div', { class: 'acbottom' }, teamsP, quick)), h('div', { class: 'trside acside' }, roleSum, controls, recent)));
+}
+
+// ---- Users tab ----
+function acUsers(d) {
+  const a = acState();
+  const teams = new Map(d.teams.map((t) => [t.id, t]));
+  const apps = new Map(d.applications.map((x) => [x.id, x]));
+  const q = a.q.trim().toLowerCase();
+  const rows = d.users.filter((u) => (!q || (u.email + ' ' + (u.fullName || '') + ' ' + (u.designation || '')).toLowerCase().includes(q)) && (!a.role || u.role === a.role)
+    && (!a.status || u.status === a.status) && (!a.team || u.teams.includes(a.team)))
+    .sort((x, y) => ROLE_ORDER.indexOf(x.role) - ROLE_ORDER.indexOf(y.role) || (x.fullName || x.email).localeCompare(y.fullName || y.email));
+  const pages = Math.max(1, Math.ceil(rows.length / a.size)); if (a.page > pages) a.page = pages;
+  const shown = rows.slice((a.page - 1) * a.size, a.page * a.size);
+  const fsel = (key, label, opts) => h('select', { class: 'fsel' + (a[key] ? ' on' : ''), 'aria-label': label, onchange: (e) => { a[key] = e.target.value; a.page = 1; render(); } }, h('option', { value: '' }, label), opts.map(([v, l]) => h('option', { value: v, selected: a[key] === v }, l)));
+  const STATUS = { active: ['green', 'Active'], invited: ['blue', 'Invited'], unverified: ['amber', 'Email not confirmed'], disabled: ['red', 'Deactivated'] };
+  const appsCell = (u) => {
+    if (u.role === 'owner' || u.role === 'admin' || !d.policy.appScoped) return h('span', { class: 'muted' }, 'All');
+    const ids = new Set([...u.apps, ...u.teams.flatMap((t) => (teams.get(t) || { apps: [] }).apps)]);
+    if (!d.can.manage) return h('span', { class: 'muted' }, '—');
+    return ids.size ? h('span', { title: [...ids].map((i) => (apps.get(i) || {}).name).filter(Boolean).join(', ') }, plural(ids.size, 'app', 'apps')) : h('span', { class: 'sch red' }, 'None');
+  };
+  const kebab = (u) => {
+    const mk = 'ac-' + u.id;
+    const self = u.id === d.me.id;
+    const canTouch = d.can.manage && (self || d.can.owner || !['owner', 'admin'].includes(u.role));
+    const items = [
+      d.can.manage && !self && canTouch && h('button', { onclick: () => { S.kmenu = null; acRoleDialog(u); } }, icon('shield'), 'Change role'),
+      canTouch && h('button', { onclick: () => { S.kmenu = null; acEditDialog(u); } }, icon('edit'), 'Edit details'),
+      d.can.manage && d.policy.appScoped && !['owner', 'admin'].includes(u.role) && h('button', { onclick: () => { S.kmenu = null; acAppsDialog(u); } }, icon('layers2'), 'Application access'),
+      d.can.manage && h('button', { onclick: () => { S.kmenu = null; acActivityDialog(u); } }, icon('clock'), 'Activity & sign-ins'),
+      canTouch && u.status === 'invited' && h('button', { onclick: guard(async () => { S.kmenu = null; await api('/access/users/' + u.id + '/resend', {}); toast('Invitation sent again to ' + u.email + '.'); }) }, icon('mail'), 'Resend invitation'),
+      canTouch && !self && u.mfa && h('button', { onclick: guard(async () => { S.kmenu = null; if (!confirm('Reset two-step sign-in for ' + u.email + '? They set it up again at their next sign-in, and their sign-ins end now.')) return; await acDone(await api('/access/users/' + u.id + '/reset-mfa', {}), 'Two-step sign-in reset.'); }) }, icon('key'), 'Reset two-step sign-in'),
+      canTouch && !self && u.status !== 'invited' && h('button', { onclick: guard(async () => { S.kmenu = null; await api('/access/users/' + u.id + '/signout', {}); toast('All of ' + u.email + "'s sign-ins were ended."); }) }, icon('logout'), 'Sign out everywhere'),
+      canTouch && !self && (u.status === 'disabled'
+        ? h('button', { onclick: guard(async () => { S.kmenu = null; await api('/access/users/' + u.id + '/reactivate', {}); await acDone(null, u.email + ' can sign in again.'); }) }, icon('checkc'), 'Reactivate')
+        : h('button', { class: 'danger', onclick: guard(async () => { S.kmenu = null; if (!confirm('Deactivate ' + u.email + '? They are signed out at once and cannot sign in until reactivated.')) return; await acDone(await api('/access/users/' + u.id + '/deactivate', {}), u.email + ' was deactivated.'); }) }, icon('minusc'), 'Deactivate')),
+      canTouch && !self && h('button', { class: 'danger', onclick: guard(async () => { S.kmenu = null; if (!confirm('Remove ' + u.email + ' from the workspace? This cannot be undone. Their past runs and audit entries are kept.')) return; await acDone(await api('/access/users/' + u.id + '/remove', {}), u.email + ' was removed.'); }) }, icon('trash'), 'Remove from workspace'),
+    ].filter(Boolean);
+    if (!items.length) return '';
+    return h('div', { style: 'position:relative;display:inline-block' }, h('button', { class: 'ib', title: 'More', 'aria-label': 'Actions for ' + u.email, onclick: (e) => { e.stopPropagation(); S.kmenu = S.kmenu === mk ? null : mk; render(); } }, icon('kebab')),
+      S.kmenu === mk && h('div', { class: 'kmenu', style: 'right:0', onclick: (e) => e.stopPropagation() }, items));
+  };
+  const qbox = h('input', { id: 'ac-q', type: 'search', placeholder: 'Search by name, email or designation…', value: a.q, 'aria-label': 'Search users', oninput: (e) => { a.q = e.target.value; clearTimeout(S.acQ); S.acQ = setTimeout(() => { a.page = 1; render(); const el = document.getElementById('ac-q'); if (el) { el.focus(); el.setSelectionRange(el.value.length, el.value.length); } }, 250); } });
+  return h('div', null,
+    h('div', { class: 'rbar' }, h('div', { class: 'srch' }, icon('search'), qbox),
+      fsel('role', 'All Roles', ROLE_ORDER.map((r) => [r, roleLabel(r)])), fsel('status', 'All Status', Object.entries(STATUS).map(([v, [, l]]) => [v, l])),
+      fsel('team', 'All Teams', d.teams.map((t) => [t.id, t.name])),
+      (a.q || a.role || a.status || a.team) && h('button', { class: 'linkb', onclick: () => { Object.assign(a, { q: '', role: '', status: '', team: '', page: 1 }); render(); } }, icon('restore'), 'Clear')),
+    rows.length ? h('div', { style: 'overflow-x:auto' }, h('table', { class: 'rtable actable' },
+      h('thead', null, h('tr', null, ['User', 'Role', 'Teams', 'Applications', 'Status', 'Last Login', 'MFA', ''].map((x) => h('th', null, x)))),
+      h('tbody', null, shown.map((u) => h('tr', null,
+        h('td', null, h('div', { class: 'row', style: 'gap:9px;flex-wrap:nowrap' }, avatar(u.fullName, u.email), h('div', { style: 'min-width:0' }, h('div', { class: 'un' }, (u.fullName || u.email.split('@')[0]) + (u.id === d.me.id ? ' (you)' : '')), h('div', { class: 'sub', title: u.email }, u.email + (u.designation ? ' · ' + u.designation : ''))))),
+        h('td', null, roleChip(u.role)),
+        h('td', null, u.teams.length ? h('span', { class: 'tm', title: u.teams.map((t) => (teams.get(t) || {}).name).join(', ') }, (teams.get(u.teams[0]) || {}).name + (u.teams.length > 1 ? ' +' + (u.teams.length - 1) : '')) : h('span', { class: 'muted' }, '—')),
+        h('td', null, appsCell(u)),
+        h('td', null, h('span', { class: 'sch ' + STATUS[u.status][0] }, STATUS[u.status][1])),
+        h('td', null, u.lastLoginAt ? h('span', { title: new Date(u.lastLoginAt).toLocaleString() }, ago(u.lastLoginAt)) : h('span', { class: 'muted' }, 'Never')),
+        h('td', null, u.mfa ? h('span', { class: 'sch green', title: 'Two-step sign-in is on' }, icon('check'), 'On') : h('span', { class: 'muted' }, 'Off')),
+        h('td', null, kebab(u))))))) : h('div', { class: 'empty', style: 'padding:30px' }, 'No one matches these filters.'),
+    h('div', { class: 'pager trfoot' }, h('span', { class: 'muted' }, 'Showing ', h('b', null, rows.length ? ((a.page - 1) * a.size + 1) + ' – ' + Math.min(rows.length, a.page * a.size) : '0'), ' of ', h('b', null, rows.length), ' users'),
+      h('span', { class: 'spacer' }),
+      h('button', { class: 'pg', disabled: a.page <= 1, 'aria-label': 'Previous page', onclick: () => { a.page--; render(); } }, '‹'),
+      h('span', { class: 'muted' }, 'Page ' + a.page + ' of ' + pages),
+      h('button', { class: 'pg', disabled: a.page >= pages, 'aria-label': 'Next page', onclick: () => { a.page++; render(); } }, '›')));
+}
+
+// ---- Roles & Permissions tab ----
+function acRoles(d) {
+  return h('div', { class: 'acpad' },
+    h('p', { class: 'muted small', style: 'margin:0 0 12px' }, 'Roles are fixed and follow least privilege: each role has only what it needs. Nobody can give a role extra rights. People see only their own workspace.'),
+    h('div', { style: 'overflow-x:auto' }, h('table', { class: 'rtable pmatrix' },
+      h('thead', null, h('tr', null, h('th', null, 'Permission'), d.roles.map((r) => h('th', { class: 'c' }, roleChip(r.id))))),
+      h('tbody', null, d.permissions.map((p) => h('tr', null, h('td', null, p.label), d.roles.map((r) => h('td', { class: 'c' }, p.roles.includes(r.id) ? h('span', { class: 'yes', 'aria-label': 'Yes' }, icon('check')) : h('span', { class: 'no', 'aria-label': 'No' }, '—')))))),
+      h('tfoot', null, h('tr', null, h('td', { class: 'muted' }, 'People with this role'), d.roles.map((r) => h('td', { class: 'c' }, h('b', null, r.users))))))),
+    h('div', { class: 'rcards' }, d.roles.map((r) => h('div', { class: 'rcard' }, roleChip(r.id), h('p', null, r.summary)))),
+    h('p', { class: 'muted small', style: 'margin:14px 0 0' }, 'Running in an environment also depends on the environment access policy. Approving a test is always separate from writing it: QA engineers write cases, but a test lead, QA manager, admin or owner approves them.'));
+}
+
+// ---- Teams tab ----
+function acTeams(d) {
+  const people = new Map(d.users.map((u) => [u.id, u]));
+  const apps = new Map(d.applications.map((x) => [x.id, x]));
+  if (!d.teams.length) return h('div', { class: 'empty', style: 'padding:30px' }, 'No teams yet.', d.can.teams && h('div', { style: 'margin-top:10px' }, h('button', { class: 'btn solid', onclick: () => acTeamDialog() }, icon('plus'), 'Create Team')));
+  return h('div', { style: 'overflow-x:auto' }, h('table', { class: 'rtable actable' },
+    h('thead', null, h('tr', null, ['Team', 'Lead', 'Members', 'Applications', ''].map((x) => h('th', null, x)))),
+    h('tbody', null, d.teams.map((t) => h('tr', null,
+      h('td', null, h('div', { class: 'un' }, t.name), t.description && h('div', { class: 'sub' }, t.description)),
+      h('td', null, t.leadId && people.get(t.leadId) ? (people.get(t.leadId).fullName || people.get(t.leadId).email) : h('span', { class: 'muted' }, '—')),
+      h('td', null, h('div', { class: 'avs' }, t.members.slice(0, 6).map((m) => { const u = people.get(m); return u ? h('span', { title: u.fullName || u.email }, avatar(u.fullName, u.email, 26)) : ''; }), t.members.length > 6 && h('span', { class: 'av more' }, '+' + (t.members.length - 6)), !t.members.length && h('span', { class: 'muted' }, 'No members'))),
+      h('td', null, d.can.manage ? (t.apps.length ? h('span', { title: t.apps.map((i) => (apps.get(i) || {}).name).join(', ') }, plural(t.apps.length, 'app', 'apps')) : h('span', { class: 'muted' }, d.policy.appScoped ? 'None' : '—')) : h('span', { class: 'muted' }, '—')),
+      h('td', null, d.can.teams && h('div', { class: 'acts2' },
+        h('button', { class: 'ib', title: 'Edit team', 'aria-label': 'Edit ' + t.name, onclick: () => acTeamDialog(t) }, icon('edit')),
+        h('button', { class: 'ib', title: 'Delete team', 'aria-label': 'Delete ' + t.name, onclick: guard(async () => { if (!confirm('Delete the team ' + t.name + '? Its members stay in the workspace; application access granted through this team ends.')) return; await api('/access/teams/' + t.id, undefined, 'DELETE'); await acDone(null, 'Team deleted.'); }) }, icon('trash')))))))));
+}
+
+// ---- User Groups tab: people grouped by role, then by team ----
+function acGroups(d) {
+  const people = new Map(d.users.map((u) => [u.id, u]));
+  const group = (title, chip, members, sub) => h('div', { class: 'gcard' }, h('div', { class: 'row', style: 'gap:8px' }, chip || h('b', null, title), h('span', { class: 'spacer' }), h('span', { class: 'muted small' }, plural(members.length, 'person', 'people'))),
+    sub && h('div', { class: 'sub' }, sub),
+    h('div', { class: 'glist' }, members.length ? members.map((u) => h('div', { class: 'row', style: 'gap:7px;flex-wrap:nowrap' }, avatar(u.fullName, u.email, 24), h('span', { class: 'gn', title: u.email }, u.fullName || u.email), u.status !== 'active' && h('span', { class: 'muted small' }, u.status === 'disabled' ? '(deactivated)' : '(' + u.status + ')'))) : h('span', { class: 'muted small' }, 'Nobody')));
+  return h('div', { class: 'acpad' },
+    h('h4', { class: 'gh' }, 'By role'),
+    h('div', { class: 'ggrid' }, d.roles.map((r) => group(r.label, roleChip(r.id), d.users.filter((u) => u.role === r.id), r.summary))),
+    h('h4', { class: 'gh' }, 'By team'),
+    d.teams.length ? h('div', { class: 'ggrid' }, d.teams.map((t) => group(t.name, null, t.members.map((m) => people.get(m)).filter(Boolean), t.description))) : h('p', { class: 'muted small' }, 'No teams yet.'));
+}
+
+// ---- Access Policies tab ----
+async function acSavePolicy(patch) {
+  const a = acState();
+  const full = (await api('/access/policy')).policy;
+  const r = await api('/access/policy', { ...full, ...patch }, 'PUT');
+  a.policyDraft = null;
+  return acDone(r, 'Access policies saved.');
+}
+function acPolicies(d) {
+  const a = acState();
+  if (!a.policyDraft) a.policyDraft = JSON.parse(JSON.stringify(d.policy));
+  const p = a.policyDraft;
+  const dirty = JSON.stringify(p) !== JSON.stringify(d.policy);
+  const sw = (key, label, sub) => h('div', { class: 'acrow big' }, h('div', null, h('div', { class: 'lb' }, label), h('div', { class: 'sub' }, sub)), h('label', { class: 'sw' }, h('input', { type: 'checkbox', checked: p[key], 'aria-label': label, onchange: (e) => { p[key] = e.target.checked; render(); } }), h('span')));
+  const envRoles = ROLE_ORDER;
+  const envTable = h('div', { style: 'overflow-x:auto' }, h('table', { class: 'rtable pmatrix' },
+    h('thead', null, h('tr', null, h('th', null, 'Environment'), envRoles.map((r) => h('th', { class: 'c' }, roleChip(r))))),
+    h('tbody', null, d.environments.map((env) => h('tr', null, h('td', null, h('b', null, ENV_NAMES[env] || env), env === 'production' && h('div', { class: 'sub' }, 'Also needs the application name typed to confirm')),
+      envRoles.map((r) => h('td', { class: 'c' }, h('input', { type: 'checkbox', 'aria-label': roleLabel(r) + ' may run in ' + (ENV_NAMES[env] || env), checked: r === 'owner' || p.envRun[env].includes(r), disabled: r === 'owner' || r === 'viewer',
+        title: r === 'owner' ? 'Owners can always run' : r === 'viewer' ? 'Viewers never run tests' : '',
+        onchange: (e) => { const set = new Set(p.envRun[env]); if (e.target.checked) set.add(r); else set.delete(r); p.envRun[env] = ROLE_ORDER.filter((x) => set.has(x)); render(); } }))))))));
+  const num = (key, label, min, max, unit) => h('label', { class: 'f', style: 'max-width:220px' }, label, h('div', { class: 'row', style: 'gap:6px;flex-wrap:nowrap' }, h('input', { type: 'number', min, max, value: p[key], style: 'width:80px', onchange: (e) => { p[key] = Math.max(min, Math.min(max, Math.round(Number(e.target.value) || min))); render(); } }), h('span', { class: 'muted small' }, unit)));
+  return h('div', { class: 'acpad' },
+    d.policy.criticalApproval && h('div', { class: 'msg', style: 'display:block;margin-bottom:12px' }, 'Approval for critical actions is on: saving changes here sends them to another owner or admin for approval.'),
+    h('h4', { class: 'gh' }, 'Application access'),
+    sw('appScoped', 'Application-level access', 'When on, people other than owners and admins see only the applications granted to them or their teams: cases, runs, results, reports and failure analysis. When off, everyone in the workspace sees every application.'),
+    h('h4', { class: 'gh' }, 'Environment access'),
+    h('p', { class: 'muted small', style: 'margin:0 0 8px' }, 'Who may run tests in each environment, including re-runs and scheduled runs they create. Least privilege: production is limited to senior roles by default.'),
+    envTable,
+    h('h4', { class: 'gh' }, 'Critical actions'),
+    sw('criticalApproval', 'Require approval for critical actions', 'Role changes, deactivating or removing people, resetting two-step sign-in and changing these policies wait for a second owner or admin. Needs at least two active owners or admins.'),
+    h('h4', { class: 'gh' }, 'Sign-in security'),
+    h('div', { class: 'acrow big' }, h('div', null, h('div', { class: 'lb' }, 'Two-step sign-in (MFA)'), h('div', { class: 'sub' }, 'A code from an authenticator app (Google Authenticator, Microsoft Authenticator, 1Password…) after the password. Turn it on for your own account first.')),
+      h('select', { class: 'fsel on', style: 'max-width:250px', 'aria-label': 'Who must use two-step sign-in', onchange: (e) => { p.mfaRequired = e.target.value; render(); } }, [['off', 'Optional'], ['admins', 'Required for owners and admins'], ['all', 'Required for everyone']].map(([v, l]) => h('option', { value: v, selected: p.mfaRequired === v }, l)))),
+    h('div', { class: 'row', style: 'gap:18px;margin:8px 0 4px' }, num('sessionDays', 'Sign-in lasts at most', 1, 30, 'days'), num('idleMinutes', 'Sign out after inactivity', 0, 1440, 'minutes (0 = never)')),
+    h('div', { class: 'acrow big' }, h('div', null, h('div', { class: 'lb' }, 'Single Sign-On (SSO)'), h('div', { class: 'sub' }, 'Signing in with your company identity provider (Azure AD / Entra ID, Okta, Google Workspace) over SAML or OIDC is not set up on this copy. Tell us which provider you use to add it.')), h('span', { class: 'sch grey' }, 'Not set up')),
+    h('div', { class: 'row', style: 'gap:10px;margin-top:16px' },
+      h('button', { class: 'btn solid', disabled: !dirty, onclick: guard(async () => { await acSavePolicy(p); }) }, d.policy.criticalApproval ? 'Send for approval' : 'Save policies'),
+      dirty && h('button', { class: 'btn', onclick: () => { a.policyDraft = null; render(); } }, 'Discard changes')));
+}
+
+// ---- Approval Workflows tab ----
+function acApprovals() {
+  const a = acState();
+  const list = a.approvals || [];
+  const ST = { pending: ['amber', 'Waiting'], approved: ['green', 'Approved'], rejected: ['red', 'Rejected'], cancelled: ['grey', 'Cancelled'], failed: ['red', 'Failed'] };
+  const decide = (x, verb) => guard(async () => {
+    const note = verb === 'approve' ? '' : (prompt(verb === 'reject' ? 'Reason for rejecting (optional):' : 'Cancel this request?', '') ?? null);
+    if (note === null) return;
+    await api('/access/approvals/' + x.id + '/' + verb, { note });
+    await acDone(null, verb === 'approve' ? 'Approved and done.' : verb === 'reject' ? 'Rejected.' : 'Request cancelled.');
+  });
+  return h('div', { class: 'acpad' },
+    h('div', { class: 'row', style: 'margin-bottom:10px' }, h('p', { class: 'muted small', style: 'margin:0' }, a.data.policy.criticalApproval ? 'Critical changes wait here until a second owner or admin approves them. Requests expire after 7 days.' : 'Approval for critical actions is off. Turn it on in Access Policies so critical changes need a second person.'),
+      h('span', { class: 'spacer' }), h('label', { class: 'row small', style: 'gap:6px' }, h('input', { type: 'checkbox', checked: a.apprAll, onchange: guard(async (e) => { a.apprAll = e.target.checked; await acLoad(); }) }), 'Show decided requests')),
+    list.length ? h('div', { style: 'overflow-x:auto' }, h('table', { class: 'rtable actable' },
+      h('thead', null, h('tr', null, ['Change', 'Asked by', 'When', 'Status', ''].map((x) => h('th', null, x)))),
+      h('tbody', null, list.map((x) => h('tr', null,
+        h('td', null, h('div', { class: 'un' }, x.summary), x.note && h('div', { class: 'sub' }, x.note)),
+        h('td', null, x.mine ? 'You' : x.requestedBy),
+        h('td', null, h('span', { title: new Date(x.createdAt).toLocaleString() }, ago(x.createdAt)), x.decidedBy && h('div', { class: 'sub' }, (ST[x.status] || [0, x.status])[1] + ' by ' + (x.decidedBy === S.user.email ? 'you' : x.decidedBy))),
+        h('td', null, h('span', { class: 'sch ' + (ST[x.status] || ['grey'])[0] }, (ST[x.status] || [0, x.status])[1])),
+        h('td', null, x.status === 'pending' && h('div', { class: 'row', style: 'gap:6px;flex-wrap:nowrap' },
+          x.mine ? h('button', { class: 'btn small', onclick: decide(x, 'cancel') }, 'Cancel')
+            : [h('button', { class: 'btn small solid', onclick: decide(x, 'approve') }, 'Approve'), h('button', { class: 'btn small danger', onclick: decide(x, 'reject') }, 'Reject')]))))))) : h('div', { class: 'empty', style: 'padding:24px' }, 'No requests waiting.'));
+}
+
+// ---- Audit & Activity tab ----
+function acAuditTab() {
+  const q = acState().audit;
+  const d = q.data;
+  const set = (patch) => { Object.assign(q, patch, patch.page ? {} : { page: 1 }); acAudit().catch((e) => toast(e.message)); };
+  const pages = d ? Math.max(1, Math.ceil(d.total / 25)) : 1;
+  const csv = '/api/access/audit.csv?' + new URLSearchParams({ q: q.q, group: q.group, days: String(q.days) });
+  const qbox = h('input', { id: 'au-q', type: 'search', placeholder: 'Search people, actions, targets…', value: q.q, 'aria-label': 'Search the audit log', oninput: (e) => { q.q = e.target.value; clearTimeout(S.auQ); S.auQ = setTimeout(() => { set({}); }, 350); } });
+  const detail = (e) => {
+    const x = e.detail || {};
+    if (e.action === 'user.role_changed') return roleLabel(x.from) + ' → ' + roleLabel(x.to);
+    if (e.action === 'user.invited') return 'as ' + roleLabel(x.role);
+    if (e.action === 'policy.changed' && x.before && x.after) { const ch = Object.keys(x.after).filter((k) => JSON.stringify(x.before[k]) !== JSON.stringify(x.after[k])); return ch.length ? 'Changed: ' + ch.join(', ') : 'No change'; }
+    if (e.action === 'grant.changed') return '+' + (x.added || []).length + ' / −' + (x.removed || []).length + ' applications';
+    if (x.note) return x.note;
+    if (x.reason) return x.reason;
+    return '';
+  };
+  return h('div', null,
+    h('div', { class: 'rbar' }, h('div', { class: 'srch' }, icon('search'), qbox),
+      h('select', { class: 'fsel' + (q.group ? ' on' : ''), 'aria-label': 'Kind of event', onchange: (e) => set({ group: e.target.value }) }, [['', 'All events'], ['signin', 'Sign-ins & sessions'], ['users', 'User changes'], ['access', 'Teams, access & policies'], ['security', 'Two-step sign-in'], ['approvals', 'Approvals']].map(([v, l]) => h('option', { value: v, selected: q.group === v }, l))),
+      h('select', { class: 'fsel on', 'aria-label': 'Period', onchange: (e) => set({ days: Number(e.target.value) }) }, [[1, 'Last 24 Hours'], [7, 'Last 7 Days'], [30, 'Last 30 Days'], [90, 'Last 90 Days'], [365, 'Last Year']].map(([v, l]) => h('option', { value: v, selected: q.days === v }, l))),
+      h('span', { class: 'spacer' }), h('a', { class: 'btn small', href: csv, download: '' }, icon('download'), 'Export CSV')),
+    !d ? h('div', { class: 'muted', style: 'padding:20px' }, 'Loading…') : d.events.length ? h('div', { style: 'overflow-x:auto' }, h('table', { class: 'rtable actable' },
+      h('thead', null, h('tr', null, ['When', 'Who', 'Action', 'Target', 'Details'].map((x) => h('th', null, x)))),
+      h('tbody', null, d.events.map((e) => { const [ic, fg, bg] = auditIcon(e.action); return h('tr', null,
+        h('td', null, h('div', { title: new Date(e.at).toLocaleString(), style: 'white-space:nowrap' }, new Date(e.at).toLocaleString([], { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' })), e.ip && h('span', { class: 'sub' }, e.ip)),
+        h('td', null, h('span', { class: 'sub', style: 'color:var(--ink)', title: e.actor }, e.actor === S.user.email ? 'You' : e.actor)),
+        h('td', null, h('span', { class: 'row', style: 'gap:6px;flex-wrap:nowrap' }, h('span', { class: 'aic sm', style: 'background:' + bg + ';color:' + fg }, icon(ic)), AUDIT_TEXT[e.action] || e.action)),
+        h('td', null, h('span', { class: 'sub', style: 'color:var(--ink)', title: e.target }, e.target)),
+        h('td', null, h('span', { class: 'sub', title: detail(e) }, detail(e))));
+      })))) : h('div', { class: 'empty', style: 'padding:24px' }, 'No events match.'),
+    d && h('div', { class: 'pager trfoot' }, h('span', { class: 'muted' }, h('b', null, d.total.toLocaleString()), ' events · the audit log is only ever added to'), h('span', { class: 'spacer' }),
+      h('button', { class: 'pg', disabled: q.page <= 1, 'aria-label': 'Previous page', onclick: () => set({ page: q.page - 1 }) }, '‹'), h('span', { class: 'muted' }, 'Page ' + q.page + ' of ' + pages),
+      h('button', { class: 'pg', disabled: q.page >= pages, 'aria-label': 'Next page', onclick: () => set({ page: q.page + 1 }) }, '›')));
+}
+
+// ---- dialogs ----
+function roleOptions(d, current) {
+  return ROLE_ORDER.filter((r) => r !== 'owner' || d.can.owner).filter((r) => d.can.owner || !['owner', 'admin'].includes(r) || r === current)
+    .map((r) => h('option', { value: r, selected: r === current }, roleLabel(r) + ' — ' + ((d.roles.find((x) => x.id === r) || {}).summary || '')));
+}
+function acInviteDialog() {
+  const d = acState().data; if (!d) return;
+  modal('Invite user', (close) => {
+    const msg = h('div', { class: 'msg', hidden: true, role: 'alert' });
+    const email = h('input', { type: 'email', required: true, maxlength: 254, autocomplete: 'off', placeholder: 'name@company.com' });
+    const name = h('input', { type: 'text', maxlength: 120, placeholder: 'Optional' });
+    const role = h('select', null, roleOptions(d, 'tester').filter((o) => o.value !== 'owner'));
+    const teams = d.teams.map((t) => h('label', { class: 'row small', style: 'gap:6px' }, h('input', { type: 'checkbox', value: t.id }), t.name));
+    const f = form([h('div', { class: 'two' }, field('Email', email), field('Full name', name)), field('Role', role),
+      teams.length ? h('div', { class: 'f' }, 'Teams', h('div', { class: 'row', style: 'gap:14px' }, teams)) : '',
+      h('div', { class: 'muted small' }, 'They get an email with a link to choose a password. The link works once and expires in 7 days.')], 'Send invitation', async () => {
+      await api('/access/invite', { email: email.value, role: role.value, fullName: name.value || undefined, teamIds: teams.map((l) => l.querySelector('input')).filter((i) => i.checked).map((i) => i.value) });
+      close(); await acDone(null, 'Invitation sent to ' + email.value + '.');
+    }, msg);
+    return h('div', null, msg, f, h('button', { class: 'btn small', style: 'margin-top:10px', onclick: close }, 'Cancel'));
+  });
+}
+function acRoleDialog(u) {
+  const d = acState().data;
+  modal('Change role', (close) => {
+    const msg = h('div', { class: 'msg', hidden: true, role: 'alert' });
+    const role = h('select', null, roleOptions(d, u.role));
+    const f = form([h('p', { style: 'margin:0' }, (u.fullName || u.email) + ' is now ', roleChip(u.role), '.'), field('New role', role),
+      h('div', { class: 'muted small' }, 'Their current sign-ins end, so the new role applies from their next sign-in.' + (d.policy.criticalApproval ? ' Another owner or admin must approve this change.' : ''))], d.policy.criticalApproval ? 'Send for approval' : 'Change role', async () => {
+      if (role.value === u.role) throw new Error('Choose a different role.');
+      const r = await api('/access/users/' + u.id, { role: role.value }, 'PATCH'); close(); await acDone(r, 'Role changed to ' + roleLabel(role.value) + '.');
+    }, msg);
+    return h('div', null, msg, f, h('button', { class: 'btn small', style: 'margin-top:10px', onclick: close }, 'Cancel'));
+  });
+}
+function acEditDialog(u) {
+  modal('Edit details', (close) => {
+    const msg = h('div', { class: 'msg', hidden: true, role: 'alert' });
+    const name = h('input', { type: 'text', maxlength: 120, value: u.fullName || '' });
+    const des = h('input', { type: 'text', maxlength: 120, value: u.designation || '', placeholder: 'e.g. Senior QA Engineer' });
+    const f = form([h('div', { class: 'muted small' }, u.email), field('Full name', name), field('Designation', des)], 'Save', async () => {
+      await api('/access/users/' + u.id, { fullName: name.value, designation: des.value }, 'PATCH'); close(); await acDone(null, 'Saved.');
+    }, msg);
+    return h('div', null, msg, f, h('button', { class: 'btn small', style: 'margin-top:10px', onclick: close }, 'Cancel'));
+  });
+}
+function appChecklist(d, selected) {
+  return h('div', { class: 'appchk' }, d.applications.length ? d.applications.map((x) => h('label', { class: 'row small', style: 'gap:7px' }, h('input', { type: 'checkbox', value: x.id, checked: selected.includes(x.id) }), x.name, envChip(x.environment))) : h('span', { class: 'muted small' }, 'No applications yet.'));
+}
+function acAppsDialog(u) {
+  const d = acState().data;
+  modal('Application access', (close) => {
+    const msg = h('div', { class: 'msg', hidden: true, role: 'alert' });
+    const list = appChecklist(d, u.apps);
+    const viaTeams = [...new Set(u.teams.flatMap((t) => (d.teams.find((x) => x.id === t) || { apps: [] }).apps))].map((i) => (d.applications.find((x) => x.id === i) || {}).name).filter(Boolean);
+    const f = form([h('p', { class: 'muted small', style: 'margin:0' }, 'Applications ' + (u.fullName || u.email) + ' may see personally.' + (viaTeams.length ? ' Through their teams they also see: ' + viaTeams.join(', ') + '.' : '')), list], 'Save', async () => {
+      await api('/access/users/' + u.id + '/apps', { appIds: [...list.querySelectorAll('input:checked')].map((i) => i.value) }, 'PUT'); close(); await acDone(null, 'Application access saved.');
+    }, msg);
+    return h('div', null, msg, f, h('button', { class: 'btn small', style: 'margin-top:10px', onclick: close }, 'Cancel'));
+  });
+}
+function acTeamDialog(t) {
+  const d = acState().data; if (!d) return;
+  modal(t ? 'Edit team' : 'Create team', (close) => {
+    const msg = h('div', { class: 'msg', hidden: true, role: 'alert' });
+    const name = h('input', { type: 'text', required: true, minlength: 2, maxlength: 60, value: t ? t.name : '', placeholder: 'e.g. Automation QA' });
+    const desc = h('input', { type: 'text', maxlength: 300, value: t ? t.description : '', placeholder: 'What the team does (optional)' });
+    const active = d.users.filter((u) => u.status !== 'disabled');
+    const lead = h('select', null, h('option', { value: '' }, 'No lead'), active.map((u) => h('option', { value: u.id, selected: t && t.leadId === u.id }, (u.fullName || u.email) + ' — ' + roleLabel(u.role))));
+    const mem = h('div', { class: 'appchk' }, active.map((u) => h('label', { class: 'row small', style: 'gap:7px;flex-wrap:nowrap' }, h('input', { type: 'checkbox', value: u.id, checked: t ? t.members.includes(u.id) : false }), avatar(u.fullName, u.email, 22), h('span', null, u.fullName || u.email), h('span', { class: 'muted' }, roleLabel(u.role)))));
+    const apps = d.can.manage ? appChecklist(d, t ? t.apps : []) : null;
+    const f = form([h('div', { class: 'two' }, field('Team name', name), field('Lead', lead)), field('Description', desc), h('div', { class: 'f' }, 'Members', mem),
+      apps && h('div', { class: 'f' }, 'Applications this team may see' + (d.policy.appScoped ? '' : ' (used when application-level access is on)'), apps)], t ? 'Save team' : 'Create team', async () => {
+      const body = { name: name.value, description: desc.value, leadId: lead.value || null, memberIds: [...mem.querySelectorAll('input:checked')].map((i) => i.value) };
+      if (apps) body.appIds = [...apps.querySelectorAll('input:checked')].map((i) => i.value);
+      if (t) await api('/access/teams/' + t.id, body, 'PUT'); else await api('/access/teams', body);
+      close(); await acDone(null, t ? 'Team saved.' : 'Team created.');
+    }, msg);
+    return h('div', null, msg, f, h('button', { class: 'btn small', style: 'margin-top:10px', onclick: close }, 'Cancel'));
+  });
+}
+async function acActivityDialog(u) {
+  const r = await api('/access/users/' + u.id + '/activity').catch((e) => { toast(e.message); return null; });
+  if (!r) return;
+  modal('Activity — ' + (u.fullName || u.email), (close) => h('div', null,
+    h('h4', { class: 'gh', style: 'margin-top:0' }, 'Signed in now'),
+    r.sessions.length ? h('div', { class: 'alist' }, r.sessions.map((s) => h('div', { class: 'aline' }, h('span', { class: 'aic', style: 'background:#e4ecfd;color:#2457d6' }, icon('key')), h('div', null, h('div', { class: 'at' }, browserName(s.userAgent)), h('div', { class: 'sub' }, 'Last active ' + ago(s.lastSeenAt) + (s.ip ? ' · ' + s.ip : '') + ' · started ' + ago(s.createdAt)))))) : h('p', { class: 'muted small' }, 'Not signed in anywhere.'),
+    h('h4', { class: 'gh' }, 'History'),
+    r.events.length ? h('div', { class: 'alist', style: 'max-height:340px;overflow:auto' }, r.events.map(auditLine)) : h('p', { class: 'muted small' }, 'Nothing recorded yet.'),
+    h('button', { class: 'btn small', style: 'margin-top:12px', onclick: close }, 'Close')));
+}
+function browserName(ua) {
+  ua = ua || '';
+  const b = /Edg\//.test(ua) ? 'Edge' : /Chrome\//.test(ua) ? 'Chrome' : /Firefox\//.test(ua) ? 'Firefox' : /Safari\//.test(ua) ? 'Safari' : ua ? 'Browser' : 'Unknown browser';
+  const os = /Windows/.test(ua) ? 'Windows' : /Android/.test(ua) ? 'Android' : /iPhone|iPad/.test(ua) ? 'iPhone / iPad' : /Mac OS/.test(ua) ? 'Mac' : /Linux/.test(ua) ? 'Linux' : '';
+  return b + (os ? ' on ' + os : '');
+}
+
+// ---------- my security: two-step sign-in and sign-ins ----------
+function qrSvg(text) {
+  const m = qrMatrix(text), n = m.length, q = 4;
+  let p = '';
+  for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) if (m[y][x]) p += 'M' + (x + q) + ' ' + (y + q) + 'h1v1h-1z';
+  const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  s.setAttribute('viewBox', '0 0 ' + (n + 2 * q) + ' ' + (n + 2 * q)); s.setAttribute('class', 'qr'); s.setAttribute('role', 'img'); s.setAttribute('aria-label', 'QR code to scan with your authenticator app');
+  s.innerHTML = '<rect width="100%" height="100%" fill="#fff"/><path d="' + p + '" fill="#000"/>';
+  return s;
+}
+/** The setup steps: scan, type a code, keep the recovery codes. Used by the dialog and by the required-setup page. */
+function mfaSetupBox(onDone) {
+  const box = h('div', { class: 'mfabox' });
+  const msg = h('div', { class: 'msg', hidden: true, role: 'alert' });
+  const start = guard(async () => {
+    const s = await api('/me/mfa/setup', {});
+    const code = h('input', { type: 'text', inputmode: 'numeric', autocomplete: 'one-time-code', maxlength: 6, pattern: '[0-9]{6}', required: true, placeholder: '123456', style: 'max-width:140px;letter-spacing:3px;font-size:18px' });
+    const f = form([field('Code from the app', code)], 'Turn on two-step sign-in', async () => {
+      const r = await api('/me/mfa/enable', { code: code.value.trim() });
+      const txt = r.recoveryCodes.join('\n');
+      box.replaceChildren(h('div', { class: 'msg ok', style: 'display:block' }, 'Two-step sign-in is on.'),
+        h('p', null, h('b', null, 'Save these recovery codes now.'), ' Each works once, if you lose your phone. They are not shown again.'),
+        h('pre', { class: 'rcodes' }, txt),
+        h('div', { class: 'row', style: 'gap:8px' }, h('button', { class: 'btn small', onclick: () => { navigator.clipboard.writeText(txt).then(() => toast('Copied.'), () => toast('Copy them by hand.')); } }, icon('copy'), 'Copy'),
+          h('a', { class: 'btn small', href: URL.createObjectURL(new Blob(['Deemona QA recovery codes for ' + S.user.email + '\n\n' + txt + '\n'], { type: 'text/plain' })), download: 'deemona-qa-recovery-codes.txt' }, icon('download'), 'Download'),
+          h('span', { class: 'spacer' }), h('button', { class: 'btn solid small', onclick: () => onDone() }, 'I have saved them')));
+      S.user.mfa = true; S.user.mfaSetupRequired = false;
+    }, msg);
+    box.replaceChildren(
+      h('ol', { class: 'mfasteps' },
+        h('li', null, 'Open an authenticator app on your phone (Google Authenticator, Microsoft Authenticator, 1Password, Authy…) and add an account.'),
+        h('li', null, 'Scan this code. Or type the key by hand.', h('div', { class: 'row', style: 'gap:16px;align-items:center;margin-top:8px' }, qrSvg(s.uri),
+          h('div', null, h('div', { class: 'muted small' }, 'Key'), h('code', { class: 'mkey' }, s.secret.replace(/(.{4})/g, '$1 ').trim()), h('div', { class: 'muted small', style: 'margin-top:4px' }, 'Time-based, 6 digits')))),
+        h('li', null, 'Type the 6-digit code the app shows.', msg, f)));
+    code.focus();
+  });
+  box.append(h('p', { style: 'margin-top:0' }, 'After your password, you also enter a code from an app on your phone. Someone who learns your password still cannot sign in.'), h('button', { class: 'btn solid', onclick: start }, icon('shield'), 'Set up two-step sign-in'));
+  return box;
+}
+async function openSecurityDialog() {
+  const r = await api('/me/security').catch((e) => { toast(e.message); return null; });
+  if (!r) return;
+  modal('Security & sign-ins', (close) => {
+    const mfa = r.mfa
+      ? h('div', null, h('div', { class: 'row', style: 'gap:8px' }, h('span', { class: 'sch green' }, icon('check'), 'Two-step sign-in is on'), h('span', { class: 'spacer' }),
+          !r.mfaRequired && h('button', { class: 'btn small danger', onclick: () => { close(); mfaDisableDialog(); } }, 'Turn off')),
+        r.mfaRequired && h('p', { class: 'muted small' }, 'Your workspace requires it, so it stays on. If you lose your phone, use a recovery code or ask an admin to reset it.'))
+      : mfaSetupBox(() => { close(); openSecurityDialog(); });
+    const sess = h('div', { class: 'alist' }, r.sessions.map((s) => h('div', { class: 'aline' }, h('span', { class: 'aic', style: 'background:#e4ecfd;color:#2457d6' }, icon('key')),
+      h('div', { style: 'min-width:0;flex:1' }, h('div', { class: 'at' }, browserName(s.userAgent), s.current && h('span', { class: 'sch green', style: 'margin-left:6px' }, 'This browser')), h('div', { class: 'sub' }, 'Last active ' + ago(s.lastSeenAt) + (s.ip ? ' · ' + s.ip : '') + ' · ends ' + new Date(s.expiresAt).toLocaleDateString())),
+      !s.current && h('button', { class: 'btn small', onclick: guard(async () => { await api('/me/sessions/' + s.id, undefined, 'DELETE'); toast('Signed out there.'); close(); openSecurityDialog(); }) }, 'Sign out'))));
+    return h('div', null, h('h4', { class: 'gh', style: 'margin-top:0' }, 'Two-step sign-in'), mfa,
+      h('h4', { class: 'gh' }, 'Where you are signed in'), sess,
+      h('div', { class: 'row', style: 'gap:8px;margin-top:12px' }, r.sessions.length > 1 && h('button', { class: 'btn small', onclick: guard(async () => { const x = await api('/me/sessions/revoke-others', {}); toast(plural(x.ended, 'other sign-in', 'other sign-ins') + ' ended.'); close(); openSecurityDialog(); }) }, 'Sign out everywhere else'),
+        h('button', { class: 'btn small', onclick: () => { close(); openPasswordDialog(); } }, icon('key'), 'Change password'), h('span', { class: 'spacer' }), h('button', { class: 'btn small', onclick: close }, 'Close')));
+  });
+}
+function mfaDisableDialog() {
+  modal('Turn off two-step sign-in', (close) => {
+    const msg = h('div', { class: 'msg', hidden: true, role: 'alert' });
+    const pw = passBox('current-password');
+    const code = h('input', { type: 'text', inputmode: 'numeric', autocomplete: 'one-time-code', maxlength: 6, required: true });
+    const f = form([field('Password', pw), field('Current code from the app', code)], 'Turn off', async () => {
+      await api('/me/mfa/disable', { password: pw.value, code: code.value.trim() }); S.user.mfa = false; close(); toast('Two-step sign-in is off.');
+    }, msg);
+    return h('div', null, h('p', { class: 'muted small', style: 'margin-top:0' }, 'Your account will be protected by the password alone.'), msg, f, h('button', { class: 'btn small', style: 'margin-top:10px', onclick: close }, 'Cancel'));
+  });
+}
+/** The workspace requires two-step sign-in and this person has not set it up: nothing else until they do. */
+function showMfaGate() {
+  for (const id of ['layer', 'main', 'nav', 'me']) document.getElementById(id).replaceChildren();
+  setAuth(authCard('Set up two-step sign-in', S.user.workspace + ' requires it for your role before you continue.',
+    mfaSetupBox(async () => { S.user = (await authCall('/me')).user; location.hash = '#/'; await boot(); }),
+    h('div', { class: 'links' }, h('a', { href: '#/login', onclick: (e) => { e.preventDefault(); signOut(); } }, 'Sign out'))));
+}
+function screenMfa(ticket, email) {
+  const msg = h('div', { class: 'msg', hidden: true, role: 'alert' });
+  const code = h('input', { type: 'text', inputmode: 'numeric', autocomplete: 'one-time-code', maxlength: 20, required: true, autofocus: true, placeholder: '123456', style: 'letter-spacing:3px;font-size:18px' });
+  const f = form([field('6-digit code from your authenticator app', code)], 'Verify', async () => {
+    try {
+      const r = await authCall('/login/mfa', { ticket, code: code.value.trim() });
+      S.user = r.user; location.hash = '#/'; await boot();
+      if (r.usedRecovery) toast('You used a recovery code. Each works once — set up your app again in Security & sign-ins if you lost your phone.');
+    } catch (e) { if (e.status === 401 && /expired/i.test(e.message)) { screenLogin(email); } throw e; }
+  }, msg);
+  setAuth(authCard('Two-step sign-in', 'Enter the code from your authenticator app.', msg, f,
+    h('p', { class: 'muted small' }, 'Lost your phone? Type one of your recovery codes instead, or ask an admin to reset two-step sign-in.'),
+    h('div', { class: 'links' }, h('a', { href: '#/login', onclick: (e) => { e.preventDefault(); screenLogin(email); } }, 'Back'))));
+}
+
+// Small QR encoder: byte mode, error correction M, versions 1-10 (enough for an otpauth:// link).
+function qrMatrix(text) {
+  const data = Array.from(new TextEncoder().encode(text));
+  const ECC = [0, 10, 16, 26, 18, 24, 16, 18, 22, 22, 26], BLK = [0, 1, 1, 1, 2, 2, 4, 4, 4, 5, 5];
+  const raw = (v) => { let r = (16 * v + 128) * v + 64; if (v >= 2) { const n = Math.floor(v / 7) + 2; r -= (25 * n - 10) * n - 55; if (v >= 7) r -= 36; } return r; };
+  let ver = 1;
+  for (; ver <= 10; ver++) if ((Math.floor(raw(ver) / 8) - ECC[ver] * BLK[ver]) * 8 >= 4 + (ver < 10 ? 8 : 16) + data.length * 8) break;
+  if (ver > 10) throw new Error('too long');
+  const cap = Math.floor(raw(ver) / 8) - ECC[ver] * BLK[ver];
+  const bits = [];
+  const put = (val, len) => { for (let i = len - 1; i >= 0; i--) bits.push((val >>> i) & 1); };
+  put(4, 4); put(data.length, ver < 10 ? 8 : 16); for (const b of data) put(b, 8);
+  put(0, Math.min(4, cap * 8 - bits.length)); while (bits.length % 8) bits.push(0);
+  const cw = []; for (let i = 0; i < bits.length; i += 8) cw.push(parseInt(bits.slice(i, i + 8).join(''), 2));
+  for (let p = 0xec; cw.length < cap; p ^= 0xec ^ 0x11) cw.push(p);
+  // Reed-Solomon over GF(256).
+  const mul = (x, y) => { let z = 0; for (let i = 7; i >= 0; i--) { z = (z << 1) ^ ((z >>> 7) * 0x11d); z ^= ((y >>> i) & 1) * x; } return z; };
+  const deg = ECC[ver]; const div = new Array(deg).fill(0); div[deg - 1] = 1; let root = 1;
+  for (let i = 0; i < deg; i++) { for (let j = 0; j < deg; j++) { div[j] = mul(div[j], root); if (j + 1 < deg) div[j] ^= div[j + 1]; } root = mul(root, 2); }
+  const rem = (d) => { const r = new Array(deg).fill(0); for (const b of d) { const f = b ^ r.shift(); r.push(0); div.forEach((c, i) => { r[i] ^= mul(c, f); }); } return r; };
+  const nb = BLK[ver], tot = Math.floor(raw(ver) / 8), nShort = nb - (tot % nb), shortLen = Math.floor(tot / nb);
+  const blocks = []; for (let i = 0, k = 0; i < nb; i++) { const d = cw.slice(k, k += shortLen - deg + (i < nShort ? 0 : 1)); const e = rem(d); if (i < nShort) d.push(0); blocks.push(d.concat(e)); }
+  const out = []; for (let i = 0; i < blocks[0].length; i++) blocks.forEach((b, j) => { if (i !== shortLen - deg || j >= nShort) out.push(b[i]); });
+  // Function patterns.
+  const n = ver * 4 + 17, m = [...Array(n)].map(() => new Array(n).fill(false)), fn = [...Array(n)].map(() => new Array(n).fill(false));
+  const set = (x, y, d) => { m[y][x] = d; fn[y][x] = true; };
+  for (let i = 0; i < n; i++) { set(6, i, i % 2 === 0); set(i, 6, i % 2 === 0); }
+  for (const [cx, cy] of [[3, 3], [n - 4, 3], [3, n - 4]]) for (let dy = -4; dy <= 4; dy++) for (let dx = -4; dx <= 4; dx++) { const x = cx + dx, y = cy + dy; if (x >= 0 && x < n && y >= 0 && y < n) { const dd = Math.max(Math.abs(dx), Math.abs(dy)); set(x, y, dd !== 2 && dd !== 4); } }
+  const al = []; if (ver > 1) { const na = Math.floor(ver / 7) + 2, step = Math.ceil((ver * 4 + 4) / (na * 2 - 2)) * 2; al.push(6); for (let p = n - 7; al.length < na; p -= step) al.splice(1, 0, p); }
+  al.forEach((ax, i) => al.forEach((ay, j) => { if ((i === 0 && j === 0) || (i === 0 && j === al.length - 1) || (i === al.length - 1 && j === 0)) return; for (let dy = -2; dy <= 2; dy++) for (let dx = -2; dx <= 2; dx++) set(ax + dx, ay + dy, Math.max(Math.abs(dx), Math.abs(dy)) !== 1); }));
+  const fmt = (mask) => { const d = (0 << 3) | mask; let r = d; for (let i = 0; i < 10; i++) r = (r << 1) ^ ((r >>> 9) * 0x537); const b = ((d << 10) | r) ^ 0x5412, g = (i) => ((b >>> i) & 1) === 1;
+    for (let i = 0; i <= 5; i++) set(8, i, g(i)); set(8, 7, g(6)); set(8, 8, g(7)); set(7, 8, g(8)); for (let i = 9; i < 15; i++) set(14 - i, 8, g(i));
+    for (let i = 0; i < 8; i++) set(n - 1 - i, 8, g(i)); for (let i = 8; i < 15; i++) set(8, n - 15 + i, g(i)); set(8, n - 8, true); };
+  fmt(0);
+  if (ver >= 7) { let r = ver; for (let i = 0; i < 12; i++) r = (r << 1) ^ ((r >>> 11) * 0x1f25); const b = (ver << 12) | r; for (let i = 0; i < 18; i++) { const d = ((b >>> i) & 1) === 1, a = n - 11 + (i % 3), c = Math.floor(i / 3); set(a, c, d); set(c, a, d); } }
+  // Data, in the zig-zag order.
+  let i = 0;
+  for (let right = n - 1; right >= 1; right -= 2) { if (right === 6) right = 5; for (let v = 0; v < n; v++) for (let j = 0; j < 2; j++) { const x = right - j, up = ((right + 1) & 2) === 0, y = up ? n - 1 - v : v; if (!fn[y][x] && i < out.length * 8) { m[y][x] = ((out[i >>> 3] >>> (7 - (i & 7))) & 1) === 1; i++; } } }
+  const MASKS = [(x, y) => (x + y) % 2 === 0, (x, y) => y % 2 === 0, (x) => x % 3 === 0, (x, y) => (x + y) % 3 === 0, (x, y) => (Math.floor(x / 3) + Math.floor(y / 2)) % 2 === 0, (x, y) => ((x * y) % 2) + ((x * y) % 3) === 0, (x, y) => (((x * y) % 2) + ((x * y) % 3)) % 2 === 0, (x, y) => (((x + y) % 2) + ((x * y) % 3)) % 2 === 0];
+  const flip = (k) => { for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) if (!fn[y][x] && MASKS[k](x, y)) m[y][x] = !m[y][x]; };
+  const penalty = () => { let p = 0; for (let a = 0; a < 2; a++) for (let y = 0; y < n; y++) { let run = 1; for (let x = 1; x < n; x++) { const c = a ? m[x][y] : m[y][x], pr = a ? m[x - 1][y] : m[y][x - 1]; if (c === pr) { run++; if (run === 5) p += 3; else if (run > 5) p++; } else run = 1; } }
+    for (let y = 0; y < n - 1; y++) for (let x = 0; x < n - 1; x++) if (m[y][x] === m[y][x + 1] && m[y][x] === m[y + 1][x] && m[y][x] === m[y + 1][x + 1]) p += 3; return p; };
+  let best = 0, bestP = Infinity;
+  for (let k = 0; k < 8; k++) { flip(k); fmt(k); const p = penalty(); if (p < bestP) { bestP = p; best = k; } flip(k); }
+  flip(best); fmt(best);
+  return m;
+}
 
 function openPasswordDialog() {
   const layer = document.getElementById('layer');
@@ -4708,6 +5305,7 @@ async function onRoute() {
 window.addEventListener('hashchange', onRoute);
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && route().page === 'app' && route().case) location.hash = '#/app/' + route().id; });
 async function boot() {
+  if (S.user && S.user.mfaSetupRequired) return showMfaGate();
   document.body.classList.remove('authing');
   try { const d = await api('/apps'); S.apps = d.apps; S.active = d.active; if (d.maxParallel) S.maxParallel = d.maxParallel; } catch (e) { if (S.user) toast(e.message); }
   try { const v = Number(localStorage.getItem('qa_parallel')); if (v >= 1) S.parallel = Math.min(v, S.maxParallel); } catch { /* storage unavailable */ }
