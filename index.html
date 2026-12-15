@@ -523,6 +523,66 @@
   @media (max-width: 700px) { .cdr { grid-template-columns: repeat(2, 1fr); } .strow { grid-template-columns: 1fr; } .rdiff { grid-template-columns: 1fr; } }
 
 
+
+  /* ---- run results ---- */
+  .rracts { gap: 8px; flex-wrap: wrap; justify-content: flex-end; } .rracts .btn { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; padding: 7px 11px; } .rracts .btn .ic { width: 15px; height: 15px; }
+  .rracts .btn.redo { color: #d23a2f; border-color: #f3c2bd; } .rracts .btn.redo .ic { color: #e5483d; }
+  .rrhead { display: flex; gap: 14px; align-items: center; padding: 12px 16px; margin-bottom: 12px; }
+  .rrhead .rri { width: 38px; height: 38px; border-radius: 10px; background: #e8effd; color: #2457d6; display: grid; place-items: center; flex: none; } .rrhead .rri .ic { width: 18px; height: 18px; }
+  .rrcode { font-weight: 700; } .rrname { font-size: 15px; }
+  .rrmeta { display: flex; gap: 18px; flex-wrap: wrap; margin-top: 6px; font-size: 12.5px; color: var(--muted); } .rrmeta > span { display: inline-flex; align-items: center; gap: 5px; } .rrmeta .ic { width: 14px; height: 14px; } .rrmeta b { color: var(--ink); font-weight: 600; }
+  .rrkpis { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)) auto; gap: 10px; align-items: center; padding: 12px 14px; margin-bottom: 12px; }
+  .rrk { display: flex; gap: 8px; align-items: center; border-right: 1px solid var(--line); padding-right: 8px; min-width: 0; }
+  .rrk .ico { width: 34px; height: 34px; border-radius: 9px; display: grid; place-items: center; flex: none; } .rrk .ico .ic { width: 17px; height: 17px; }
+  .rrk .n { font-size: 18px; font-weight: 700; line-height: 1.1; } .rrk .l { font-size: 12px; color: var(--muted); } .rrk .p { font-size: 12px; font-weight: 650; }
+  .rrk.blue .ico { background: #e4ecfd; color: #2457d6; } .rrk.green .ico { background: #d4f2df; color: #16a34a; } .rrk.green .p { color: #16a34a; }
+  .rrk.red .ico { background: #fbd9d6; color: #d93a30; } .rrk.red .p { color: #d93a30; } .rrk.amber .ico { background: #fde9c2; color: #c48500; } .rrk.amber .p { color: #c48500; }
+  .rrk.purple .ico { background: #ede7fd; color: #6d4fe0; } .rrk.purple .p { color: #6d4fe0; }
+  .rrdon { display: flex; gap: 10px; align-items: center; padding-left: 4px; } .rrdon .donut { width: 64px; height: 64px; } .rrdon .donut div { width: 46px; height: 46px; } .rrdon .donut b { font-size: 12.5px; }
+  .rrdon ul { list-style: none; margin: 0; padding: 0; font-size: 11.5px; display: grid; gap: 2px; } .rrdon li { display: flex; align-items: center; gap: 5px; } .rrdon li i { width: 8px; height: 8px; border-radius: 50%; } .rrdon li b { margin-left: 12px; }
+  .rrtabs { display: flex; gap: 4px; border-bottom: 1px solid var(--line); margin-bottom: 12px; overflow-x: auto; }
+  .rrtabs button { background: none; border: 0; border-bottom: 3px solid transparent; padding: 10px 10px 9px; font: inherit; font-size: 13px; color: var(--ink); cursor: pointer; display: inline-flex; gap: 6px; align-items: center; white-space: nowrap; }
+  .rrtabs button .ic { width: 15px; height: 15px; color: var(--muted); } .rrtabs button.on { color: #2457d6; border-color: #2457d6; font-weight: 650; } .rrtabs button.on .ic { color: #2457d6; }
+  .rrgrid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.25fr) 240px; gap: 12px; align-items: start; }
+  .rrgrid > .panel, .rrside .panel { margin: 0; min-width: 0; } .rrgrid .panel { padding: 14px; }
+  .rrside { display: grid; gap: 12px; min-width: 0; }
+  .rrlist .srch { position: relative; } .rrlist .srch .ic { position: absolute; } .rrlist .srch input { padding: 7px 10px 7px 32px; font-size: 12.5px; width: 100%; box-sizing: border-box; } .rrlist .srch .ic { top: 8px; left: 10px; width: 15px; height: 15px; } .rrlist .fsel { padding: 6px; font-size: 12.5px; }
+  .rrcases td, .rrcases th, .rrsteps td, .rrsteps th { font-size: 12px; padding: 7px 4px; }
+  .rrcases, .rrsteps { table-layout: fixed; width: 100%; } .rrcases td, .rrcases th { overflow: hidden; text-overflow: ellipsis; }
+  .rrcases th:nth-child(1) { width: 22px; } .rrcases th:nth-child(2) { width: 122px; } .rrcases th:nth-child(4) { width: 58px; } .rrcases th:nth-child(5) { width: 50px; } .rrcases td:nth-child(2) b { font-size: 11.5px; }
+  .rrcases .sch .ic { display: none; }
+  .rrsteps th:nth-child(1) { width: 18px; } .rrsteps th:nth-child(5) { width: 42px; } .rrsteps th:nth-child(6) { width: 38px; } .rrsteps th:nth-child(3) { width: 24%; } .rrsteps th:nth-child(4) { width: 29%; }
+  .rrsteps td { overflow-wrap: anywhere; } .rrcases .ttl { display: block; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .rrcases .sch, .rrmid .sch { font-size: 11px; padding: 1px 6px; } .rrcases .sch .ic { width: 11px; height: 11px; }
+  .rrcases tr.sel td { background: var(--t-blue); } .rrcases tr.sel td:first-child { box-shadow: inset 3px 0 0 #2457d6; }
+  .rrmid .rph h3 { font-size: 14px; } .rrmid .rph .btn.small { padding: 4px 7px; }
+  .rrsub { display: flex; gap: 4px; margin-bottom: 10px; flex-wrap: wrap; } .rrsub button { border: 1px solid var(--line); background: var(--panel); border-radius: 8px; padding: 5px 10px; font: inherit; font-size: 12px; cursor: pointer; }
+  .rrsub button.on { background: #2457d6; color: #fff; border-color: #2457d6; }
+  .rrsteps td { white-space: normal; vertical-align: top; } .rrsteps tr.bad td { background: #fff4f3; } .rrsteps td.red { color: #d23a2f; } .rrsteps .sub { margin: 0; color: var(--muted); font-size: 11px; }
+  .sti .ic { width: 16px; height: 16px; } .sti.ok { color: #16a34a; } .sti.bad { color: #e5483d; } .sti.skip { color: #9aa3b2; }
+  .rrfail { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 10px; margin-top: 12px; }
+  .rrfail .box { border: 1px solid var(--line); border-radius: 10px; padding: 10px; min-width: 0; } .rrfail .bh { font-weight: 650; font-size: 12.5px; margin-bottom: 8px; }
+  .rrfail img { width: 100%; max-height: 190px; object-fit: cover; object-position: top; border-radius: 6px; border: 1px solid var(--line); display: block; }
+  .rrdl { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px 8px; margin: 0; font-size: 12px; } .rrdl dt { color: var(--muted); } .rrdl dd { margin: 0; overflow-wrap: anywhere; } .rrdl code { white-space: pre-wrap; font-size: 11.5px; } .rrdl .red, .red { color: #d23a2f; }
+  .rrlog { background: #0f172a; color: #dbe4f3; border-radius: 8px; padding: 10px; font: 11.5px/1.5 ui-monospace, Consolas, monospace; white-space: pre-wrap; overflow-wrap: anywhere; max-height: 300px; overflow: auto; margin: 0; }
+  .rrev img { max-width: 100%; border: 1px solid var(--line); border-radius: 8px; display: block; } .rrev video { width: 100%; margin-top: 10px; border-radius: 8px; background: #000; }
+  .rrfiles { list-style: none; padding: 0; margin: 0 0 10px; display: grid; gap: 6px; font-size: 13px; } .rrfiles li { display: flex; gap: 8px; align-items: center; } .rrfiles .ic { width: 15px; height: 15px; color: var(--muted); }
+  .rrh3 { margin: 0 0 10px; font-size: 14px; display: flex; align-items: center; gap: 7px; } .rrh3 .ic { width: 17px; height: 17px; color: #2457d6; } .rrh3 .ic.sp { color: #8b5cf6; width: 14px; height: 14px; }
+  .rrai { background: linear-gradient(160deg, #f6f3ff, #fbfaff); border-color: #e4dcfb; } .rrai .rrh3 > .ic:first-child { color: #6d4fe0; }
+  .aisec { background: #fff; border: 1px solid #ebe6fb; border-radius: 10px; padding: 10px; margin-bottom: 8px; font-size: 12.5px; } .aisec p { margin: 4px 0; }
+  .aisec.cause { border-color: #d9cffa; } .aih { display: flex; align-items: flex-start; gap: 6px; font-weight: 650; font-size: 12.5px; margin-bottom: 4px; } .aih > span:not(.aitag) { min-width: 0; } .aih .ic { width: 15px; height: 15px; color: #6d4fe0; flex: none; margin-top: 1px; } .aih.ok .ic { color: #16a34a; }
+  .aitag { display: inline-block; margin: 0 0 4px; font-size: 10.5px; font-weight: 600; background: #f1ecfe; color: #6d4fe0; border-radius: 999px; padding: 1px 7px; }
+  .facts, .recs { margin: 4px 0 0; padding-left: 18px; display: grid; gap: 4px; } .facts li { overflow-wrap: anywhere; }
+  .rrsum { display: grid; grid-template-columns: 1fr auto; gap: 6px; margin: 0; font-size: 12.5px; } .rrsum dt { display: flex; align-items: center; gap: 6px; } .rrsum dt i { width: 8px; height: 8px; border-radius: 50%; } .rrsum dd { margin: 0; text-align: right; font-weight: 600; }
+  .rrinfo th { width: 210px; color: var(--muted); font-weight: 500; text-align: left; } .rrinfo td, .rrinfo th { white-space: normal; }
+  .rrlogs { font: 12px/1.55 ui-monospace, Consolas, monospace; max-height: 560px; overflow: auto; border: 1px solid var(--line); border-radius: 8px; }
+  .rrlogs .ll { display: grid; grid-template-columns: 72px 50px 110px minmax(0, 1fr); gap: 8px; padding: 3px 10px; border-bottom: 1px solid var(--line); } .rrlogs .ll.error { background: #fff4f3; } .rrlogs .ll.warn { background: #fffaf0; }
+  .rrlogs .t { color: var(--muted); } .rrlogs .lv { font-weight: 700; } .rrlogs .error .lv { color: #d23a2f; } .rrlogs .warn .lv { color: #b26b00; } .rrlogs .info .lv { color: #2457d6; } .rrlogs .tx { overflow-wrap: anywhere; white-space: pre-wrap; }
+  .rrmedia { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; } .rrmedia.v { grid-template-columns: repeat(auto-fill, minmax(380px, 1fr)); }
+  .rrmedia figure { margin: 0; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; } .rrmedia img { width: 100%; height: 180px; object-fit: cover; object-position: top; display: block; } .rrmedia video { width: 100%; display: block; background: #000; }
+  .rrmedia figcaption { padding: 8px 10px; font-size: 12.5px; display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+  @media (max-width: 1250px) { .rrkpis { grid-template-columns: repeat(3, minmax(0, 1fr)); } .rrk:nth-child(3n) { border-right: 0; } .rrgrid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); } .rrside { grid-column: 1 / -1; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); } }
+  @media (max-width: 1000px) { .rrgrid { grid-template-columns: 1fr; } .rrfail { grid-template-columns: 1fr; } }
   /* ---- test runs ---- */
   .trk { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; margin-bottom: 16px; }
   .trk .kpi2 { padding: 13px 14px; } .trk .kpi2 .n { font-size: 22px; } .trk .kpi2 .ico { width: 42px; height: 42px; }
@@ -892,6 +952,7 @@ const route = () => {
   const p = location.hash.replace(/^#\/?/, '').split('/').filter(Boolean);
   if (['login', 'register', 'forgot', 'reset', 'verify', 'team', 'apps', 'runs', 'cases', 'ai', 'reports', 'settings', 'import', 'generate', 'recorder', 'integrations', 'schedules', 'notifications'].includes(p[0])) return { page: p[0] };
   if (p[0] === 'app' && p[1] && p[2] === 'case' && p[3]) return { page: 'case', id: p[1], case: decodeURIComponent(p[3]) };
+  if (p[0] === 'run' && p[1]) return { page: 'run', id: p[1] };
   if (p[0] === 'app' && p[1]) return { page: 'app', id: p[1], case: null };
   return { page: 'home' };
 };
@@ -952,6 +1013,15 @@ Object.assign(ICONS, {
   checkok: '<circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/>',
   save: '<path d="M5 3h11l3 3v13a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2z"/><path d="M8 3v5h7V3M8 21v-7h8v7"/>',
 });
+Object.assign(ICONS, {
+  skip: '<path d="m5 5 8 7-8 7z"/><path d="m13 5 8 7-8 7z"/>',
+  bug: '<rect x="7" y="8" width="10" height="12" rx="5"/><path d="M9 8a3 3 0 0 1 6 0M3 13h4M17 13h4M4 7l3 2M20 7l-3 2M4 19l3-2M20 19l-3-2M12 11v9"/>',
+  bulb: '<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.4 1.1 2.2h5c0-.8.4-1.6 1.1-2.2A6 6 0 0 0 12 3z"/>',
+  wrench: '<path d="M14.5 6.5a4 4 0 0 0-5.3 5.3L3.5 17.5a1.4 1.4 0 0 0 2 2l5.7-5.7a4 4 0 0 0 5.3-5.3l-2.6 2.6-2.1-.4-.4-2.1z"/>',
+  user: '<circle cx="12" cy="8" r="4"/><path d="M4 21c1.2-4 4.3-6 8-6s6.8 2 8 6"/>',
+  chart: '<path d="M4 4v16h16"/><rect x="7" y="11" width="3" height="6" rx=".5"/><rect x="12" y="7" width="3" height="10" rx=".5"/><rect x="17" y="13" width="3" height="4" rx=".5"/>',
+});
+const kb = (n) => (n == null ? '' : n >= 1048576 ? (n / 1048576).toFixed(1) + ' MB' : Math.max(1, Math.round(n / 1024)) + ' KB');
 function icon(name, extra) {
   const s = h('span', { class: 'ic' + (extra ? ' ' + extra : ''), 'aria-hidden': 'true' });
   s.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">' + ICONS[name] + '</svg>';
@@ -999,7 +1069,7 @@ function renderNav() {
     h('button', { class: 'grp' + (ig ? ' open' : ''), 'aria-expanded': ig ? 'true' : 'false', onclick: () => { S.navImport = !ig; renderNav(); } }, icon('import'), h('span', null, 'Import & Generate'), h('span', { class: 'chev', style: 'display:contents' }, icon('chevron', 'chev'))),
     ig && h('div', { class: 'sub' }, link('#/import', r.page === 'import', 'doc', 'Import Test Cases'), link('#/generate', r.page === 'generate', 'sparkle', 'AI Test Generation')),
     link('#/recorder', r.page === 'recorder', 'rec', 'Test Recorder'),
-    link('#/runs', r.page === 'runs', 'clock', 'Test Runs'),
+    link('#/runs', r.page === 'runs' || r.page === 'run', 'clock', 'Test Runs'),
     link('#/ai', r.page === 'ai', 'sparkle', 'AI Analysis'),
     link('#/reports', r.page === 'reports', 'bars', 'Reports & Analytics'),
     h('div', { class: 'nav-sep' }),
@@ -1092,6 +1162,7 @@ function crumbs() {
   const parts = [];
   if (r.page === 'app') { const a = S.apps.find((x) => x.id === r.id); parts.push(['#/apps', 'Applications'], [null, a ? a.name : '…']); }
   else if (r.page === 'case') parts.push(['#/cases', 'Test Cases'], [null, r.case]);
+  else if (r.page === 'run') parts.push(['#/runs', 'Test Runs'], [null, 'Run Results & Execution Details']);
   else if (r.page === 'import') parts.push([null, 'Import & Generate'], [null, 'Import Test Cases']);
   else if (r.page === 'generate') parts.push([null, 'Import & Generate'], [null, 'AI Test Generation']);
   else if (names[r.page]) parts.push([null, names[r.page]]);
@@ -2351,7 +2422,7 @@ async function trLoad(force) {
   if (d.kpi.inProgress && route().page === 'runs') S.trPoll = setTimeout(() => trLoad(true).catch(() => undefined), 4000);
 }
 const trSet = (patch) => { Object.assign(trState(), patch, patch.page ? {} : { page: 1 }); trLoad(true).catch((e) => toast(e.message)); };
-function openRunReport(r) { if (r.status === 'scheduled' || r.status === 'queued') return; window.open('/report/' + r.id, '_blank', 'noopener'); }
+function openRunReport(r) { if (r.status === 'scheduled' || r.status === 'queued') return; location.hash = '#/run/' + r.id; }
 async function trRerun(ids) {
   if (!ids.length) return toast('Choose runs that have failed or blocked cases.');
   const d = await withProd((c) => api('/test-runs/rerun', { runIds: ids, confirmProduction: c ? c.byId : {} }));
@@ -2389,6 +2460,7 @@ function trCreateDialog(title) {
     const name = h('input', { type: 'text', maxlength: 120, placeholder: 'e.g. Release 2.4 regression' });
     const suite = h('select', null, h('option', { value: 'all' }, 'Loading…'));
     const par = h('select', null, Array.from({ length: (t.data && t.data.maxParallel) || S.maxParallel || 1 }, (_, i) => h('option', { value: i + 1 }, i + 1 === 1 ? '1 browser' : i + 1 + ' browsers at once')));
+    const vid = h('input', { type: 'checkbox' });
     const info = h('div', { class: 'muted small', style: 'margin-top:8px' });
     const warn = h('div');
     const prodIn = h('input', { type: 'text', autocomplete: 'off' });
@@ -2423,12 +2495,13 @@ function trCreateDialog(title) {
     return h('form', { onsubmit: guard(async (e) => {
       e.preventDefault(); if (go.disabled) return;
       go.disabled = true;
-      const r = await api('/apps/' + appId + '/runs', { suite: suite.value, name: name.value.trim() || undefined, parallel: Number(par.value), confirmProduction: pv && pv.production ? prodIn.value.trim() : undefined });
+      const r = await api('/apps/' + appId + '/runs', { suite: suite.value, name: name.value.trim() || undefined, parallel: Number(par.value), video: vid.checked || undefined, confirmProduction: pv && pv.production ? prodIn.value.trim() : undefined });
       close(); toast(r.queued ? 'The run is waiting in line.' : 'Run started: ' + plural(r.total, 'test', 'tests') + '.');
       S.dismissed = null; await pollActive(); await trLoad(true);
     }) },
       h('label', { class: 'f' }, 'Application', appSel), h('label', { class: 'f' }, 'Run name (optional)', name),
       h('label', { class: 'f' }, 'Test suite', suite), h('label', { class: 'f' }, 'Parallel browsers', par),
+      h('label', { class: 'row', style: 'gap:8px;font-size:13px;margin-top:2px' }, vid, 'Record video of failing cases', h('span', { class: 'muted small' }, '(slower; kept only for cases that do not pass)')),
       info, warn, h('p', { class: 'muted small' }, 'Only approved tests run. Cases without an approved test are left out.'),
       h('div', { class: 'row', style: 'gap:8px;margin-top:12px' }, go, h('button', { class: 'btn', type: 'button', onclick: close }, 'Cancel')));
   });
@@ -2534,7 +2607,7 @@ function renderRunsPage(main) {
       ['Run ID', 'Run Name', 'Test Suite', 'Environment'].map((x) => h('th', null, x)), ['Total', 'Passed', 'Failed', 'Blocked'].map((x) => h('th', { class: 'num' }, x)), ['Status', 'Started On', 'Duration', 'Actions'].map((x) => h('th', null, x)))),
     h('tbody', null, d.rows.map((r) => h('tr', { class: 'case' + (t.sel.has(r.id) ? ' sel' : ''), style: rowsel(r) ? '' : 'cursor:default', onclick: () => openRunReport(r) },
       h('td', null, check(r)),
-      h('td', null, rowsel(r) ? h('a', { class: 'rid', href: '/report/' + r.id, target: '_blank', rel: 'noopener', onclick: (e) => e.stopPropagation() }, r.code) : h('span', { class: 'muted' }, r.code)),
+      h('td', null, rowsel(r) ? h('a', { class: 'rid', href: '#/run/' + r.id, onclick: (e) => e.stopPropagation() }, r.code) : h('span', { class: 'muted' }, r.code)),
       h('td', null, nameCell(r)), h('td', null, suiteChip(r)), h('td', null, envChip(r.environment)),
       h('td', { class: 'num' }, r.status === 'scheduled' ? '—' : r.total), h('td', { class: 'num' }, np(r.passed, 'g')), h('td', { class: 'num' }, np(r.failed, 'r')), h('td', { class: 'num' }, np(r.blocked, 'a')),
       h('td', null, runStatusChip(r)), h('td', null, when(r)), h('td', null, r.status === 'scheduled' || r.status === 'queued' ? '—' : fmtDur(r.seconds)),
@@ -2586,7 +2659,7 @@ function renderRunsPage(main) {
   const deg = (n) => (tot ? (n / tot) * 360 : 0);
   const last = h('div', { class: 'panel' }, h('h3', null, icon('trend'), 'Last Run Summary'),
     !lr ? h('p', { class: 'muted small' }, 'No completed run yet.') : [
-      h('div', { class: 'muted small', style: 'margin:-6px 0 10px' }, h('a', { href: '/report/' + lr.id, target: '_blank', rel: 'noopener' }, lr.code), ' • ', lr.name),
+      h('div', { class: 'muted small', style: 'margin:-6px 0 10px' }, h('a', { href: '#/run/' + lr.id }, lr.code), ' • ', lr.name),
       h('div', { class: 'lrs' },
         h('div', { class: 'donut', style: 'background:conic-gradient(#16a34a 0 ' + deg(lr.passed) + 'deg, #e5483d ' + deg(lr.passed) + 'deg ' + deg(lr.passed + lr.failed) + 'deg, #e0a526 ' + deg(lr.passed + lr.failed) + 'deg 360deg' + (tot ? '' : ', var(--grey-bg) 0 360deg') + ')' }, h('div', null, h('b', null, rate + '%'), h('span', null, 'Pass Rate'))),
         h('ul', null,
@@ -2597,6 +2670,293 @@ function renderRunsPage(main) {
   const trendP = h('div', { class: 'panel trend7' }, h('h3', null, icon('trend'), 'Run Trend (Last 7 Days)'),
     d.trend.some((x) => x.rate != null) ? trTrend(d.trend) : h('p', { class: 'muted small' }, 'No results in the last 7 days.'));
   main.append(h('div', { class: 'trgrid' }, mainP, h('div', { class: 'trside' }, quick, last, trendP)));
+}
+// ---------- Run Results & Execution Details ----------
+const RSTATUS = { pass: ['green', 'checkc', 'Passed'], fail: ['red', 'xc', 'Failed'], blocked: ['amber', 'warn', 'Blocked'], needs_review: ['amber', 'eye', 'Needs review'], not_run: ['grey', 'minusc', 'Skipped'] };
+const resChip = (st) => { const [c, ic, l] = RSTATUS[st] || ['grey', 'info', st]; return h('span', { class: 'sch ' + c }, icon(ic), l); };
+const stepIcon = (st) => (st === 'pass' ? h('span', { class: 'sti ok', title: 'Passed' }, icon('checkc')) : st === 'fail' ? h('span', { class: 'sti bad', title: 'Failed' }, icon('xc')) : h('span', { class: 'sti skip', title: 'Not executed' }, icon('minusc')));
+const secs = (ms) => (ms == null ? '—' : ms >= 60000 ? fmtDur(Math.round(ms / 1000)) : (ms / 1000).toFixed(1) + 's');
+const CAT = { application_defect: 'Application defect', test_issue: 'Test issue', environment: 'Environment', test_data: 'Test data', unknown: 'Unknown' };
+function rrState(id) {
+  if (!S.rr || S.rr.id !== id) S.rr = { id, d: null, tab: 'results', sel: null, res: null, q: '', st: '', page: 1, sub: 'steps', logs: null, media: {}, defects: null, logLevel: '', logCase: '' };
+  return S.rr;
+}
+async function rrLoad(force) {
+  const s = S.rr;
+  if (s.d && !force) return;
+  s.d = await api('/test-runs/' + s.id + '/detail');
+  if (!s.sel && s.d.results.length) {
+    const first = s.d.results.find((x) => x.status === 'fail') || s.d.results.find((x) => x.status !== 'pass') || s.d.results[0];
+    s.sel = first.id;
+  }
+  if (s.sel) await rrSelect(s.sel, true);
+  render();
+  clearTimeout(S.rrPoll);
+  if (['running', 'queued'].includes(s.d.run.status)) S.rrPoll = setTimeout(() => { if (route().page === 'run' && S.rr === s) rrLoad(true).catch(() => undefined); }, 4000);
+}
+async function rrSelect(rid, quiet) {
+  const s = S.rr;
+  s.sel = rid; s.res = null;
+  if (!quiet) render();
+  const r = await api('/run-results/' + rid);
+  if (S.rr !== s || s.sel !== rid) return;
+  s.res = r;
+  if (!quiet) render();
+}
+async function rrTabData(s) {
+  if (s.tab === 'logs' && !s.logs) { s.logs = (await api('/test-runs/' + s.id + '/logs')).lines; render(); }
+  if ((s.tab === 'shots' || s.tab === 'videos') && !s.media[s.tab]) { s.media[s.tab] = (await api('/test-runs/' + s.id + '/media?kind=' + (s.tab === 'shots' ? 'screenshot' : 'video'))).items; render(); }
+  if (s.tab === 'defects' && !s.defects) { s.defects = (await api('/test-runs/' + s.id + '/defects')).defects; render(); }
+}
+const evUrl = (rid, eid) => '/api/run-results/' + rid + '/evidence/' + eid;
+function rrDefectDialog(r, preset) {
+  modal('Create defect', (close) => {
+    const title = h('input', { type: 'text', maxlength: 140, value: (preset && preset.title) || (r.caseId + ' fails: ' + r.title).slice(0, 140) });
+    const sev = h('select', null, [['S1', 'S1 – Critical'], ['S2', 'S2 – Major'], ['S3', 'S3 – Moderate'], ['S4', 'S4 – Minor']].map(([v, l]) => h('option', { value: v, selected: v === ((preset && preset.severity) || r.severity || 'S3') }, l)));
+    const failed = r.steps.find((x) => x.status === 'fail');
+    const desc = h('textarea', { rows: 9, maxlength: 5000, style: 'font:inherit;width:100%;box-sizing:border-box;padding:9px;border-radius:8px' });
+    desc.value = (preset && preset.description) || [
+      'Test case: ' + r.caseId + ' – ' + r.title, '', 'Steps to reproduce:', ...r.steps.map((x) => x.n + '. ' + x.description + (x.data ? ' (' + x.data + ')' : '')), '',
+      'Expected: ' + ((failed && failed.expected) || r.expectedResult), 'Actual: ' + ((failed && failed.actual) || r.message || ''), '', 'Run: ' + S.rr.d.run.code + ' · ' + S.rr.d.run.environment].join('\n');
+    return h('form', { onsubmit: guard(async (e) => {
+      e.preventDefault();
+      const d = await api('/run-results/' + r.id + '/defects', { title: title.value.trim(), description: desc.value, severity: sev.value, source: preset ? 'ai' : 'manual' });
+      close(); toast('Defect DEF-' + String(d.defect.number).padStart(4, '0') + ' created.');
+      S.rr.defects = null; await rrLoad(true);
+    }) },
+      preset && h('div', { class: 'muted small', style: 'margin-bottom:8px' }, 'Filled in from the AI analysis. Check it before saving: the root cause is probable, not confirmed.'),
+      h('label', { class: 'f' }, 'Title', title), h('label', { class: 'f' }, 'Severity', sev), h('label', { class: 'f' }, 'Description', desc),
+      h('p', { class: 'muted small' }, 'Defects are kept here. Once an issue tracker is connected under Integrations, they can be sent there.'),
+      h('div', { class: 'row', style: 'gap:8px;margin-top:10px' }, h('button', { class: 'btn primary', type: 'submit' }, 'Create defect'), h('button', { class: 'btn', type: 'button', onclick: close }, 'Cancel')));
+  });
+}
+async function rrAddRegression(appId, ids) {
+  if (!confirm('Add the "regression" tag to ' + plural(ids.length, 'case', 'cases') + '? The tag puts them in the Regression suite. The steps and the approved test do not change.')) return;
+  const d = await api('/apps/' + appId + '/cases/bulk', { ids, addTags: ['regression'] });
+  toast(d.changed ? 'Added to the Regression suite.' : 'Already in the Regression suite.');
+  if (S.rr && S.rr.res) await rrSelect(S.rr.res.id);
+}
+async function rrAnalyse(r) {
+  const a = await api('/run-results/' + r.id + '/analysis', {});
+  toast('Analysed' + (a.cost != null ? ' (about $' + a.cost.toFixed(4) + ')' : '') + '.');
+  await rrSelect(r.id); S.rr.d.results.forEach((x) => { if (x.id === r.id) x.analysed = true; }); render();
+}
+function rrRerunFailed() {
+  const s = S.rr;
+  return guard(() => trRerun([s.id]).then(() => { if (S.tr) S.tr.stale = true; }))();
+}
+function renderRunResults(main, id) {
+  const s = rrState(id);
+  if (!s.d) {
+    main.append(topBar('Run Results & Execution Details', 'View detailed execution results, step-by-step logs, evidence and AI analysis for a test run.', false, { icon: 'chart' }), h('div', { class: 'panel muted' }, 'Loading…'));
+    rrLoad().catch((e) => { toast(e.message); if (e.status === 404) location.hash = '#/runs'; });
+    return;
+  }
+  const d = s.d, run = d.run, c = d.counts;
+  const blocked = (c.blocked || 0) + (c.needs_review || 0);
+  const fails = (c.fail || 0) + blocked;
+  const tot = d.total;
+  const canRun = S.user.canRun;
+  main.append(topBar('Run Results & Execution Details', 'View detailed execution results, step-by-step logs, evidence and AI analysis for a test run.', false, {
+    icon: 'chart', action: h('div', { class: 'row rracts' },
+      h('a', { class: 'btn', href: '#/runs' }, icon('back'), 'Back to Test Runs'),
+      canRun && h('button', { class: 'btn redo', disabled: !fails || ['running', 'queued'].includes(run.status), onclick: rrRerunFailed }, icon('rotate'), 'Re-Run Failed (' + fails + ')'),
+      h('button', { class: 'btn', onclick: () => { s.tab = 'logs'; render(); rrTabData(s).catch((e) => toast(e.message)); } }, icon('doc'), 'View Logs'),
+      h('div', { style: 'position:relative' }, h('button', { class: 'btn', onclick: (e) => { e.stopPropagation(); S.kmenu = S.kmenu === 'rrdl' ? null : 'rrdl'; render(); } }, icon('download'), 'Download Report'),
+        S.kmenu === 'rrdl' && h('div', { class: 'kmenu', style: 'right:0', onclick: (e) => e.stopPropagation() },
+          h('a', { href: '/report/' + run.id + '?download=1', download: '' }, icon('doc'), 'HTML report (with screenshots)'),
+          h('a', { href: '/api/test-runs/' + run.id + '/export.xlsx', download: '' }, icon('grid'), 'Excel results'),
+          h('a', { href: '/api/test-runs/' + run.id + '/logs?format=text', download: '' }, icon('list'), 'Log file (.txt)'),
+          h('a', { href: '/report/' + run.id, target: '_blank', rel: 'noopener' }, icon('eye'), 'Open report in a new tab')))) }));
+  const started = run.startedAt || run.createdAt;
+  main.append(h('div', { class: 'panel rrhead' },
+    h('span', { class: 'rri' }, icon('play')),
+    h('div', { style: 'min-width:0;flex:1' },
+      h('div', { class: 'row', style: 'gap:10px;flex-wrap:wrap' }, h('span', { class: 'sch blue rrcode' }, run.code), runStatusChip({ status: run.status === 'running' || run.status === 'queued' ? 'in_progress' : run.status === 'failed' ? 'error' : run.status }), h('b', { class: 'rrname' }, run.name),
+        run.rerunOf && h('a', { class: 'muted small', href: '#/run/' + run.rerunOf.id }, 'Re-run of ' + run.rerunOf.code), run.reruns ? h('span', { class: 'muted small' }, plural(run.reruns, 're-run', 're-runs') + ' of this run') : null),
+      h('div', { class: 'rrmeta' },
+        h('span', null, icon('calendar'), fmtWhen(started)), h('span', null, icon('clock'), 'Duration: ', h('b', null, fmtDur(run.seconds))),
+        h('span', null, icon('layers2'), 'Test Suite: ', h('b', null, run.suiteLabel)), h('span', null, icon('globe'), 'Environment ', envChip(run.environment)),
+        h('span', null, icon('user'), 'Triggered by: ', h('b', null, run.triggeredBy ? (run.triggeredBy.startsWith('schedule') ? run.triggeredBy : run.triggeredBy.split('@')[0]) : run.trigger))))));
+  const deg = (n) => (tot ? (n / tot) * 360 : 0);
+  const k = (cls, ic, n, l, p) => h('div', { class: 'rrk ' + cls }, h('span', { class: 'ico' }, icon(ic)), h('div', null, h('div', { class: 'n' }, n.toLocaleString()), h('div', { class: 'l' }, l), p != null && h('div', { class: 'p' }, '(' + p + '%)')));
+  main.append(h('div', { class: 'panel rrkpis' },
+    k('blue', 'layers2', tot, 'Total Tests'), k('green', 'check', c.pass || 0, 'Passed', pct(c.pass || 0, tot)), k('red', 'x', c.fail || 0, 'Failed', pct(c.fail || 0, tot)),
+    k('amber', 'warn', blocked, 'Blocked', pct(blocked, tot)), k('purple', 'skip', c.not_run || 0, 'Skipped', pct(c.not_run || 0, tot)),
+    h('div', { class: 'rrk blue' }, h('span', { class: 'ico' }, icon('clock')), h('div', null, h('div', { class: 'n' }, fmtDur(run.seconds)), h('div', { class: 'l' }, 'Execution Time'))),
+    h('div', { class: 'rrdon' },
+      h('div', { class: 'donut', style: 'background:conic-gradient(#16a34a 0 ' + deg(c.pass || 0) + 'deg,#e5483d ' + deg(c.pass || 0) + 'deg ' + deg((c.pass || 0) + (c.fail || 0)) + 'deg,#e0a526 ' + deg((c.pass || 0) + (c.fail || 0)) + 'deg ' + deg((c.pass || 0) + (c.fail || 0) + blocked) + 'deg,#c8cfdb 0 360deg)' }, h('div', null, h('b', null, pct(c.pass || 0, tot) + '%'))),
+      h('ul', null, h('li', null, h('i', { style: 'background:#16a34a' }), 'Passed', h('b', null, c.pass || 0)), h('li', null, h('i', { style: 'background:#e5483d' }), 'Failed', h('b', null, c.fail || 0)), h('li', null, h('i', { style: 'background:#e0a526' }), 'Blocked', h('b', null, blocked))))));
+  const TABS = [['results', 'list', 'Test Results (' + tot + ')'], ['exec', 'info', 'Execution Details'], ['logs', 'doc', 'Logs'], ['shots', 'camera', 'Screenshots (' + d.evidence.screenshots + ')'], ['videos', 'play', 'Videos (' + d.evidence.videos + ')'], ['defects', 'bug', 'Defects (' + d.evidence.defects + ')'], ['ai', 'sparkle', 'AI Analysis']];
+  main.append(h('div', { class: 'rrtabs', role: 'tablist' }, TABS.map(([v, ic, l]) => h('button', { role: 'tab', class: s.tab === v ? 'on' : '', onclick: () => { s.tab = v; render(); rrTabData(s).catch((e) => toast(e.message)); } }, icon(ic), l))));
+  if (s.tab === 'results') main.append(rrResultsTab(s));
+  else if (s.tab === 'exec') main.append(rrExecTab(s));
+  else if (s.tab === 'logs') main.append(rrLogsTab(s));
+  else if (s.tab === 'shots' || s.tab === 'videos') main.append(rrMediaTab(s));
+  else if (s.tab === 'defects') main.append(rrDefectsTab(s));
+  else main.append(rrAiTab(s));
+}
+function rrResultsTab(s) {
+  const d = s.d;
+  const q = s.q.trim().toLowerCase();
+  const list = d.results.filter((x) => (!q || x.caseId.toLowerCase().includes(q) || x.title.toLowerCase().includes(q)) && (!s.st || x.status === s.st || (s.st === 'blocked' && x.status === 'needs_review')));
+  const size = 10, pages = Math.max(1, Math.ceil(list.length / size));
+  if (s.page > pages) s.page = pages;
+  const shown = list.slice((s.page - 1) * size, s.page * size);
+  const left = h('div', { class: 'panel rrlist' },
+    h('div', { class: 'rph' }, icon('list'), h('h3', null, 'Test Cases in this Run')),
+    h('div', { class: 'row', style: 'gap:6px;margin-bottom:8px' },
+      h('div', { class: 'srch', style: 'flex:1' }, icon('search'), h('input', { type: 'search', id: 'rr-q', placeholder: 'Search test case ID or title…', value: s.q, oninput: (e) => { s.q = e.target.value; s.page = 1; clearTimeout(S.rrQ); S.rrQ = setTimeout(() => { render(); const el = document.getElementById('rr-q'); if (el) { el.focus(); el.setSelectionRange(el.value.length, el.value.length); } }, 200); } })),
+      h('select', { class: 'fsel' + (s.st ? ' on' : ''), 'aria-label': 'Filter by status', onchange: (e) => { s.st = e.target.value; s.page = 1; render(); } }, h('option', { value: '' }, 'All'), [['fail', 'Failed'], ['pass', 'Passed'], ['blocked', 'Blocked'], ['not_run', 'Skipped']].map(([v, l]) => h('option', { value: v, selected: s.st === v }, l)))),
+    shown.length ? h('table', { class: 'rtable rrcases' }, h('thead', null, h('tr', null, h('th', null, '#'), h('th', null, 'Test Case ID'), h('th', null, 'Test Case Title'), h('th', null, 'Status'), h('th', { title: 'Duration' }, 'Time'))),
+      h('tbody', null, shown.map((x, i) => h('tr', { class: 'case' + (s.sel === x.id ? ' sel' : ''), onclick: () => rrSelect(x.id).catch((e) => toast(e.message)) },
+        h('td', { class: 'muted' }, (s.page - 1) * size + i + 1), h('td', null, h('b', { class: 'rid' }, x.caseId)), h('td', null, h('span', { class: 'ttl', title: x.title }, x.title)), h('td', null, resChip(x.status)), h('td', null, secs(x.ms))))))
+      : h('p', { class: 'muted small' }, d.results.length ? 'No case matches.' : ['running', 'queued'].includes(d.run.status) ? 'Results appear here as the cases finish.' : 'This run has no results.'),
+    h('div', { class: 'pager', style: 'margin-top:8px' }, h('span', { class: 'muted small' }, 'Showing ' + (list.length ? (s.page - 1) * size + 1 : 0) + '–' + Math.min(list.length, s.page * size) + ' of ' + list.length),
+      h('span', { class: 'spacer' }),
+      h('button', { class: 'pg', disabled: s.page <= 1, onclick: () => { s.page--; render(); } }, '‹'),
+      ...Array.from({ length: pages }, (_, i) => i + 1).filter((n) => n === 1 || n === pages || Math.abs(n - s.page) <= 1).map((n) => h('button', { class: 'pg' + (n === s.page ? ' on' : ''), onclick: () => { s.page = n; render(); } }, n)),
+      h('button', { class: 'pg', disabled: s.page >= pages, onclick: () => { s.page++; render(); } }, '›')));
+  const r = s.res;
+  let mid;
+  if (!s.sel) mid = h('div', { class: 'panel rrmid muted' }, 'Choose a test case on the left.');
+  else if (!r) mid = h('div', { class: 'panel rrmid muted' }, 'Loading…');
+  else {
+    const failed = r.steps.find((x) => x.status === 'fail');
+    const shot = r.evidence.find((e) => e.kind === 'screenshot' && e.stored);
+    const trace = r.evidence.find((e) => e.kind === 'trace' && e.stored);
+    const video = r.evidence.find((e) => e.kind === 'video' && e.stored);
+    const SUB = [['steps', 'Test Steps (' + r.steps.length + ')'], ['steplogs', 'Step Logs'], ['attach', 'Attachments'], ['evidence', 'Evidence']];
+    let body;
+    if (s.sub === 'steps') body = r.steps.length ? h('table', { class: 'rtable rrsteps' }, h('thead', null, h('tr', null, h('th', null, '#'), h('th', null, 'Step Description'), h('th', null, 'Expected Result'), h('th', null, 'Actual Result'), h('th', null, 'Status'), h('th', null, 'Time'))),
+      h('tbody', null, r.steps.map((x) => h('tr', { class: x.status === 'fail' ? 'bad' : '' }, h('td', { class: 'muted' }, x.n), h('td', null, x.description, x.data && h('div', { class: 'sub' }, x.data)), h('td', null, x.expected || '—'), h('td', { class: x.status === 'fail' ? 'red' : x.status === 'not_run' ? 'muted' : '' }, x.actual), h('td', null, stepIcon(x.status)), h('td', { class: 'muted' }, secs(x.ms))))))
+      : h('p', { class: 'muted small' }, 'This case has no written steps and its test reported none.');
+    else if (s.sub === 'steplogs') body = h('div', null, r.stepsReported ? null : h('p', { class: 'muted small' }, 'The test did not report steps. Tests written before step reporting show only the final result; recompiling the test adds steps.'),
+      h('pre', { class: 'rrlog' }, [...r.steps.filter((x) => x.reported).map((x) => (x.status === 'pass' ? 'PASS ' : x.status === 'fail' ? 'FAIL ' : 'SKIP ') + x.reported + '  (' + secs(x.ms) + ')' + (x.error ? '\n     ' + x.error : '')), '', 'Result: ' + (RSTATUS[r.status] || [0, 0, r.status])[2] + ' in ' + secs(r.ms), r.message ? '\n' + r.message : ''].join('\n')));
+    else if (s.sub === 'attach') body = h('div', null,
+      r.attachments.length ? h('ul', { class: 'rrfiles' }, r.attachments.map((a) => h('li', null, icon('doc'), h('a', { href: '/api/apps/' + r.appId + '/cases/' + encodeURIComponent(r.caseId) + '/attachments/' + a.id, download: '' }, a.name), h('span', { class: 'muted small' }, kb(a.size))))) : h('p', { class: 'muted small' }, 'This test case has no attachments.'),
+      trace && h('p', null, icon('download'), ' ', h('a', { href: evUrl(r.id, trace.id), download: '' }, 'Playwright trace (.zip)'), h('span', { class: 'muted small' }, ' · open it at trace.playwright.dev or with npx playwright show-trace')));
+    else body = h('div', { class: 'rrev' },
+      shot ? h('a', { href: evUrl(r.id, shot.id), target: '_blank', rel: 'noopener' }, h('img', { src: evUrl(r.id, shot.id), alt: 'Screenshot of ' + r.caseId, loading: 'lazy' })) : h('p', { class: 'muted small' }, r.status === 'pass' ? 'Evidence is kept for cases that do not pass.' : 'No screenshot was stored.'),
+      video && h('video', { src: evUrl(r.id, video.id), controls: true, preload: 'metadata' }),
+      ...r.evidence.filter((e) => e.kind === 'console' || e.kind === 'network' || (e.kind === 'note' && !e.aria)).map((e) => h('div', null, h('div', { class: 'small', style: 'font-weight:650;margin:8px 0 4px' }, e.kind === 'console' ? 'Browser console' : e.kind === 'network' ? 'Failed or refused requests' : 'Note'), h('pre', { class: 'rrlog' }, e.detail))),
+      r.evidence.some((e) => e.onDisk) && h('p', { class: 'muted small' }, 'Some files were too large to keep and were only on the server\'s disk.'));
+    mid = h('div', { class: 'panel rrmid' },
+      h('div', { class: 'rph' }, icon('doc'), h('h3', null, 'Execution Details – ', r.caseId), resChip(r.status), h('span', { class: 'spacer' }), h('a', { class: 'btn small', href: '#/app/' + r.appId + '/case/' + encodeURIComponent(r.caseId), title: 'Open the test case' }, icon('arrow'))),
+      h('div', { class: 'muted small', style: 'margin:-6px 0 10px' }, 'Test Case: ', h('b', { style: 'color:var(--ink)' }, r.title)),
+      h('div', { class: 'rrsub' }, SUB.map(([v, l]) => h('button', { class: s.sub === v ? 'on' : '', onclick: () => { s.sub = v; render(); } }, l))),
+      body,
+      r.status !== 'pass' && s.sub === 'steps' && h('div', { class: 'rrfail' },
+        h('div', { class: 'box' }, h('div', { class: 'bh' }, 'Failure Evidence' + (shot && shot.step ? ' (Step ' + shot.step + ')' : failed ? ' (Step ' + failed.n + ')' : '')),
+          shot ? h('a', { href: evUrl(r.id, shot.id), target: '_blank', rel: 'noopener', title: 'Open full size' }, h('img', { src: evUrl(r.id, shot.id), alt: 'Screenshot at the failure', loading: 'lazy' })) : h('p', { class: 'muted small' }, 'No screenshot stored.')),
+        h('div', { class: 'box' }, h('div', { class: 'bh' }, 'Error Details'),
+          h('dl', { class: 'rrdl' },
+            h('dt', null, 'Error Type:'), h('dd', null, h('b', { class: 'red' }, r.errorType || '—')),
+            h('dt', null, 'Message:'), h('dd', null, h('code', null, (r.message || '').split('\n').slice(0, 4).join('\n'))),
+            h('dt', null, 'Screenshot:'), h('dd', null, shot ? h('a', { href: evUrl(r.id, shot.id), target: '_blank', rel: 'noopener' }, 'failure-' + r.caseId + '.png') : '—'),
+            h('dt', null, 'Log Reference:'), h('dd', null, h('a', { href: '#', onclick: (e) => { e.preventDefault(); s.tab = 'logs'; s.logCase = r.caseId; render(); rrTabData(s).catch((x) => toast(x.message)); } }, d.run.code + ' · ' + r.caseId)),
+            trace && h('dt', null, 'Trace:'), trace && h('dd', null, h('a', { href: evUrl(r.id, trace.id), download: '' }, 'trace.zip'))))));
+  }
+  return h('div', { class: 'rrgrid' }, left, mid, rrAiPanel(s));
+}
+function rrAiPanel(s) {
+  const d = s.d, r = s.res, c = d.counts;
+  const blocked = (c.blocked || 0) + (c.needs_review || 0);
+  const a = r && r.analysis;
+  const canRun = S.user.canRun;
+  let aiBody;
+  if (!r) aiBody = h('p', { class: 'muted small' }, 'Choose a test case.');
+  else if (r.status === 'pass') aiBody = h('p', { class: 'muted small' }, 'This case passed. Analysis is for cases that fail or are blocked.');
+  else aiBody = h('div', null,
+    h('div', { class: 'aisec' }, h('div', { class: 'aih ok' }, icon('checkc'), h('span', null, 'Confirmed from the evidence')),
+      r.facts.length ? h('ul', { class: 'facts' }, r.facts.map((f) => h('li', null, f.text))) : h('p', { class: 'muted small' }, 'Nothing specific was recorded.')),
+    a ? h('div', null,
+      h('div', { class: 'aisec cause' }, h('div', { class: 'aih' }, icon('bulb'), h('span', null, 'Probable Root Cause')), h('span', { class: 'aitag' }, 'AI · probable · ' + a.probableCause.confidence + ' confidence'),
+        h('p', null, a.probableCause.summary), h('div', { class: 'muted small' }, 'Category: ', h('b', null, CAT[a.probableCause.category] || a.probableCause.category)),
+        a.probableCause.reasoning && h('details', null, h('summary', { class: 'small' }, 'Why'), h('p', { class: 'small' }, a.probableCause.reasoning))),
+      a.recommendations.length > 0 && h('div', { class: 'aisec' }, h('div', { class: 'aih' }, icon('list'), h('span', null, 'AI Recommendations')), h('ul', { class: 'recs' }, a.recommendations.map((x) => h('li', null, x)))),
+      a.regressionSuggestions.length > 0 && h('div', { class: 'aisec' }, h('div', { class: 'aih' }, icon('layers2'), h('span', null, 'Suggested regression updates')), h('ul', { class: 'recs' }, a.regressionSuggestions.map((x) => h('li', null, x))),
+        h('div', { class: 'muted small' }, 'Suggestions only. Nothing in the test case or its approved test changes unless you change it.')),
+      canRun && h('button', { class: 'btn primary', style: 'width:100%;justify-content:center;margin-top:8px', onclick: () => rrDefectDialog(r, a.defect) }, icon('bug'), 'Create Defect from Analysis'),
+      h('div', { class: 'muted small', style: 'margin-top:6px' }, 'By ' + a.model + ' · ' + fmtWhen(a.at) + ' · ', canRun && d.ai ? h('a', { href: '#', onclick: (e) => { e.preventDefault(); guard(() => rrAnalyse(r))(); } }, 'Analyse again') : ''))
+      : h('div', { class: 'aisec cause' }, h('div', { class: 'aih' }, icon('bulb'), h('span', null, 'Probable Root Cause')),
+        d.ai ? [h('p', { class: 'small' }, 'Ask the AI for the probable cause, diagnostic steps and a defect draft. It reads the steps, the error, the network and console logs and the test code.'),
+          canRun && h('button', { class: 'btn primary', style: 'width:100%;justify-content:center', onclick: guard(() => rrAnalyse(r)) }, icon('sparkle'), 'Analyse with AI')]
+          : h('p', { class: 'muted small' }, 'The AI key is not set on the server, so only the confirmed facts are shown.')));
+  const rel = r && h('div', { class: 'panel' }, h('h3', { class: 'rrh3' }, icon('link'), 'Related Actions'), h('div', { class: 'qa' },
+    canRun && r.status !== 'pass' && h('button', { class: 'btn', onclick: () => rrDefectDialog(r) }, icon('bug'), 'Create Defect'),
+    S.user.canApprove && h('button', { class: 'btn', disabled: r.tags.includes('regression'), title: r.tags.includes('regression') ? 'Already in the Regression suite' : '', onclick: guard(() => rrAddRegression(r.appId, [r.caseId])) }, icon('layers2'), r.tags.includes('regression') ? 'In Regression Suite' : 'Add to Regression Suite'),
+    S.user.canApprove && r.status === 'fail' && h('a', { class: 'btn', href: '#/app/' + r.appId + '/case/' + encodeURIComponent(r.caseId), title: 'Open the case to ask for a suggested fix; nothing changes until you approve it' }, icon('wrench'), 'Suggest a Test Fix'),
+    h('a', { class: 'btn', href: '/api/test-runs/' + d.run.id + '/export.xlsx', download: '' }, icon('download'), 'Export Execution Report')));
+  return h('div', { class: 'rrside' },
+    h('div', { class: 'panel rrai' }, h('h3', { class: 'rrh3' }, icon('bot'), 'AI Failure Analysis', icon('sparkle', 'sp')), aiBody),
+    h('div', { class: 'panel' }, h('h3', { class: 'rrh3' }, icon('trend'), 'Run Summary'), h('dl', { class: 'rrsum' },
+      h('dt', null, 'Total Test Cases'), h('dd', null, d.total), h('dt', null, h('i', { style: 'background:#16a34a' }), 'Passed'), h('dd', null, (c.pass || 0) + ' (' + pct(c.pass || 0, d.total) + '%)'),
+      h('dt', null, h('i', { style: 'background:#e5483d' }), 'Failed'), h('dd', null, (c.fail || 0) + ' (' + pct(c.fail || 0, d.total) + '%)'),
+      h('dt', null, h('i', { style: 'background:#e0a526' }), 'Blocked'), h('dd', null, blocked + ' (' + pct(blocked, d.total) + '%)'),
+      h('dt', null, 'Pass Rate'), h('dd', null, h('b', { style: 'color:#16a34a' }, pct(c.pass || 0, d.total) + '%')))),
+    rel);
+}
+function rrExecTab(s) {
+  const r = s.d.run, p = r.plan || {};
+  const row = (k, v) => h('tr', null, h('th', null, k), h('td', null, v));
+  return h('div', { class: 'panel', style: 'max-width:900px' }, h('table', { class: 'rtable rrinfo' }, h('tbody', null,
+    row('Run ID', r.code), row('Run name', r.name), row('Application', h('a', { href: '#/app/' + r.appId }, r.appName)), row('Address', r.baseUrl), row('Environment', envChip(r.environment)),
+    row('Test suite', r.suiteLabel), row('Cases asked for', p.ids ? plural(p.ids.length, 'case', 'cases') + ': ' + p.ids.slice(0, 30).join(', ') + (p.ids.length > 30 ? '…' : '') : p.sections ? 'Modules: ' + p.sections.join(', ') : 'Every case with an approved test'),
+    row('Parallel browsers', p.parallel || 1), row('Video of failing cases', p.video ? 'Recorded' : 'Off'), row('Triggered by', r.triggeredBy || r.trigger), row('Status', r.status),
+    row('Queued', fmtWhen(r.createdAt)), row('Started', r.startedAt ? fmtWhen(r.startedAt) : '—'), row('Finished', r.finishedAt ? fmtWhen(r.finishedAt) : '—'), row('Duration', fmtDur(r.seconds)),
+    row('Re-run of', r.rerunOf ? h('a', { href: '#/run/' + r.rerunOf.id }, r.rerunOf.code) : '—'), row('Re-runs of this run', r.reruns || 0))),
+    h('p', { class: 'muted small' }, 'A re-run is always a new run. The results of this run are never changed.'));
+}
+function rrLogsTab(s) {
+  if (!s.logs) return h('div', { class: 'panel muted' }, 'Loading…');
+  const cases = [...new Set(s.logs.map((l) => l.caseId).filter(Boolean))];
+  const lines = s.logs.filter((l) => (!s.logLevel || l.level === s.logLevel) && (!s.logCase || l.caseId === s.logCase || !l.caseId));
+  return h('div', { class: 'panel' },
+    h('div', { class: 'row', style: 'gap:8px;margin-bottom:10px;flex-wrap:wrap' },
+      h('select', { class: 'fsel', onchange: (e) => { s.logLevel = e.target.value; render(); } }, [['', 'All levels'], ['error', 'Errors'], ['warn', 'Warnings'], ['info', 'Info']].map(([v, l]) => h('option', { value: v, selected: s.logLevel === v }, l))),
+      h('select', { class: 'fsel', onchange: (e) => { s.logCase = e.target.value; render(); } }, h('option', { value: '' }, 'All test cases'), cases.map((x) => h('option', { value: x, selected: s.logCase === x }, x))),
+      h('span', { class: 'spacer' }), h('a', { class: 'btn', href: '/api/test-runs/' + s.id + '/logs?format=text', download: '' }, icon('download'), 'Download log')),
+    lines.length ? h('div', { class: 'rrlogs' }, lines.map((l) => h('div', { class: 'll ' + l.level }, h('span', { class: 't' }, new Date(l.at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false })), h('span', { class: 'lv' }, l.level.toUpperCase()),
+      l.caseId ? h('a', { class: 'cid', href: '#', onclick: (e) => { e.preventDefault(); s.tab = 'results'; rrSelect(l.resultId).catch((x) => toast(x.message)); } }, l.caseId) : h('span', { class: 'cid' }), h('span', { class: 'tx' }, l.text))))
+      : h('p', { class: 'muted small' }, 'No log lines match.'));
+}
+function rrMediaTab(s) {
+  const items = s.media[s.tab];
+  if (!items) return h('div', { class: 'panel muted' }, 'Loading…');
+  if (!items.length) return h('div', { class: 'panel empty' }, s.tab === 'shots' ? 'No screenshots. They are taken when a case does not pass.' : 'No videos. Turn on "Record video of failing cases" when you create a run.');
+  return h('div', { class: 'panel' }, h('div', { class: 'rrmedia' + (s.tab === 'videos' ? ' v' : '') }, items.map((m) => h('figure', null,
+    s.tab === 'shots' ? h('a', { href: evUrl(m.result_id, m.id), target: '_blank', rel: 'noopener' }, h('img', { src: evUrl(m.result_id, m.id), loading: 'lazy', alt: 'Screenshot of ' + m.case_id })) : h('video', { src: evUrl(m.result_id, m.id), controls: true, preload: 'metadata' }),
+    h('figcaption', null, h('a', { href: '#', onclick: (e) => { e.preventDefault(); s.tab = 'results'; rrSelect(m.result_id).catch((x) => toast(x.message)); } }, m.case_id), ' ', resChip(m.status), m.step ? h('span', { class: 'muted small' }, ' · step ' + m.step) : '', h('span', { class: 'muted small' }, ' · ' + kb(m.size)))))));
+}
+function rrDefectsTab(s) {
+  if (!s.defects) return h('div', { class: 'panel muted' }, 'Loading…');
+  if (!s.defects.length) return h('div', { class: 'panel empty' }, 'No defects raised from this run. Use "Create Defect" on a failed case.');
+  const ST = [['open', 'Open'], ['in_progress', 'In progress'], ['fixed', 'Fixed'], ['closed', 'Closed'], ['wont_fix', "Won't fix"]];
+  return h('div', { class: 'panel', style: 'padding:0' }, h('table', { class: 'rtable' }, h('thead', null, h('tr', null, ['Defect', 'Title', 'Test Case', 'Severity', 'Status', 'Source', 'Raised'].map((x) => h('th', null, x)))),
+    h('tbody', null, s.defects.map((x) => h('tr', null, h('td', null, h('b', { class: 'rid' }, 'DEF-' + String(x.number).padStart(4, '0'))), h('td', null, h('div', null, x.title), x.description && h('details', null, h('summary', { class: 'muted small' }, 'Description'), h('pre', { class: 'rrlog' }, x.description))),
+      h('td', null, h('a', { href: '#', onclick: (e) => { e.preventDefault(); s.tab = 'results'; if (x.result_id) rrSelect(x.result_id).catch((er) => toast(er.message)); } }, x.case_id)),
+      h('td', null, h('span', { class: 'sch ' + ({ S1: 'red', S2: 'orange', S3: 'amber', S4: 'grey' }[x.severity]) }, x.severity)),
+      h('td', null, S.user.canRun ? h('select', { class: 'fsel', onchange: guard(async (e) => { await api('/defects/' + x.id, { status: e.target.value }, 'PATCH'); x.status = e.target.value; toast('Defect updated.'); }) }, ST.map(([v, l]) => h('option', { value: v, selected: x.status === v }, l))) : (ST.find((y) => y[0] === x.status) || [0, x.status])[1]),
+      h('td', null, x.source === 'ai' ? h('span', { class: 'sch purple' }, icon('sparkle'), 'From AI analysis') : 'Manual'), h('td', { class: 'muted small' }, x.created_by.split('@')[0], h('br'), fmtWhen(x.created_at)))))));
+}
+function rrAiTab(s) {
+  const d = s.d;
+  const failed = d.results.filter((x) => x.status !== 'pass' && x.status !== 'not_run');
+  if (!failed.length) return h('div', { class: 'panel empty' }, 'Nothing failed in this run.');
+  const todo = failed.filter((x) => !x.analysed);
+  return h('div', { class: 'panel' },
+    h('div', { class: 'row', style: 'gap:10px;margin-bottom:10px;flex-wrap:wrap' }, h('p', { class: 'muted', style: 'margin:0;flex:1' }, 'Each failed or blocked case can be analysed. Confirmed facts come from the evidence; the root cause from the AI is always marked as probable. Analysis never changes a test case.'),
+      d.ai && S.user.canRun && todo.length > 0 && h('button', { class: 'btn primary', onclick: guard(async (e) => {
+        const b = e.currentTarget; if (!confirm('Analyse ' + plural(todo.length, 'case', 'cases') + ' with the AI? Each costs a fraction of a cent.')) return;
+        b.disabled = true;
+        for (const [i, x] of todo.entries()) { b.textContent = 'Analysing ' + (i + 1) + ' of ' + todo.length + '…'; try { await api('/run-results/' + x.id + '/analysis', {}); x.analysed = true; } catch (er) { toast(x.caseId + ': ' + er.message); } }
+        toast('Analysis finished.'); render();
+      }) }, icon('sparkle'), 'Analyse ' + plural(todo.length, 'unanalysed case', 'unanalysed cases'))),
+    h('table', { class: 'rtable' }, h('thead', null, h('tr', null, ['Test Case', 'Title', 'Status', 'Failed step', 'Analysis', ''].map((x) => h('th', null, x)))),
+      h('tbody', null, failed.map((x) => h('tr', { class: 'case', onclick: () => { s.tab = 'results'; rrSelect(x.id).catch((e) => toast(e.message)); } },
+        h('td', null, h('b', { class: 'rid' }, x.caseId)), h('td', null, x.title), h('td', null, resChip(x.status)), h('td', null, x.failedStep ? 'Step ' + x.failedStep : '—'),
+        h('td', null, x.analysed ? h('span', { class: 'sch purple' }, icon('sparkle'), 'Analysed') : h('span', { class: 'muted small' }, 'Not yet')), h('td', null, icon('arrow')))))));
 }
 function renderReports(main) {
   main.append(topBar('Reports', 'Every finished run has a full report with each case, its evidence and screenshots. Open one to read, print or save it as PDF.'));
@@ -3744,6 +4104,7 @@ function render() {
   else if (r.page === 'integrations') renderSoon(main, 'Integrations', 'plug', 'Tell me which tools to connect (for example Slack, email, GitHub) and send the design for this screen.');
   else if (r.page === 'schedules') renderSoon(main, 'Scheduled Testing', 'sched', 'Schedules are set per application for now, in its Schedule tab.', S.apps.filter((a) => a.status !== 'archived').map((a) => h('button', { class: 'btn', onclick: () => goApp(a, 'schedule') }, a.name + ' schedules')));
   else if (r.page === 'runs') renderRunsPage(main);
+  else if (r.page === 'run') renderRunResults(main, r.id);
   else if (r.page === 'team') renderTeam(main).catch((e) => toast(e.message));
   else if (r.page === 'app') renderApp(main, r);
   else if (r.page === 'case') renderCaseDetail(main, r);
