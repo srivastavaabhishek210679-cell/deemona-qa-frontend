@@ -657,6 +657,50 @@
   .rrmedia figcaption { padding: 8px 10px; font-size: 12.5px; display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
   @media (max-width: 1250px) { .rrkpis { grid-template-columns: repeat(3, minmax(0, 1fr)); } .rrk:nth-child(3n) { border-right: 0; } .rrgrid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); } .rrside { grid-column: 1 / -1; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); } }
   @media (max-width: 1000px) { .rrgrid { grid-template-columns: 1fr; } .rrfail { grid-template-columns: 1fr; } }
+  /* ---- settings ---- */
+  .stgrid { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 14px; align-items: start; }
+  .stmenu { padding: 12px 8px; margin: 0; position: sticky; top: 12px; display: grid; gap: 2px; }
+  .stmenu h4 { margin: 2px 10px 8px; font-size: 13.5px; }
+  .stmenu button { display: flex; align-items: center; gap: 9px; background: none; border: 0; border-radius: 9px; padding: 8px 10px; font: inherit; font-size: 13px; color: var(--ink); text-align: left; cursor: pointer; }
+  .stmenu button .ic { width: 16px; height: 16px; color: var(--muted); } .stmenu button:hover { background: var(--soft); }
+  .stmenu button.on { background: #e8effd; color: #2457d6; font-weight: 650; } .stmenu button.on .ic { color: #2457d6; }
+  .stbody { min-width: 0; }
+  .stcards { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr); gap: 14px; align-items: start; } .stcol { display: grid; gap: 14px; min-width: 0; align-content: start; }
+  .stcard label.f { display: grid; gap: 4px; font-size: 13px; color: var(--muted); } .stcard .two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 10px; } .stcard .f select, .stcard .f input { max-width: 320px; }
+  .stcard { margin: 0; padding: 14px 16px; min-width: 0; scroll-margin-top: 14px; }
+  .sthead { display: flex; gap: 10px; align-items: flex-start; margin-bottom: 10px; } .sthead h3 { margin: 0; font-size: 14.5px; } .sthead .sub { color: var(--muted); font-size: 12px; margin-top: 2px; }
+  .sti { width: 30px; height: 30px; border-radius: 8px; background: #e8effd; color: #2457d6; display: grid; place-items: center; flex: none; } .sti .ic { width: 17px; height: 17px; }
+  .sthead .sch .ic { width: 12px; height: 12px; }
+  .stkv { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 10px; padding: 7px 0; border-top: 1px solid var(--line); font-size: 12.5px; align-items: center; }
+  .stkv > span { color: var(--muted); } .stkv b { font-weight: 600; overflow: hidden; text-overflow: ellipsis; }
+  .orglogo { width: 44px; height: 44px; border-radius: 11px; background: #2457d6; color: #fff; display: grid; place-items: center; font-weight: 750; font-size: 20px; flex: none; }
+  .sttable td, .sttable th { font-size: 12.5px; padding: 7px 5px; vertical-align: middle; } .sttable th { font-size: 12px; white-space: nowrap; }
+  .envt { table-layout: fixed; width: 100%; } .envt th:nth-child(1) { width: 31%; } .envt th:nth-child(2) { width: 25%; } .envt th:nth-child(3) { width: 16%; } .envt th:nth-child(4) { width: 16%; } .envt th:nth-child(5) { width: 64px; }
+  .envt .url { max-width: 100%; } .envt .un, .envt .sub { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 100%; display: block; } .envt td:first-child > .row > div { overflow: hidden; }
+  .sttable .un { font-weight: 600; white-space: nowrap; } .sttable .sub { color: var(--muted); font-size: 11.5px; max-width: 150px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .sttable .url { display: block; max-width: 150px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--ink); }
+  .sttable .acts2 { flex-wrap: nowrap; gap: 2px; } .sttable .acts2 .ib { width: 28px; height: 28px; }
+  .dot { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; font-size: 12.5px; white-space: nowrap; } .dot::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: #94a3b8; } .dot.on::before { background: #16a34a; } .dot.on { color: #15803d; font-weight: 600; }
+  .ints { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+  .intt { border: 1px solid var(--line); border-radius: 11px; padding: 10px 6px; display: grid; justify-items: center; gap: 6px; text-align: center; font-size: 12.5px; min-width: 0; }
+  .ist { font-size: 10.5px; color: var(--muted); display: inline-flex; align-items: center; gap: 3px; } .ist.ok { color: #15803d; font-weight: 600; } .ist .ic { width: 12px; height: 12px; }
+  .intt b { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; } .intt .sch { font-size: 10.5px; padding: 2px 6px; } .intt .sch .ic { width: 11px; height: 11px; }
+  .ilogo { width: 32px; height: 32px; border-radius: 8px; color: #fff; display: grid; place-items: center; font-weight: 750; font-size: 15px; }
+  .two-col { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 16px; }
+  .two-col .stkv { grid-template-columns: 96px minmax(0, 1fr); } .two-col .acrow { padding: 7px 0; } .two-col .acrow .lb { font-size: 12.5px; font-weight: 500; } .two-col .acrow .sub { font-size: 11.5px; color: var(--muted); }
+  .colh { font-size: 12px; font-weight: 650; color: var(--muted); margin-bottom: 2px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 5px; } .chips .sch { font-size: 11.5px; padding: 2px 7px; } .chips .sch .ic { width: 11px; height: 11px; }
+  .cbx { width: 16px; height: 16px; border-radius: 4px; border: 1.5px solid #cbd5e1; display: inline-grid; place-items: center; } .cbx.on { background: #2457d6; border-color: #2457d6; color: #fff; } .cbx .ic { width: 11px; height: 11px; }
+  .secs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+  .secc { border: 1px solid var(--line); border-radius: 11px; padding: 10px; display: grid; gap: 5px; justify-items: start; align-content: start; min-width: 0; } .secc b { font-size: 12.5px; } .secc .sub { font-size: 11.5px; color: var(--muted); } .secc .sch { font-size: 11px; }
+  .otiles { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+  .otile { border: 1px solid var(--line); background: var(--panel); border-radius: 11px; padding: 12px 6px; display: grid; justify-items: center; gap: 7px; font: inherit; font-size: 12px; color: var(--ink); cursor: pointer; text-align: center; }
+  .otile:hover { border-color: #9bb4ee; } .otile .aic { background: #e8effd; color: #2457d6; }
+  .ugrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 10px; margin-bottom: 12px; }
+  .ubox { border: 1px solid var(--line); border-radius: 11px; padding: 12px; display: grid; gap: 4px; } .ubox b { font-size: 20px; } .ubox span { font-size: 12px; color: var(--muted); }
+  .cft input[type=text], .cft select { width: 100%; box-sizing: border-box; } .cft td.c { text-align: center; }
+  @media (max-width: 1150px) { .stcards { grid-template-columns: 1fr; } }
+  @media (max-width: 900px) { .stgrid { grid-template-columns: 1fr; } .stmenu { position: static; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); } .secs, .otiles, .ints { grid-template-columns: repeat(2, minmax(0, 1fr)); } .two-col { grid-template-columns: 1fr; } }
   /* ---- team & access ---- */
   .acgrid { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 14px; align-items: start; }
   .acleft { display: grid; gap: 14px; min-width: 0; }
@@ -687,6 +731,7 @@
   .tcard { border: 1px solid var(--line); border-radius: 12px; padding: 11px; display: grid; gap: 6px; cursor: pointer; background: var(--panel); min-width: 0; } .tcard:hover { border-color: #9bb4ee; }
   .tcard .tn { font-weight: 650; font-size: 13.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .pmatrix { table-layout: fixed; width: 100%; } .pmatrix th.c, .pmatrix td.c { text-align: center; width: 76px; } .pmatrix td, .pmatrix th { font-size: 12.5px; padding: 9px 4px; } .pmatrix td:first-child, .pmatrix th:first-child { padding-left: 10px; } .pmatrix th .sch { font-size: 10.5px; padding: 2px 5px; } .pmatrix .yes { color: #16a34a; } .pmatrix .yes .ic { width: 17px; height: 17px; } .pmatrix .no { color: #cbd5e1; }
+  .nmx th:first-child { width: 38%; } .nmx th.c, .nmx td.c { width: auto; }
   .pmatrix tfoot td { border-top: 1px solid var(--line); }
   .rcards { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; margin-top: 14px; } .rcard { border: 1px solid var(--line); border-radius: 12px; padding: 11px; } .rcard p { margin: 7px 0 0; font-size: 12.5px; color: var(--muted); }
   .gh { margin: 18px 0 8px; font-size: 13.5px; } .acpad > .gh:first-child { margin-top: 0; }
@@ -1299,7 +1344,7 @@ function crumbs() {
 document.addEventListener('click', () => { if (S.umenu || S.kmenu) { S.umenu = false; S.kmenu = null; render(); } });
 async function signOut() {
   try { await authCall('/logout', {}); } catch { /* the cookie is cleared by the server either way */ }
-  S.user = null; S.apps = []; S.app = null; S.cases = []; S.active = null; S.team = []; S.ac = null;
+  S.user = null; S.apps = []; S.app = null; S.cases = []; S.active = null; S.team = []; S.ac = null; S.st = null; LOC.num = null; LOC.date = null;
   location.hash = '#/login';
   await onRoute();
 }
@@ -2587,6 +2632,10 @@ function trCreateDialog(title) {
     const suite = h('select', null, h('option', { value: 'all' }, 'Loading…'));
     const par = h('select', null, Array.from({ length: (t.data && t.data.maxParallel) || S.maxParallel || 1 }, (_, i) => h('option', { value: i + 1 }, i + 1 === 1 ? '1 browser' : i + 1 + ' browsers at once')));
     const vid = h('input', { type: 'checkbox' });
+    const envSel = h('select', null), brSel = h('select', null), devSel = h('select', null);
+    const envField = h('label', { class: 'f' }, 'Environment', envSel);
+    const BR = { chromium: 'Chrome', firefox: 'Firefox', webkit: 'Safari (WebKit)' }, DV = { desktop: 'Desktop', android: 'Android phone', ios: 'iPhone' };
+    let envApp = null;
     const info = h('div', { class: 'muted small', style: 'margin-top:8px' });
     const warn = h('div');
     const prodIn = h('input', { type: 'text', autocomplete: 'off' });
@@ -2598,11 +2647,24 @@ function trCreateDialog(title) {
       try {
         pv = await api('/apps/' + appId + '/runs/preview', { suite: suite.value });
         const a = app();
-        info.replaceChildren(h('b', null, plural(pv.count, 'approved test', 'approved tests')), ' will run against ', envChip(pv.environment), ' ', h('span', null, a.baseUrl), pv.busy ? h('div', { style: 'color:#b26b00;margin-top:4px' }, 'This application already has a run going or waiting.') : '');
+        if (envApp !== appId) {
+          envApp = appId;
+          envSel.replaceChildren(...pv.environments.filter((x) => x.status === 'active').map((x) => h('option', { value: x.id }, x.name + ' — ' + x.baseUrl + (x.canRun ? '' : ' (not allowed for your role)'))));
+          envField.hidden = pv.environments.filter((x) => x.status === 'active').length < 2;
+          brSel.replaceChildren(...pv.execution.browsers.map((b) => h('option', { value: b, selected: b === pv.execution.defaultBrowser }, BR[b] || b)));
+          devSel.replaceChildren(...pv.execution.devices.map((d2) => h('option', { value: d2, selected: d2 === pv.execution.defaultDevice }, DV[d2] || d2)));
+          brSel.parentElement && (brSel.parentElement.hidden = pv.execution.browsers.length < 2);
+          devSel.parentElement && (devSel.parentElement.hidden = pv.execution.devices.length < 2);
+          par.value = String(Math.min(pv.execution.parallel, par.options.length)); vid.checked = !!pv.execution.video;
+        }
+        const ev = pv.environments.find((x) => x.id === envSel.value) || pv.environments.find((x) => x.primary) || { kind: pv.environment, baseUrl: a.baseUrl, canRun: true };
+        pv.production = ev.kind === 'production'; pv.canRunProduction = ev.canRun; pv.envId = ev.primary ? undefined : ev.id;
+        info.replaceChildren(h('b', null, plural(pv.count, 'approved test', 'approved tests')), ' will run against ', envChip(ev.kind), ' ', h('span', null, ev.baseUrl),
+          !ev.canRun && !pv.production ? h('div', { style: 'color:#d23a2f;margin-top:4px' }, 'Your role may not run tests in this environment.') : '', pv.busy ? h('div', { style: 'color:#b26b00;margin-top:4px' }, 'This application already has a run going or waiting.') : '');
         prodIn.placeholder = 'Type ' + a.name;
         warn.replaceChildren(...(pv.production ? [h('div', { class: 'prodwarn', style: 'margin-top:10px' },
           pv.canRunProduction ? [h('b', null, a.name + ' is Production. '), 'Type its name to confirm. Tests act on the live site; run data-creating tests on QA companies only.', prodIn] : [h('b', null, 'Production run not allowed. '), 'Only owners, admins and QA leads can run tests against production.'])] : []));
-        const check = () => { go.disabled = !pv.count || pv.busy || (pv.production && (!pv.canRunProduction || prodIn.value.trim().toLowerCase() !== a.name.toLowerCase())); };
+        const check = () => { go.disabled = !pv.count || pv.busy || !ev.canRun || (pv.production && (!pv.canRunProduction || prodIn.value.trim().toLowerCase() !== a.name.toLowerCase())); };
         prodIn.oninput = check; check();
       } catch (e) { info.replaceChildren(h('span', { class: 'msg err' }, e.message)); }
     };
@@ -2616,17 +2678,22 @@ function trCreateDialog(title) {
       await refresh();
     };
     appSel.onchange = () => { appId = appSel.value; prodIn.value = ''; loadSuites().catch((e) => toast(e.message)); };
-    suite.onchange = refresh;
+    suite.onchange = refresh; envSel.onchange = () => { prodIn.value = ''; refresh(); };
+    devSel.onchange = () => { if (devSel.value !== 'desktop' && brSel.value === 'firefox') { brSel.value = [...brSel.options].map((o) => o.value).find((v) => v !== 'firefox') || 'chromium'; toast('Firefox cannot emulate phones, so Chrome is used.'); } };
+    brSel.onchange = () => { if (brSel.value === 'firefox' && devSel.value !== 'desktop') devSel.value = 'desktop'; };
     loadSuites().catch((e) => toast(e.message));
     return h('form', { onsubmit: guard(async (e) => {
       e.preventDefault(); if (go.disabled) return;
       go.disabled = true;
-      const r = await api('/apps/' + appId + '/runs', { suite: suite.value, name: name.value.trim() || undefined, parallel: Number(par.value), video: vid.checked || undefined, confirmProduction: pv && pv.production ? prodIn.value.trim() : undefined });
+      const r = await api('/apps/' + appId + '/runs', { suite: suite.value, name: name.value.trim() || undefined, parallel: Number(par.value), video: vid.checked || undefined, confirmProduction: pv && pv.production ? prodIn.value.trim() : undefined,
+        environmentId: pv && pv.envId, browser: brSel.value || undefined, device: devSel.value || undefined });
       close(); toast(r.queued ? 'The run is waiting in line.' : 'Run started: ' + plural(r.total, 'test', 'tests') + '.');
       S.dismissed = null; await pollActive(); await trLoad(true);
     }) },
-      h('label', { class: 'f' }, 'Application', appSel), h('label', { class: 'f' }, 'Run name (optional)', name),
-      h('label', { class: 'f' }, 'Test suite', suite), h('label', { class: 'f' }, 'Parallel browsers', par),
+      h('label', { class: 'f' }, 'Application', appSel), envField, h('label', { class: 'f' }, 'Run name (optional)', name),
+      h('label', { class: 'f' }, 'Test suite', suite),
+      h('div', { class: 'two' }, h('label', { class: 'f' }, 'Browser', brSel), h('label', { class: 'f' }, 'Device', devSel)),
+      h('label', { class: 'f' }, 'Parallel browsers', par),
       h('label', { class: 'row', style: 'gap:8px;font-size:13px;margin-top:2px' }, vid, 'Record video of failing cases', h('span', { class: 'muted small' }, '(slower; kept only for cases that do not pass)')),
       info, warn, h('p', { class: 'muted small' }, 'Only approved tests run. Cases without an approved test are left out.'),
       h('div', { class: 'row', style: 'gap:8px;margin-top:12px' }, go, h('button', { class: 'btn', type: 'button', onclick: close }, 'Cancel')));
@@ -3463,7 +3530,9 @@ function renderCaseDetail(main, r) {
       meta('Status', statusChip({ state: d.state, last: d.history[0] || null })),
       meta('Created By', h('span', { class: 'row', style: 'gap:6px' }, icon('users'), d.createdBy || '—')),
       meta('Created On', h('span', { class: 'row', style: 'gap:6px' }, icon('calendar'), new Date(d.createdAt).toLocaleDateString([], { month: 'short', day: '2-digit', year: 'numeric' }))),
-      meta('Updated On', h('span', { class: 'row', style: 'gap:6px' }, icon('calendar'), new Date(d.updatedAt).toLocaleDateString([], { month: 'short', day: '2-digit', year: 'numeric' }))))));
+      meta('Updated On', h('span', { class: 'row', style: 'gap:6px' }, icon('calendar'), new Date(d.updatedAt).toLocaleDateString([], { month: 'short', day: '2-digit', year: 'numeric' }))),
+      ...(d.customFields || []).map((fd) => meta(fd.label, h('span', { class: 'row', style: 'gap:6px' }, icon('tag'), customText(fd, (d.custom || {})[fd.key])))),
+      (d.customFields || []).length > 0 && S.user.canAuthor && meta('', h('button', { class: 'linkb', onclick: () => editCustomFields(r.id, d) }, icon('edit'), 'Edit fields')))));
   main.append(h('div', { class: 'cdtabs', role: 'tablist' }, tabsDef.map(([k, ic, l]) => h('button', { role: 'tab', class: tab === k ? 'on' : '', 'aria-selected': tab === k ? 'true' : 'false', onclick: () => { S.cdTab = k; render(); } }, icon(ic), l))));
 
   // ---- left: the selected tab ----
@@ -3639,16 +3708,25 @@ function caseDialog(appId, c, onDone) {
       title.value = c.title; sec.value = c.section; prio.value = c.priority || 'medium'; type.value = c.testType || 'functional'; tags.value = (c.tags || []).join(', ');
       steps.value = 'Loading…'; steps.disabled = exp.disabled = true;
       api('/apps/' + appId + '/cases/' + encodeURIComponent(c.id)).then((d) => { full = d; steps.value = d.steps || ''; exp.value = d.expected || ''; steps.disabled = exp.disabled = false; }).catch((e) => toast(e.message));
-    } else { prio.value = 'medium'; }
+    } else {
+      const pj = stState().data ? stState().data.sections.project : null;
+      prio.value = pj ? pj.defaultPriority : 'medium'; if (pj) { type.value = pj.defaultType; id.placeholder = 'e.g. ' + pj.casePrefix + '-001'; }
+    }
+    // The workspace's custom fields.
+    const cfDefs = stState().data ? stState().data.sections.customFields.fields : [];
+    const cfInputs = cfDefs.map((fd) => [fd, customInput(fd, editing ? undefined : null)]);
+    if (editing && cfDefs.length) api('/apps/' + appId + '/cases/' + encodeURIComponent(c.id)).then((d) => { for (const [fd, el] of cfInputs) setCustom(el, fd, (d.custom || {})[fd.key]); }).catch(() => undefined);
     const warn = editing && c.state !== 'not_compiled' ? h('div', { class: 'note', style: 'margin:0' }, 'Changing the steps or expected result retires this case’s current test. It then needs a new test, written and approved again. Title, module, priority, type and tags can change freely.') : null;
     const f = form([
       !editing && field('Test case ID', id), field('Title', title),
       h('div', { class: 'two' }, field('Module', sec), field('Priority', prio)),
       h('div', { class: 'two' }, field('Test type', type), field('Tags', tags)),
       rowsNote || field('Steps', steps), field('Expected result', exp), warn, dl,
+      cfInputs.length ? h('div', { class: 'two' }, cfInputs.map(([fd, el]) => field(fd.label + (fd.required ? ' *' : ''), el))) : null,
     ].filter(Boolean), editing ? 'Save changes' : 'Create test case', async () => {
       const body = { title: title.value, section: sec.value || 'General', steps: steps.value, expected: exp.value, priority: prio.value, testType: type.value,
         tags: tags.value.split(',').map((t) => t.trim().toLowerCase().replace(/\s+/g, '-')).filter(Boolean) };
+      if (cfInputs.length) body.custom = Object.fromEntries(cfInputs.map(([fd, el]) => [fd.key, getCustom(el, fd)]));
       if (editing) {
         if (!full) throw new Error('Still loading the case. Try again in a moment.');
         if (full.steps === body.steps || rowsNote) delete body.steps;
@@ -3660,6 +3738,25 @@ function caseDialog(appId, c, onDone) {
         toast(id.value.trim().toUpperCase() + ' created. Write its test with AI or record it.');
       }
       close(); await refreshData(); if (onDone) onDone();
+    }, msg);
+    return h('div', null, msg, f, h('button', { class: 'btn small', style: 'margin-top:10px', onclick: close }, 'Cancel'));
+  });
+}
+function customInput(fd) {
+  if (fd.type === 'select') return h('select', null, h('option', { value: '' }, '—'), fd.options.map((o) => h('option', { value: o }, o)));
+  if (fd.type === 'checkbox') return h('select', null, h('option', { value: '' }, '—'), h('option', { value: 'true' }, 'Yes'), h('option', { value: 'false' }, 'No'));
+  return h('input', { type: fd.type === 'number' ? 'number' : fd.type === 'date' ? 'date' : 'text', maxlength: 300 });
+}
+function setCustom(el, fd, v) { el.value = v == null ? '' : fd.type === 'checkbox' ? String(!!v) : String(v); }
+function getCustom(el, fd) { const v = el.value; if (v === '') return null; return fd.type === 'number' ? Number(v) : fd.type === 'checkbox' ? v === 'true' : v; }
+const customText = (fd, v) => (v == null || v === '' ? '—' : fd.type === 'checkbox' ? (v ? 'Yes' : 'No') : fd.type === 'date' ? new Date(v + 'T00:00:00').toLocaleDateString([], { day: '2-digit', month: 'short', year: 'numeric' }) : String(v));
+function editCustomFields(appId, d) {
+  modal('Custom fields — ' + d.id, (close) => {
+    const msg = h('div', { class: 'msg', hidden: true, role: 'alert' });
+    const ins = d.customFields.map((fd) => { const el = customInput(fd); setCustom(el, fd, (d.custom || {})[fd.key]); return [fd, el]; });
+    const f = form([...ins.map(([fd, el]) => field(fd.label + (fd.required ? ' *' : ''), el)), h('p', { class: 'muted small', style: 'margin:0' }, 'These describe the case. Changing them does not change its test or need approval.')], 'Save', async () => {
+      await api('/apps/' + appId + '/cases/' + encodeURIComponent(d.id), { custom: Object.fromEntries(ins.map(([fd, el]) => [fd.key, getCustom(el, fd)])) }, 'PATCH');
+      close(); toast('Saved.'); S.cd = null; await loadCase(appId, d.id); render();
     }, msg);
     return h('div', null, msg, f, h('button', { class: 'btn small', style: 'margin-top:10px', onclick: close }, 'Cancel'));
   });
@@ -4121,21 +4218,389 @@ function faImpactTab(f) {
           h('button', { class: 'btn small', onclick: guard(() => faRerun(d.run.id, d.failed.filter((x) => x.module === m.module).map((x) => x.caseId))) }, icon('rotate'), 'Re-run failed'),
           h('button', { class: 'btn small', onclick: guard(async () => { if (!confirm('Run every approved test in ' + m.module + ' (' + m.approvedTests + ')?')) return; const x = await withProd((c) => api('/apps/' + d.run.appId + '/runs', { suite: 'module:' + m.module, name: d.run.appName + ' – ' + m.module + ' after fix', confirmProduction: c ? c.name : undefined })); if (x) { toast('Module run started.'); S.dismissed = null; await pollActive(); } }) }, icon('play'), 'Run module'))))))));
 }
+// ---------- Settings ----------
+Object.assign(ICONS, {
+  building: '<path d="M4 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16"/><path d="M16 9h3a1 1 0 0 1 1 1v11M2.5 21h19M8 7h2M8 11h2M8 15h2M12 7h1M12 11h1M12 15h1"/>',
+  database: '<ellipse cx="12" cy="5.5" rx="7.5" ry="2.8"/><path d="M4.5 5.5v13c0 1.5 3.4 2.8 7.5 2.8s7.5-1.3 7.5-2.8v-13M4.5 12c0 1.5 3.4 2.8 7.5 2.8s7.5-1.3 7.5-2.8"/>',
+  sliders: '<path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/>',
+  fields: '<rect x="3.5" y="4.5" width="17" height="5" rx="1.5"/><rect x="3.5" y="14.5" width="17" height="5" rx="1.5"/><path d="M7 7h4M7 17h6"/>',
+  license: '<rect x="3.5" y="5" width="17" height="14" rx="2"/><path d="M7 9.5h6M7 13h4"/><circle cx="16.5" cy="13.5" r="2"/><path d="m15.5 15.2-.7 3 1.7-.9 1.7.9-.7-3"/>',
+});
+const NUM_LOCALE = { indian: 'en-IN', international: 'en-US', european: 'de-DE' };
+const DATE_LOCALE = { 'dd-mmm-yyyy': 'en-IN', 'dd/mm/yyyy': 'en-GB', 'mm/dd/yyyy': 'en-US', 'yyyy-mm-dd': 'sv-SE' };
+const DATE_LABEL = { 'dd-mmm-yyyy': 'DD MMM YYYY (e.g. 14 Dec 2026)', 'dd/mm/yyyy': 'DD/MM/YYYY (e.g. 14/12/2026)', 'mm/dd/yyyy': 'MM/DD/YYYY (e.g. 12/14/2026)', 'yyyy-mm-dd': 'YYYY-MM-DD (e.g. 2026-12-14)' };
+const NUM_LABEL = { indian: 'Indian (1,23,456.78)', international: 'International (123,456.78)', european: 'European (123.456,78)' };
+const LANG_LABEL = { 'en-IN': 'English (India)', 'en-US': 'English (US)', 'en-GB': 'English (UK)' };
+const LOC = { num: null, date: null };
+// Dates and numbers shown without an explicit locale follow the workspace's formats.
+(() => {
+  const dflt = (l) => l === undefined || (Array.isArray(l) && !l.length);
+  const n0 = Number.prototype.toLocaleString;
+  Number.prototype.toLocaleString = function (l, o) { return n0.call(this, dflt(l) && LOC.num ? LOC.num : l, o); };
+  for (const k of ['toLocaleString', 'toLocaleDateString', 'toLocaleTimeString']) {
+    const f = Date.prototype[k];
+    Date.prototype[k] = function (l, o) { return f.call(this, dflt(l) && LOC.date ? LOC.date : l, o); };
+  }
+})();
+function applyOrgFormats(org) { if (!org) return; LOC.num = NUM_LOCALE[org.numberFormat] || null; LOC.date = DATE_LOCALE[org.dateFormat] || null; }
+const BR_LABEL = { chromium: 'Chrome', firefox: 'Firefox', webkit: 'Safari (WebKit)' };
+const DEV_LABEL = { desktop: 'Desktop', android: 'Android', ios: 'iOS (iPhone)' };
+const TYPE_LABEL2 = { functional: 'Functional', api: 'API', ui: 'UI', integration: 'Integration', regression: 'Regression', security: 'Security', other: 'Other' };
+const EV_LABEL = { run_completed: 'Test Run Completion', failure: 'Test Failure', recovery: 'Failing app passes again', defect: 'Defect Created / Updated', approval: 'Approval Requests' };
+const CH_LABEL = { email: 'Email', slack: 'Slack', teams: 'Microsoft Teams', webhook: 'Other webhook', inapp: 'In-App Notification' };
+
+function stState() { if (!S.st) S.st = { view: 'overview', focus: null, data: null, envAll: false, log: null }; return S.st; }
+async function stLoad() {
+  const t = stState();
+  t.data = await api('/settings');
+  applyOrgFormats(t.data.sections.organization);
+  render();
+}
+async function stSave(section, value) {
+  const r = await api('/settings/' + section, value, 'PUT');
+  await stLoad();
+  return r;
+}
+
 function renderSettings(main) {
-  main.append(topBar('Settings', 'Your account, and where each setting lives.'));
-  const role = S.user.role.replace('_', ' ');
-  main.append(h('div', { class: 'ov', style: 'grid-template-areas:none;grid-template-columns:minmax(0,1fr) minmax(0,1fr)' },
-    h('div', { class: 'panel' }, h('div', { class: 'head' }, h('h3', null, 'Your account')),
-      h('div', { class: 'row', style: 'margin-bottom:14px' }, h('span', { class: 'avatar', style: 'width:52px;height:52px;font-size:18px' }, initials(S.user)), h('div', null, h('b', { style: 'font-size:16px' }, S.user.fullName || S.user.email), h('div', { class: 'muted' }, S.user.email))),
-      h('div', { class: 'kv' }, h('span', null, 'Workspace'), h('span', null, S.user.workspace), h('span', null, 'Role'), h('span', null, role.charAt(0).toUpperCase() + role.slice(1))),
-      h('div', { class: 'row', style: 'margin-top:16px' }, h('button', { class: 'btn', onclick: openPasswordDialog }, 'Change password'), h('button', { class: 'btn danger', onclick: guard(signOut) }, 'Sign out'))),
-    h('div', { class: 'panel' }, h('div', { class: 'head' }, h('h3', null, 'Running tests')),
-      h('p', { class: 'muted', style: 'margin-top:0' }, 'How many browsers run at once when you start a run from this computer. One is the safest; more is faster.'), parallelPicker()),
-    h('div', { class: 'panel', style: 'grid-column:1/-1' }, h('div', { class: 'head' }, h('h3', null, 'Per application')),
-      h('p', { class: 'muted', style: 'margin-top:0' }, 'Test logins, the case document, schedules and failure alerts are set for each application.'),
-      h('div', { class: 'ilist' }, S.apps.map((a) => h('div', { style: 'display:flex;gap:12px;align-items:center;padding:12px 14px;border:1px solid var(--line);border-radius:12px;flex-wrap:wrap' }, appMark(a, 34), h('b', { style: 'flex:1' }, a.name),
-        h('button', { class: 'btn', onclick: () => goApp(a, 'setup') }, 'Logins and cases'), h('button', { class: 'btn', onclick: () => goApp(a, 'schedule') }, 'Schedules and alerts'))))),
-    S.user.canManage && h('div', { class: 'panel', style: 'grid-column:1/-1' }, h('div', { class: 'head' }, h('h3', null, 'People')), h('p', { class: 'muted', style: 'margin:0' }, 'Invite people and change roles in ', h('a', { href: '#/team' }, 'Team & Access'), '.'))));
+  const t = stState();
+  main.append(topBar('Settings', 'Configure your organization, testing, integrations, environments, AI and security preferences.', false, { icon: 'gear' }));
+  const d = t.data;
+  if (!d) { main.append(h('div', { class: 'panel muted' }, 'Loading…')); stLoad().catch((e) => toast(e.message)); return; }
+  const MENU = [['organization', 'building', 'Organization', 'st-org'], ['environments', 'globe', 'Environments', 'st-env'], ['integrations', 'plug', 'Integrations', 'st-int'],
+    ['ai', 'sparkle', 'AI & Test Generation', 'st-ai'], ['execution', 'play', 'Test Execution', 'st-exec'], ['notifications', 'bell', 'Notifications & Alerts', 'st-notif'],
+    ['security', 'shield', 'Security & Compliance', 'st-sec'], ['retention', 'database', 'Data & Retention'], ['custom', 'fields', 'Custom Fields'],
+    ['workflow', 'route', 'Workflow & Approvals'], ['project', 'sliders', 'Project & Test Settings'], ['license', 'license', 'License & Usage']];
+  const cur = t.view === 'overview' ? (t.focus || 'organization') : t.view;
+  const menu = h('nav', { class: 'panel stmenu', 'aria-label': 'Settings menu' }, h('h4', null, 'Settings Menu'),
+    MENU.map(([k, ic, l, anchor]) => h('button', { class: cur === k ? 'on' : '', onclick: () => {
+      if (anchor) { t.view = 'overview'; t.focus = k; render(); setTimeout(() => { const el = document.getElementById(anchor); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 30); }
+      else { t.view = k; t.focus = null; render(); window.scrollTo({ top: 0 }); }
+    } }, icon(ic), l)));
+  const body = t.view === 'overview' ? stOverview(d) : t.view === 'retention' ? stRetention(d) : t.view === 'custom' ? stCustom(d) : t.view === 'workflow' ? stWorkflow(d)
+    : t.view === 'project' ? stProject(d) : t.view === 'license' ? stLicense(d) : t.view === 'ai-log' ? stAiLog(d) : stOverview(d);
+  main.append(h('div', { class: 'stgrid' }, menu, h('div', { class: 'stbody' }, body)));
+  if (t.focus && t.view === 'overview' && t.scrollTo !== t.focus) { t.scrollTo = t.focus; const a = { organization: 'st-org', environments: 'st-env', integrations: 'st-int', ai: 'st-ai', execution: 'st-exec', notifications: 'st-notif', security: 'st-sec' }[t.focus]; setTimeout(() => { const el = document.getElementById(a); if (el) el.scrollIntoView({ block: 'start' }); }, 30); }
+}
+const stCard = (id, ic, title, sub, editable, onEdit, ...kids) => h('section', { class: 'panel stcard', id },
+  h('div', { class: 'sthead' }, h('span', { class: 'sti' }, icon(ic)), h('div', { style: 'min-width:0;flex:1' }, h('h3', null, title), sub && h('div', { class: 'sub' }, sub)),
+    onEdit === null ? '' : editable ? h('button', { class: 'btn small', onclick: onEdit }, icon('edit'), 'Edit') : h('span', { class: 'sch grey', title: 'Your role can view this but not change it' }, icon('eye'), 'View only')),
+  ...kids);
+const kvRow = (k, v) => h('div', { class: 'stkv' }, h('span', null, k), h('b', null, v));
+const backLink = () => h('button', { class: 'linkb', style: 'margin-bottom:10px', onclick: () => { stState().view = 'overview'; render(); } }, icon('back'), 'All settings');
+
+function stOverview(d) {
+  const s = d.sections, c = d.can;
+  const org = s.organization;
+  const tzName = (z) => { try { const off = new Intl.DateTimeFormat('en', { timeZone: z, timeZoneName: 'shortOffset' }).formatToParts(new Date()).find((p) => p.type === 'timeZoneName').value; return '(' + off.replace('GMT', 'GMT') + ') ' + z.replace(/_/g, ' '); } catch { return z; } };
+  // ---- organization ----
+  const orgCard = stCard('st-org', 'building', 'Organization Settings', 'Manage your organization details and preferences.', c.organization, () => stOrgDialog(d),
+    h('div', { class: 'row', style: 'gap:12px;margin:4px 0 12px;flex-wrap:nowrap' }, h('span', { class: 'orglogo' }, (d.workspace.name || 'D').trim()[0].toUpperCase()),
+      h('div', { style: 'min-width:0' }, h('b', { style: 'font-size:15px' }, org.legalName || d.workspace.name), h('div', { class: 'sub' }, 'Organization ID: ' + d.workspace.code + (org.legalName && org.legalName !== d.workspace.name ? ' · Workspace: ' + d.workspace.name : '')))),
+    kvRow('Default Time Zone', tzName(org.timezone)), kvRow('Default Language', LANG_LABEL[org.language]), kvRow('Date Format', DATE_LABEL[org.dateFormat]), kvRow('Number Format', NUM_LABEL[org.numberFormat]));
+  // ---- environments ----
+  const envs = d.environments;
+  const shown = stState().envAll ? envs : envs.slice(0, 6);
+  const envIcon = (k) => ({ production: ['globe', '#d23a2f', '#fbe4e1'], uat: ['users', '#2457d6', '#e4ecfd'], staging: ['layers', '#b26b00', '#fdf0d3'], development: ['wrench', '#15803d', '#d9f3e2'], other: ['grid', '#475569', '#eef2f7'] })[k] || ['grid', '#475569', '#eef2f7'];
+  const envCard = stCard('st-env', 'globe', 'Environments', 'Manage testing environments and configurations.', c.environments, null,
+    envs.length ? h('div', { style: 'overflow-x:auto' }, h('table', { class: 'rtable sttable envt' },
+      h('thead', null, h('tr', null, ['Environment', 'URL / Endpoint', 'Type', 'Status', 'Actions'].map((x) => h('th', null, x)))),
+      h('tbody', null, shown.map((e) => { const [ic, fg, bg] = envIcon(e.kind); const a = S.apps.find((x) => x.id === e.applicationId); return h('tr', null,
+        h('td', null, h('div', { class: 'row', style: 'gap:8px;flex-wrap:nowrap' }, h('span', { class: 'aic sm', style: 'background:' + bg + ';color:' + fg }, icon(ic)), h('div', { style: 'min-width:0' }, h('div', { class: 'un', title: e.primary ? "The application's own address" : '' }, e.name, e.primary ? ' ★' : ''), h('div', { class: 'sub' }, e.applicationName)))),
+        h('td', null, h('span', { class: 'url', title: e.baseUrl }, e.baseUrl.replace(/^https?:\/\//, ''))),
+        h('td', null, h('span', { class: 'sch ' + ({ production: 'green', uat: 'blue', staging: 'purple', development: 'grey', other: 'grey' }[e.kind] || 'grey') }, { production: 'Prod', uat: 'UAT', staging: 'Staging', development: 'Dev', other: 'Other' }[e.kind] || e.kind)),
+        h('td', null, h('span', { class: 'dot ' + (e.status === 'active' ? 'on' : 'off') }, e.status === 'active' ? 'Active' : 'Inactive')),
+        h('td', null, stEnvMenu(d, e, a)));
+      })))) : h('p', { class: 'muted small' }, 'Register an application first; its address becomes its first environment.'),
+    h('div', { class: 'row', style: 'margin-top:8px' }, envs.length > 6 && h('button', { class: 'linkb', onclick: () => { stState().envAll = !stState().envAll; render(); } }, stState().envAll ? 'Show fewer' : 'View all (' + envs.length + ')'), h('span', { class: 'spacer' }),
+      c.environments && d.applications.length > 0 && h('button', { class: 'btn small solid', onclick: () => stEnvDialog(d) }, icon('plus'), 'Add Environment')),
+    h('p', { class: 'muted small', style: 'margin:8px 0 0' }, '★ is the application\'s own address. Test logins stay encrypted in each application and are never shown. A run picks its environment when it starts.'));
+  // ---- integrations ----
+  const INT_STYLE = { jira: ['J', '#1d5bd8'], github: ['G', '#24292f'], slack: ['S', '#611f69'], teams: ['T', '#4b53bc'], trello: ['T', '#0079bf'] };
+  const intCard = stCard('st-int', 'plug', 'Integrations', 'Connect Deemona QA with your tools.', c.integrations, null,
+    h('div', { class: 'ints' }, d.integrations.map((i) => h('div', { class: 'intt', title: i.note }, h('span', { class: 'ilogo', style: 'background:' + INT_STYLE[i.id][1] }, INT_STYLE[i.id][0]), h('b', null, i.name),
+      i.connected ? h('span', { class: 'ist ok' }, icon('checkc'), 'Alerts on') : h('span', { class: 'ist' }, 'Not connected')))),
+    h('div', { class: 'row', style: 'margin-top:10px' }, h('span', { class: 'muted small' }, 'Slack and Teams receive notifications by incoming webhook (set in Notifications). Jira, GitHub and Trello connect on the Integrations screen.'), h('span', { class: 'spacer' }),
+      h('a', { class: 'btn small', href: '#/integrations' }, 'Manage Integrations')));
+  // ---- AI ----
+  const ai = s.ai;
+  const model = d.ai.models.find((m) => m.id === (ai.model || d.ai.defaultModel)) || d.ai.models[0];
+  const aiToggle = (key, label) => h('div', { class: 'acrow' }, h('span', { class: 'lb' }, label), c.ai ? h('label', { class: 'sw' }, h('input', { type: 'checkbox', checked: ai[key], 'aria-label': label, onchange: guard(async (e) => { e.target.disabled = true; try { await stSave('ai', { ...ai, [key]: e.target.checked }); toast(label + (e.target.checked ? ' on.' : ' off.')); } finally { e.target.disabled = false; } }) }), h('span')) : h('span', { class: 'sch ' + (ai[key] ? 'green' : 'grey') }, ai[key] ? 'On' : 'Off'));
+  const aiCard = stCard('st-ai', 'sparkle', 'AI & Test Generation', 'Configure AI models, prompts and generation settings.', c.ai, () => stAiDialog(d),
+    h('div', { class: 'two-col' },
+      h('div', null, kvRow('AI Model', model ? model.label : 'Not set up'), h('div', { class: 'stkv' }, h('span', null, 'Default Test Types'), h('div', { class: 'chips' }, ai.defaultTypes.map((x) => h('span', { class: 'sch blue' }, TYPE_LABEL2[x])))),
+        kvRow('Max Tests per Request', String(ai.maxCasesPerRequest)), !d.ai.configured && h('div', { class: 'msg err', style: 'display:block;margin-top:6px' }, 'The AI key is not set on this server (ANTHROPIC_API_KEY).'),
+        c.ai && h('button', { class: 'linkb', style: 'margin-top:8px', onclick: () => { stState().view = 'ai-log'; render(); } }, 'AI activity log (' + d.ai.last30.calls + ' calls, last 30 days)', icon('arrow'))),
+      h('div', null, aiToggle('generation', 'Enable AI Test Generation'), aiToggle('failureAnalysis', 'Enable Failure Analysis'), aiToggle('useOrgPrompt', 'Use Organization Prompts'), aiToggle('activityLog', 'Store AI Activity Logs'))));
+  // ---- execution ----
+  const ex = s.execution;
+  const chipsOf = (all, on, labels) => h('div', { class: 'chips' }, all.map((x) => h('span', { class: 'sch ' + (on.includes(x) ? 'green' : 'grey') }, on.includes(x) ? icon('check') : '', labels[x])));
+  const exCard = stCard('st-exec', 'play', 'Test Execution', 'Configure execution engines, browsers and devices.', c.execution, () => stExecDialog(d),
+    kvRow('Execution Mode', d.execution.mode), kvRow('Default Timeout', ex.timeoutSeconds + ' seconds per case'), kvRow('Parallel Executions', ex.parallel + (ex.parallel === 1 ? ' browser' : ' browsers')),
+    h('div', { class: 'stkv' }, h('span', null, 'Browsers'), chipsOf(['chromium', 'firefox', 'webkit'], ex.browsers, BR_LABEL)),
+    h('div', { class: 'stkv' }, h('span', null, 'Devices'), chipsOf(['desktop', 'android', 'ios'], ex.devices, DEV_LABEL)),
+    kvRow('Default for new runs', BR_LABEL[ex.defaultBrowser] + ' · ' + DEV_LABEL[ex.defaultDevice] + (ex.video ? ' · video of failures' : '')));
+  // ---- notifications ----
+  const nt = d.notifications;
+  const evOn = (e) => Object.values(nt.events[e]).some(Boolean) && (e !== 'failure' || nt.onFailure) && (e !== 'recovery' || nt.onRecovery);
+  const chOn = { email: nt.emails.length > 0 || true, slack: nt.slackSet, teams: nt.teamsSet, inapp: true };
+  const evToggle = (e) => h('div', { class: 'acrow' }, h('span', { class: 'lb' }, EV_LABEL[e]), c.notifications ? h('label', { class: 'sw' }, h('input', { type: 'checkbox', checked: evOn(e), 'aria-label': EV_LABEL[e], onchange: guard(async (x) => {
+    const events = JSON.parse(JSON.stringify(nt.events));
+    for (const k of Object.keys(events[e])) events[e][k] = x.target.checked && (k !== 'email' || nt.emails.length > 0 || e === 'approval');
+    const body = { emails: nt.emails, events, onFailure: e === 'failure' ? x.target.checked : nt.onFailure, onRecovery: nt.onRecovery, scheduledOnly: nt.scheduledOnly };
+    await api('/alerts', body, 'PUT'); await stLoad(); toast(EV_LABEL[e] + (x.target.checked ? ' on.' : ' off.'));
+  }) }), h('span')) : h('span', { class: 'sch ' + (evOn(e) ? 'green' : 'grey') }, evOn(e) ? 'On' : 'Off'));
+  const via = (ch, label, ok, detail) => h('div', { class: 'acrow', style: 'justify-content:flex-start;gap:8px' }, h('span', { class: 'cbx ' + (ok ? 'on' : '') }, ok ? icon('check') : ''), h('div', { style: 'min-width:0' }, h('div', { class: 'lb' }, label), h('div', { class: 'sub' }, detail)));
+  const notCard = stCard('st-notif', 'bell', 'Notifications & Alerts', 'Configure event notifications for your team.', c.notifications, () => stNotifDialog(d),
+    h('div', { class: 'two-col' },
+      h('div', null, h('div', { class: 'colh' }, 'Events'), ['run_completed', 'failure', 'defect', 'approval'].map(evToggle)),
+      h('div', null, h('div', { class: 'colh' }, 'Notify Via'),
+        via('email', 'Email', nt.emails.length > 0, nt.emails.length ? plural(nt.emails.length, 'address', 'addresses') + (nt.emailIsReal ? '' : ' · email not set up') : 'approvers only'),
+        via('slack', 'Slack', nt.slackSet, nt.slackSet ? 'Saved · ' + nt.slackHint : 'Not set'), via('teams', 'Microsoft Teams', nt.teamsSet, nt.teamsSet ? 'Saved · ' + nt.teamsHint : 'Not set'),
+        via('inapp', 'In-App Notification', true, 'Bell in the top bar'))),
+    nt.lastError && h('div', { class: 'msg err', style: 'display:block;margin-top:8px' }, 'The last alert had a problem: ' + nt.lastError));
+  void chOn;
+  // ---- security ----
+  const sec = d.security;
+  const sc = (ic, fg, bg, title, line, status, cls) => h('div', { class: 'secc' }, h('span', { class: 'aic', style: 'background:' + bg + ';color:' + fg }, icon(ic)), h('b', null, title), h('div', { class: 'sub' }, line), h('span', { class: 'sch ' + cls }, status));
+  const secCard = stCard('st-sec', 'shield', 'Security & Compliance', 'Manage authentication, access and security policies.', c.organization, null,
+    h('div', { class: 'secs' },
+      sc('key', '#2457d6', '#e4ecfd', 'Single Sign-On (SSO)', 'SAML / OIDC', 'Not set up', 'grey'),
+      sc('shield', '#0f8a83', '#e3f6f5', 'Multi-Factor Auth (MFA)', sec.mfaUsers + ' of ' + sec.users + ' people use it', { off: 'Optional', admins: 'Required for admins', all: 'Required for all' }[sec.mfaRequired], sec.mfaRequired === 'off' ? 'amber' : 'green'),
+      sc('users', '#6d4fe0', '#ede7fd', 'Role-Based Access', '7 roles · least privilege' + (sec.appScoped ? ' · per application' : ''), 'Configurable', 'blue'),
+      sc('clip', '#b26b00', '#fdf0d3', 'Audit Logging', sec.auditEvents30d.toLocaleString() + ' events in 30 days', 'Always on', 'green')),
+    h('div', { class: 'row', style: 'margin-top:10px' }, h('span', { class: 'muted small' }, 'Sign-ins end after ' + sec.sessionDays + ' days' + (sec.idleMinutes ? ' or ' + sec.idleMinutes + ' idle minutes' : '') + '. Critical changes ' + (sec.criticalApproval ? 'need a second approver.' : 'do not need a second approver.')), h('span', { class: 'spacer' }),
+      h('a', { class: 'btn small', href: '#/team', onclick: () => { acState().tab = S.user.canManage ? 'policies' : 'roles'; } }, 'Open Team & Access')));
+  // ---- other ----
+  const tile = (v, ic, l) => h('button', { class: 'otile', onclick: () => { stState().view = v; render(); window.scrollTo({ top: 0 }); } }, h('span', { class: 'aic' }, icon(ic)), l);
+  const otherCard = stCard('st-other', 'grid', 'Other Settings', null, true, null,
+    h('div', { class: 'otiles' }, tile('retention', 'database', 'Data & Retention'), tile('custom', 'fields', 'Custom Fields'), tile('workflow', 'route', 'Workflow & Approvals'), tile('project', 'sliders', 'Project & Test Settings'), tile('license', 'license', 'License & Usage')));
+  return h('div', { class: 'stcards' }, h('div', { class: 'stcol' }, orgCard, intCard, exCard, secCard), h('div', { class: 'stcol' }, envCard, aiCard, notCard, otherCard));
+}
+
+function stEnvMenu(d, e, a) {
+  const mk = 'env-' + e.id;
+  const items = [
+    d.can.environments && h('button', { onclick: () => { S.kmenu = null; stEnvDialog(d, e); } }, icon('edit'), 'Edit'),
+    a && h('button', { onclick: () => { S.kmenu = null; goApp(a, 'setup'); } }, icon('key'), 'Test logins'),
+    a && h('a', { href: e.baseUrl, target: '_blank', rel: 'noopener noreferrer', onclick: () => { S.kmenu = null; } }, icon('ext'), 'Open the site'),
+    d.can.environments && !e.primary && h('button', { class: 'danger', onclick: guard(async () => { S.kmenu = null; if (!confirm('Delete the ' + e.name + ' environment of ' + e.applicationName + '? Past runs keep their results.')) return; await api('/settings/environments/' + e.id, undefined, 'DELETE'); toast('Environment deleted.'); await stLoad(); }) }, icon('trash'), 'Delete'),
+  ].filter(Boolean);
+  return h('div', { class: 'acts2' }, d.can.environments && h('button', { class: 'ib', title: 'Edit', 'aria-label': 'Edit ' + e.name, onclick: () => stEnvDialog(d, e) }, icon('edit')),
+    h('div', { style: 'position:relative;display:inline-block' }, h('button', { class: 'ib', title: 'More', 'aria-label': 'More for ' + e.name, onclick: (ev) => { ev.stopPropagation(); S.kmenu = S.kmenu === mk ? null : mk; render(); } }, icon('kebab')),
+      S.kmenu === mk && h('div', { class: 'kmenu', style: 'right:0', onclick: (ev) => ev.stopPropagation() }, items)));
+}
+
+// ---- dialogs ----
+function stDialog(title, fields, onSave, note) {
+  modal(title, (close) => {
+    const msg = h('div', { class: 'msg', hidden: true, role: 'alert' });
+    const f = form(fields, 'Save', async () => { await onSave(); close(); toast('Saved.'); }, msg);
+    return h('div', null, note && h('p', { class: 'muted small', style: 'margin-top:0' }, note), msg, f, h('button', { class: 'btn small', style: 'margin-top:10px', onclick: close }, 'Cancel'));
+  });
+}
+const sel = (opts, value) => h('select', null, opts.map(([v, l]) => h('option', { value: v, selected: String(v) === String(value) }, l)));
+function stOrgDialog(d) {
+  const o = d.sections.organization;
+  const name = h('input', { type: 'text', minlength: 2, maxlength: 80, required: true, value: d.workspace.name });
+  const legal = h('input', { type: 'text', maxlength: 160, value: o.legalName, placeholder: 'e.g. Deemona Global Solutions' });
+  const web = h('input', { type: 'text', maxlength: 200, value: o.website, placeholder: 'https://…' });
+  const addr = h('input', { type: 'text', maxlength: 300, value: o.address });
+  let zones = []; try { zones = Intl.supportedValuesOf('timeZone'); } catch { zones = ['Asia/Kolkata', 'UTC', 'Europe/London', 'America/New_York', 'Asia/Dubai', 'Asia/Singapore']; }
+  if (!zones.includes(o.timezone)) zones.unshift(o.timezone);
+  const tz = sel(zones.map((z) => [z, z.replace(/_/g, ' ')]), o.timezone);
+  const lang = sel(Object.entries(LANG_LABEL), o.language), df = sel(Object.entries(DATE_LABEL), o.dateFormat), nf = sel(Object.entries(NUM_LABEL), o.numberFormat);
+  stDialog('Organization Settings', [h('div', { class: 'two' }, field('Workspace name', name), field('Legal name', legal)), h('div', { class: 'two' }, field('Website', web), field('Address', addr)),
+    h('div', { class: 'two' }, field('Default time zone', tz), field('Language', lang)), h('div', { class: 'two' }, field('Date format', df), field('Number format', nf))],
+  () => stSave('organization', { workspaceName: name.value, legalName: legal.value, website: web.value, address: addr.value, timezone: tz.value, language: lang.value, dateFormat: df.value, numberFormat: nf.value }),
+  'The time zone is the default for new schedules and reports. Dates and numbers across Deemona QA use these formats.');
+}
+function stEnvDialog(d, e) {
+  const app = sel(d.applications.map((a) => [a.id, a.name]), e ? e.applicationId : '');
+  if (e) app.disabled = true;
+  const name = h('input', { type: 'text', required: true, minlength: 2, maxlength: 40, value: e ? e.name : '', placeholder: 'e.g. UAT' });
+  const kind = sel([['production', 'Production'], ['uat', 'UAT'], ['staging', 'Staging'], ['development', 'Development'], ['other', 'Other']], e ? e.kind : 'uat');
+  const url = h('input', { type: 'url', required: true, maxlength: 500, value: e ? e.baseUrl : '', placeholder: 'https://uat.yourapp.com' });
+  const status = sel([['active', 'Active'], ['inactive', 'Inactive (no runs)']], e ? e.status : 'active');
+  if (e && e.primary) status.disabled = true;
+  const notes = h('input', { type: 'text', maxlength: 300, value: e ? e.notes : '', placeholder: 'Optional' });
+  modal(e ? 'Edit environment' : 'Add environment', (close) => {
+    const msg = h('div', { class: 'msg', hidden: true, role: 'alert' });
+    const f = form([field('Application', app), h('div', { class: 'two' }, field('Name', name), field('Type', kind)), field('Address (URL)', url), h('div', { class: 'two' }, field('Status', status), field('Notes', notes)),
+      e && e.primary ? h('p', { class: 'muted small', style: 'margin:0' }, "This is the application's own address: changing it here changes the application too.") : '',
+      kind.value === 'production' || (e && e.kind === 'production') ? h('div', { class: 'prodwarn' }, 'Production runs act on the live site. Only the roles allowed by the environment access policy can run here, and each run needs the application name typed to confirm.') : ''],
+    e ? 'Save' : 'Add environment', async () => {
+      const body = { name: name.value, kind: kind.value, baseUrl: url.value, status: status.value, notes: notes.value };
+      if (e) await api('/settings/environments/' + e.id, body, 'PUT'); else await api('/settings/environments', { ...body, applicationId: app.value });
+      close(); toast(e ? 'Environment saved.' : 'Environment added.'); S.apps = (await api('/apps')).apps; await stLoad();
+    }, msg);
+    return h('div', null, msg, f, h('button', { class: 'btn small', style: 'margin-top:10px', onclick: close }, 'Cancel'));
+  });
+}
+function stAiDialog(d) {
+  const a = d.sections.ai;
+  const model = sel(d.ai.models.map((m) => [m.id, m.label + ' — ' + m.price]), a.model || d.ai.defaultModel);
+  const box = (k, l, sub) => { const i = h('input', { type: 'checkbox', checked: a[k] }); return [i, h('label', { class: 'check' }, i, h('span', null, l, sub && h('div', { class: 'muted small' }, sub)))]; };
+  const [g, gl] = box('generation', 'AI test generation', 'Write test cases from requirements and documents.');
+  const [fa, fal] = box('failureAnalysis', 'AI failure analysis', 'Investigate failed results and suggest a cause. It never changes approved tests.');
+  const [as, asl] = box('assistant', 'AI insights and advice', 'Recorder insights and report advice.');
+  const [op, opl] = box('useOrgPrompt', 'Use the organization prompt');
+  const [lg, lgl] = box('activityLog', 'Store the AI activity log', 'Who used the AI, for what, tokens and cost. The text sent is not stored.');
+  const prompt = h('textarea', { rows: 4, maxlength: 2000, placeholder: 'e.g. Use our module names (Ledger, Payables). Prefer data-testid locators. Never use real customer data.' }); prompt.value = a.orgPrompt;
+  const types = Object.keys(TYPE_LABEL2).map((t) => h('label', { class: 'row small', style: 'gap:6px' }, h('input', { type: 'checkbox', value: t, checked: a.defaultTypes.includes(t) }), TYPE_LABEL2[t]));
+  const max = h('input', { type: 'number', min: 1, max: 60, value: a.maxCasesPerRequest, style: 'width:90px' });
+  stDialog('AI & Test Generation', [field('AI model', model), d.ai.models.length < 2 ? h('p', { class: 'muted small', style: 'margin:-4px 0 0' }, 'Only one model is allowed on this server. Whoever runs the server can allow others with the QA_AI_MODELS setting.') : '',
+    gl, fal, asl, opl, field('Organization prompt (added to test generation and test writing)', prompt), h('p', { class: 'muted small', style: 'margin:-4px 0 0' }, 'Do not put passwords, keys or customer data here: it is sent to the AI with each request.'),
+    h('div', { class: 'f' }, 'Default test types', h('div', { class: 'row', style: 'gap:12px' }, types)), field('Most test cases per request', max), lgl],
+  async () => {
+    const dt = types.map((l) => l.querySelector('input')).filter((i) => i.checked).map((i) => i.value);
+    if (!dt.length) throw new Error('Choose at least one default test type.');
+    await stSave('ai', { model: model.value, generation: g.checked, failureAnalysis: fa.checked, assistant: as.checked, useOrgPrompt: op.checked, orgPrompt: prompt.value, activityLog: lg.checked, defaultTypes: dt, maxCasesPerRequest: Number(max.value) });
+  }, 'Only owners and admins can change these. The model list is limited to the models the server allows.');
+}
+function stExecDialog(d) {
+  const e = d.sections.execution;
+  const tmo = h('input', { type: 'number', min: 30, max: 900, value: e.timeoutSeconds, style: 'width:100px' });
+  const par = sel(Array.from({ length: 8 }, (_, i) => [i + 1, i + 1 === 1 ? '1 browser' : i + 1 + ' browsers at once']), e.parallel);
+  const brs = ['chromium', 'firefox', 'webkit'].map((b) => h('label', { class: 'row small', style: 'gap:6px' }, h('input', { type: 'checkbox', value: b, checked: e.browsers.includes(b) }), BR_LABEL[b]));
+  const devs = ['desktop', 'android', 'ios'].map((b) => h('label', { class: 'row small', style: 'gap:6px' }, h('input', { type: 'checkbox', value: b, checked: e.devices.includes(b) }), DEV_LABEL[b]));
+  const db = sel(Object.entries(BR_LABEL), e.defaultBrowser), dd = sel(Object.entries(DEV_LABEL), e.defaultDevice);
+  const vid = h('input', { type: 'checkbox', checked: e.video });
+  stDialog('Test Execution', [kvRow('Execution mode', d.execution.mode), h('div', { class: 'two' }, field('Timeout per case (seconds)', tmo), field('Parallel browsers by default', par)),
+    h('div', { class: 'f' }, 'Browsers people may choose', h('div', { class: 'row', style: 'gap:14px' }, brs)),
+    h('div', { class: 'f' }, 'Devices people may choose', h('div', { class: 'row', style: 'gap:14px' }, devs)),
+    h('div', { class: 'two' }, field('Default browser', db), field('Default device', dd)), h('label', { class: 'check' }, vid, 'Record video of failing cases by default'),
+    h('p', { class: 'muted small', style: 'margin:0' }, 'Phones are emulated (Pixel 7, iPhone 14) in Chrome or Safari (WebKit); Firefox runs desktop only. Edge is not available on the Linux test server.')],
+  async () => {
+    const browsers = brs.map((l) => l.querySelector('input')).filter((i) => i.checked).map((i) => i.value);
+    const devices = devs.map((l) => l.querySelector('input')).filter((i) => i.checked).map((i) => i.value);
+    if (!browsers.includes(db.value)) throw new Error('The default browser must be one of the allowed browsers.');
+    if (!devices.includes(dd.value)) throw new Error('The default device must be one of the allowed devices.');
+    await stSave('execution', { timeoutSeconds: Number(tmo.value), parallel: Number(par.value), browsers, devices, defaultBrowser: db.value, defaultDevice: dd.value, video: vid.checked });
+  });
+}
+function stNotifDialog(d) {
+  const n = d.notifications;
+  const emails = h('textarea', { rows: 3, maxlength: 4000, placeholder: 'one email address per line' }); emails.value = n.emails.join('\n');
+  const secretBox = (set, hintText, ph) => { const i = h('input', { type: 'password', autocomplete: 'off', maxlength: 500, placeholder: set ? 'Saved · ' + hintText + ' — leave empty to keep' : ph }); return i; };
+  const slack = secretBox(n.slackSet, n.slackHint, 'https://hooks.slack.com/services/…');
+  const teams = secretBox(n.teamsSet, n.teamsHint, 'https://….webhook.office.com/… or a Teams workflow URL');
+  const hook = secretBox(n.webhookSet, n.webhookHint, 'https://… (any service, optional)');
+  const remove = { slack: false, teams: false, webhook: false };
+  const rm = (k, set) => set ? h('button', { type: 'button', class: 'linkb', onclick: (e) => { remove[k] = true; e.target.textContent = 'Will be removed when you save'; e.target.disabled = true; } }, 'Remove') : '';
+  const EVS = ['run_completed', 'failure', 'recovery', 'defect', 'approval'], CHS = ['email', 'slack', 'teams', 'webhook', 'inapp'];
+  const boxes = {};
+  const SHORT = { email: 'Email', slack: 'Slack', teams: 'Teams', webhook: 'Webhook', inapp: 'In-app' };
+  const matrix = h('table', { class: 'rtable pmatrix nmx' }, h('thead', null, h('tr', null, h('th', null, 'Event'), CHS.map((c) => h('th', { class: 'c' }, SHORT[c])))),
+    h('tbody', null, EVS.map((e) => h('tr', null, h('td', null, EV_LABEL[e], e === 'approval' && h('div', { class: 'sub' }, 'Emails go to the people who can approve')), CHS.map((c) => { const b = h('input', { type: 'checkbox', checked: n.events[e][c], 'aria-label': EV_LABEL[e] + ' by ' + CH_LABEL[c] }); boxes[e + c] = b; return h('td', { class: 'c' }, b); })))));
+  const onFail = h('input', { type: 'checkbox', checked: n.onFailure }), onRec = h('input', { type: 'checkbox', checked: n.onRecovery }), sched = h('input', { type: 'checkbox', checked: n.scheduledOnly });
+  const collect = () => {
+    const events = {}; for (const e of EVS) { events[e] = {}; for (const c of CHS) events[e][c] = boxes[e + c].checked; }
+    const b = { emails: emails.value.split(/[\s,;]+/).map((x) => x.trim()).filter(Boolean), events, onFailure: onFail.checked, onRecovery: onRec.checked, scheduledOnly: sched.checked };
+    if (slack.value.trim()) b.slackUrl = slack.value.trim(); else if (remove.slack) b.slackUrl = null;
+    if (teams.value.trim()) b.teamsUrl = teams.value.trim(); else if (remove.teams) b.teamsUrl = null;
+    if (hook.value.trim()) b.webhookUrl = hook.value.trim(); else if (remove.webhook) b.webhookUrl = null;
+    return b;
+  };
+  modal('Notifications & Alerts', (close) => {
+    const msg = h('div', { class: 'msg', hidden: true, role: 'alert' });
+    const test = h('button', { class: 'btn', type: 'button', onclick: guard(async () => { await api('/alerts', collect(), 'PUT'); const j = await api('/alerts/test', {}); showMsg(msg, j.problems.length ? 'err' : 'ok', (j.sent.length ? 'Sent to: ' + j.sent.join(', ') + '. ' : '') + j.problems.join(' ')); await stLoad(); }) }, icon('bell'), 'Save and send a test');
+    const f = form([
+      !n.emailIsReal && h('div', { class: 'warn' }, 'Email is not set up on this server (RESEND_API_KEY and QA_MAIL_FROM), so emails are only printed in the server log. Slack and Teams work without it.'),
+      field('Email these addresses', emails),
+      h('div', { class: 'f' }, h('span', null, 'Slack incoming webhook ', rm('slack', n.slackSet)), slack),
+      h('div', { class: 'f' }, h('span', null, 'Microsoft Teams webhook ', rm('teams', n.teamsSet)), teams),
+      h('div', { class: 'f' }, h('span', null, 'Other webhook ', rm('webhook', n.webhookSet)), hook),
+      h('p', { class: 'muted small', style: 'margin:-4px 0 0' }, 'Addresses are encrypted when saved and never shown again; only their last four characters are. Treat them like passwords.'),
+      h('div', { style: 'overflow-x:auto' }, matrix),
+      h('label', { class: 'check' }, onFail, 'Send failure alerts'), h('label', { class: 'check' }, onRec, 'Send "passing again" alerts'), h('label', { class: 'check' }, sched, 'Run alerts only for scheduled runs, not runs started by hand'),
+    ], 'Save', async () => { await api('/alerts', collect(), 'PUT'); close(); toast('Notifications saved.'); await stLoad(); }, msg);
+    f.append(test);
+    return h('div', null, msg, f, h('button', { class: 'btn small', style: 'margin-top:10px', onclick: close }, 'Cancel'));
+  });
+}
+
+// ---- detail views ----
+function stRetention(d) {
+  const r = d.sections.retention, can = d.can.retention;
+  const t = stState();
+  if (!t.retPrev) { t.retPrev = 'loading'; api('/settings/retention/preview').then((x) => { t.retPrev = x; render(); }, () => { t.retPrev = null; }); }
+  const ev = sel([[0, 'Keep always'], [30, '30 days'], [60, '60 days'], [90, '90 days'], [180, '180 days'], [365, '1 year'], [730, '2 years']].concat([[r.evidenceDays, r.evidenceDays + ' days']].filter(([v]) => ![0, 30, 60, 90, 180, 365, 730].includes(v))), r.evidenceDays);
+  const rn = sel([[0, 'Keep always'], [90, '90 days'], [180, '180 days'], [365, '1 year'], [730, '2 years'], [1095, '3 years']].concat([[r.runDays, r.runDays + ' days']].filter(([v]) => ![0, 90, 180, 365, 730, 1095].includes(v))), r.runDays);
+  if (!can) { ev.disabled = true; rn.disabled = true; }
+  const p = t.retPrev && t.retPrev !== 'loading' ? t.retPrev : null;
+  return h('div', null, backLink(), stCard('st-ret', 'database', 'Data & Retention', 'How long evidence and run history are kept.', can, null,
+    h('div', { class: 'two' }, field('Screenshots, videos and traces', ev), field('Runs and their results', rn)),
+    h('p', { class: 'muted small' }, 'Removing evidence keeps the results, steps and messages; only the stored pictures, videos and traces go. Removing a run removes its results; defects raised from it stay. The audit log is always kept. A clean-up runs automatically every few hours and is recorded in the audit log.'),
+    p && h('div', { class: 'box' }, 'With the saved policy, the next clean-up removes ', h('b', null, plural(p.evidence, 'stored file', 'stored files')), ' and ', h('b', null, plural(p.runs, 'run', 'runs')), '. Stored evidence now: ' + d.usage.evidenceMb + ' MB.'),
+    can && h('div', { class: 'row', style: 'gap:10px;margin-top:12px' },
+      h('button', { class: 'btn solid', onclick: guard(async () => { await stSave('retention', { evidenceDays: Number(ev.value), runDays: Number(rn.value) }); t.retPrev = null; toast('Retention saved.'); }) }, 'Save'),
+      h('button', { class: 'btn', onclick: guard(async () => { if (!confirm('Clean up now with the saved policy? Removed evidence and runs cannot be brought back.')) return; const x = await api('/settings/retention/apply', {}); t.retPrev = null; toast('Removed ' + plural(x.evidence, 'file', 'files') + ' and ' + plural(x.runs, 'run', 'runs') + '.'); await stLoad(); }) }, icon('trash'), 'Clean up now'))));
+}
+function stCustom(d) {
+  const can = d.can.customFields;
+  const t = stState();
+  if (!t.cf) t.cf = d.sections.customFields.fields.map((f) => ({ ...JSON.parse(JSON.stringify(f)), saved: true }));
+  const list = t.cf;
+  const dirty = JSON.stringify(list.map(({ saved, ...x }) => x)) !== JSON.stringify(d.sections.customFields.fields);
+  const keyOf = (l) => l.toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_+|_+$/g, '').replace(/^(\d)/, 'f_$1').slice(0, 31) || 'field';
+  const row = (f, i) => h('tr', null,
+    h('td', null, h('input', { type: 'text', value: f.label, maxlength: 40, disabled: !can, 'aria-label': 'Field name', oninput: (e) => { f.label = e.target.value; if (!f.saved) f.key = keyOf(e.target.value); } }), h('div', { class: 'sub' }, 'Key: ' + f.key)),
+    h('td', null, h('select', { disabled: !can, 'aria-label': 'Field type', onchange: (e) => { f.type = e.target.value; render(); } }, [['text', 'Text'], ['number', 'Number'], ['select', 'List'], ['date', 'Date'], ['checkbox', 'Yes / No']].map(([v, l]) => h('option', { value: v, selected: f.type === v }, l)))),
+    h('td', null, f.type === 'select' ? h('input', { type: 'text', value: f.options.join(', '), disabled: !can, placeholder: 'Low, Medium, High', 'aria-label': 'Options', oninput: (e) => { f.options = e.target.value.split(',').map((x) => x.trim()).filter(Boolean); } }) : h('span', { class: 'muted' }, '—')),
+    h('td', { class: 'c' }, h('input', { type: 'checkbox', checked: f.required, disabled: !can, 'aria-label': 'Required', onchange: (e) => { f.required = e.target.checked; } })),
+    h('td', null, can && h('button', { class: 'ib', title: 'Remove', 'aria-label': 'Remove ' + f.label, onclick: () => { list.splice(i, 1); render(); } }, icon('trash'))));
+  return h('div', null, backLink(), stCard('st-cf', 'fields', 'Custom Fields', 'Extra details every test case can carry, such as Module owner, Risk or Release.', can, null,
+    list.length ? h('table', { class: 'rtable sttable cft' }, h('thead', null, h('tr', null, ['Field', 'Type', 'Options', 'Required', ''].map((x) => h('th', null, x)))), h('tbody', null, list.map(row))) : h('p', { class: 'muted small' }, 'No custom fields yet.'),
+    h('p', { class: 'muted small' }, 'Fields appear on each case. They describe the case and are not part of what its test checks, so changing them never needs approval. Removing a field hides its values.'),
+    can && h('div', { class: 'row', style: 'gap:10px;margin-top:10px' },
+      h('button', { class: 'btn', disabled: list.length >= 20, onclick: () => { list.push({ key: 'field_' + (list.length + 1), label: 'New field', type: 'text', options: [], required: false }); render(); } }, icon('plus'), 'Add field'),
+      h('button', { class: 'btn solid', disabled: !dirty, onclick: guard(async () => { await stSave('customFields', { fields: list.map(({ saved, ...x }) => x) }); t.cf = null; toast('Custom fields saved.'); }) }, 'Save'),
+      dirty && h('button', { class: 'btn', onclick: () => { t.cf = null; render(); } }, 'Discard'))));
+}
+function stWorkflow(d) {
+  const w = d.sections.workflow, can = d.can.workflow;
+  const lock = (l, sub) => h('div', { class: 'acrow' }, h('div', null, h('div', { class: 'lb' }, l), h('div', { class: 'sub' }, sub)), h('span', { class: 'sch green' }, icon('lock'), 'Always on'));
+  return h('div', null, backLink(), stCard('st-wf', 'route', 'Workflow & Approvals', 'How test cases and their tests are approved.', can, null,
+    h('div', { class: 'acrow big' }, h('div', null, h('div', { class: 'lb' }, 'Someone else approves'), h('div', { class: 'sub' }, 'A person who wrote or changed a case cannot approve its test or the change. Another test lead, QA manager, admin or owner must.')),
+      can ? h('label', { class: 'sw' }, h('input', { type: 'checkbox', checked: w.fourEyes, 'aria-label': 'Someone else approves', onchange: guard(async (e) => { await stSave('workflow', { fourEyes: e.target.checked }); toast(e.target.checked ? 'Four-eyes approval on.' : 'Four-eyes approval off.'); }) }), h('span')) : h('span', { class: 'sch ' + (w.fourEyes ? 'green' : 'grey') }, w.fourEyes ? 'On' : 'Off')),
+    lock('AI-written cases start as drafts', 'Cases from AI generation and the recorder wait for review before they can run.'),
+    lock('Approved versions never change', 'Editing an approved case creates a new version that needs approval; runs keep using the approved one until then.'),
+    lock('Tests are read before they run', 'Every test is code that acts on a live site; a person with approval rights approves it.'),
+    lock('AI only recommends', 'Failure analysis never changes approved tests, sign-in checks or security assertions.'),
+    lock('Production runs need confirmation', 'The application name is typed to confirm, and only roles allowed by the environment policy can run there.'),
+    h('p', { class: 'muted small', style: 'margin:10px 0 0' }, 'Approval of critical access changes (roles, deactivation, policies) is set in ', h('a', { href: '#/team', onclick: () => { acState().tab = S.user.canManage ? 'policies' : 'roles'; } }, 'Team & Access › Access Policies'), '.')));
+}
+function stProject(d) {
+  const p = d.sections.project, can = d.can.project;
+  const pre = h('input', { type: 'text', maxlength: 8, value: p.casePrefix, disabled: !can, style: 'width:120px;text-transform:uppercase' });
+  const pr = sel([['critical', 'Critical'], ['high', 'High'], ['medium', 'Medium'], ['low', 'Low']], p.defaultPriority), ty = sel(Object.entries(TYPE_LABEL2), p.defaultType);
+  if (!can) { pr.disabled = true; ty.disabled = true; }
+  return h('div', null, backLink(), stCard('st-proj', 'sliders', 'Project & Test Settings', 'Defaults for new test cases.', can, null,
+    h('div', { class: 'two' }, field('Case ID prefix (suggested for new cases)', pre), h('div')), h('div', { class: 'two' }, field('Default priority', pr), field('Default test type', ty)),
+    h('p', { class: 'muted small' }, 'Used when a person creates a case without choosing. Imported and AI-generated cases keep what they were given.'),
+    can && h('button', { class: 'btn solid', onclick: guard(async () => { await stSave('project', { casePrefix: pre.value.toUpperCase(), defaultPriority: pr.value, defaultType: ty.value }); toast('Project settings saved.'); }) }, 'Save')));
+}
+function stLicense(d) {
+  const u = d.usage;
+  const box = (n, l) => h('div', { class: 'ubox' }, h('b', null, Number(n).toLocaleString()), h('span', null, l));
+  return h('div', null, backLink(), stCard('st-lic', 'license', 'License & Usage', 'What this workspace uses.', false, null,
+    h('div', { class: 'ugrid' }, box(u.users, 'Active users'), box(u.applications, 'Applications'), box(u.cases, 'Test cases'), box(u.runsThisMonth, 'Runs this month'), box(u.resultsThisMonth, 'Case results this month'), box(u.aiTokensThisMonth, 'AI tokens this month'), box(u.evidenceMb, 'MB of stored evidence')),
+    h('p', { class: 'muted small' }, 'Plans, limits and billing come with the Subscription & Usage screen.')));
+}
+function stAiLog(d) {
+  const t = stState();
+  if (!t.log) { t.log = 'loading'; api('/settings/ai-activity?days=30').then((x) => { t.log = x; render(); }, (e) => { t.log = null; toast(e.message); }); }
+  const L = t.log && t.log !== 'loading' ? t.log : null;
+  const FEAT = { generation: 'Test generation', writing: 'Test writing', failureAnalysis: 'Failure analysis', assistant: 'Insights & advice', mapping: 'Import mapping' };
+  const money = (x) => (x == null ? '—' : '$' + Number(x).toFixed(x < 0.1 ? 4 : 2));
+  return h('div', null, backLink(), stCard('st-ailog', 'sparkle', 'AI Activity Log', 'Every call to the AI in the last 30 days. The text sent is not stored.', false, null,
+    !L ? h('p', { class: 'muted' }, 'Loading…') : [
+      h('div', { class: 'ugrid' }, L.byFeature.map((f) => h('div', { class: 'ubox' }, h('b', null, f.calls), h('span', null, (FEAT[f.feature] || f.feature) + ' · ' + Number(f.tokens || 0).toLocaleString() + ' tokens · ' + money(f.cost))))),
+      L.rows.length ? h('div', { style: 'overflow-x:auto' }, h('table', { class: 'rtable sttable' }, h('thead', null, h('tr', null, ['When', 'Who', 'Feature', 'Application', 'Model', 'Tokens', 'Cost'].map((x) => h('th', null, x)))),
+        h('tbody', null, L.rows.map((r) => h('tr', null, h('td', null, new Date(r.at).toLocaleString([], { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' })), h('td', null, h('span', { class: 'sub', style: 'color:var(--ink)' }, r.actor)),
+          h('td', null, FEAT[r.feature] || r.feature, !r.ok && h('span', { class: 'sch red', style: 'margin-left:6px' }, 'failed')), h('td', null, r.app || '—'), h('td', null, h('span', { class: 'sub' }, r.model)),
+          h('td', null, (r.input_tokens + r.output_tokens).toLocaleString()), h('td', null, money(r.cost))))))) : h('p', { class: 'muted small' }, 'No AI calls in the last 30 days.')]));
 }
 
 // ---------- application ----------
@@ -4210,11 +4675,11 @@ function renderRuns(main) {
 const whenShort = (iso) => (iso ? new Date(iso).toLocaleString([], { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) : '—');
 const LAST = { started: ['pending_review', 'Started'], passing: ['approved', 'Passed'], failing: ['rejected', 'Failed'], failed: ['rejected', 'Did not finish'], cancelled: ['pending_review', 'Cancelled'], skipped: ['pending_review', 'Skipped'], missed: ['pending_review', 'Missed'], finished: ['approved', 'Finished'] };
 async function loadSchedule(appId) {
-  const [s, a] = await Promise.all([api('/apps/' + appId + '/schedules'), api('/alerts')]);
-  S.schedules = s.schedules; S.alerts = a.alerts;
+  const s = await api('/apps/' + appId + '/schedules');
+  S.schedules = s.schedules;
 }
 function renderSchedule(main, r) {
-  const can = S.user.canApprove, canAlerts = S.user.canManage, appId = r.id;
+  const can = S.user.canApprove, appId = r.id;
   const reload = async () => { await loadSchedule(appId); render(); };
   const table = S.schedules.length
     ? h('table', null, h('thead', null, h('tr', null, ['Name', 'When', 'Next run', 'Last result', ''].map((x) => h('th', null, x)))),
@@ -4251,33 +4716,12 @@ function renderSchedule(main, r) {
     await reload(); toast('Schedule added.');
   }, smsg);
 
-  // ---- alerts ----
-  const a = S.alerts;
-  const amsg = h('div', { class: 'msg', hidden: true, role: 'alert' });
-  const emails = h('textarea', { placeholder: 'one email address per line', maxlength: 2000 }); emails.value = a.emails.join('\n');
-  const hook = h('input', { type: 'url', placeholder: 'https://hooks.slack.com/services/…', maxlength: 500, autocomplete: 'off' }); hook.value = a.webhookUrl || '';
-  const onFail = h('input', { type: 'checkbox', checked: a.onFailure }), onFix = h('input', { type: 'checkbox', checked: a.onRecovery }), schedOnly = h('input', { type: 'checkbox', checked: a.scheduledOnly });
-  const collect = () => ({ emails: emails.value.split(/[\s,;]+/).map((x) => x.trim()).filter(Boolean), webhookUrl: hook.value.trim() || null, onFailure: onFail.checked, onRecovery: onFix.checked, scheduledOnly: schedOnly.checked });
-  const testBtn = h('button', { class: 'btn', type: 'button', style: 'justify-self:start', onclick: async () => {
-    testBtn.disabled = true; amsg.hidden = true;
-    try { const j = await api('/alerts/test', {}); showMsg(amsg, j.problems.length ? 'err' : 'ok', (j.sent.length ? 'Sent to: ' + j.sent.join(', ') + '. ' : '') + j.problems.join(' ')); await loadSchedule(appId); }
-    catch (err) { showMsg(amsg, 'err', err.message); } finally { testBtn.disabled = false; }
-  } }, 'Send a test alert');
-  const alertForm = form([
-    field('Email these addresses', emails), field('Also post to a webhook (Slack, Teams, Discord)', hook),
-    h('label', { class: 'check' }, onFail, 'Tell me when tests fail'), h('label', { class: 'check' }, onFix, 'Tell me when a failing application passes again'), h('label', { class: 'check' }, schedOnly, 'Only for scheduled runs, not runs started by hand'),
-  ], 'Save alerts', async () => { const j = await api('/alerts', collect(), 'PUT'); S.alerts = j.alerts; showMsg(amsg, 'ok', 'Saved. Use “Send a test alert” to check it arrives.'); }, amsg);
-  alertForm.append(testBtn);
-
   main.append(h('div', { class: 'setup' },
     h('div', { class: 'warn' }, 'Scheduled runs start by themselves, but only while this dashboard is running on a computer that is awake (the window from “npm run qa -- dashboard” must stay open). If it is closed at the time, that run is skipped and marked Missed. They wait in line behind any run already going.'),
     h('h2', { style: 'margin-top:18px' }, 'Schedules for ' + S.app.name), table,
     can ? [h('h3', { class: 'sub-h' }, 'Add a schedule'), smsg, addForm] : h('p', { class: 'muted' }, 'Your role cannot change schedules.'),
-    h('h2', { style: 'margin-top:28px' }, 'Alerts (for every application in this workspace)'),
-    !a.emailIsReal && h('div', { class: 'warn' }, 'Email is not set up on this computer (RESEND_API_KEY and QA_MAIL_FROM in .env), so alert emails would only be printed in the dashboard window. A webhook works without it.'),
-    a.lastSentAt && h('p', { class: 'muted small' }, 'Last alert sent ' + ago(a.lastSentAt) + '.'),
-    a.lastError && h('div', { class: 'msg err' }, 'The last alert had a problem: ' + a.lastError),
-    canAlerts ? [amsg, alertForm] : h('div', { class: 'box' }, (a.emails.length || a.webhookUrl ? 'Alerts go to ' + [...a.emails, a.webhookUrl ? 'a webhook' : null].filter(Boolean).join(', ') + '. ' : 'No alerts are set up. ') + 'Only owners and admins can change this.')));
+    h('h2', { style: 'margin-top:28px' }, 'Alerts'),
+    h('div', { class: 'box' }, 'Who is told about failures, defects and approvals (email, Slack, Microsoft Teams, in-app) is set for the whole workspace in ', h('a', { href: '#/settings', onclick: () => { stState().focus = 'notifications'; } }, 'Settings › Notifications & Alerts'), '.')));
 }
 
 // ---------- compile, map and record ----------
@@ -5309,6 +5753,8 @@ async function boot() {
   document.body.classList.remove('authing');
   try { const d = await api('/apps'); S.apps = d.apps; S.active = d.active; if (d.maxParallel) S.maxParallel = d.maxParallel; } catch (e) { if (S.user) toast(e.message); }
   try { const v = Number(localStorage.getItem('qa_parallel')); if (v >= 1) S.parallel = Math.min(v, S.maxParallel); } catch { /* storage unavailable */ }
+  // The workspace's date and number formats.
+  api('/settings').then((x) => { stState().data = x; applyOrgFormats(x.sections.organization); if (route().page === 'settings') render(); }, () => undefined);
   await onRoute();
   if (S.active && ((S.active.state === 'running' && !S.active.busy) || (S.active.queued || []).length)) pollActive();
 }
