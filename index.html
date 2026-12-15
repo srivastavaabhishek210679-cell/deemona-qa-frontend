@@ -1115,7 +1115,11 @@ async function call(url, body, method) {
   const opt = body === undefined && !method ? undefined : { method: method || 'POST', headers: { 'Content-Type': 'application/json', 'X-QA-Dashboard': '1' }, body: body === undefined ? undefined : JSON.stringify(body) };
   const r = await fetch(url, opt);
   const j = await r.json().catch(() => ({}));
-  if (!r.ok) { const e = new Error(j.error || 'Request failed (' + r.status + ')'); e.status = r.status; e.body = j; throw e; }
+  if (!r.ok) {
+    // A form problem names the field and what is wrong, not only "Invalid input."
+    const why = Array.isArray(j.details) && j.details.length ? ' ' + j.details.slice(0, 3).map((d) => String(d).replace(/^[\w.]+: /, '')).join(' ') : '';
+    const e = new Error((j.error || 'Request failed (' + r.status + ')') + why); e.status = r.status; e.body = j; throw e;
+  }
   return j;
 }
 // The session ended (or the person was signed out elsewhere): go back to the sign-in page.
@@ -3750,6 +3754,8 @@ function caseDialog(appId, c, onDone) {
     const type = h('select', null, TYPES.map(([v, l]) => h('option', { value: v }, l)));
     const tags = h('input', { type: 'text', maxlength: 300, placeholder: 'smoke, login (comma separated)' });
     let full = null;
+    // A case written as step rows (table) is edited on its own page, so the plain steps box is not shown.
+    const rowsNote = editing && c.stepRows && c.stepRows.length ? h('div', { class: 'note', style: 'margin:0' }, 'This case has its steps as a table. Edit the steps on the case page; the other fields can be changed here.') : null;
     if (editing) {
       title.value = c.title; sec.value = c.section; prio.value = c.priority || 'medium'; type.value = c.testType || 'functional'; tags.value = (c.tags || []).join(', ');
       steps.value = 'Loading…'; steps.disabled = exp.disabled = true;
