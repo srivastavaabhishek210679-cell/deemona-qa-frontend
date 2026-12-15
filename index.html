@@ -657,6 +657,50 @@
   .rrmedia figcaption { padding: 8px 10px; font-size: 12.5px; display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
   @media (max-width: 1250px) { .rrkpis { grid-template-columns: repeat(3, minmax(0, 1fr)); } .rrk:nth-child(3n) { border-right: 0; } .rrgrid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); } .rrside { grid-column: 1 / -1; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); } }
   @media (max-width: 1000px) { .rrgrid { grid-template-columns: 1fr; } .rrfail { grid-template-columns: 1fr; } }
+  /* ---- application setup ---- */
+  .sukpis { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)) auto; gap: 10px; margin-bottom: 14px; align-items: center; }
+  .sukpis .kpi2 { padding: 10px 12px; } .sukpis .kpi2 .n { font-size: 19px; } .sukpis .kpi2 .l { font-size: 11.5px; line-height: 1.25; } .sukpis .kpi2 { gap: 8px; } .sukpis .kpi2 .ico { width: 28px; height: 28px; flex: none; } .sukpis .kpi2 .ico { width: 32px; height: 32px; }
+  .sugrid { display: grid; grid-template-columns: 240px minmax(0, 1fr) 280px; gap: 14px; align-items: start; }
+  .sulist { margin: 0; padding: 12px; } .sulist h3 { margin: 0 0 10px; font-size: 14px; display: flex; gap: 7px; align-items: center; } .sulist h3 .ic { width: 16px; height: 16px; color: #2457d6; }
+  .sulist { min-width: 0; } .suitems { display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; max-height: 640px; overflow: auto; }
+  .sulist .srch { position: relative; } .sulist .srch input { padding: 7px 10px 7px 32px; font-size: 12.5px; width: 100%; min-width: 0; box-sizing: border-box; } .sulist .srch .ic { position: absolute; top: 8px; left: 10px; width: 15px; height: 15px; color: var(--muted); }
+  .sulist .fsel { padding: 6px 4px; font-size: 12px; flex: none; } .suitem, .suitem:hover, .suitem * { text-decoration: none !important; }
+  .suitem { display: flex; gap: 9px; align-items: center; padding: 8px; border-radius: 10px; color: var(--ink); text-decoration: none; border: 1px solid transparent; }
+  .suitem:hover { background: var(--soft); } .suitem.on { background: #eef3fe; border-color: #c9d8fb; }
+  .suitem i { width: 30px; height: 30px; border-radius: 8px; color: #fff; display: grid; place-items: center; font-style: normal; font-weight: 700; flex: none; }
+  .suitem b { font-size: 13px; display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .suitem .sub { font-size: 11px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .suitem .sch { font-size: 10.5px; padding: 2px 6px; flex: none; }
+  .sumain { margin: 0; padding: 0; min-width: 0; }
+  .suhead { display: flex; gap: 10px; align-items: center; padding: 14px 16px 10px; flex-wrap: wrap; } .suhead > div { flex: 1 1 320px !important; } .suhead h2 { margin: 0; font-size: 17px; } .suhead .sub { color: var(--muted); font-size: 12px; }
+  .sutabs { display: flex; flex-wrap: wrap; border-bottom: 1px solid var(--line); padding: 0 10px; }
+  .sutabs button { background: none; border: 0; border-bottom: 2px solid transparent; padding: 10px 6px; font: inherit; font-size: 12px; color: var(--muted); cursor: pointer; display: flex; gap: 6px; align-items: center; white-space: nowrap; }
+  .sutabs button.on { color: #2457d6; border-bottom-color: #2457d6; font-weight: 650; }
+  .sutabs .num { width: 18px; height: 18px; border-radius: 50%; background: var(--soft); display: grid; place-items: center; font-size: 10.5px; } .sutabs button.on .num { background: #2457d6; color: #fff; }
+  .sutabs button.done .num { background: #16a34a; color: #fff; } .sutabs .num .ic { width: 11px; height: 11px; }
+  .subody { padding: 16px; }
+  .suform h3 { margin: 0 0 10px; font-size: 14px; } .suform label.f, .suform div.f { display: grid; gap: 5px; font-size: 13px; color: var(--muted); margin-bottom: 12px; position: relative; }
+  .suform .two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; } .suform .three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+  .suform input[type=text], .suform input[type=password], .suform select, .suform textarea { width: 100%; box-sizing: border-box; } .suform textarea { font: inherit; font-size: 13px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 9px; } .suform textarea.mono { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12px; }
+  .suform .cnt { position: absolute; right: 8px; bottom: 6px; } .suform label.check { display: flex; gap: 8px; align-items: center; font-size: 13px; margin: 8px 0 12px; color: var(--ink); }
+  .types { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+  .tcard2 { position: relative; border: 1.5px solid var(--line); background: var(--panel); border-radius: 11px; padding: 10px; display: grid; gap: 3px; justify-items: start; text-align: left; font: inherit; cursor: pointer; color: var(--ink); }
+  .tcard2 b { font-size: 13px; } .tcard2 .sub { font-size: 11px; color: var(--muted); } .tcard2 .ti { color: #2457d6; } .tcard2 .ti .ic { width: 18px; height: 18px; }
+  .tcard2.on { border-color: #2457d6; background: #f3f7ff; } .tcard2 .tick { position: absolute; top: 8px; right: 8px; width: 18px; height: 18px; border-radius: 50%; background: #2457d6; color: #fff; display: grid; place-items: center; } .tcard2 .tick .ic { width: 11px; height: 11px; }
+  .tcard2:disabled { cursor: default; }
+  .tagbox { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; border: 1px solid var(--line); border-radius: 9px; padding: 6px; background: var(--panel); }
+  .tagbox input { border: 0 !important; flex: 1; min-width: 120px; padding: 4px !important; background: transparent !important; box-shadow: none !important; }
+  .tagc { background: #eef3fe; color: #2457d6; border-radius: 6px; padding: 3px 6px 3px 8px; font-size: 12px; display: inline-flex; gap: 4px; align-items: center; }
+  .tagc button { background: none; border: 0; cursor: pointer; color: inherit; font-size: 14px; line-height: 1; padding: 0 2px; }
+  .suside { display: grid; gap: 14px; min-width: 0; } .suside .panel { margin: 0; padding: 14px; } .suside h3 { margin: 0; font-size: 14px; display: flex; gap: 7px; align-items: center; } .suside h3 .ic { width: 16px; height: 16px; color: #2457d6; }
+  .pbar { height: 8px; border-radius: 8px; background: var(--soft); overflow: hidden; } .pbar i { display: block; height: 100%; background: #16a34a; border-radius: 8px; }
+  .psteps { display: grid; gap: 2px; margin-top: 10px; }
+  .pstep { display: flex; gap: 8px; align-items: center; background: none; border: 0; padding: 6px 2px; font: inherit; font-size: 12.5px; color: var(--ink); cursor: pointer; text-align: left; border-radius: 6px; } .pstep:hover { background: var(--soft); }
+  .pstep .sch { font-size: 10.5px; padding: 2px 6px; }
+  .pdot { width: 18px; height: 18px; border-radius: 50%; border: 1.5px solid #cbd5e1; display: grid; place-items: center; flex: none; } .pdot.ok { background: #16a34a; border-color: #16a34a; color: #fff; } .pdot .ic { width: 11px; height: 11px; }
+  .qagrid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; } .qab { display: flex; align-items: center; gap: 6px; justify-content: flex-start; font-size: 12px; padding: 8px; white-space: normal; text-align: left; line-height: 1.25; } .qab .ic { flex: none; width: 15px; height: 15px; }
+  .nextp { background: #f3f7ff; border-color: #dbe6fd; } .nextp ul { margin: 8px 0 0; padding-left: 18px; display: grid; gap: 6px; font-size: 12.5px; } .nextp .linkb { text-align: left; font-size: 12.5px; padding: 0; }
+  @media (max-width: 1350px) { .sugrid { grid-template-columns: 230px minmax(0, 1fr); } .suside { grid-column: 1 / -1; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); } .sukpis { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  @media (max-width: 900px) { .sugrid { grid-template-columns: 1fr; } .types { grid-template-columns: 1fr 1fr; } .suform .two, .suform .three { grid-template-columns: 1fr; } }
   /* ---- settings ---- */
   .stgrid { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 14px; align-items: start; }
   .stmenu { padding: 12px 8px; margin: 0; position: sticky; top: 12px; display: grid; gap: 2px; }
@@ -1118,6 +1162,7 @@ const route = () => {
   if (['login', 'register', 'forgot', 'reset', 'verify', 'team', 'apps', 'runs', 'cases', 'ai', 'reports', 'settings', 'import', 'generate', 'recorder', 'integrations', 'schedules', 'notifications'].includes(p[0])) return { page: p[0] };
   if (p[0] === 'app' && p[1] && p[2] === 'case' && p[3]) return { page: 'case', id: p[1], case: decodeURIComponent(p[3]) };
   if (p[0] === 'run' && p[1]) return { page: 'run', id: p[1] };
+  if (p[0] === 'setup') return { page: 'setup', id: p[1] || null };
   if (p[0] === 'app' && p[1]) return { page: 'app', id: p[1], case: null };
   return { page: 'home' };
 };
@@ -1233,7 +1278,7 @@ function renderNav() {
   const ig = S.navImport ?? ['import', 'generate'].includes(r.page);
   nav.replaceChildren(...[
     link('#/', r.page === 'home', 'home', 'Dashboard'),
-    link('#/apps', r.page === 'apps' || r.page === 'app', 'layers2', 'Applications'),
+    link('#/apps', r.page === 'apps' || r.page === 'app' || r.page === 'setup', 'layers2', 'Applications'),
     link('#/cases', r.page === 'cases' || r.page === 'case', 'list', 'Test Cases'),
     h('button', { class: 'grp' + (ig ? ' open' : ''), 'aria-expanded': ig ? 'true' : 'false', onclick: () => { S.navImport = !ig; renderNav(); } }, icon('import'), h('span', null, 'Import & Generate'), h('span', { class: 'chev', style: 'display:contents' }, icon('chevron', 'chev'))),
     ig && h('div', { class: 'sub' }, link('#/import', r.page === 'import', 'doc', 'Import Test Cases'), link('#/generate', r.page === 'generate', 'sparkle', 'AI Test Generation')),
@@ -1333,6 +1378,7 @@ function crumbs() {
   const parts = [];
   if (r.page === 'app') { const a = S.apps.find((x) => x.id === r.id); parts.push(['#/apps', 'Applications'], [null, a ? a.name : '…']); }
   else if (r.page === 'case') parts.push(['#/cases', 'Test Cases'], [null, r.case]);
+  else if (r.page === 'setup') parts.push(['#/apps', 'Applications'], [null, 'Application Registration & Setup']);
   else if (r.page === 'run') parts.push(['#/runs', 'Test Runs'], [null, 'Run Results & Execution Details']);
   else if (r.page === 'import') parts.push([null, 'Import & Generate'], [null, 'Import Test Cases']);
   else if (r.page === 'generate') parts.push([null, 'Import & Generate'], [null, 'AI Test Generation']);
@@ -1572,12 +1618,12 @@ function regCard(a) {
     menuOpen && h('div', { class: 'kmenu', onclick: (e) => e.stopPropagation() },
       h('button', { onclick: () => { S.kmenu = null; goApp(a, 'cases'); } }, icon('layers2'), 'Open workspace'),
       can && h('button', { onclick: () => { S.kmenu = null; render(); openEditApp(a); } }, icon('edit'), 'Edit details'),
-      can && h('button', { onclick: () => { S.kmenu = null; goApp(a, 'setup'); } }, icon('key'), 'Logins and import'),
+      h('button', { onclick: () => { S.kmenu = null; location.hash = '#/setup/' + a.id; } }, icon('gear'), a.status === 'setup' ? 'Continue setup' : 'Application setup'),
       h('button', { onclick: () => { S.kmenu = null; goApp(a, 'schedule'); } }, icon('sched'), 'Schedules and alerts'),
       can && a.status === 'active' && h('button', { onclick: guard(async () => { S.kmenu = null; await setAppStatus(a, 'inactive'); }) }, icon('pause'), 'Mark inactive'),
-      can && a.status !== 'active' && h('button', { onclick: guard(async () => { S.kmenu = null; await setAppStatus(a, 'active'); }) }, icon('restore'), a.status === 'archived' ? 'Restore' : 'Mark active'),
+      can && a.status !== 'active' && a.status !== 'setup' && h('button', { onclick: guard(async () => { S.kmenu = null; await setAppStatus(a, 'active'); }) }, icon('restore'), a.status === 'archived' ? 'Restore' : 'Mark active'),
       can && a.status !== 'archived' && h('button', { class: 'danger', onclick: guard(async () => { S.kmenu = null; await setAppStatus(a, 'archived'); }) }, icon('archive'), 'Archive')));
-  const runBtn = S.user.canRun && h('button', { class: 'btn', disabled: !active || !a.approved || busyFor(a.id), title: !active ? 'Mark the application active to run it' : !a.approved ? 'No approved tests yet' : 'Run every approved test', onclick: guard(async () => { await runApproved(a); render(); }) }, icon('play'), 'Run Tests');
+  const runBtn = S.user.canRun && h('button', { class: 'btn', disabled: !active || !a.approved || busyFor(a.id), title: a.status === 'setup' ? 'Finish and publish its setup to run it' : !active ? 'Mark the application active to run it' : !a.approved ? 'No approved tests yet' : 'Run every approved test', onclick: guard(async () => { await runApproved(a); render(); }) }, icon('play'), 'Run Tests');
   return h('div', { class: 'areg ' + a.status },
     h('div', { class: 'top1' },
       h('span', { class: 'logo', style: 'background:linear-gradient(135deg,' + appColor(a.id) + ',' + appColor(a.id) + 'cc)' }, a.name.charAt(0).toUpperCase()),
@@ -1587,7 +1633,7 @@ function regCard(a) {
       h('div', { class: 'right' }, h('div', { class: 'side' },
         h('div', { class: 'row', style: 'gap:14px;flex-wrap:nowrap' },
           h('div', { class: 'lr' }, icon('calendar'), h('div', null, h('span', { class: 'muted' }, 'Last Run'), h('b', null, lr ? ago(lr.at) : 'Not run yet'))),
-          h('span', { class: 'sdot ' + a.status }, h('i'), a.status.charAt(0).toUpperCase() + a.status.slice(1)),
+          h('span', { class: 'sdot ' + a.status }, h('i'), a.status === 'setup' ? 'In Setup' : a.status.charAt(0).toUpperCase() + a.status.slice(1)),
           kmenu)),
       h('div', { class: 'nums' },
         h('div', null, h('div', { class: 'l' }, 'Test Cases'), h('div', { class: 'v' }, t)),
@@ -1606,7 +1652,7 @@ function regCard(a) {
 function renderApps(main) {
   const f = S.af || (S.af = { tab: 'all', q: '', health: '', view: 'list', page: 1, per: 10 });
   main.append(topBar('Applications Management', 'Manage and monitor all your registered applications, environments and testing progress.', false, {
-    icon: 'layers2', action: S.user.canApprove && h('button', { class: 'btn solid big', onclick: openRegisterApp }, icon('plus'), 'Register New Application') }), h('div', { id: 'banner-slot' }, bannerEl() || ''));
+    icon: 'layers2', action: S.user.canApprove && h('button', { class: 'btn solid big', onclick: () => suRegisterDialog() }, icon('plus'), 'Register New Application') }), h('div', { id: 'banner-slot' }, bannerEl() || ''));
   const live = S.apps.filter((a) => a.status !== 'archived');
   const t = { cases: 0, passed: 0, failed: 0, pending: 0 };
   for (const a of live) { t.cases += a.cases; t.passed += (a.health || {}).passing || 0; t.failed += (a.health || {}).failing || 0; t.pending += a.pending_review; }
@@ -1618,7 +1664,7 @@ function renderApps(main) {
     k('red', 'x', '#fbd9d6', '#d93a30', t.failed, 'Failed', '(' + pct(t.failed, t.cases) + '%)', '#d93a30'),
     k('amber', 'clock', '#fde9c2', '#c48500', t.pending, 'Pending Review', '(' + pct(t.pending, t.cases) + '%)', 'var(--muted)')));
   const count = (st) => S.apps.filter((a) => (st === 'all' ? a.status !== 'archived' : a.status === st)).length;
-  const tabs = [['all', 'All Applications'], ['active', 'Active'], ['inactive', 'Inactive'], ['archived', 'Archived']];
+  const tabs = [['all', 'All Applications'], ['active', 'Active'], ['setup', 'In Setup'], ['inactive', 'Inactive'], ['archived', 'Archived']];
   const q = f.q.trim().toLowerCase();
   const healthOf = (a) => { const hl = a.health || {}; return hl.failing ? 'failing' : !a.lastRun ? 'notrun' : hl.neverRun ? 'partial' : 'passing'; };
   const rows = S.apps.filter((a) => (f.tab === 'all' ? a.status !== 'archived' : a.status === f.tab))
@@ -4218,6 +4264,322 @@ function faImpactTab(f) {
           h('button', { class: 'btn small', onclick: guard(() => faRerun(d.run.id, d.failed.filter((x) => x.module === m.module).map((x) => x.caseId))) }, icon('rotate'), 'Re-run failed'),
           h('button', { class: 'btn small', onclick: guard(async () => { if (!confirm('Run every approved test in ' + m.module + ' (' + m.approvedTests + ')?')) return; const x = await withProd((c) => api('/apps/' + d.run.appId + '/runs', { suite: 'module:' + m.module, name: d.run.appName + ' – ' + m.module + ' after fix', confirmProduction: c ? c.name : undefined })); if (x) { toast('Module run started.'); S.dismissed = null; await pollActive(); } }) }, icon('play'), 'Run module'))))))));
 }
+// ---------- Application Registration & Setup ----------
+const APP_TYPES = [['web', 'Web', 'Browser-based application', 'globe'], ['mobile', 'Mobile', 'Android / iOS / Hybrid', 'phone'], ['api', 'API / Service', 'REST / SOAP / Microservices', 'code'], ['desktop', 'Desktop', 'Windows / Mac application', 'monitor']];
+const TECH = {
+  frontend: ['React', 'Next.js', 'Angular', 'Vue', 'Svelte', 'Flutter', 'React Native', 'Android (Kotlin)', 'iOS (Swift)', 'jQuery / server pages', '.NET MVC'],
+  backend: ['Node.js', 'Express', 'NestJS', 'Java / Spring', 'Python / Django', 'Python / FastAPI', '.NET', 'PHP / Laravel', 'Go', 'Ruby on Rails'],
+  database: ['PostgreSQL', 'MySQL', 'SQL Server', 'Oracle', 'MongoDB', 'SQLite', 'Firebase', 'DynamoDB'],
+};
+const SETUP_TABS = [['basic', 'Basic Details', 'doc'], ['environments', 'Environments', 'globe'], ['integrations', 'Integrations', 'plug'], ['test', 'Test Setup', 'flask'], ['data', 'Test Data', 'database'], ['team', 'Team & Access', 'users']];
+const APP_STATUS = { active: ['green', 'Active'], setup: ['amber', 'In Setup'], inactive: ['grey', 'Inactive'], archived: ['grey', 'Archived'] };
+Object.assign(ICONS, {
+  phone: '<rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 18h2"/>',
+  monitor: '<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>',
+  code: '<path d="m8 7-5 5 5 5M16 7l5 5-5 5M13.5 4.5l-3 15"/>',
+  flask: '<path d="M9 3h6M10 3v6l-5.5 9.5A2 2 0 0 0 6.2 21h11.6a2 2 0 0 0 1.7-2.5L14 9V3"/><path d="M7.5 15h9"/>',
+  wifi: '<path d="M2.5 9a14 14 0 0 1 19 0M5.5 12.5a9.5 9.5 0 0 1 13 0M8.6 16a5 5 0 0 1 6.8 0"/><circle cx="12" cy="19" r="1.2" fill="currentColor"/>',
+});
+
+function suState() { if (!S.su) S.su = { id: null, tab: 'basic', q: '', filter: '', reg: null, d: null, draft: {} }; return S.su; }
+async function suLoadRegistry() { suState().reg = await api('/app-registry'); }
+async function suLoadApp(id) {
+  const t = suState();
+  t.d = await api('/apps/' + id + '/setup');
+  t.draft = {};
+  if (!stState().data) stState().data = await api('/settings').catch(() => null);
+}
+async function suRefresh() {
+  const t = suState();
+  await suLoadRegistry();
+  if (t.id) await suLoadApp(t.id);
+  S.apps = (await api('/apps')).apps;
+  render();
+}
+
+function renderAppSetup(main, r) {
+  const t = suState();
+  if (r.id && t.id !== r.id) { t.id = r.id; t.d = null; t.tab = S.suNextTab || 'basic'; S.suNextTab = null; }
+  if (!t.reg) { main.append(topBar('Application Registration & Setup', 'Register a new application, configure its details, environments, integrations and testing settings.', false, { icon: 'layers2' }), h('div', { class: 'panel muted' }, 'Loading…')); suLoadRegistry().then(render, (e) => toast(e.message)); return; }
+  const reg = t.reg;
+  if (!t.id && reg.apps.length) { const first = reg.apps.find((a) => a.status === 'setup') || reg.apps[0]; location.replace('#/setup/' + first.id); return; }
+  if (t.id && !t.d) { main.append(topBar('Application Registration & Setup', 'Register a new application, configure its details, environments, integrations and testing settings.', false, { icon: 'layers2' }), h('div', { class: 'panel muted' }, 'Loading…')); suLoadApp(t.id).then(render, (e) => { toast(e.message); t.id = null; location.hash = '#/setup'; }); return; }
+  main.append(topBar('Application Registration & Setup', 'Register a new application, configure its details, environments, integrations and testing settings.', false, { icon: 'layers2' }));
+  const k = reg.kpi;
+  const kc = (ic, bg, fg, n, l) => h('div', { class: 'kpi2' }, h('span', { class: 'ico', style: 'background:' + bg + ';color:' + fg }, icon(ic)), h('div', null, h('div', { class: 'n' }, n), h('div', { class: 'l' }, l)));
+  main.append(h('div', { class: 'sukpis' },
+    kc('layers2', '#e4ecfd', '#2457d6', k.total, 'Total Applications'), kc('checkc', '#d4f2df', '#16a34a', k.active, 'Active'), kc('clock', '#fde9c2', '#c48500', k.setup, 'In Setup'),
+    kc('pause', '#eef2f7', '#64748b', k.inactive, 'Inactive'), kc('globe', '#e4ecfd', '#2457d6', k.web, 'Web Apps'), kc('phone', '#ede7fd', '#6d4fe0', k.mobile, 'Mobile Apps'), kc('code', '#e3f6f5', '#0f8a83', k.api, 'API / Service'),
+    S.user.canApprove && h('button', { class: 'btn solid big', onclick: () => suRegisterDialog() }, icon('plus'), 'Register Application')));
+  if (!reg.apps.length) { main.append(h('div', { class: 'panel empty' }, h('p', null, 'No applications yet.'), S.user.canApprove && h('button', { class: 'btn solid', onclick: () => suRegisterDialog() }, icon('plus'), 'Register Application'))); return; }
+  main.append(h('div', { class: 'sugrid' }, suList(reg), suMain(t.d), suSide(t.d)));
+}
+
+function suList(reg) {
+  const t = suState();
+  const q = t.q.trim().toLowerCase();
+  const rows = reg.apps.filter((a) => (!q || (a.name + ' ' + a.code + ' ' + a.description + ' ' + a.tags.join(' ')).toLowerCase().includes(q)) && (!t.filter || a.status === t.filter || a.appType === t.filter));
+  const typeLabel = (a) => (APP_TYPES.find((x) => x[0] === a.appType) || ['', 'Web'])[1];
+  const qbox = h('input', { id: 'su-q', type: 'search', placeholder: 'Search application…', value: t.q, 'aria-label': 'Search applications', oninput: (e) => { t.q = e.target.value; clearTimeout(S.suQ); S.suQ = setTimeout(() => { render(); const el = document.getElementById('su-q'); if (el) { el.focus(); el.setSelectionRange(el.value.length, el.value.length); } }, 200); } });
+  return h('div', { class: 'panel sulist' }, h('h3', null, icon('layers2'), 'Applications (' + reg.apps.length + ')'),
+    h('div', { class: 'row', style: 'gap:6px;flex-wrap:nowrap;margin-bottom:8px' }, h('div', { class: 'srch', style: 'flex:1;min-width:0' }, icon('search'), qbox),
+      h('select', { class: 'fsel' + (t.filter ? ' on' : ''), 'aria-label': 'Filter applications', style: 'width:84px', title: 'Filter', onchange: (e) => { t.filter = e.target.value; render(); } },
+        [['', 'All'], ['active', 'Active'], ['setup', 'In Setup'], ['inactive', 'Inactive'], ['web', 'Web'], ['mobile', 'Mobile'], ['api', 'API / Service'], ['desktop', 'Desktop']].map(([v, l]) => h('option', { value: v, selected: t.filter === v }, l)))),
+    h('div', { class: 'suitems' }, rows.map((a) => h('a', { class: 'suitem' + (a.id === t.id ? ' on' : ''), href: '#/setup/' + a.id },
+      h('i', { style: 'background:' + appColor(a.id) }, a.name.charAt(0).toUpperCase()),
+      h('div', { style: 'min-width:0;flex:1' }, h('b', null, a.name), h('div', { class: 'sub' }, typeLabel(a) + (a.description ? ' · ' + a.description : ''))),
+      h('span', { class: 'sch ' + APP_STATUS[a.status][0] }, APP_STATUS[a.status][1])))),
+    h('div', { class: 'muted small', style: 'margin-top:8px' }, 'Showing ' + rows.length + ' of ' + reg.apps.length + ' applications'));
+}
+
+function suMain(d) {
+  const t = suState();
+  const a = d.app, can = d.can.edit;
+  const done = Object.fromEntries(d.progress.steps.map((s) => [s.id, s.done]));
+  const tabsEl = h('div', { class: 'sutabs', role: 'tablist' }, SETUP_TABS.map(([v, l], i) => h('button', { role: 'tab', class: (t.tab === v ? 'on' : '') + (done[v] ? ' done' : ''), onclick: () => { t.tab = v; render(); } },
+    h('span', { class: 'num' }, done[v] ? icon('check') : String(i + 1)), l)));
+  const body = t.tab === 'basic' ? suBasic(d) : t.tab === 'environments' ? suEnvs(d) : t.tab === 'integrations' ? suInts(d) : t.tab === 'test' ? suTest(d) : t.tab === 'data' ? suData(d) : suTeam(d);
+  const saveCurrent = async () => { const f = t.saver; if (f) await f(); };
+  const st = APP_STATUS[a.status];
+  return h('section', { class: 'panel sumain' },
+    h('div', { class: 'suhead' }, h('span', { class: 'sti' }, icon('gear')), h('div', { style: 'min-width:0;flex:1' }, h('h2', null, a.name + ' – Application Setup'), h('div', { class: 'sub' }, 'Configure application details, environments, integrations and testing preferences.')),
+      h('span', { class: 'sch ' + st[0] }, st[1]),
+      can && h('button', { class: 'btn', onclick: guard(async () => { await saveCurrent(); toast(a.status === 'setup' ? 'Draft saved.' : 'Saved.'); await suRefresh(); }) }, icon('save'), a.status === 'setup' ? 'Save Draft' : 'Save'),
+      can && a.status === 'setup' && h('button', { class: 'btn solid', disabled: false, title: d.progress.canPublish ? 'Make the application runnable' : 'Finish Basic Details, Environments and Test Setup first',
+        onclick: guard(async () => {
+          await saveCurrent();
+          await suLoadApp(a.id);
+          if (!suState().d.progress.canPublish) { render(); throw new Error('Finish these steps first: ' + suState().d.progress.steps.filter((s) => s.required && !s.done).map((s) => s.label).join(', ') + '.'); }
+          if (!confirm('Publish ' + a.name + '? It becomes runnable. Publishing does not give anyone access, add production logins or start a run.')) return;
+          await api('/apps/' + a.id + '/publish', {}); toast(a.name + ' is published. Nothing ran; start a run when you are ready.'); await suRefresh();
+        }) }, icon('upload'), 'Publish Setup')),
+    tabsEl, h('div', { class: 'subody' }, body));
+}
+
+// ---- step 1 ----
+function suBasic(d) {
+  const t = suState();
+  const a = d.app, can = d.can.edit;
+  const v = t.draft.basic || (t.draft.basic = { name: a.name, code: a.code, description: a.description, appType: a.appType, tech: { ...a.tech }, tags: [...a.tags] });
+  const inp = (key, attrs) => h('input', { type: 'text', value: v[key], disabled: !can, oninput: (e) => { v[key] = e.target.value; }, ...attrs });
+  const desc = h('textarea', { rows: 3, maxlength: 300, disabled: !can, oninput: (e) => { v.description = e.target.value; cnt.textContent = e.target.value.length + ' / 300'; } }); desc.value = v.description;
+  const cnt = h('span', { class: 'muted small cnt' }, v.description.length + ' / 300');
+  const techSel = (k, label) => {
+    const id = 'su-tech-' + k;
+    return h('label', { class: 'f' }, label, h('input', { type: 'text', list: id, maxlength: 60, value: v.tech[k] || '', placeholder: 'Choose or type', disabled: !can, oninput: (e) => { v.tech[k] = e.target.value; } }), h('datalist', { id }, TECH[k].map((o) => h('option', { value: o }))));
+  };
+  const tagIn = h('input', { type: 'text', maxlength: 30, placeholder: 'Add tag…', disabled: !can, onkeydown: (e) => { if ((e.key === 'Enter' || e.key === ',') && e.target.value.trim()) { e.preventDefault(); const x = e.target.value.trim().toLowerCase(); if (!v.tags.includes(x) && v.tags.length < 20) v.tags.push(x); render(); setTimeout(() => { const el = document.getElementById('su-tag'); if (el) el.focus(); }, 0); } } });
+  tagIn.id = 'su-tag';
+  t.saver = async () => {
+    if (!can) return;
+    await api('/apps/' + a.id + '/setup/basic', { name: v.name, code: v.code.toUpperCase(), description: v.description, appType: v.appType, tech: Object.fromEntries(Object.entries(v.tech).filter(([, x]) => x)), tags: v.tags });
+  };
+  return h('div', { class: 'suform' },
+    h('h3', null, 'Application Information'),
+    h('div', { class: 'two' }, field('Application Name *', inp('name', { maxlength: 80, required: true })), field('Application Code *', inp('code', { maxlength: 20, style: 'text-transform:uppercase', placeholder: 'e.g. FINANCEOS' }))),
+    h('label', { class: 'f' }, 'Description', desc, cnt),
+    h('div', { class: 'f' }, 'Application Type *', h('div', { class: 'types' }, APP_TYPES.map(([id, l, sub, ic]) => h('button', { type: 'button', class: 'tcard2' + (v.appType === id ? ' on' : ''), disabled: !can, 'aria-pressed': v.appType === id ? 'true' : 'false', onclick: () => { v.appType = id; render(); } },
+      h('span', { class: 'ti' }, icon(ic)), h('b', null, l), h('span', { class: 'sub' }, sub), v.appType === id && h('span', { class: 'tick' }, icon('check')))))),
+    h('div', { class: 'f' }, 'Technology Stack (optional)', h('div', { class: 'three' }, techSel('frontend', 'Frontend'), techSel('backend', 'Backend'), techSel('database', 'Database'))),
+    h('div', { class: 'f' }, 'Tags', h('div', { class: 'tagbox' }, v.tags.map((x) => h('span', { class: 'tagc' }, x, can && h('button', { type: 'button', 'aria-label': 'Remove ' + x, onclick: () => { v.tags = v.tags.filter((y) => y !== x); render(); } }, '×'))), can && tagIn)),
+    !can && h('p', { class: 'muted small' }, 'Your role can view this setup but not change it.'));
+}
+
+// ---- step 2 ----
+function suEnvs(d) {
+  const t = suState(); t.saver = null;
+  const a = d.app;
+  const canEnv = S.user.canManage;
+  const fake = { applications: [{ id: a.id, name: a.name }], can: { environments: canEnv } };
+  return h('div', { class: 'suform' },
+    h('h3', null, 'Environments'),
+    h('p', { class: 'muted small' }, 'One application, many places to test it. Each environment has its own address and status; a run picks its environment when it starts. Production environments use only their own test logins.'),
+    h('table', { class: 'rtable sttable envt' }, h('thead', null, h('tr', null, ['Environment', 'URL / Endpoint', 'Type', 'Status', 'Actions'].map((x) => h('th', null, x)))),
+      h('tbody', null, d.environments.map((e) => h('tr', null,
+        h('td', null, h('div', { class: 'un' }, e.name + (e.primary ? ' ★' : '')), e.notes && h('div', { class: 'sub' }, e.notes)),
+        h('td', null, h('span', { class: 'url', title: e.baseUrl }, e.baseUrl.replace(/^https?:\/\//, ''))),
+        h('td', null, envChip(e.kind)),
+        h('td', null, h('span', { class: 'dot ' + (e.status === 'active' ? 'on' : 'off') }, e.status === 'active' ? 'Active' : 'Inactive')),
+        h('td', null, canEnv ? h('div', { class: 'acts2' }, h('button', { class: 'ib', title: 'Edit', 'aria-label': 'Edit ' + e.name, onclick: () => stEnvDialog(fake, e, suRefresh) }, icon('edit')),
+          !e.primary && h('button', { class: 'ib', title: 'Delete', 'aria-label': 'Delete ' + e.name, onclick: guard(async () => { if (!confirm('Delete the ' + e.name + ' environment? Past runs keep their results.')) return; await api('/settings/environments/' + e.id, undefined, 'DELETE'); toast('Environment deleted.'); await suRefresh(); }) }, icon('trash'))) : ''))))),
+    h('div', { class: 'row', style: 'margin-top:10px' }, h('span', { class: 'muted small' }, '★ is the application\'s own address.'), h('span', { class: 'spacer' }),
+      canEnv ? h('button', { class: 'btn solid small', onclick: () => stEnvDialog(fake, null, suRefresh) }, icon('plus'), 'Add Environment') : h('span', { class: 'muted small' }, 'Only owners and admins add or change environments.')));
+}
+
+// ---- step 3 ----
+function suInts(d) {
+  const t = suState();
+  const a = d.app, can = d.can.edit, s = d.setup.integrations;
+  const v = t.draft.int || (t.draft.int = { jiraProject: s.jiraProject || '', githubRepo: s.githubRepo || '', notes: s.notes || '' });
+  const ws = stState().data;
+  const INT = ws ? ws.integrations : [];
+  t.saver = async () => { if (can) await api('/apps/' + a.id + '/setup/integrations', v, 'PUT'); };
+  return h('div', { class: 'suform' },
+    h('h3', null, 'Integrations'),
+    h('p', { class: 'muted small' }, 'Workspace connections apply to every application. Here you record what this application uses, so defects and results go to the right place once Jira and GitHub are connected on the Integrations screen.'),
+    INT.length ? h('div', { class: 'ints', style: 'margin-bottom:14px' }, INT.map((i) => h('div', { class: 'intt' }, h('b', null, i.name), i.connected ? h('span', { class: 'ist ok' }, icon('checkc'), 'Alerts on') : h('span', { class: 'ist' }, 'Not connected')))) : '',
+    h('div', { class: 'two' },
+      field('Jira project key', h('input', { type: 'text', maxlength: 20, value: v.jiraProject, placeholder: 'e.g. FIN', disabled: !can, style: 'text-transform:uppercase', oninput: (e) => { v.jiraProject = e.target.value; } })),
+      field('GitHub repository', h('input', { type: 'text', maxlength: 140, value: v.githubRepo, placeholder: 'owner/repository', disabled: !can, oninput: (e) => { v.githubRepo = e.target.value; } }))),
+    field('Notes', h('input', { type: 'text', maxlength: 300, value: v.notes, placeholder: 'e.g. Raise defects in the FIN board, component Ledger', disabled: !can, oninput: (e) => { v.notes = e.target.value; } })),
+    h('p', { class: 'muted small' }, 'Nothing is connected or sent from here. Leave the fields empty and save if this application uses none; the step counts as done.'),
+    can && h('button', { class: 'btn small', onclick: guard(async () => { await t.saver(); toast('Integrations saved.'); await suRefresh(); }) }, d.setup.integrations.confirmed ? 'Save' : 'Save and mark done'));
+}
+
+// ---- step 4 ----
+function suTest(d) {
+  const t = suState();
+  const a = d.app, can = d.can.edit;
+  const v = t.draft.test || (t.draft.test = { noLogin: !!d.setup.testSetup.noLogin, loginPath: a.loginPath || '/login', successUrlContains: a.successUrlContains || '' });
+  t.saver = async () => { if (can) await api('/apps/' + a.id + '/setup/test', v, 'PUT'); };
+  const label = h('input', { type: 'text', maxlength: 40, placeholder: 'A-owner', autocomplete: 'off' });
+  const user = h('input', { type: 'text', maxlength: 320, autocomplete: 'off' });
+  const pass = h('input', { type: 'password', maxlength: 500, autocomplete: 'new-password' });
+  const scope = h('select', null, h('option', { value: '' }, 'All environments except production'), d.environments.map((e) => h('option', { value: e.id, disabled: e.kind === 'production' && !S.user.canManage }, e.name + (e.kind === 'production' ? ' (production' + (S.user.canManage ? '' : ' — owners and admins only') + ')' : ''))));
+  const lmsg = h('div', { class: 'msg', hidden: true, role: 'alert' });
+  const add = form([h('div', { class: 'three' }, field('Label', label), field('Username or email', user), field('Password', pass)), field('Use in', scope)], 'Save test login', async () => {
+    await api('/apps/' + a.id + '/logins', { label: label.value, username: user.value, password: pass.value, environmentId: scope.value || null });
+    pass.value = ''; user.value = ''; toast('Saved. The password is encrypted and cannot be shown again.'); await suRefresh();
+  }, lmsg);
+  return h('div', { class: 'suform' },
+    h('h3', null, 'How tests sign in'),
+    h('label', { class: 'check' }, h('input', { type: 'checkbox', checked: v.noLogin, disabled: !can, onchange: (e) => { v.noLogin = e.target.checked; render(); } }), 'This application has no sign-in (public pages or an open API)'),
+    !v.noLogin && h('div', { class: 'two' },
+      field('Sign-in page path', h('input', { type: 'text', maxlength: 200, value: v.loginPath, disabled: !can, oninput: (e) => { v.loginPath = e.target.value; } })),
+      field('Address after signing in contains', h('input', { type: 'text', maxlength: 200, value: v.successUrlContains, placeholder: 'e.g. /dashboard (optional)', disabled: !can, oninput: (e) => { v.successUrlContains = e.target.value; } }))),
+    !v.noLogin && [
+      h('h3', { style: 'margin-top:16px' }, 'Test logins'),
+      h('div', { class: 'warn' }, 'Use dedicated test accounts, never a real customer\'s login. Passwords are encrypted when saved and never shown again. A production environment uses only logins saved for it, and only owners and admins can add those.'),
+      d.logins.length ? h('table', { class: 'rtable sttable' }, h('thead', null, h('tr', null, ['Label', 'Used in', 'Saved', ''].map((x) => h('th', null, x)))),
+        h('tbody', null, d.logins.map((l) => h('tr', null, h('td', { class: 'mono' }, l.label), h('td', null, l.environmentName ? h('span', null, l.environmentName, ' ', envChip(l.environmentKind)) : h('span', { class: 'muted' }, 'All except production')), h('td', { class: 'muted small' }, ago(l.createdAt)),
+          h('td', { style: 'text-align:right' }, can && (l.environmentKind !== 'production' || S.user.canManage) && h('button', { class: 'btn small danger', onclick: guard(async () => { if (!confirm('Remove the login ' + l.label + (l.environmentName ? ' for ' + l.environmentName : '') + '?')) return; await api('/apps/' + a.id + '/logins/' + encodeURIComponent(l.label) + (l.environmentId ? '?environmentId=' + l.environmentId : ''), undefined, 'DELETE'); toast('Removed.'); await suRefresh(); }) }, 'Remove')))))) : h('div', { class: 'box' }, 'No test logins yet. Add one with the label A-owner for the main account.'),
+      can && h('div', { style: 'margin-top:12px' }, lmsg, add)],
+    can && h('div', { style: 'margin-top:12px' }, h('button', { class: 'btn small', onclick: guard(async () => { await t.saver(); toast('Sign-in settings saved.'); await suRefresh(); }) }, 'Save sign-in settings')));
+}
+
+// ---- step 5 ----
+function suData(d) {
+  const t = suState();
+  const a = d.app, can = d.can.edit, s = d.setup.testData;
+  const v = t.draft.data || (t.draft.data = { notes: s.notes || '', plan: s.seedPlan ? JSON.stringify(s.seedPlan, null, 2) : '', seedBeforeRuns: !!s.seedBeforeRuns });
+  t.saver = async () => { if (can) await api('/apps/' + a.id + '/setup/test-data', { notes: v.notes, seedPlan: v.plan.trim() ? v.plan : null, seedBeforeRuns: v.seedBeforeRuns }, 'PUT'); };
+  const notes = h('textarea', { rows: 3, maxlength: 2000, disabled: !can, placeholder: 'e.g. Use the company "QA Ltd" only. Invoices from INV-9000 are test data.', oninput: (e) => { v.notes = e.target.value; } }); notes.value = v.notes;
+  const plan = h('textarea', { rows: 9, maxlength: 20000, class: 'mono', disabled: !can, spellcheck: false, placeholder: '{\n  "steps": [\n    { "name": "Create a test customer", "method": "POST", "path": "/api/customers",\n      "headers": { "Authorization": "Bearer {{cred.A-owner.password}}" },\n      "body": { "name": "QA Customer {{uniq}}" }, "capture": { "customerId": "data.id" } }\n  ]\n}', oninput: (e) => { v.plan = e.target.value; } }); plan.value = v.plan;
+  return h('div', { class: 'suform' },
+    h('h3', null, 'Test Data'),
+    field('Where test data comes from (for the team and the AI writing tests)', notes),
+    field('Test data plan (optional, JSON)', plan),
+    h('p', { class: 'muted small' }, 'A plan prepares records through the application\'s own API before a run: customers, invoices, vendors. It is data, not code, and is checked when you save. Use {{cred.LABEL.username}} for a stored login, {{uniq}} for a unique value, {{daysAgo:35}} for dates.'),
+    h('label', { class: 'check' }, h('input', { type: 'checkbox', checked: v.seedBeforeRuns, disabled: !can, onchange: (e) => { v.seedBeforeRuns = e.target.checked; } }), 'Prepare this data before each run (never in production environments)'),
+    can && h('button', { class: 'btn small', onclick: guard(async () => { await t.saver(); toast('Test data saved.'); await suRefresh(); }) }, s.confirmed ? 'Save' : 'Save and mark done'));
+}
+
+// ---- step 6 ----
+function suTeam(d) {
+  const t = suState();
+  const a = d.app, can = d.can.edit, man = d.can.manage, acc = d.access;
+  const v = t.draft.team || (t.draft.team = { userIds: [...acc.userIds], teamIds: [...acc.teamIds] });
+  t.saver = async () => { if (can) await api('/apps/' + a.id + '/setup/team', man && acc.appScoped ? v : {}, 'PUT'); };
+  const chk = (list, id, label, sub) => h('label', { class: 'row small', style: 'gap:7px;flex-wrap:nowrap' }, h('input', { type: 'checkbox', checked: list.includes(id), disabled: !man, onchange: (e) => { const i = list.indexOf(id); if (e.target.checked && i < 0) list.push(id); if (!e.target.checked && i >= 0) list.splice(i, 1); } }), h('span', null, label), sub && h('span', { class: 'muted' }, sub));
+  return h('div', { class: 'suform' },
+    h('h3', null, 'Team & Access'),
+    acc.appScoped
+      ? h('p', { class: 'muted small' }, 'Application-level access is on: besides owners and admins, only the people and teams chosen here see ' + a.name + '. What each person can do still follows their role. Publishing never changes this list.')
+      : h('p', { class: 'muted small' }, 'Application-level access is off, so everyone in the workspace sees ' + a.name + ' and acts on it within their role. Owners and admins can turn it on in Team & Access › Access Policies.'),
+    man && acc.appScoped ? h('div', { class: 'two' },
+      h('div', { class: 'f' }, 'Teams', h('div', { class: 'appchk' }, acc.teams.length ? acc.teams.map((x) => chk(v.teamIds, x.id, x.name)) : h('span', { class: 'muted small' }, 'No teams yet.'))),
+      h('div', { class: 'f' }, 'People', h('div', { class: 'appchk' }, acc.people.filter((p) => !['owner', 'admin'].includes(p.role)).map((p) => chk(v.userIds, p.id, p.name || p.email, roleLabel(p.role)))))) : '',
+    !man && acc.appScoped && h('p', { class: 'muted small' }, 'Only owners and admins choose who sees an application.'),
+    can && h('button', { class: 'btn small', onclick: guard(async () => { await t.saver(); toast('Team & Access saved.'); await suRefresh(); }) }, d.setup.team.confirmed ? 'Save' : 'Save and mark done'));
+}
+
+// ---- right column ----
+function suSide(d) {
+  const a = d.app, p = d.progress;
+  const done = p.steps.filter((s) => s.done).length;
+  const next = [];
+  if (!p.steps.find((s) => s.id === 'basic').done) next.push(['basic', 'Add a description and choose the application type']);
+  if (!d.logins.length && !d.setup.testSetup.noLogin) next.push(['test', 'Add a test login (label A-owner)']);
+  if (!p.steps.find((s) => s.id === 'data').done) next.push(['data', 'Configure test data and data notes']);
+  if (!p.steps.find((s) => s.id === 'team').done) next.push(['team', 'Assign the QA team and access permissions']);
+  if (!d.cases) next.push([null, 'Create or import test cases for this application']);
+  if (d.environments.length < 2) next.push(['environments', 'Add UAT or Production as separate environments']);
+  if (a.status === 'setup' && p.canPublish) next.push([null, 'Publish the setup, then run a sample test']);
+  if (a.status === 'active' && d.cases) next.push([null, 'Run a sample test execution to validate the setup']);
+  const qa = (ic, l, fn, dis) => h('button', { class: 'btn small qab', disabled: !!dis, onclick: fn }, icon(ic), l);
+  return h('div', { class: 'suside' },
+    h('div', { class: 'panel' }, h('h3', null, icon('chart'), 'Setup Progress'),
+      h('div', { class: 'row', style: 'margin:6px 0 4px' }, h('span', { class: 'muted small' }, done + ' of ' + p.steps.length + ' steps completed'), h('span', { class: 'spacer' }), h('b', null, p.percent + '%')),
+      h('div', { class: 'pbar' }, h('i', { style: 'width:' + p.percent + '%' })),
+      h('div', { class: 'psteps' }, p.steps.map((s) => h('button', { class: 'pstep', onclick: () => { suState().tab = s.id; render(); } }, h('span', { class: 'pdot ' + (s.done ? 'ok' : '') }, s.done ? icon('check') : ''), h('span', null, s.label, s.required && !s.done ? h('span', { class: 'muted small' }, ' · needed to publish') : ''), h('span', { class: 'spacer' }), h('span', { class: 'sch ' + (s.done ? 'green' : 'amber') }, s.done ? 'Completed' : 'Pending')))),
+      a.status === 'active' && d.setup.publishedAt && h('p', { class: 'muted small', style: 'margin:8px 0 0' }, 'Published ' + ago(d.setup.publishedAt) + (d.setup.publishedBy ? ' by ' + d.setup.publishedBy : '') + '.')),
+    h('div', { class: 'panel' }, h('h3', null, icon('bolt'), 'Quick Actions'), h('div', { class: 'qagrid' },
+      qa('wifi', 'Run Connectivity Test', guard(() => suConnectivity(d)), !d.can.run),
+      qa('upload', 'Import Test Cases', () => { iwState().appId = a.id; location.hash = '#/import'; }, !d.can.author),
+      qa('layers', 'Create Test Suite', guard(() => suSuiteDialog(d)), !d.can.author),
+      qa('list', 'Open Test Cases', () => { const x = S.apps.find((y) => y.id === a.id); if (x) goApp(x, 'cases'); }))),
+    next.length > 0 && h('div', { class: 'panel nextp' }, h('h3', null, icon('bulb'), 'Next Steps'), h('ul', null, next.slice(0, 5).map(([tab, l]) => h('li', null, tab ? h('button', { class: 'linkb', onclick: () => { suState().tab = tab; render(); } }, l) : l)))));
+}
+
+async function suConnectivity(d) {
+  modal('Connectivity test — ' + d.app.name, (close) => {
+    const box = h('div', null, h('p', { class: 'muted' }, 'Checking ' + plural(d.environments.filter((e) => e.status === 'active').length, 'environment', 'environments') + '…'));
+    api('/apps/' + d.app.id + '/connectivity', {}).then((r) => {
+      box.replaceChildren(h('table', { class: 'rtable sttable' }, h('thead', null, h('tr', null, ['Environment', 'Result', 'Time'].map((x) => h('th', null, x)))),
+        h('tbody', null, r.results.map((x) => h('tr', null, h('td', null, h('b', null, x.name), h('div', { class: 'sub', title: x.url }, x.url)),
+          h('td', null, x.ok ? h('span', { class: 'sch green' }, icon('check'), 'Reachable' + (x.status ? ' · HTTP ' + x.status : '')) : h('span', { class: 'sch red' }, 'Not reachable'), (x.note || x.error) && h('div', { class: 'sub' }, x.note || x.error)),
+          h('td', null, x.ms != null ? x.ms + ' ms' : '—'))))),
+        h('p', { class: 'muted small' }, 'The QA server opened each address once, the way a browser would. Nothing was signed in to or submitted.'));
+    }, (e) => box.replaceChildren(h('div', { class: 'msg err', style: 'display:block' }, e.message)));
+    return h('div', null, box, h('button', { class: 'btn small', style: 'margin-top:12px', onclick: close }, 'Close'));
+  });
+}
+async function suSuiteDialog(d) {
+  const s = await api('/apps/' + d.app.id + '/suites');
+  modal('Create test suite — ' + d.app.name, (close) => {
+    const msg = h('div', { class: 'msg', hidden: true, role: 'alert' });
+    const name = h('input', { type: 'text', required: true, minlength: 2, maxlength: 60, placeholder: 'e.g. Smoke – Ledger' });
+    const desc = h('input', { type: 'text', maxlength: 200, placeholder: 'Optional' });
+    const group = (title, items, fmt) => { const boxes = items.map((x) => h('label', { class: 'row small', style: 'gap:6px' }, h('input', { type: 'checkbox', value: x.value }), fmt(x.value) + ' (' + x.count + ')')); return [h('div', { class: 'f' }, title, items.length ? h('div', { class: 'row', style: 'gap:12px' }, boxes) : h('span', { class: 'muted small' }, 'None yet')), () => boxes.map((b) => b.querySelector('input')).filter((i) => i.checked).map((i) => i.value)]; };
+    const [gT, vT] = group('Test types', s.types, (v) => TYPE_LABEL2[v] || v);
+    const [gG, vG] = group('Tags', s.tags, (v) => v);
+    const [gM, vM] = group('Modules', s.modules, (v) => v);
+    const prio = ['critical', 'high', 'medium', 'low'].map((p) => h('label', { class: 'row small', style: 'gap:6px' }, h('input', { type: 'checkbox', value: p }), p.charAt(0).toUpperCase() + p.slice(1)));
+    const f = form([field('Suite name', name), field('Description', desc), gT, gG, gM, h('div', { class: 'f' }, 'Priority', h('div', { class: 'row', style: 'gap:12px' }, prio)),
+      h('p', { class: 'muted small', style: 'margin:0' }, 'A case is in the suite when it matches every group you tick (any value within a group). Only approved tests run. The suite appears in Create Test Run.'),
+      s.saved.length ? h('div', { class: 'f' }, 'Saved suites', h('div', { class: 'glist' }, s.saved.map((x) => h('div', { class: 'row small' }, h('b', null, x.name), h('span', { class: 'muted' }, plural(x.count, 'approved test', 'approved tests')))))) : ''],
+    'Save suite', async () => {
+      const filter = { types: vT(), tags: vG(), modules: vM(), priorities: prio.map((b) => b.querySelector('input')).filter((i) => i.checked).map((i) => i.value) };
+      await api('/apps/' + d.app.id + '/suites', { name: name.value, description: desc.value, filter });
+      close(); toast('Suite saved. Choose it in Create Test Run.');
+    }, msg);
+    return h('div', null, msg, f, h('button', { class: 'btn small', style: 'margin-top:10px', onclick: close }, 'Cancel'));
+  });
+}
+
+function suRegisterDialog() {
+  modal('Register application', (close) => {
+    const msg = h('div', { class: 'msg', hidden: true, role: 'alert' });
+    const name = h('input', { type: 'text', required: true, minlength: 2, maxlength: 80, placeholder: 'e.g. Finance OS' });
+    const code = h('input', { type: 'text', required: true, maxlength: 20, placeholder: 'e.g. FINANCEOS', style: 'text-transform:uppercase' });
+    let codeTouched = false;
+    name.oninput = () => { if (!codeTouched) code.value = name.value.replace(/[^A-Za-z0-9]/g, '').slice(0, 12).toUpperCase(); };
+    code.oninput = () => { codeTouched = true; };
+    const type = h('select', null, APP_TYPES.map(([v, l]) => h('option', { value: v }, l)));
+    const url = h('input', { type: 'url', required: true, maxlength: 500, placeholder: 'https://staging.yourapp.com' });
+    const env = h('select', null, [['staging', 'Staging'], ['uat', 'UAT'], ['development', 'Development'], ['production', 'Production'], ['other', 'Other']].map(([v, l]) => h('option', { value: v }, l)));
+    const desc = h('textarea', { rows: 2, maxlength: 300, placeholder: 'What the application does, in a line' });
+    const f = form([h('div', { class: 'two' }, field('Application name', name), field('Application code', code)), h('div', { class: 'two' }, field('Type', type), field('First environment', env)),
+      field('Address of that environment', url), field('Description', desc),
+      h('p', { class: 'muted small', style: 'margin:0' }, 'It starts In Setup: nothing can run until you finish the required steps and publish. Add the other environments (UAT, Production…) in step 2 instead of registering the application again.')],
+    'Register and continue', async () => {
+      const r = await api('/apps', { name: name.value, code: code.value.toUpperCase(), appType: type.value, baseUrl: url.value, environment: env.value, description: desc.value || undefined, draft: true });
+      close(); toast(r.name + ' registered. Continue its setup.'); suState().reg = null; S.apps = (await api('/apps')).apps; location.hash = '#/setup/' + r.id;
+    }, msg);
+    return h('div', null, msg, f, h('button', { class: 'btn small', style: 'margin-top:10px', onclick: close }, 'Cancel'));
+  });
+}
+
 // ---------- Settings ----------
 Object.assign(ICONS, {
   building: '<path d="M4 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16"/><path d="M16 9h3a1 1 0 0 1 1 1v11M2.5 21h19M8 7h2M8 11h2M8 15h2M12 7h1M12 11h1M12 15h1"/>',
@@ -4415,7 +4777,7 @@ function stOrgDialog(d) {
   () => stSave('organization', { workspaceName: name.value, legalName: legal.value, website: web.value, address: addr.value, timezone: tz.value, language: lang.value, dateFormat: df.value, numberFormat: nf.value }),
   'The time zone is the default for new schedules and reports. Dates and numbers across Deemona QA use these formats.');
 }
-function stEnvDialog(d, e) {
+function stEnvDialog(d, e, onDone) {
   const app = sel(d.applications.map((a) => [a.id, a.name]), e ? e.applicationId : '');
   if (e) app.disabled = true;
   const name = h('input', { type: 'text', required: true, minlength: 2, maxlength: 40, value: e ? e.name : '', placeholder: 'e.g. UAT' });
@@ -4432,7 +4794,7 @@ function stEnvDialog(d, e) {
     e ? 'Save' : 'Add environment', async () => {
       const body = { name: name.value, kind: kind.value, baseUrl: url.value, status: status.value, notes: notes.value };
       if (e) await api('/settings/environments/' + e.id, body, 'PUT'); else await api('/settings/environments', { ...body, applicationId: app.value });
-      close(); toast(e ? 'Environment saved.' : 'Environment added.'); S.apps = (await api('/apps')).apps; await stLoad();
+      close(); toast(e ? 'Environment saved.' : 'Environment added.'); S.apps = (await api('/apps')).apps; if (onDone) await onDone(); else await stLoad();
     }, msg);
     return h('div', null, msg, f, h('button', { class: 'btn small', style: 'margin-top:10px', onclick: close }, 'Cancel'));
   });
@@ -4952,8 +5314,8 @@ function renderSetup(main, r) {
     S.logins = (await api('/apps/' + appId + '/logins')).logins; render(); toast('Saved. The password is encrypted and cannot be shown again.');
   }, lmsg);
   const logins = S.logins.length
-    ? h('table', null, h('thead', null, h('tr', null, ['Label', 'Saved', ''].map((x) => h('th', null, x)))), h('tbody', null, S.logins.map((l) => h('tr', null, h('td', { class: 'mono' }, l.label), h('td', { class: 'muted' }, ago(l.createdAt)),
-        h('td', { style: 'text-align:right' }, can && h('button', { class: 'btn small danger', onclick: guard(async () => { if (!confirm('Remove the login ' + l.label + '?')) return; await api('/apps/' + appId + '/logins/' + encodeURIComponent(l.label), undefined, 'DELETE'); S.logins = (await api('/apps/' + appId + '/logins')).logins; render(); }) }, 'Remove'))))))
+    ? h('table', null, h('thead', null, h('tr', null, ['Label', 'Saved', ''].map((x) => h('th', null, x)))), h('tbody', null, S.logins.map((l) => h('tr', null, h('td', { class: 'mono' }, l.label + (l.environmentName ? ' · ' + l.environmentName : '')), h('td', { class: 'muted' }, ago(l.createdAt)),
+        h('td', { style: 'text-align:right' }, can && h('button', { class: 'btn small danger', onclick: guard(async () => { if (!confirm('Remove the login ' + l.label + '?')) return; await api('/apps/' + appId + '/logins/' + encodeURIComponent(l.label) + (l.environmentId ? '?environmentId=' + l.environmentId : ''), undefined, 'DELETE'); S.logins = (await api('/apps/' + appId + '/logins')).logins; render(); }) }, 'Remove'))))))
     : h('div', { class: 'box' }, 'No test logins yet.');
   // ---- document ----
   const imsg = h('div', { class: 'msg', hidden: true, role: 'alert' });
@@ -4969,6 +5331,7 @@ function renderSetup(main, r) {
   } }, field('Document (.pdf, .docx, .xlsx or .md, up to 15 MB)', file), ibtn);
   main.append(
     h('div', { class: 'setup' },
+      h('div', { class: 'box', style: 'margin-bottom:14px' }, 'Environments, test logins per environment, test data and access are set in ', h('a', { href: '#/setup/' + appId }, 'Application setup'), '. Logins added here are used in every environment except production.'),
       h('h2', null, '1. Test logins'),
       h('div', { class: 'warn' }, 'Use a dedicated test account for this app, never a real customer’s login. Tests sign in with it and create data, so run them against test companies. Passwords are encrypted when saved and can never be shown again.'),
       logins,
@@ -5708,6 +6071,7 @@ function render() {
   main.classList.toggle('dense', r.page === 'generate');
   if (r.page === 'home') { renderHome(main); document.getElementById('layer').replaceChildren(); }
   else if (r.page === 'apps') renderApps(main);
+  else if (r.page === 'setup') renderAppSetup(main, r);
   else if (r.page === 'cases') renderAllCases(main);
   else if (r.page === 'ai') renderAi(main);
   else if (r.page === 'reports') renderReports(main);
