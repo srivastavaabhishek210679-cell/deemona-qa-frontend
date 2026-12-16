@@ -135,7 +135,7 @@
   .acard h1 { font-size: 20px; margin-bottom: 4px; }
   .acard form { display: grid; gap: 12px; margin-top: 14px; }
   .acard label.f { display: grid; gap: 4px; font-size: 13px; color: var(--muted); }
-  input[type=text], input[type=email], input[type=password] { border: 1px solid var(--line); background: var(--bg); color: var(--ink); border-radius: 8px; padding: 9px 11px; font: inherit; width: 100%; }
+  input[type=text], input[type=email], input[type=password], input[type=url] { border: 1px solid var(--line); background: var(--bg); color: var(--ink); border-radius: 8px; padding: 9px 11px; font: inherit; width: 100%; }
   input:focus-visible, select:focus-visible, button:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   .acard .btn.primary { padding: 9px 12px; font-weight: 600; }
   .acard .links { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-top: 14px; font-size: 13px; }
@@ -680,7 +680,7 @@
   .subody { padding: 16px; }
   .suform h3 { margin: 0 0 10px; font-size: 14px; } .suform label.f, .suform div.f { display: grid; gap: 5px; font-size: 13px; color: var(--muted); margin-bottom: 12px; position: relative; }
   .suform .two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; } .suform .three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
-  .suform input[type=text], .suform input[type=password], .suform select, .suform textarea { width: 100%; box-sizing: border-box; } .suform textarea { font: inherit; font-size: 13px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 9px; } .suform textarea.mono { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12px; }
+  .suform input[type=text], .suform input[type=url], .suform input[type=password], .suform select, .suform textarea { width: 100%; box-sizing: border-box; } .suform textarea { font: inherit; font-size: 13px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 9px; } .suform textarea.mono { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12px; }
   .suform .cnt { position: absolute; right: 8px; bottom: 6px; } .suform label.check { display: flex; gap: 8px; align-items: center; font-size: 13px; margin: 8px 0 12px; color: var(--ink); }
   .types { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
   .tcard2 { position: relative; border: 1.5px solid var(--line); background: var(--panel); border-radius: 11px; padding: 10px; display: grid; gap: 3px; justify-items: start; text-align: left; font: inherit; cursor: pointer; color: var(--ink); }
@@ -1078,6 +1078,43 @@
   @media (max-width: 980px) { main.dense { zoom: 1; } .gengrid { grid-template-columns: 1fr; } .gkpis { grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); } }
   @media (max-width: 640px) { .gset, .gadvrow { grid-template-columns: 1fr; } .gcov { border-left: 0; padding-left: 0; } .gseg { grid-template-columns: 1fr 1fr; } }
   @media (max-width: 860px) { .shell { grid-template-columns: 1fr; } aside { position: static; height: auto; } main { padding: 18px 14px 80px; } }
+  /* ---- integrations ---- */
+  .inkpis { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)) auto; gap: 12px; margin-bottom: 14px; align-items: center; }
+  .inkpis .kpi2 { padding: 12px 14px; gap: 10px; } .inkpis .kpi2 .ico { width: 38px; height: 38px; } .inkpis .kpi2 .ico .ic { width: 20px; height: 20px; } .inkpis .kpi2 .n { font-size: 21px; } .inkpis .kpi2 .l { font-size: 12px; }
+  .insec { display: flex; gap: 10px; align-items: center; background: #f0f6ff; border: 1px solid #cfe0fb; color: #1e3a8a; border-radius: 12px; padding: 10px 14px; font-size: 12.5px; margin-bottom: 14px; } .insec .ic { width: 18px; height: 18px; flex: none; color: #2457d6; }
+  .ingrid { display: grid; grid-template-columns: minmax(0, 1fr) 400px; gap: 14px; align-items: start; }
+  .inmain { display: grid; gap: 14px; min-width: 0; } .inmain .panel { margin: 0; padding: 14px; min-width: 0; }
+  .inhead { display: flex; gap: 10px; align-items: center; margin-bottom: 10px; flex-wrap: wrap; } .inhead h3 { margin: 0; font-size: 14.5px; display: flex; gap: 8px; align-items: center; } .inhead h3 > .ic { width: 17px; height: 17px; color: #2457d6; } .inhead .ilogo { width: 24px; height: 24px; font-size: 9px !important; border-radius: 6px; }
+  .intabs { display: flex; gap: 4px; flex-wrap: wrap; border-bottom: 1px solid var(--line); margin-bottom: 12px; }
+  .intabs button { background: none; border: 0; border-bottom: 2px solid transparent; padding: 8px 10px; font: inherit; font-size: 12.5px; color: var(--muted); cursor: pointer; display: flex; gap: 6px; align-items: center; }
+  .intabs button.on { color: #2457d6; border-bottom-color: #2457d6; font-weight: 650; } .intabs .c { background: var(--soft); border-radius: 9px; padding: 0 6px; font-size: 11px; } .intabs button.on .c { background: #e4ecfd; }
+  .intiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(215px, 1fr)); gap: 10px; }
+  .intile { display: flex; gap: 10px; align-items: center; border: 1px solid var(--line); background: var(--panel); border-radius: 12px; padding: 10px; font: inherit; color: var(--ink); cursor: pointer; min-width: 0; text-align: left; }
+  .intile:hover { border-color: #c9d8fb; background: #f8faff; } .intile b { font-size: 13px; display: block; } .intile .sub { font-size: 11px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .intile .sch { font-size: 10.5px; padding: 2px 6px; flex: none; } .intile .sch .ic { width: 11px; height: 11px; } .intile .ilogo { flex: none; }
+  .ilogo.big { width: 42px; height: 42px; border-radius: 11px; font-size: 17px; flex: none; }
+  .intbl table td { font-size: 12.5px; vertical-align: middle; } .intbl .sub, #in-tokens .sub { font-size: 11px; color: var(--muted); max-width: 230px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .intbl tr.clk { cursor: pointer; } .intbl tr.clk:hover td { background: #f8faff; } .intbl tr.on td { background: #eef3fe; } #in-tokens tr.dim td { opacity: .55; }
+  .hl { display: inline-flex; gap: 4px; align-items: center; font-size: 12px; font-weight: 600; white-space: nowrap; } .hl .ic { width: 13px; height: 13px; } .hl.ok { color: #15803d; } .hl.bad { color: #d23a2f; } .hl.wait { color: #b26b00; }
+  .indet { margin: 0; padding: 0; position: sticky; top: 14px; min-width: 0; } .indet.empty { padding: 30px 20px; text-align: center; }
+  .indhead { display: flex; gap: 10px; align-items: center; padding: 14px 16px 8px; } .indhead h3 { margin: 0; font-size: 15.5px; } .indhead .sub { font-size: 12px; color: var(--muted); }
+  .indacts { display: flex; flex-wrap: wrap; gap: 6px; padding: 4px 16px 10px; } .indacts .btn { display: inline-flex; gap: 5px; align-items: center; font-size: 12px; } .indacts .ic { width: 14px; height: 14px; }
+  .indet .sutabs button .ic { width: 14px; height: 14px; } .indbody { padding: 14px 16px; }
+  .indet .acrow .lb { font-size: 13px; font-weight: 600; } .indet .acrow .sub { font-size: 11.5px; color: var(--muted); }
+  .note { display: flex; gap: 8px; align-items: flex-start; background: var(--soft); border-radius: 9px; padding: 9px 11px; font-size: 12px; color: var(--ink); margin: 6px 0 10px; line-height: 1.4; } .note .ic { width: 15px; height: 15px; flex: none; margin-top: 1px; }
+  .note.nsec { background: #f0f6ff; color: #1e3a8a; text-transform: none; letter-spacing: 0; font-weight: 400; } .note.nsec .ic { color: #2457d6; } .note.warnb { background: var(--t-amber); color: #8a5300; } .note.err { background: var(--t-red); color: #b42318; margin: 0 16px 10px; }
+  .suform .hint { font-size: 11.5px; color: var(--muted); line-height: 1.35; }
+  .seg { display: flex; gap: 6px; flex-wrap: wrap; } .seg button { display: inline-flex; gap: 6px; align-items: center; border: 1.5px solid var(--line); background: var(--panel); border-radius: 9px; padding: 7px 10px; font: inherit; font-size: 12.5px; cursor: pointer; color: var(--ink); }
+  .seg button.on { border-color: #2457d6; background: #f3f7ff; color: #2457d6; font-weight: 600; } .seg button:disabled { opacity: .5; cursor: not-allowed; } .seg .ic { width: 14px; height: 14px; }
+  .credrow { display: flex; gap: 10px; align-items: center; border: 1px solid var(--line); border-radius: 11px; padding: 10px 12px; margin-bottom: 14px; background: #fbfcfe; } .credrow > .ic { width: 18px; height: 18px; color: #16a34a; flex: none; }
+  .credrow b { font-size: 12.5px; word-break: break-word; } .credrow .sub { font-size: 11.5px; color: var(--muted); } .credrow.old { border-color: #f5c46b; background: #fffaf0; } .credrow.old > .ic { color: #c48500; } .credrow.none > .ic { color: var(--muted); }
+  .inmon { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; } .inmon .imk { border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; display: grid; gap: 3px; min-width: 0; } .inmon .imk > span { font-size: 11px; color: var(--muted); } .inmon .imk > b { font-size: 13px; }
+  .inlogs { display: grid; gap: 2px; max-height: 360px; overflow: auto; } .inlogs .lg { display: flex; gap: 8px; align-items: flex-start; padding: 7px 4px; border-top: 1px solid var(--line); font-size: 12.5px; }
+  .inlogs .lg .d .ic { width: 15px; height: 15px; color: #16a34a; } .inlogs .lg.bad .d .ic { color: #d23a2f; } .inlogs .sub { font-size: 11.5px; color: var(--muted); word-break: break-word; }
+  .ingrid .small, .modal .small { font-size: 12px; } .trtable.small td, .trtable.small th { font-size: 12px; padding: 7px 8px; }
+  .stlist { display: grid; gap: 6px; max-height: 280px; overflow: auto; border: 1px solid var(--line); border-radius: 9px; padding: 8px 10px; } .stlist .check { align-items: flex-start !important; color: var(--ink); } .stlist .sub { font-size: 11.5px; color: var(--muted); }
+  input.mono { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12.5px; flex: 1; min-width: 0; }
+  @media (max-width: 1300px) { .ingrid { grid-template-columns: 1fr; } .indet { position: static; } .inkpis { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 </style>
 </head>
 <body>
@@ -1162,7 +1199,7 @@ const guard = (fn) => async (...a) => { try { await fn(...a); } catch (e) { toas
 // ---------- state ----------
 const S = { user: null, cfg: { allowRegistration: false, emailsPrinted: false }, resetToken: null, team: [], logins: [], apps: [], active: null, dismissed: null, app: null, cases: [], filter: 'all', section: '', q: '', sel: new Set(), tab: 'cases', runs: [], poll: null, maxParallel: 1, parallel: 1, schedules: [], alerts: null, days: 7, ov: null, ovKey: '', ovAt: 0, allRuns: null };
 const route = () => {
-  const p = location.hash.replace(/^#\/?/, '').split('/').filter(Boolean);
+  const p = location.hash.replace(/^#\/?/, '').split('?')[0].split('/').filter(Boolean);
   if (['login', 'register', 'forgot', 'reset', 'verify', 'team', 'apps', 'runs', 'cases', 'ai', 'reports', 'settings', 'import', 'generate', 'recorder', 'integrations', 'schedules', 'notifications'].includes(p[0])) return { page: p[0] };
   if (p[0] === 'app' && p[1] && p[2] === 'case' && p[3]) return { page: 'case', id: p[1], case: decodeURIComponent(p[3]) };
   if (p[0] === 'run' && p[1]) return { page: 'run', id: p[1] };
@@ -4423,11 +4460,12 @@ function suInts(d) {
   return h('div', { class: 'suform' },
     h('h3', null, 'Integrations'),
     h('p', { class: 'muted small' }, 'Workspace connections apply to every application. Here you record what this application uses, so defects and results go to the right place once Jira and GitHub are connected on the Integrations screen.'),
-    INT.length ? h('div', { class: 'ints', style: 'margin-bottom:14px' }, INT.map((i) => h('div', { class: 'intt' }, h('b', null, i.name), i.connected ? h('span', { class: 'ist ok' }, icon('checkc'), 'Alerts on') : h('span', { class: 'ist' }, 'Not connected')))) : '',
+    INT.length ? h('div', { class: 'ints', style: 'margin-bottom:14px' }, INT.map((i) => h('div', { class: 'intt' }, h('b', null, i.name), i.connected ? h('span', { class: 'ist ok' }, icon('checkc'), 'Connected') : h('span', { class: 'ist' }, 'Not connected')))) : '',
     h('div', { class: 'two' },
       field('Jira project key', h('input', { type: 'text', maxlength: 20, value: v.jiraProject, placeholder: 'e.g. FIN', disabled: !can, style: 'text-transform:uppercase', oninput: (e) => { v.jiraProject = e.target.value; } })),
       field('GitHub repository', h('input', { type: 'text', maxlength: 140, value: v.githubRepo, placeholder: 'owner/repository', disabled: !can, oninput: (e) => { v.githubRepo = e.target.value; } }))),
     field('Notes', h('input', { type: 'text', maxlength: 300, value: v.notes, placeholder: 'e.g. Raise defects in the FIN board, component Ledger', disabled: !can, oninput: (e) => { v.notes = e.target.value; } })),
+    h('a', { class: 'btn small', href: '#/integrations', style: 'margin-bottom:10px;display:inline-flex;gap:6px;align-items:center' }, icon('plug'), 'Manage Integrations'),
     h('p', { class: 'muted small' }, 'Nothing is connected or sent from here. Leave the fields empty and save if this application uses none; the step counts as done.'),
     can && h('button', { class: 'btn small', onclick: guard(async () => { await t.saver(); toast('Integrations saved.'); await suRefresh(); }) }, d.setup.integrations.confirmed ? 'Save' : 'Save and mark done'));
 }
@@ -4630,6 +4668,373 @@ async function stSave(section, value) {
   return r;
 }
 
+// ---------- integrations ----------
+Object.assign(ICONS, {
+  sync: '<path d="M20 11a8 8 0 0 0-14.3-4.9L4 8"/><path d="M4 4v4h4"/><path d="M4 13a8 8 0 0 0 14.3 4.9L20 16"/><path d="M20 20v-4h-4"/>',
+  heart: '<path d="M20.8 5.6a5 5 0 0 0-7.1 0L12 7.3l-1.7-1.7a5 5 0 1 0-7.1 7.1L12 21.5l8.8-8.8a5 5 0 0 0 0-7.1z"/>',
+  activity: '<path d="M3 12h4l3-8 4 16 3-8h4"/>',
+  unplug: '<path d="m19 5-3 3M5 19l3-3M9 7l8 8M7.5 9.5 5 12a4.2 4.2 0 0 0 6 6l2.5-2.5M16.5 14.5 19 12a4.2 4.2 0 0 0-6-6l-2.5 2.5"/><path d="M3 3l18 18"/>',
+});
+const INT_LOGO = { jira: ['J', '#1d5bd8'], github: ['GH', '#24292f'], gitlab: ['GL', '#e2432a'], jenkins: ['JK', '#d24939'], azure: ['AZ', '#0078d4'], slack: ['S', '#611f69'], teams: ['T', '#4b53bc'], testrail: ['TR', '#65a43a'], twilio: ['TW', '#f22f46'], email: ['@', '#0f8a83'], rest_api: ['{ }', '#475569'], webhook: ['WH', '#6d4fe0'] };
+const INT_STATUS = { connected: ['green', 'Connected', 'checkc'], setup: ['amber', 'In setup', 'clock'], disconnected: ['grey', 'Disconnected', 'unplug'], error: ['red', 'Error', 'warn'] };
+const INT_CATS = [['all', 'All'], ['dev', 'Development'], ['cicd', 'CI/CD'], ['communication', 'Communication'], ['testing', 'Testing'], ['notifications', 'Notifications'], ['custom', 'Custom']];
+const INT_ACTION = { test: 'Test connection', issue: 'Create issue', attach: 'Attach evidence', comment: 'Comment', transition: 'Move issue', status: 'Read status', stories: 'Pull stories', results: 'Push results', sms: 'Send SMS', event: 'Send event', oauth: 'OAuth sign-in', refresh: 'Refresh sign-in' };
+const intLogo = (id, big) => { const s = INT_LOGO[id] || ['?', '#64748b']; return h('span', { class: 'ilogo' + (big ? ' big' : ''), style: 'background:' + s[1] + (s[0].length > 2 ? ';font-size:11px' : s[0].length > 1 ? ';font-size:12px' : '') }, s[0]); };
+const intState = () => (S.int = S.int || { d: null, cat: 'all', sel: null, tab: 'config', act: {}, tokens: null, q: '' });
+const inWhen = (iso) => (iso ? ago(iso) : 'Never');
+
+async function intLoad() {
+  const t = intState();
+  t.d = await api('/integrations');
+  if (t.d.can.manage) t.tokens = (await api('/api-tokens')).tokens; else t.tokens = null;
+  if (t.sel && !t.d.integrations.some((x) => x.id === t.sel)) t.sel = null;
+  if (!t.sel && t.d.integrations.length) t.sel = (t.d.integrations.find((x) => x.status === 'connected') || t.d.integrations[0]).id;
+  if (t.sel && !t.act[t.sel]) await intLoadActivity(t.sel);
+}
+async function intLoadActivity(id) { const t = intState(); t.act[id] = await api('/integrations/' + id + '/activity'); }
+async function intRefresh(id) { const t = intState(); t.act = {}; if (id && id !== t.sel) { t.sel = id; t.tab = 'config'; } await intLoad(); render(); }
+
+function renderIntegrations(main) {
+  const t = intState();
+  const q = new URLSearchParams(location.hash.split('?')[1] || '');
+  if (q.get('oauth')) {
+    const m = { ok: 'Jira is connected through Atlassian sign-in.', cancelled: 'Atlassian sign-in was cancelled. Nothing was changed.', expired: 'That sign-in link expired or was started by someone else. Start it again from the integration.', failed: 'Atlassian sign-in did not finish. Check the app\'s callback URL and try again.' }[q.get('oauth')] || 'Atlassian sign-in finished.';
+    toast(m); t.d = null; t.act = {}; history.replaceState(null, '', '#/integrations');
+  }
+  main.append(topBar('Integrations', 'Connect Deemona QA with your development, CI/CD, communication and test management tools.', false, { icon: 'plug' }));
+  if (!t.d) { main.append(h('div', { class: 'panel muted' }, 'Loading…')); intLoad().then(render, (e) => toast(e.message)); return; }
+  const d = t.d, k = d.kpi;
+  const kc = (ic, bg, fg, n, l) => h('div', { class: 'kpi2' }, h('span', { class: 'ico', style: 'background:' + bg + ';color:' + fg }, icon(ic)), h('div', null, h('div', { class: 'n' }, n), h('div', { class: 'l' }, l)));
+  main.append(h('div', { class: 'inkpis' },
+    kc('plug', '#e4ecfd', '#2457d6', k.total, 'Total Integrations'), kc('checkc', '#d4f2df', '#16a34a', k.connected, 'Connected'), kc('clock', '#fde9c2', '#c48500', k.setup, 'In Setup'),
+    kc('unplug', '#fde2e1', '#d23a2f', k.disconnected, 'Disconnected / Error'), kc('grid', '#ede7fd', '#6d4fe0', k.available, 'Available Integrations'),
+    d.can.manage && h('button', { class: 'btn solid big', onclick: () => intAddDialog() }, icon('plus'), 'Add Integration')));
+  main.append(h('div', { class: 'insec' }, icon('shield'), h('div', null, h('b', null, 'Credentials stay in the encrypted vault. '), 'Tokens are never shown again after you save them, never written to logs or screenshots, and only owners and admins can connect, rotate or disconnect. Use dedicated accounts with the least access each tool allows, and rotate tokens at least every 90 days.')));
+  main.append(h('div', { class: 'ingrid' }, h('div', { class: 'inmain' }, intCatalog(d), intTable(d), d.can.manage && intTokens(d)), intDetail(d)));
+}
+
+function intCatalog(d) {
+  const t = intState();
+  const tiles = d.catalog.filter((p) => t.cat === 'all' || p.category === t.cat);
+  const stateOf = (p) => {
+    if (p.managed) return p.managedStatus && p.managedStatus.connected ? 'connected' : 'available';
+    const rows = d.integrations.filter((x) => x.provider === p.id);
+    if (!rows.length) return 'available';
+    return rows.some((x) => x.status === 'connected') ? 'connected' : rows.some((x) => x.status === 'error') ? 'error' : rows.some((x) => x.status === 'setup') ? 'setup' : 'disconnected';
+  };
+  const open = (p) => {
+    if (p.id === 'slack' || p.id === 'teams') { Object.assign(stState(), { view: 'overview', focus: 'notifications', scrollTo: null }); location.hash = '#/settings'; return; }
+    if (p.id === 'email') { toast(p.managedStatus.note); return; }
+    if (p.id === 'rest_api') { const el = document.getElementById('in-tokens'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); else toast('Owners and admins create access tokens.'); return; }
+    const row = d.integrations.find((x) => x.provider === p.id);
+    if (row) { intSelect(row.id); return; }
+    if (d.can.manage) intAddDialog(p.id); else toast('Ask an owner or admin to connect ' + p.name + '.');
+  };
+  return h('div', { class: 'panel incat' },
+    h('div', { class: 'inhead' }, h('h3', null, icon('grid'), 'Integration Catalogue'), h('span', { class: 'muted small' }, 'Pick a tool to connect it or open its settings.')),
+    h('div', { class: 'intabs', role: 'tablist' }, INT_CATS.map(([v, l]) => h('button', { role: 'tab', class: t.cat === v ? 'on' : '', onclick: () => { t.cat = v; render(); } }, l,
+      h('span', { class: 'c' }, v === 'all' ? d.catalog.length : d.catalog.filter((p) => p.category === v).length)))),
+    h('div', { class: 'intiles' }, tiles.map((p) => {
+      const st = stateOf(p);
+      const chip = st === 'available' ? h('span', { class: 'sch blue' }, p.managed ? 'Set up' : 'Connect') : h('span', { class: 'sch ' + INT_STATUS[st][0] }, icon(INT_STATUS[st][2]), INT_STATUS[st][1]);
+      return h('button', { class: 'intile', onclick: () => open(p), title: p.managed ? (p.managedStatus && p.managedStatus.note) : p.description }, intLogo(p.id),
+        h('div', { style: 'min-width:0;flex:1;text-align:left' }, h('b', null, p.name), h('div', { class: 'sub' }, p.description)), chip);
+    })));
+}
+
+function intSelect(id) { const t = intState(); t.sel = id; t.tab = 'config'; if (!t.act[id]) intLoadActivity(id).then(render, (e) => toast(e.message)); render(); }
+
+function intHealth(r) {
+  if (r.status === 'disconnected') return h('span', { class: 'muted small' }, '—');
+  if (r.status === 'error' || r.failures >= 3) return h('span', { class: 'hl bad', title: r.lastError || '' }, icon('warn'), r.failures + ' failure' + (r.failures === 1 ? '' : 's'));
+  if (r.status === 'setup') return r.lastError ? h('span', { class: 'hl bad', title: r.lastError }, icon('warn'), 'Test failed') : h('span', { class: 'hl wait' }, 'Not tested');
+  if (r.tokenAgeDays !== null && r.tokenAgeDays >= 90) return h('span', { class: 'hl wait', title: 'Rotate the token: it is older than 90 days' }, icon('key'), 'Rotate token');
+  return h('span', { class: 'hl ok' }, icon('heart'), r.failures ? 'Recovering' : 'Healthy');
+}
+
+function intTable(d) {
+  const t = intState();
+  const catOf = (p) => (d.catalog.find((x) => x.id === p) || {}).category;
+  const managed = d.catalog.filter((p) => p.managed && p.managedStatus && p.managedStatus.connected);
+  return h('div', { class: 'panel intbl' },
+    h('div', { class: 'inhead' }, h('h3', null, icon('plug'), 'Connected Integrations (' + (d.integrations.length + managed.length) + ')')),
+    d.integrations.length || managed.length ? h('div', { class: 'tw' }, h('table', { class: 'trtable' },
+      h('thead', null, h('tr', null, ['Integration', 'Category', 'Sign-in', 'Status', 'Last sync', 'Health', ''].map((x) => h('th', null, x)))),
+      h('tbody', null,
+        d.integrations.map((r) => h('tr', { class: 'clk' + (t.sel === r.id ? ' on' : ''), onclick: () => intSelect(r.id) },
+          h('td', null, h('div', { class: 'row', style: 'gap:8px;flex-wrap:nowrap' }, intLogo(r.provider), h('div', { style: 'min-width:0' }, h('b', null, r.name), h('div', { class: 'sub' }, intUrlOf(r))))),
+          h('td', null, (d.categories[catOf(r.provider)] || '')),
+          h('td', null, r.authMethod === 'oauth' ? 'OAuth 2.0' : r.provider === 'webhook' ? 'Signed (HMAC)' : 'API token'),
+          h('td', null, h('span', { class: 'sch ' + INT_STATUS[r.status][0] }, icon(INT_STATUS[r.status][2]), INT_STATUS[r.status][1])),
+          h('td', { class: 'small' }, inWhen(r.lastSyncAt || r.lastCheckedAt)),
+          h('td', null, intHealth(r)),
+          h('td', { style: 'text-align:right' }, h('button', { class: 'ib', 'aria-label': 'Open ' + r.name, onclick: (e) => { e.stopPropagation(); intSelect(r.id); } }, icon('chevron'))))),
+        managed.map((p) => h('tr', null,
+          h('td', null, h('div', { class: 'row', style: 'gap:8px;flex-wrap:nowrap' }, intLogo(p.id), h('div', { style: 'min-width:0' }, h('b', null, p.name), h('div', { class: 'sub' }, p.managedStatus.note)))),
+          h('td', null, d.categories[p.category]), h('td', null, p.id === 'rest_api' ? 'Access tokens' : p.id === 'email' ? 'Server' : 'Incoming webhook'),
+          h('td', null, h('span', { class: 'sch green' }, icon('checkc'), 'Connected')), h('td', { class: 'small muted' }, '—'), h('td', null, h('span', { class: 'hl ok' }, icon('heart'), 'Healthy')),
+          h('td', { style: 'text-align:right' }, (p.id === 'slack' || p.id === 'teams') && h('a', { class: 'btn small', href: '#/settings', onclick: () => { Object.assign(stState(), { view: 'overview', focus: 'notifications', scrollTo: null }); } }, 'Settings'))))))) :
+      h('div', { class: 'box' }, 'Nothing is connected yet. Pick a tool in the catalogue above.'));
+}
+const intUrlOf = (r) => r.config.baseUrl || r.config.url || r.config.repo || r.config.project || r.config.organization || r.config.accountSid || '';
+
+// ---- add / connect ----
+function intFieldInputs(p, cur) {
+  const vals = {};
+  const els = p.fields.map((f) => {
+    const v = cur ? cur[f.key] : undefined;
+    const inp = h('input', { type: f.kind === 'url' ? 'url' : 'text', required: !!f.required, maxlength: 500, placeholder: f.placeholder || '', value: Array.isArray(v) ? v.join(', ') : v == null ? '' : String(v), autocomplete: 'off', spellcheck: false });
+    vals[f.key] = () => (f.kind === 'list' ? inp.value.split(',').map((s) => s.trim()).filter(Boolean) : inp.value.trim());
+    return h('label', { class: 'f' }, f.label + (f.required ? ' *' : ''), inp, f.help && h('span', { class: 'hint' }, f.help));
+  });
+  return { els, read: () => Object.fromEntries(Object.entries(vals).map(([k, fn]) => [k, fn()])) };
+}
+const intSecretBox = () => h('input', { type: 'password', autocomplete: 'new-password', maxlength: 4000, spellcheck: false, placeholder: 'Paste it here — it is encrypted and never shown again' });
+
+function intAddDialog(pid) {
+  const t = intState(), d = t.d;
+  const choices = d.catalog.filter((p) => !p.managed);
+  let p = choices.find((x) => x.id === pid) || choices[0];
+  let method = 'token';
+  modal('Add Integration', (close) => {
+    const msg = h('div', { class: 'msg', hidden: true, role: 'alert' });
+    const body = h('div');
+    const draw = () => {
+      const name = h('input', { type: 'text', required: true, minlength: 2, maxlength: 60, value: p.name + (d.integrations.some((x) => x.provider === p.id) ? ' 2' : '') });
+      const flds = intFieldInputs(p);
+      const secret = intSecretBox();
+      const keySid = h('input', { type: 'text', maxlength: 64, placeholder: 'SK… (only when you use an API key)', autocomplete: 'off' });
+      const oauthOk = p.id === 'jira' && d.oauth.jira;
+      const methods = p.auth.includes('oauth') ? h('div', { class: 'f' }, 'Sign-in method', h('div', { class: 'seg' },
+        h('button', { type: 'button', class: method === 'token' ? 'on' : '', onclick: () => { method = 'token'; draw(); } }, icon('key'), 'API token'),
+        h('button', { type: 'button', class: method === 'oauth' ? 'on' : '', disabled: !oauthOk, title: oauthOk ? '' : 'The server needs QA_JIRA_CLIENT_ID and QA_JIRA_CLIENT_SECRET first', onclick: () => { method = 'oauth'; draw(); } }, icon('shield'), 'OAuth 2.0 (Atlassian)')),
+        !oauthOk && h('span', { class: 'hint' }, 'OAuth is off on this server. To turn it on, create an OAuth 2.0 app in the Atlassian developer console with the callback ' + (d.callbackUrl || '<your address>/api/integrations/oauth/jira/callback') + ' and set QA_JIRA_CLIENT_ID and QA_JIRA_CLIENT_SECRET on the server.')) : null;
+      const f = form([
+        h('label', { class: 'f' }, 'Tool', h('select', { onchange: (e) => { p = choices.find((x) => x.id === e.target.value); method = 'token'; draw(); } }, choices.map((x) => h('option', { value: x.id, selected: x.id === p.id }, x.name + ' — ' + x.description)))),
+        h('label', { class: 'f' }, 'Name (as people will see it)', name),
+        methods,
+        ...flds.els.filter((el, i) => !(method === 'oauth' && p.fields[i].key === 'email')),
+        p.secret && method === 'token' && h('label', { class: 'f' }, p.secret.label + ' *', secret, h('span', { class: 'hint' }, p.secret.help)),
+        p.id === 'twilio' && h('label', { class: 'f' }, 'API key SID (optional)', keySid),
+        p.id === 'webhook' && h('div', { class: 'note' }, icon('info'), 'Deemona QA creates a signing secret and shows it once. Your endpoint checks the X-Deemona-Signature header with it.'),
+        h('div', { class: 'note nsec' }, icon('shield'), 'Use a dedicated account with the least access the tool allows. Tokens go straight into the encrypted vault: nobody, including owners, can read them back, and they never appear in logs or screenshots.'),
+      ], method === 'oauth' ? 'Save and sign in with Atlassian' : 'Connect and test', async () => {
+        const settings = flds.read();
+        const b = { provider: p.id, name: name.value.trim(), authMethod: method, settings };
+        if (p.secret && method === 'token') { if (!secret.value.trim()) throw new Error('Paste the ' + p.secret.label.toLowerCase() + '.'); b.secret = { token: secret.value.trim() }; if (keySid.value.trim()) b.secret.keySid = keySid.value.trim(); }
+        const r = await api('/integrations', b);
+        secret.value = '';
+        const id = r.integration.id;
+        if (method === 'oauth') { const s = await api('/integrations/' + id + '/oauth/start', {}); location.href = s.url; return; }
+        close();
+        const tr = await api('/integrations/' + id + '/test', {});
+        toast(tr.ok ? p.name + ' connected. ' + tr.message : 'Saved, but the test failed: ' + tr.message);
+        await intRefresh(id);
+        if (r.signingSecret) intShowOnce('Webhook signing secret', r.signingSecret, 'Your endpoint uses it to check the X-Deemona-Signature header (HMAC-SHA256 over "timestamp.body"). It is shown only now.');
+      }, msg);
+      body.replaceChildren(msg, f);
+    };
+    draw();
+    return h('div', { class: 'suform' }, body);
+  });
+}
+
+function intShowOnce(title, value, note, extra) {
+  modal(title, (close) => {
+    const box = h('input', { type: 'text', readonly: true, value, class: 'mono', onclick: (e) => e.target.select() });
+    return h('div', { class: 'suform' },
+      h('div', { class: 'note warnb' }, icon('warn'), 'Copy it now. It is shown only once and is not stored in a readable form.'),
+      h('div', { class: 'row', style: 'gap:8px;flex-wrap:nowrap;margin:10px 0' }, box, h('button', { class: 'btn small', onclick: () => navigator.clipboard.writeText(value).then(() => toast('Copied.'), () => toast('Select it and copy by hand.')) }, icon('copy'), 'Copy')),
+      h('p', { class: 'muted small' }, note), extra || null,
+      h('div', { class: 'row', style: 'justify-content:flex-end' }, h('button', { class: 'btn primary', onclick: () => { box.value = ''; close(); } }, 'I have saved it')));
+  });
+}
+
+// ---- detail panel ----
+function intDetail(d) {
+  const t = intState();
+  const r = d.integrations.find((x) => x.id === t.sel);
+  if (!r) return h('div', { class: 'panel indet empty' }, h('span', { class: 'pico', style: 'margin:0 auto 10px;display:grid' }, icon('plug')), h('b', null, 'No integration selected'), h('p', { class: 'muted small' }, 'Connect a tool from the catalogue, or pick one in the table, to see its configuration, sync options and logs.'));
+  const p = d.catalog.find((x) => x.id === r.provider);
+  const can = d.can.manage;
+  const head = h('div', { class: 'indhead' }, intLogo(r.provider, true), h('div', { style: 'min-width:0;flex:1' }, h('h3', null, r.name), h('div', { class: 'sub' }, p.name + ' · ' + p.description)),
+    h('span', { class: 'sch ' + INT_STATUS[r.status][0] }, icon(INT_STATUS[r.status][2]), INT_STATUS[r.status][1]));
+  const acts = can && h('div', { class: 'indacts' },
+    r.status !== 'disconnected' && h('button', { class: 'btn small', onclick: guard(async () => { const x = await api('/integrations/' + r.id + '/test', {}); toast((x.ok ? 'Connection works. ' : 'Test failed: ') + x.message); await intRefresh(r.id); }) }, icon('wifi'), 'Test Connection'),
+    r.authMethod === 'oauth' ? h('button', { class: 'btn small', onclick: guard(async () => { const s = await api('/integrations/' + r.id + '/oauth/start', {}); location.href = s.url; }) }, icon('shield'), r.status === 'connected' ? 'Sign in again' : 'Connect with Atlassian')
+      : h('button', { class: 'btn small', onclick: () => intRotateDialog(r, p) }, icon('rotate'), r.status === 'disconnected' ? 'Reconnect' : r.provider === 'webhook' ? 'New signing secret' : 'Rotate token'),
+    r.status !== 'disconnected' && h('button', { class: 'btn small', onclick: guard(async () => { if (!confirm('Disconnect ' + r.name + '? Its token is destroyed and syncing stops. Links to existing issues are kept.')) return; await api('/integrations/' + r.id + '/disconnect', {}); toast('Disconnected. The token was destroyed.'); await intRefresh(r.id); }) }, icon('unplug'), 'Disconnect'),
+    h('button', { class: 'btn small danger', onclick: guard(async () => { if (!confirm('Remove ' + r.name + ' completely, including its logs and issue links? This cannot be undone.')) return; await api('/integrations/' + r.id, undefined, 'DELETE'); toast('Removed.'); t.sel = null; await intRefresh(); }) }, icon('trash'), 'Remove'));
+  const tabs = h('div', { class: 'sutabs', role: 'tablist' }, [['config', 'Configuration', 'sliders'], ['sync', 'Sync & Mapping', 'sync'], ['logs', 'Usage & Logs', 'activity']].map(([v, l, ic]) => h('button', { role: 'tab', class: t.tab === v ? 'on' : '', onclick: () => { t.tab = v; render(); } }, icon(ic), l)));
+  const body = t.tab === 'config' ? intConfig(r, p, can) : t.tab === 'sync' ? intSync(r, p, can) : intLogs(r);
+  return h('div', { class: 'panel indet' }, head, r.lastError && r.status !== 'connected' && h('div', { class: 'note err' }, icon('warn'), r.lastError), acts, tabs, h('div', { class: 'indbody' }, body));
+}
+
+function intConfig(r, p, can) {
+  const flds = intFieldInputs(p, r.config);
+  const name = h('input', { type: 'text', value: r.name, maxlength: 60, minlength: 2 });
+  if (!can) flds.els.forEach((el) => el.querySelectorAll('input').forEach((i) => { i.disabled = true; }));
+  name.disabled = !can;
+  const cred = r.authMethod === 'oauth' ? 'OAuth 2.0 · scopes read:jira-work, write:jira-work, offline_access' : r.provider === 'webhook' ? 'Signing secret ' + (r.secretSet ? r.secretHint : 'not set') : (p.secret ? p.secret.label : 'Token') + ' ' + (r.secretSet ? '•••• ' + r.secretHint : '— not saved');
+  const old = r.tokenAgeDays !== null && r.tokenAgeDays >= 90;
+  return h('div', { class: 'suform' },
+    h('div', { class: 'credrow' + (old ? ' old' : '') + (r.secretSet ? '' : ' none') }, icon(r.secretSet ? (r.authMethod === 'oauth' ? 'shield' : 'lock') : 'unplug'), h('div', { style: 'min-width:0;flex:1' }, h('b', null, cred),
+      h('div', { class: 'sub' }, r.secretSet ? 'Encrypted in the vault' + ((r.rotatedAt || r.connectedAt) ? ' · saved ' + ago(r.rotatedAt || r.connectedAt) : '') + (r.connectedBy ? ' by ' + r.connectedBy : '') + (old ? ' · older than 90 days: rotate it' : '') : 'Disconnected: the token was destroyed. Reconnect to add a new one.'))),
+    h('label', { class: 'f' }, 'Name', name), ...flds.els,
+    h('div', { class: 'muted small', style: 'margin:-4px 0 10px' }, 'Changing the address means testing the connection again before syncing restarts.'),
+    can && h('div', { class: 'row', style: 'justify-content:flex-end' }, h('button', { class: 'btn primary small', onclick: guard(async () => {
+      const x = await api('/integrations/' + r.id, { name: name.value.trim(), settings: flds.read() }, 'PUT');
+      toast(x.retest ? 'Saved. Test the connection again before syncing restarts.' : 'Saved.'); await intRefresh(r.id);
+    }) }, 'Save Changes')));
+}
+
+function intRotateDialog(r, p) {
+  if (r.provider === 'webhook') {
+    if (!confirm('Create a new signing secret for ' + r.name + '? The old one stops working at once, so update your endpoint straight after.')) return;
+    guard(async () => { const x = await api('/integrations/' + r.id + '/secret', {}); await intRefresh(r.id); intShowOnce('New signing secret', x.signingSecret, 'Update your endpoint, then test the connection.'); })();
+    return;
+  }
+  modal((r.status === 'disconnected' ? 'Reconnect ' : 'Rotate token · ') + r.name, (close) => {
+    const msg = h('div', { class: 'msg', hidden: true, role: 'alert' });
+    const secret = intSecretBox();
+    const keySid = h('input', { type: 'text', maxlength: 64, placeholder: 'SK… (optional)', autocomplete: 'off' });
+    return h('div', { class: 'suform' }, form([
+      h('p', { class: 'muted small' }, 'The new token replaces the old one, which is destroyed. Revoke the old token in ' + p.name + ' afterwards.'),
+      h('label', { class: 'f' }, p.secret.label + ' *', secret, h('span', { class: 'hint' }, p.secret.help)),
+      p.id === 'twilio' && h('label', { class: 'f' }, 'API key SID', keySid),
+    ], 'Save and test', async () => {
+      if (!secret.value.trim()) throw new Error('Paste the new token.');
+      const b = { token: secret.value.trim() }; if (keySid.value.trim()) b.keySid = keySid.value.trim();
+      await api('/integrations/' + r.id + '/secret', b); secret.value = ''; close();
+      const x = await api('/integrations/' + r.id + '/test', {});
+      toast(x.ok ? 'Token replaced and tested. ' + x.message : 'Token replaced, but the test failed: ' + x.message);
+      await intRefresh(r.id);
+    }, msg), msg);
+  });
+}
+
+function intSync(r, p, can) {
+  const t = intState();
+  const s = Object.assign({}, r.sync);
+  const has = (c) => p.can.includes(c);
+  const sw = (key, label, sub, show) => show && h('div', { class: 'acrow' }, h('div', null, h('div', { class: 'lb' }, label), h('div', { class: 'sub' }, sub)),
+    h('label', { class: 'sw' }, h('input', { type: 'checkbox', checked: !!s[key], disabled: !can, 'aria-label': label, onchange: (e) => { s[key] = e.target.checked; } }), h('span')));
+  const EV = [['run.failed', 'A run has failures'], ['run.passed', 'A run passes'], ['defect.created', 'A defect is raised']];
+  const evs = (has('events') || has('sms')) && h('div', { class: 'acrow', style: 'display:block' }, h('div', { class: 'lb' }, has('sms') ? 'Send an SMS when' : 'Send an event when'),
+    h('div', { class: 'row', style: 'gap:12px;margin-top:6px' }, EV.map(([v, l]) => h('label', { class: 'check', style: 'margin:0' }, h('input', { type: 'checkbox', disabled: !can, checked: s.events.includes(v), onchange: (e) => { s.events = e.target.checked ? [...new Set([...s.events, v])] : s.events.filter((x) => x !== v); } }), l))));
+  const act = t.act[r.id];
+  const links = act ? act.links : null;
+  return h('div', null,
+    h('div', { class: 'colh' }, 'What this integration does'),
+    sw('pushDefects', 'Push defects as issues', 'When someone raises a defect, create an issue in ' + p.name + '.', has('issues')),
+    sw('autoIssueOnFailure', 'Create issues for failed runs', 'Open an issue for each newly failing case, once per case. Off by default to avoid noise.', has('issues')),
+    sw('attachEvidence', 'Attach screenshots', 'Add the failure screenshot to the issue. Passwords and codes are masked in evidence.', has('attach')),
+    sw('updateOnPass', 'Update issues when the case passes', 'Comment on the issue' + (has('transition') ? ' and move it to the status you set' : '') + ' when the case passes again.', has('comment')),
+    sw('pullStatus', 'Read issue status back', 'Every 30 minutes; a done issue closes its defect (recorded in the audit log).', has('pull_status')),
+    sw('results', 'Push execution results', 'After each run, add a TestRail run with results for cases tagged C123.', has('results')),
+    sw('stories', 'Use user stories for test generation', 'Pull stories from ' + p.name + ' into AI test generation. Only the story text is sent to the AI.', has('stories')),
+    evs,
+    can && h('div', { class: 'row', style: 'justify-content:flex-end;gap:8px;margin-top:10px' },
+      has('pull_status') && h('button', { class: 'btn small', disabled: r.status !== 'connected', onclick: guard(async () => { const x = await api('/integrations/' + r.id + '/sync', {}); toast('Checked ' + x.checked + ' linked issue' + (x.checked === 1 ? '' : 's') + '.'); await intRefresh(r.id); }) }, icon('sync'), 'Sync Now'),
+      h('button', { class: 'btn primary small', onclick: guard(async () => { await api('/integrations/' + r.id, { sync: s }, 'PUT'); toast('Sync options saved.'); await intRefresh(r.id); }) }, 'Save')),
+    has('stories') && S.user.canApprove && h('div', { class: 'row', style: 'margin-top:8px' }, h('button', { class: 'btn small', disabled: r.status !== 'connected', onclick: () => intStoriesDialog(r) }, icon('doc'), 'Pull user stories')),
+    has('issues') && h('div', { style: 'margin-top:16px' }, h('div', { class: 'colh' }, 'Test-to-issue traceability'),
+      !links ? h('div', { class: 'muted small' }, 'Loading…') : links.length ? h('div', { class: 'tw' }, h('table', { class: 'trtable small' },
+        h('thead', null, h('tr', null, ['Issue', 'Test case', 'Defect', 'Status'].map((x) => h('th', null, x)))),
+        h('tbody', null, links.slice(0, 20).map((l) => h('tr', null,
+          h('td', null, l.external_url ? h('a', { href: l.external_url, target: '_blank', rel: 'noopener noreferrer' }, l.external_key) : l.external_key),
+          h('td', null, l.app + ' · ' + l.scenario_external_id), h('td', null, l.number ? 'DEF-' + String(l.number).padStart(4, '0') : '—'),
+          h('td', null, h('span', { class: 'sch ' + (l.done ? 'green' : 'blue') }, l.external_status || (l.done ? 'Done' : 'Open')))))))) :
+        h('div', { class: 'muted small' }, 'No issues created yet. They appear here as defects are pushed.')));
+}
+
+function intStoriesDialog(r) {
+  modal('User stories from ' + r.name, (close) => {
+    const box = h('div', { class: 'muted' }, 'Loading…');
+    const sel = new Set();
+    api('/integrations/' + r.id + '/stories', {}).then((x) => {
+      if (!x.stories.length) { box.replaceChildren(h('div', { class: 'box' }, 'No stories matched. Change the JQL in Configuration.')); return; }
+      box.replaceChildren(h('div', { class: 'note' }, icon('info'), 'Only the story text goes to the AI. Leave out stories that contain customer data or passwords.'),
+        h('div', { class: 'stlist' }, x.stories.map((s) => h('label', { class: 'check' }, h('input', { type: 'checkbox', onchange: (e) => { if (e.target.checked) sel.add(s); else sel.delete(s); } }),
+          h('div', null, h('b', null, s.key + ' · ' + s.title), h('div', { class: 'sub' }, (s.text || '').slice(0, 220)))))),
+        h('div', { class: 'row', style: 'justify-content:flex-end;margin-top:10px' }, h('button', { class: 'btn primary', onclick: () => {
+          if (!sel.size) { toast('Pick at least one story.'); return; }
+          const g = genState(); g.src = 'requirements';
+          g.text.requirements = [...sel].map((s) => s.key + ' — ' + s.title + '\n' + s.text).join('\n\n').slice(0, 20000);
+          close(); location.hash = '#/generate';
+        } }, icon('sparkle'), 'Use for AI test generation')));
+    }, (e) => box.replaceChildren(h('div', { class: 'msg err' }, e.message)));
+    return box;
+  });
+}
+
+function intLogs(r) {
+  const t = intState();
+  const act = t.act[r.id];
+  if (!act) return h('div', { class: 'muted' }, 'Loading…');
+  const kv = (l, v) => h('div', { class: 'imk' }, h('span', null, l), h('b', null, v));
+  return h('div', null,
+    h('div', { class: 'inmon' }, kv('Health', intHealth(r)), kv('Last check', inWhen(r.lastCheckedAt)), kv('Last sync', inWhen(r.lastSyncAt)), kv('Failures in a row', String(r.failures))),
+    h('div', { class: 'colh', style: 'margin-top:14px' }, 'Usage (last 30 days)'),
+    act.usage.length ? h('table', { class: 'trtable small' }, h('thead', null, h('tr', null, ['Action', 'Calls', 'Failed', 'Avg time'].map((x) => h('th', null, x)))),
+      h('tbody', null, act.usage.map((u) => h('tr', null, h('td', null, INT_ACTION[u.action] || u.action), h('td', null, u.calls), h('td', null, u.failed ? h('span', { class: 'np r' }, u.failed) : '0'), h('td', null, (u.avg_ms || 0) + ' ms'))))) :
+      h('div', { class: 'muted small' }, 'No calls yet.'),
+    h('div', { class: 'colh', style: 'margin-top:14px' }, 'Activity log'),
+    h('div', { class: 'muted small', style: 'margin-bottom:6px' }, 'Tokens, passwords and keys are removed from every line before it is stored.'),
+    act.logs.length ? h('div', { class: 'inlogs' }, act.logs.slice(0, 50).map((l) => h('div', { class: 'lg' + (l.ok ? '' : ' bad') },
+      h('span', { class: 'd' }, icon(l.ok ? 'checkc' : 'xc')), h('div', { style: 'min-width:0;flex:1' }, h('b', null, INT_ACTION[l.action] || l.action), l.detail && h('div', { class: 'sub' }, l.detail)),
+      h('span', { class: 'muted small', style: 'white-space:nowrap;text-align:right' }, ago(l.at), h('br'), (l.status ? 'HTTP ' + l.status + ' · ' : '') + (l.ms || 0) + ' ms')))) :
+      h('div', { class: 'muted small' }, 'Nothing logged yet.'));
+}
+
+// ---- REST API access tokens ----
+function intTokens(d) {
+  const t = intState();
+  const toks = t.tokens || [];
+  const live = (x) => !x.revoked_at && (!x.expires_at || new Date(x.expires_at) > new Date());
+  const appName = (id) => (S.apps.find((a) => a.id === id) || {}).name || 'Unknown';
+  return h('div', { class: 'panel', id: 'in-tokens' },
+    h('div', { class: 'inhead' }, h('h3', null, intLogo('rest_api'), 'REST API access tokens'), h('span', { class: 'muted small', style: 'flex:1' }, 'Let Jenkins, GitHub Actions, GitLab CI or Azure Pipelines start runs and read results.'),
+      h('button', { class: 'btn small solid', onclick: () => intTokenDialog() }, icon('plus'), 'Create token')),
+    toks.length ? h('div', { class: 'tw' }, h('table', { class: 'trtable' },
+      h('thead', null, h('tr', null, ['Name', 'Token', 'Applications', 'Production', 'Expires', 'Last used', ''].map((x) => h('th', null, x)))),
+      h('tbody', null, toks.map((x) => h('tr', { class: live(x) ? '' : 'dim' },
+        h('td', null, h('b', null, x.name), h('div', { class: 'sub' }, 'by ' + x.created_by)), h('td', { class: 'mono small' }, 'dqa_' + x.hint),
+        h('td', { class: 'small' }, x.app_ids ? x.app_ids.map(appName).join(', ') : 'All applications'),
+        h('td', null, x.allow_production ? h('span', { class: 'sch red' }, 'Allowed') : h('span', { class: 'sch grey' }, 'No')),
+        h('td', { class: 'small' }, x.revoked_at ? 'Revoked' : x.expires_at ? (new Date(x.expires_at) > new Date() ? new Date(x.expires_at).toLocaleDateString() : 'Expired') : 'Never'),
+        h('td', { class: 'small' }, inWhen(x.last_used_at)),
+        h('td', { style: 'text-align:right' }, live(x) && h('button', { class: 'btn small danger', onclick: guard(async () => { if (!confirm('Revoke ' + x.name + '? Pipelines using it stop at once.')) return; await api('/api-tokens/' + x.id, undefined, 'DELETE'); toast('Revoked.'); await intRefresh(); }) }, 'Revoke'))))))) :
+      h('div', { class: 'box' }, 'No tokens yet. A token can start runs only — it cannot read settings, logins or evidence, and it never runs production unless you allow it.'));
+}
+
+function intTokenDialog() {
+  const owner = S.user.role === 'owner' || S.user.role === 'admin';
+  modal('Create access token', (close) => {
+    const msg = h('div', { class: 'msg', hidden: true, role: 'alert' });
+    const name = h('input', { type: 'text', required: true, minlength: 2, maxlength: 60, placeholder: 'e.g. Jenkins nightly' });
+    const apps = S.apps.filter((a) => a.status !== 'archived');
+    const picks = new Set();
+    const days = h('select', null, [['30', '30 days'], ['90', '90 days (recommended)'], ['180', '180 days'], ['365', '1 year'], ['', 'Never (not recommended)']].map(([v, l]) => h('option', { value: v, selected: v === '90' }, l)));
+    const prod = h('input', { type: 'checkbox', disabled: !owner });
+    return h('div', { class: 'suform' }, form([
+      h('label', { class: 'f' }, 'Name', name),
+      h('div', { class: 'f' }, 'Applications it can run (none ticked = all)', h('div', { class: 'stlist' }, apps.map((a) => h('label', { class: 'check', style: 'margin:0' }, h('input', { type: 'checkbox', onchange: (e) => { if (e.target.checked) picks.add(a.id); else picks.delete(a.id); } }), a.name + (a.code ? ' (' + a.code + ')' : ''))))),
+      h('label', { class: 'f' }, 'Expires after', days),
+      h('label', { class: 'check' }, prod, 'Allow runs in production environments' + (owner ? '' : ' (owners and admins only)')),
+      h('div', { class: 'note nsec' }, icon('shield'), 'The token is shown once and stored only as a hash. Keep it in your CI tool\'s secret store, never in the pipeline file.'),
+    ], 'Create token', async () => {
+      const b = { name: name.value.trim(), appIds: picks.size ? [...picks] : null, allowProduction: prod.checked, days: days.value ? Number(days.value) : null };
+      if (b.allowProduction && !confirm('This token will be able to start runs in production. Continue?')) return;
+      const r = await api('/api-tokens', b); close(); await intRefresh();
+      const base = (S.cfg.publicUrl || location.origin).replace(/\/$/, '');
+      const app = picks.size ? (apps.find((a) => picks.has(a.id)).code || 'APPCODE') : 'APPCODE';
+      const ex = 'curl -X POST ' + base + '/api/ci/runs \\\n  -H "Authorization: Bearer $DEEMONA_QA_TOKEN" -H "Content-Type: application/json" \\\n  -d \'{"application":"' + app + '","environment":"staging","suite":"all"}\'\n\n# Then poll the statusUrl from the answer until "state" is "completed";\n# "passed" is true when nothing failed.';
+      intShowOnce('Access token: ' + b.name, r.token, 'Save it as a secret called DEEMONA_QA_TOKEN in your CI tool.', h('pre', { class: 'code' }, ex));
+    }, msg), msg);
+  });
+}
+
 function renderSettings(main) {
   const t = stState();
   main.append(topBar('Settings', 'Configure your organization, testing, integrations, environments, AI and security preferences.', false, { icon: 'gear' }));
@@ -4684,7 +5089,7 @@ function stOverview(d) {
       c.environments && d.applications.length > 0 && h('button', { class: 'btn small solid', onclick: () => stEnvDialog(d) }, icon('plus'), 'Add Environment')),
     h('p', { class: 'muted small', style: 'margin:8px 0 0' }, '★ is the application\'s own address. Test logins stay encrypted in each application and are never shown. A run picks its environment when it starts.'));
   // ---- integrations ----
-  const INT_STYLE = { jira: ['J', '#1d5bd8'], github: ['G', '#24292f'], slack: ['S', '#611f69'], teams: ['T', '#4b53bc'], trello: ['T', '#0079bf'] };
+  const INT_STYLE = { jira: ['J', '#1d5bd8'], github: ['G', '#24292f'], slack: ['S', '#611f69'], teams: ['T', '#4b53bc'], testrail: ['TR', '#65c179'] };
   const intCard = stCard('st-int', 'plug', 'Integrations', 'Connect Deemona QA with your tools.', c.integrations, null,
     h('div', { class: 'ints' }, d.integrations.map((i) => h('div', { class: 'intt', title: i.note }, h('span', { class: 'ilogo', style: 'background:' + INT_STYLE[i.id][1] }, INT_STYLE[i.id][0]), h('b', null, i.name),
       i.connected ? h('span', { class: 'ist ok' }, icon('checkc'), 'Alerts on') : h('span', { class: 'ist' }, 'Not connected')))),
@@ -6081,7 +6486,7 @@ function render() {
   else if (r.page === 'generate') renderGenerate(main);
   else if (r.page === 'notifications') renderNotifications(main);
   else if (r.page === 'recorder') renderRecorder(main);
-  else if (r.page === 'integrations') renderSoon(main, 'Integrations', 'plug', 'Tell me which tools to connect (for example Slack, email, GitHub) and send the design for this screen.');
+  else if (r.page === 'integrations') renderIntegrations(main);
   else if (r.page === 'schedules') renderSoon(main, 'Scheduled Testing', 'sched', 'Schedules are set per application for now, in its Schedule tab.', S.apps.filter((a) => a.status !== 'archived').map((a) => h('button', { class: 'btn', onclick: () => goApp(a, 'schedule') }, a.name + ' schedules')));
   else if (r.page === 'runs') renderRunsPage(main);
   else if (r.page === 'run') renderRunResults(main, r.id);
