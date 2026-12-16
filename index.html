@@ -1177,6 +1177,19 @@
   .ntkpis .kpi2 { padding: 12px; gap: 10px; } .ntkpis .kpi2 .n { font-size: 22px; } .ntkpis .kpi2 .l { font-size: 12.5px; } .ntkpis .kpi2 .ico { width: 40px; height: 40px; } .ntkpis .kpi2 .ico .ic { width: 22px; height: 22px; }
   @media (max-width: 1350px) { .ntgrid { grid-template-columns: minmax(0, 1fr) 340px; } .ntitem { gap: 9px; } .ntrules.cp .rtable td:nth-child(2) { font-size: 11.5px; } }
   @media (max-width: 1100px) { .ntgrid, .ntcols { grid-template-columns: 1fr; } .ntkpis { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .sbstrip { display: flex; align-items: center; gap: 18px; padding: 14px 18px; margin-bottom: 12px; flex-wrap: wrap; } .sbcell { display: flex; align-items: center; gap: 11px; padding-right: 18px; border-right: 1px solid var(--line); } .sbcell > div { display: grid; gap: 2px; } .sbci { width: 38px; height: 38px; border-radius: 10px; background: #ede7fd; color: #6d4fe0; display: grid; place-items: center; } .sbbig { font-size: 17px; } .sbbtns { margin-left: auto; display: flex; gap: 8px; }
+  .sbgrid { display: grid; grid-template-columns: minmax(0, 1fr) 330px; gap: 14px; align-items: start; } .sbmain, .sbside { display: grid; gap: 14px; min-width: 0; } .sbgrid .panel, .sbgrid2 .panel, .sbcols .panel { margin: 0; padding: 14px; min-width: 0; } .sbtwo { display: grid; grid-template-columns: 1.4fr 1fr; gap: 14px; } .sbgrid2 { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 14px; margin-top: 14px; } .sbcols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; align-items: start; }
+  .sbrings { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; } .sbring { display: grid; justify-items: center; gap: 8px; text-align: center; } .sbr { width: 84px; height: 84px; border-radius: 50%; display: grid; place-items: center; } .sbr > div { width: 64px; height: 64px; border-radius: 50%; background: var(--panel); display: grid; place-items: center; } .sbr b { font-size: 16px; } .sbrl { display: grid; gap: 2px; font-size: 12px; } .sbrl b { font-size: 13px; } .sbrl span { color: var(--muted); }
+  .sbcat { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; } .sbcat .donut { width: 110px; height: 110px; } .sbcat .donut div { width: 76px; height: 76px; } .sbcat .donut b { font-size: 16px; } .sbcat .donut span { font-size: 10.5px; color: var(--muted); } .sbleg { display: grid; gap: 6px; font-size: 12.5px; flex: 1; min-width: 150px; } .sbleg > div { display: flex; gap: 7px; align-items: center; } .sbleg i { width: 9px; height: 9px; border-radius: 2px; flex: none; } .sbleg span { flex: 1; }
+  .sbben { list-style: none; margin: 0; padding: 0; display: grid; gap: 7px; font-size: 13px; } .sbben li, .sbplan li { display: flex; gap: 7px; align-items: flex-start; } .sbben .ic, .sbplan li .ic { color: #16a34a; width: 15px; height: 15px; flex: none; margin-top: 2px; } .sbacts { display: grid; gap: 8px; } .sbact { justify-content: flex-start; gap: 9px; width: 100%; }
+  .sbplans { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; } .sbplans.compact { gap: 8px; grid-template-columns: repeat(4, minmax(0, 1fr)); } .sbplan { position: relative; border: 1px solid var(--line); border-radius: 14px; padding: 14px; display: grid; gap: 8px; align-content: start; background: var(--panel); } .sbplan.cur { border-color: #6d4fe0; background: #faf8ff; box-shadow: 0 0 0 1px #6d4fe0; } .sbplan ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; font-size: 12.5px; } .sbplan .btn { width: 100%; justify-content: center; } .sbpn { font-size: 15px; } .sbpp b { font-size: 19px; } .sbpp span { color: var(--muted); font-size: 12px; } .sbcs { font-weight: 700; font-size: 16px; } .sbtag { position: absolute; top: -9px; right: 10px; background: #6d4fe0; color: #fff; font-size: 10.5px; font-weight: 700; padding: 2px 8px; border-radius: 6px; } .sbplans.compact .sbplan { padding: 10px; } .sbplans.compact .sbplan ul { font-size: 11.5px; } .sbplans.compact .sbpp b { font-size: 16px; }
+  .sbkv { display: flex; justify-content: space-between; gap: 10px; padding: 7px 0; border-bottom: 1px solid var(--line); font-size: 13px; } .sbkv:last-child { border: 0; }
+  .sbbar { display: flex; align-items: center; gap: 8px; } .sbbar i { display: block; height: 8px; border-radius: 6px; min-width: 3px; } .sbbar { background: transparent; } .sbbar span { font-size: 12px; color: var(--muted); min-width: 32px; }
+  .sbmon { display: flex; gap: 10px; align-items: flex-end; height: 160px; } .sbmon > div { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 4px; font-size: 11.5px; } .sbmon i { width: 70%; max-width: 40px; background: #6d4fe0; border-radius: 6px 6px 0 0; display: block; } .sbmon span { color: var(--muted); }
+  .sbkp { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; } .sbadd { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; } .sbac { border: 1px solid var(--line); border-radius: 12px; padding: 12px; display: grid; gap: 6px; align-content: start; } .sbac p { margin: 0; }
+  .sbset .f { display: grid; gap: 4px; font-size: 13px; color: var(--muted); margin-bottom: 8px; } .sbset input[type=text], .sbset input[type=email], .sbset textarea, .sbset select { width: 100%; box-sizing: border-box; } .sbset form { display: grid; gap: 2px; } .sbset form > .btn { justify-self: start; } .sbset .check { display: flex; gap: 8px; align-items: center; margin: 5px 0; font-size: 13.5px; }
+  @media (max-width: 1350px) { .sbgrid { grid-template-columns: minmax(0, 1fr) 290px; } .sbtwo { grid-template-columns: 1fr; } .sbplans { grid-template-columns: repeat(2, minmax(0, 1fr)); } .sbrings { grid-template-columns: repeat(5, minmax(0, 1fr)); } .sbr { width: 70px; height: 70px; } .sbr > div { width: 52px; height: 52px; } .sbr b { font-size: 13px; } .sbgrid2 { grid-template-columns: 1fr; } .sbcell { padding-right: 12px; } }
+  @media (max-width: 1100px) { .sbgrid, .sbcols { grid-template-columns: 1fr; } .sbadd, .sbkp { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 </style>
 </head>
 <body>
@@ -1262,7 +1275,7 @@ const guard = (fn) => async (...a) => { try { await fn(...a); } catch (e) { toas
 const S = { user: null, cfg: { allowRegistration: false, emailsPrinted: false }, resetToken: null, team: [], logins: [], apps: [], active: null, dismissed: null, app: null, cases: [], filter: 'all', section: '', q: '', sel: new Set(), tab: 'cases', runs: [], poll: null, maxParallel: 1, parallel: 1, schedules: [], alerts: null, days: 7, ov: null, ovKey: '', ovAt: 0, allRuns: null };
 const route = () => {
   const p = location.hash.replace(/^#\/?/, '').split('?')[0].split('/').filter(Boolean);
-  if (['login', 'register', 'forgot', 'reset', 'verify', 'team', 'apps', 'runs', 'cases', 'ai', 'reports', 'settings', 'import', 'generate', 'recorder', 'integrations', 'schedules', 'notifications'].includes(p[0])) return { page: p[0] };
+  if (['login', 'register', 'forgot', 'reset', 'verify', 'team', 'apps', 'runs', 'cases', 'ai', 'reports', 'settings', 'import', 'generate', 'recorder', 'integrations', 'schedules', 'notifications', 'subscription'].includes(p[0])) return { page: p[0] };
   if (p[0] === 'app' && p[1] && p[2] === 'case' && p[3]) return { page: 'case', id: p[1], case: decodeURIComponent(p[3]) };
   if (p[0] === 'run' && p[1]) return { page: 'run', id: p[1] };
   if (p[0] === 'setup') return { page: 'setup', id: p[1] || null };
@@ -1396,6 +1409,7 @@ function renderNav() {
     link('#/schedules', r.page === 'schedules', 'sched', 'Scheduled Testing'),
     link('#/notifications', r.page === 'notifications', 'bell', 'Notifications', nCount ? h('span', { class: 'badge count' }, nCount) : null),
     link('#/settings', r.page === 'settings', 'gear', 'Settings'),
+    link('#/subscription', r.page === 'subscription', 'shield', 'Subscription & Usage'),
   ].filter(Boolean));
 }
 function pickApp(then, only) {
@@ -1494,7 +1508,7 @@ function crumbs() {
 document.addEventListener('click', () => { if (S.umenu || S.kmenu) { S.umenu = false; S.kmenu = null; render(); } });
 async function signOut() {
   try { await authCall('/logout', {}); } catch { /* the cookie is cleared by the server either way */ }
-  S.user = null; S.bellData = undefined; S.nt = null; S.apps = []; S.app = null; S.cases = []; S.active = null; S.team = []; S.ac = null; S.st = null; LOC.num = null; LOC.date = null;
+  S.user = null; S.bellData = undefined; S.nt = null; S.sb = null; S.apps = []; S.app = null; S.cases = []; S.active = null; S.team = []; S.ac = null; S.st = null; LOC.num = null; LOC.date = null;
   location.hash = '#/login';
   await onRoute();
 }
@@ -2731,6 +2745,195 @@ function renderNotifications(main) {
   S.ntPoll = setTimeout(() => { if (route().page === 'notifications' && !document.querySelector('#layer > *')) ntLoad().then(render, () => undefined); }, 30000);
 }
 async function loadBell() { try { S.bellData = await api('/notifications/bell'); } catch { /* stays as it was */ } }
+// ---------- Subscription & Usage ----------
+const SB_TABS = [['overview', 'Overview', 'grid'], ['usage', 'Usage Details', 'chart'], ['plans', 'Plan & Pricing', 'tag'], ['billing', 'Billing & Invoices', 'doc'], ['users', 'Users & Licenses', 'users'], ['addons', 'Add-ons', 'plus'], ['alerts', 'Usage Alerts', 'bell']];
+const sbState = () => (S.sb = S.sb || { tab: 'overview', d: null, inv: null, users: null, cycle: null });
+const inr = (n) => (n == null ? '—' : '₹' + Number(n).toLocaleString('en-IN'));
+const sbNum = (n) => (n == null ? 'Unlimited' : Number(n).toLocaleString('en-IN'));
+const sbDate = (iso, short) => (iso ? new Date(iso).toLocaleDateString([], short ? { month: 'short', day: 'numeric' } : { month: 'short', day: 'numeric', year: 'numeric' }) : '—');
+const SB_COL = (p) => (p == null ? '#94a3b8' : p >= 90 ? '#d23a2f' : p >= 70 ? '#e08a00' : '#6d4fe0');
+async function sbLoad() {
+  const t = sbState();
+  t.d = await api('/billing/overview');
+  if (t.tab === 'billing' && t.d.can.billing) t.inv = (await api('/billing/invoices')).invoices;
+  if (t.tab === 'users') t.users = await api('/billing/users');
+}
+const sbReload = async () => { await sbLoad(); render(); };
+function sbRing(m) {
+  const col = SB_COL(m.pct), p = m.pct == null ? 0 : Math.min(100, m.pct);
+  return h('div', { class: 'sbring' }, h('div', { class: 'sbr', style: 'background:conic-gradient(' + col + ' 0 ' + p * 3.6 + 'deg,#e8ebf3 0)' }, h('div', null, h('b', { style: 'color:' + col }, m.pct == null ? '∞' : Math.min(m.pct, 999) + '%'))),
+    h('div', { class: 'sbrl' }, h('b', null, m.limit == null ? sbNum(m.used) : sbNum(m.used) + ' / ' + sbNum(m.limit)), h('span', null, m.label)));
+}
+function sbStrip(d) {
+  const s = d.subscription, st = { active: ['green', 'Active'], trial: ['blue', 'Trial'], expired: ['red', 'Expired'], cancelled: ['grey', 'Cancelled'] }[s.status];
+  const cell = (ic, l, v) => h('div', { class: 'sbcell' }, h('span', { class: 'sbci' }, icon(ic)), h('div', null, h('span', { class: 'muted small' }, l), v));
+  return h('div', { class: 'panel sbstrip' },
+    cell('shield', 'Current Plan', h('div', { class: 'row' }, h('b', { class: 'sbbig' }, s.planName), h('span', { class: 'sch ' + st[0] }, st[1]))),
+    cell('calendar', 'Billing Cycle', h('b', { class: 'sbbig' }, s.cycle === 'annual' ? 'Annual' : 'Monthly')),
+    cell('clock', s.status === 'trial' ? 'Trial Ends' : 'Next Billing', h('b', { class: 'sbbig' }, sbDate(s.status === 'trial' ? s.trialEnds : s.nextBilling || s.periodEnd))),
+    cell('tag', 'Amount', h('b', { class: 'sbbig' }, s.monthlyAmount == null ? 'Custom' : inr(s.monthlyAmount) + (s.cycle === 'annual' ? ' / year' : ' / month'))),
+    h('div', { class: 'sbbtns' }, d.can.manage && h('button', { class: 'btn', onclick: () => { sbState().tab = 'plans'; render(); } }, 'Manage Plan'), d.can.manage && h('button', { class: 'btn primary', onclick: () => sbState().tab === 'plans' ? null : sbPlanDialog(d, nextPlanUp(d)) }, icon('up'), 'Upgrade Plan')));
+}
+const nextPlanUp = (d) => { const o = ['starter', 'professional', 'business', 'enterprise']; return o[Math.min(3, o.indexOf(d.subscription.plan) + 1)]; };
+function sbTrend(d) {
+  const W = 520, H = 190, L = 40, R = 12, T = 12, B = 24, pts = d.trend, lim = d.limits.executions;
+  const days = Math.max(1, Math.round((new Date(d.subscription.periodEnd) - new Date(d.subscription.periodStart)) / 86400000));
+  const maxY = Math.max(lim || 0, ...pts.map((x) => x.total), 10), top = Math.ceil(maxY / 4) * 4 || 4;
+  const x = (day) => L + (day / days) * (W - L - R), y = (v) => H - B - (v / top) * (H - B - T);
+  const svg = svgEl('svg', { viewBox: '0 0 ' + W + ' ' + H, class: 'repsvg', role: 'img', 'aria-label': 'Execution consumption over the billing period' });
+  for (let i = 0; i <= 4; i++) { const v = (top / 4) * i, yy = y(v); svg.append(svgEl('line', { x1: L, x2: W - R, y1: yy, y2: yy, stroke: '#e8ebf3' }), svgEl('text', { x: L - 6, y: yy + 3, 'text-anchor': 'end', 'font-size': 10, fill: '#64748b' }, v >= 1000 ? Math.round(v / 100) / 10 + 'K' : Math.round(v))); }
+  const start = new Date(d.subscription.periodStart);
+  const dayIx = (iso) => Math.round((new Date(iso + 'T00:00:00Z') - Date.UTC(start.getUTCFullYear(), start.getUTCMonth(), start.getUTCDate())) / 86400000) + 1;
+  if (pts.length) {
+    const path = pts.map((p, i) => (i ? 'L' : 'M') + x(Math.max(0, dayIx(p.day))) + ',' + y(p.total)).join(' ');
+    svg.append(svgEl('path', { d: path + ' L' + x(Math.max(0, dayIx(pts[pts.length - 1].day))) + ',' + y(0) + ' L' + x(Math.max(0, dayIx(pts[0].day))) + ',' + y(0) + ' Z', fill: '#6d4fe0', opacity: 0.12 }), svgEl('path', { d: path, fill: 'none', stroke: '#6d4fe0', 'stroke-width': 2 }));
+    for (const p of pts) svg.append(svgEl('circle', { cx: x(Math.max(0, dayIx(p.day))), cy: y(p.total), r: 2.6, fill: '#6d4fe0' }));
+  }
+  if (lim) svg.append(svgEl('line', { x1: L, x2: W - R, y1: y(lim), y2: y(lim), stroke: '#d23a2f', 'stroke-dasharray': '5 4' }), svgEl('text', { x: W - R, y: y(lim) - 4, 'text-anchor': 'end', 'font-size': 10, fill: '#d23a2f' }, 'Plan limit ' + sbNum(lim)));
+  svg.append(svgEl('text', { x: L, y: H - 6, 'font-size': 10, fill: '#64748b' }, sbDate(d.subscription.periodStart, true)), svgEl('text', { x: W - R, y: H - 6, 'text-anchor': 'end', 'font-size': 10, fill: '#64748b' }, sbDate(d.subscription.periodEnd, true)));
+  return svg;
+}
+const SB_CATS = [['functional', 'Functional Tests', '#6d4fe0'], ['regression', 'Regression Tests', '#2457d6'], ['api', 'API Tests', '#16a34a'], ['ui', 'UI Tests', '#e08a00'], ['other', 'Other (Integration, etc.)', '#94a3b8']];
+function sbCategory(d) {
+  const tot = SB_CATS.reduce((n, c) => n + d.category[c[0]], 0);
+  return h('div', { class: 'sbcat' }, repDonut(SB_CATS.map((c) => [c[1], d.category[c[0]], c[2]]), sbNum(tot), 'Executions'),
+    h('div', { class: 'sbleg' }, SB_CATS.map((c) => h('div', null, h('i', { style: 'background:' + c[2] }), h('span', null, c[1]), h('b', null, tot ? Math.round((d.category[c[0]] / tot) * 100) + '%' : '—')))));
+}
+function sbPlanCard(d, p, cycle, compact) {
+  const cur = d.subscription.plan === p.key && d.subscription.status === 'active' && d.subscription.cycle === cycle;
+  const price = cycle === 'annual' ? p.annual : p.monthly;
+  const lim = p.limits;
+  return h('div', { class: 'sbplan' + (cur ? ' cur' : '') },
+    cur && h('span', { class: 'sbtag' }, 'Current Plan'), h('b', { class: 'sbpn' }, p.name),
+    h('div', { class: 'sbpp' }, price == null ? h('span', { class: 'sbcs' }, 'Contact Sales') : [h('b', null, inr(price)), h('span', null, cycle === 'annual' ? ' / year' : ' / month')]),
+    !compact && h('p', { class: 'muted small' }, p.tagline),
+    h('ul', null, (compact ? p.features.slice(0, 4) : p.features).map((f) => h('li', null, icon('checkc'), f))),
+    d.can.manage ? (p.key === 'enterprise' ? h('button', { class: 'btn', onclick: () => sbSalesDialog() }, 'Contact Sales') : h('button', { class: 'btn' + (cur ? '' : ' primary'), disabled: cur, onclick: () => sbPlanDialog(d, p.key, cycle) }, cur ? 'Current Plan' : (['starter', 'professional', 'business'].indexOf(p.key) < ['starter', 'professional', 'business'].indexOf(d.subscription.plan) && d.subscription.status === 'active' ? 'Downgrade' : 'Choose Plan'))) : null);
+}
+function sbPlanDialog(d, key, cycle) {
+  const p = d.plans.find((x) => x.key === key), c = cycle || d.subscription.cycle;
+  if (key === 'enterprise') return sbSalesDialog();
+  const order = ['starter', 'professional', 'business'], down = d.subscription.status === 'active' && order.indexOf(key) < order.indexOf(d.subscription.plan);
+  modal((down ? 'Downgrade to ' : 'Switch to ') + p.name, (close) => {
+    const msg = h('div', { class: 'msg', hidden: true, role: 'alert' });
+    const price = c === 'annual' ? p.annual : p.monthly, gst = Math.round(price * d.gstPercent / 100);
+    return h('div', null, msg, h('p', null, h('b', null, p.name), ' · ', c === 'annual' ? 'billed yearly' : 'billed monthly', ' · ', h('b', null, inr(price)), ' + ' + d.gstPercent + '% GST (' + inr(gst) + ')'),
+      h('p', { class: 'muted small' }, down ? 'A downgrade starts at the end of this billing period (' + sbDate(d.subscription.periodEnd) + '). You keep your current limits until then.' : d.subscription.status === 'active' ? 'Your new limits start now. The new price is billed from your next invoice.' : 'Starts now with a new billing period. An invoice is raised at the end of the period; nothing is charged by this screen.'),
+      h('div', { class: 'row', style: 'margin-top:12px' }, h('button', { class: 'btn primary', onclick: guard(async () => { try { const r = await api('/billing/plan', { plan: key, cycle: c }); close(); toast(r.applied ? 'Plan changed to ' + p.name + '.' : 'Downgrade scheduled for ' + sbDate(r.effective) + '.'); await sbReload(); } catch (e) { showMsg(msg, 'err', e.message); } }) }, down ? 'Schedule downgrade' : 'Confirm'), h('button', { class: 'btn', onclick: close }, 'Cancel')));
+  });
+}
+function sbSalesDialog() {
+  modal('Contact sales', (close) => { const m = h('textarea', { rows: 4, maxlength: 1000, placeholder: 'What capacity, security or support do you need?' });
+    return h('div', null, h('p', { class: 'muted small' }, 'Enterprise limits, on-premise and SLA terms are agreed by contract. This records your request; someone will reply by email.'), field('Message', m),
+      h('div', { class: 'row', style: 'margin-top:10px' }, h('button', { class: 'btn primary', onclick: guard(async () => { await api('/billing/contact-sales', { message: m.value }); close(); toast('Request recorded.'); }) }, 'Send request'), h('button', { class: 'btn', onclick: close }, 'Cancel'))); });
+}
+function sbOverview(d) {
+  const t = sbState();
+  const benefits = d.plans.find((p) => p.key === d.subscription.plan);
+  const act = (ic, text, fn, primary) => h('button', { class: 'btn sbact' + (primary ? ' primary' : ''), disabled: !d.can.manage && text !== 'Download Invoices', onclick: fn }, icon(ic), text);
+  return h('div', null,
+    h('div', { class: 'sbgrid' },
+      h('div', { class: 'sbmain' },
+        h('div', { class: 'panel' }, h('div', { class: 'head' }, h('h3', null, 'Usage Overview (Current Billing Cycle)'), h('span', { class: 'spacer' }), h('span', { class: 'muted small' }, sbDate(d.subscription.periodStart, true) + ' – ' + sbDate(d.subscription.periodEnd))), h('div', { class: 'sbrings' }, d.meters.map(sbRing))),
+        h('div', { class: 'sbtwo' }, h('div', { class: 'panel' }, h('div', { class: 'head' }, h('h3', null, 'Test Executions Trend'), h('span', { class: 'spacer' }), h('span', { class: 'muted small' }, d.trend.length ? '' : 'No executions yet')), sbTrend(d)),
+          h('div', { class: 'panel' }, h('div', { class: 'head' }, h('h3', null, 'Usage by Category')), sbCategory(d)))),
+      h('div', { class: 'sbside' },
+        h('div', { class: 'panel' }, h('div', { class: 'head' }, h('h3', null, 'Plan Benefits – ' + d.subscription.planName)), h('ul', { class: 'sbben' }, (benefits ? benefits.features : []).map((f) => h('li', null, icon('checkc'), f)))),
+        h('div', { class: 'panel' }, h('div', { class: 'head' }, h('h3', null, 'Quick Actions')), h('div', { class: 'sbacts' },
+          act('up', 'Upgrade Plan', () => sbPlanDialog(d, nextPlanUp(d)), true), act('users', 'Add More Users', () => { t.tab = 'addons'; render(); }), act('plus', 'Buy Add-ons', () => { t.tab = 'addons'; render(); }), act('doc', 'Update Payment Method', () => { t.tab = 'billing'; sbReload(); }), act('download', 'Download Invoices', () => { t.tab = 'billing'; sbReload(); }))))),
+    h('div', { class: 'sbgrid2' }, h('div', { class: 'panel' }, h('div', { class: 'head' }, h('h3', null, 'Available Plans'), h('span', { class: 'spacer' }), h('a', { href: '#/subscription', onclick: (e) => { e.preventDefault(); t.tab = 'plans'; render(); } }, 'Compare plans')), h('div', { class: 'sbplans compact' }, d.plans.map((p) => sbPlanCard(d, p, d.subscription.cycle, true)))),
+      sbBillSummary(d)));
+}
+function sbBillSummary(d) {
+  const t = sbState(), li = d.lastInvoice, ni = d.nextInvoice;
+  const row = (l, v) => h('div', { class: 'sbkv' }, h('span', { class: 'muted' }, l), h('b', null, v));
+  return h('div', { class: 'panel' }, h('div', { class: 'head' }, h('h3', null, 'Billing & Invoices'), h('span', { class: 'spacer' }), d.can.billing && h('a', { href: '#/subscription', onclick: (e) => { e.preventDefault(); t.tab = 'billing'; sbReload(); } }, 'View All Invoices')),
+    !d.can.billing ? h('p', { class: 'muted small' }, 'Invoices and payment details are visible to owners and admins.') : h('div', null,
+      row('Last Invoice', li ? li.number : 'None yet'), li && row('Amount', inr(li.total) + ' (' + li.status + ')'), row('Next Invoice', ni ? sbDate(ni.date) : d.subscription.trialEnds ? 'After you choose a plan' : '—'), ni && row('Estimated', inr(ni.total) + ' incl. GST'),
+      row('Payment Method', d.paymentMethod && d.paymentMethod.kind ? ({ bank_transfer: 'Bank transfer', upi: 'UPI', cheque: 'Cheque' }[d.paymentMethod.kind]) + (d.paymentMethod.note ? ' · ' + d.paymentMethod.note : '') : 'Not set')));
+}
+function sbUsage(d) {
+  const mx = Math.max(1, ...d.monthly.map((m) => m.n));
+  return h('div', { class: 'sbcols' },
+    h('div', { class: 'panel' }, h('div', { class: 'head' }, h('h3', null, 'Usage against your limits')), h('table', { class: 'rtable' }, h('thead', null, h('tr', null, ['Metric', 'Used', 'Limit', 'Remaining', ''].map((x) => h('th', null, x)))),
+      h('tbody', null, d.meters.map((m) => h('tr', null, h('td', null, h('b', null, m.label)), h('td', null, sbNum(m.used)), h('td', null, sbNum(m.limit)), h('td', null, m.remaining == null ? '—' : sbNum(m.remaining)),
+        h('td', { style: 'width:34%' }, h('div', { class: 'sbbar' }, h('i', { style: 'width:' + Math.min(100, m.pct || 0) + '%;background:' + SB_COL(m.pct) }), h('span', null, m.pct == null ? '' : m.pct + '%'))))))),
+      h('p', { class: 'muted small', style: 'margin:10px 0 0' }, 'Executions are test cases that ran in this billing period. AI generations are tests written by AI. Parallel runs is the larger of your configured runners and the most scheduled runs started in one minute.')),
+    h('div', { class: 'panel' }, h('div', { class: 'head' }, h('h3', null, 'Monthly consumption')), h('div', { class: 'sbmon' }, d.monthly.map((m) => h('div', null, h('b', null, sbNum(m.n)), h('i', { style: 'height:' + Math.max(3, Math.round((m.n / mx) * 110)) + 'px' }), h('span', null, new Date(m.month + '-01T00:00:00Z').toLocaleDateString([], { month: 'short', timeZone: 'UTC' })))))),
+    h('div', { class: 'panel' }, h('div', { class: 'head' }, h('h3', null, 'Executions by application')), d.byApp.length ? h('table', { class: 'rtable' }, h('thead', null, h('tr', null, h('th', null, 'Application'), h('th', { class: 'num' }, 'Executions'))), h('tbody', null, d.byApp.map((a) => h('tr', null, h('td', null, a.name), h('td', { class: 'num' }, sbNum(a.executions)))))) : h('p', { class: 'muted' }, 'No executions in this period.')),
+    h('div', { class: 'panel' }, h('div', { class: 'head' }, h('h3', null, 'Usage by category')), sbCategory(d)));
+}
+function sbPlans(d) {
+  const t = sbState(); const cycle = t.cycle || d.subscription.cycle;
+  return h('div', null, h('div', { class: 'panel' }, h('div', { class: 'head' }, h('h3', null, 'Plan & Pricing'), h('span', { class: 'spacer' }),
+    h('div', { class: 'seg' }, [['monthly', 'Monthly'], ['annual', 'Annual (' + d.annualMonths + ' months price)']].map(([v, l]) => h('button', { class: cycle === v ? 'on' : '', onclick: () => { t.cycle = v; render(); } }, l)))),
+    d.subscription.pendingPlan && h('div', { class: 'note' }, 'Downgrade to ' + d.subscription.pendingPlanName + ' is scheduled for ' + sbDate(d.subscription.periodEnd) + '. ', d.can.manage && h('button', { class: 'linkb', onclick: guard(async () => { await api('/billing/plan/pending', null, 'DELETE'); await sbReload(); toast('Downgrade cancelled.'); }) }, 'Cancel it')),
+    h('div', { class: 'sbplans' }, d.plans.map((p) => sbPlanCard(d, p, cycle, false))),
+    h('p', { class: 'muted small', style: 'margin:12px 0 0' }, 'Prices are in rupees and exclude ' + d.gstPercent + '% GST. These are proposed prices, not final commercial terms. Deemona QA charges for execution capacity, AI use, parallel runners and enterprise features, not per tester.')));
+}
+function sbBilling(d) {
+  const t = sbState();
+  if (!d.can.billing) return h('div', { class: 'panel muted' }, 'Billing details and invoices are visible to owners and admins.');
+  const b = d.billing || {}, pm = d.paymentMethod || {};
+  const company = h('input', { type: 'text', maxlength: 120, value: b.company || '' }), address = h('textarea', { rows: 3, maxlength: 300 }), gstin = h('input', { type: 'text', maxlength: 15, placeholder: '07ABCDE1234F1Z5', value: b.gstin || '' }), email = h('input', { type: 'email', maxlength: 200, value: b.email || '' }), phone = h('input', { type: 'text', maxlength: 30, value: b.phone || '' });
+  address.value = b.address || '';
+  const m1 = h('div', { class: 'msg', hidden: true, role: 'alert' }), m2 = h('div', { class: 'msg', hidden: true, role: 'alert' });
+  const kind = h('select', null, [['bank_transfer', 'Bank transfer (NEFT / RTGS)'], ['upi', 'UPI'], ['cheque', 'Cheque']].map(([v, l]) => h('option', { value: v, selected: pm.kind === v }, l))), note = h('input', { type: 'text', maxlength: 120, placeholder: 'e.g. NEFT from the HDFC current account', value: pm.note || '' });
+  const inv = t.inv;
+  return h('div', { class: 'sbcols' },
+    h('div', { class: 'panel sbset' }, h('div', { class: 'head' }, h('h3', null, 'Billing details')), form([field('Company name', company), field('Address', address), field('GSTIN', gstin), field('Billing email', email), field('Phone', phone)], 'Save billing details', async () => { await api('/billing/details', { company: company.value, address: address.value, gstin: gstin.value, email: email.value, phone: phone.value }, 'PUT'); showMsg(m1, 'ok', 'Saved.'); await sbLoad(); }, m1), m1),
+    h('div', { class: 'panel sbset' }, h('div', { class: 'head' }, h('h3', null, 'Payment method')),
+      h('div', { class: 'note' }, 'Online card payments are not connected on this copy of Deemona QA. Pay invoices by bank transfer or UPI, then record the payment against the invoice. Never type a card or account number here.'),
+      form([field('How you pay', kind), field('Note (optional)', note)], 'Save payment method', async () => { await api('/billing/payment-method', { kind: kind.value, note: note.value }, 'PUT'); showMsg(m2, 'ok', 'Saved.'); await sbLoad(); }, m2), m2),
+    h('div', { class: 'panel', style: 'grid-column:1/-1' }, h('div', { class: 'head' }, h('h3', null, 'Invoice history')),
+      !inv ? h('p', { class: 'muted' }, 'Loading…') : inv.length ? h('div', { style: 'overflow-x:auto' }, h('table', { class: 'rtable' }, h('thead', null, h('tr', null, ['Invoice', 'Period', 'Plan', 'Amount (incl. GST)', 'Issued', 'Status', ''].map((x) => h('th', null, x)))),
+        h('tbody', null, inv.map((i) => h('tr', null, h('td', null, h('b', null, i.number)), h('td', null, sbDate(i.periodStart, true) + ' – ' + sbDate(i.periodEnd, true)), h('td', null, i.plan[0].toUpperCase() + i.plan.slice(1)), h('td', null, inr(i.total), h('div', { class: 'sub' }, inr(i.subtotal) + ' + ' + inr(i.gst) + ' GST')), h('td', null, sbDate(i.issuedAt)),
+          h('td', null, h('span', { class: 'sch ' + ({ paid: 'green', due: 'blue', overdue: 'red', void: 'grey' }[i.status]) }, { paid: 'Paid', due: 'Due ' + sbDate(i.dueAt, true), overdue: 'Overdue', void: 'Void' }[i.status]), i.paymentRef && h('div', { class: 'sub' }, i.paymentRef)),
+          h('td', null, h('div', { class: 'acts2' }, h('a', { class: 'ib', href: '/api/billing/invoices/' + i.id + '/download', download: i.number + '.html', title: 'Download', 'aria-label': 'Download ' + i.number }, icon('download')),
+            (i.status === 'due' || i.status === 'overdue') && h('button', { class: 'linkb', onclick: () => sbPayDialog(i) }, 'Record payment')))))))) : h('p', { class: 'muted' }, 'No invoices yet. The first one is raised at the end of your first paid billing period.')));
+}
+function sbPayDialog(i) {
+  modal('Record payment for ' + i.number, (close) => { const msg = h('div', { class: 'msg', hidden: true, role: 'alert' }), ref = h('input', { type: 'text', required: true, minlength: 3, maxlength: 80, placeholder: 'Bank reference or UTR' });
+    return h('div', null, msg, h('p', { class: 'muted small' }, 'Use this after you have paid ' + inr(i.total) + ' by bank transfer or UPI. It marks the invoice paid; it does not move money.'), form([field('Payment reference', ref)], 'Mark as paid', async () => { await api('/billing/invoices/' + i.id + '/payment', { reference: ref.value }); close(); toast('Invoice marked as paid.'); await sbReload(); }, msg), h('button', { class: 'btn small', style: 'margin-top:10px', onclick: close }, 'Cancel')); });
+}
+function sbUsers(d) {
+  const u = sbState().users;
+  if (!u) return h('div', { class: 'panel muted' }, 'Loading…');
+  const lim = u.limit, pct = lim ? Math.round((u.users.length / lim) * 100) : null;
+  const kc = (ic, bg, fg, n, l) => h('div', { class: 'kpi2' }, h('span', { class: 'ico', style: 'background:' + bg + ';color:' + fg }, icon(ic)), h('div', null, h('div', { class: 'n' }, n), h('div', { class: 'l' }, l)));
+  return h('div', null, h('div', { class: 'sbkp' }, kc('users', '#e4ecfd', '#2457d6', u.users.length + ' / ' + sbNum(lim), 'Active user licences'), kc('layers2', '#ede7fd', '#6d4fe0', u.appsUsed + ' / ' + sbNum(u.appsLimit), 'Applications'), kc('user', '#fdecc8', '#b26b00', u.unassigned, 'Users in no team'), kc('plus', '#d4f2df', '#16a34a', lim == null ? '∞' : Math.max(0, lim - u.users.length), 'Licences remaining')),
+    h('div', { class: 'sbcols', style: 'margin-top:14px' }, h('div', { class: 'panel', style: 'grid-column:1/-1' }, h('div', { class: 'head' }, h('h3', null, 'Licensed users'), h('span', { class: 'spacer' }), d.can.manage && h('button', { class: 'btn small', onclick: () => { sbState().tab = 'addons'; render(); } }, icon('plus'), 'Buy more users')),
+      h('div', { style: 'overflow-x:auto' }, h('table', { class: 'rtable' }, h('thead', null, h('tr', null, ['User', 'Role', 'Teams', 'Last sign-in'].map((x) => h('th', null, x)))), h('tbody', null, u.users.map((x) => h('tr', null, h('td', null, x.email), h('td', null, roleLabel(x.role)), h('td', null, x.teams || h('span', { class: 'muted' }, '—')), h('td', null, x.lastLoginAt ? ago(x.lastLoginAt) : 'Never'))))))),
+      h('div', { class: 'panel' }, h('div', { class: 'head' }, h('h3', null, 'Team allocation')), u.teams.length ? h('table', { class: 'rtable' }, h('thead', null, h('tr', null, h('th', null, 'Team'), h('th', { class: 'num' }, 'Licences used'), h('th', null, 'Share'))), h('tbody', null, u.teams.map((x) => h('tr', null, h('td', null, x.name), h('td', { class: 'num' }, x.members), h('td', { style: 'width:40%' }, h('div', { class: 'sbbar' }, h('i', { style: 'width:' + (u.users.length ? Math.round((x.members / u.users.length) * 100) : 0) + '%;background:#6d4fe0' }))))))) : h('p', { class: 'muted' }, 'No teams yet. Create teams under Team & Access.'), h('p', { class: 'muted small' }, 'A person in two teams uses one licence.'))));
+}
+function sbAddons(d) {
+  const mine = d.addons;
+  return h('div', { class: 'sbcols' }, h('div', { class: 'panel', style: 'grid-column:1/-1' }, h('div', { class: 'head' }, h('h3', null, 'Add-ons')), h('div', { class: 'sbadd' }, d.addonCatalog.map((a) => { const q = h('input', { type: 'number', min: 1, max: 20, value: 1, style: 'width:64px', 'aria-label': 'Quantity' });
+    return h('div', { class: 'sbac' }, h('b', null, a.label), h('p', { class: 'muted small' }, a.unitLabel), h('div', { class: 'sbpp' }, h('b', null, inr(a.monthly)), h('span', null, ' / month each')),
+      d.can.manage && d.subscription.plan !== 'enterprise' ? h('div', { class: 'row' }, q, h('button', { class: 'btn primary small', onclick: guard(async () => { await api('/billing/addons', { kind: a.kind, quantity: Number(q.value) }); await sbReload(); toast('Add-on added. It is billed on your next invoice.'); }) }, 'Add')) : h('p', { class: 'muted small' }, d.subscription.plan === 'enterprise' ? 'Set by contract.' : 'Owners and admins can add this.')); })),
+    h('p', { class: 'muted small', style: 'margin:10px 0 0' }, 'Add-ons raise your limits straight away and are added to your next invoice' + (d.subscription.cycle === 'annual' ? ' at the yearly rate' : '') + '. Illustrative prices; ' + d.gstPercent + '% GST extra.')),
+    h('div', { class: 'panel', style: 'grid-column:1/-1' }, h('div', { class: 'head' }, h('h3', null, 'Your add-ons')), mine.length ? h('table', { class: 'rtable' }, h('thead', null, h('tr', null, ['Add-on', 'Quantity', 'Adds', 'Per month', 'Added', ''].map((x) => h('th', null, x)))),
+      h('tbody', null, mine.map((a) => h('tr', null, h('td', null, a.label), h('td', null, a.quantity), h('td', null, a.unitLabel), h('td', null, inr(a.monthly)), h('td', null, sbDate(a.at)), h('td', null, d.can.manage && h('button', { class: 'linkb', onclick: guard(async () => { await api('/billing/addons/' + a.id, null, 'DELETE'); await sbReload(); toast('Add-on removed.'); }) }, 'Remove')))))) : h('p', { class: 'muted' }, 'No add-ons.')));
+}
+function sbAlerts(d) {
+  const s = d.subscription, on = h('input', { type: 'checkbox', checked: s.alertsOn, disabled: !d.can.manage });
+  const opts = [50, 70, 80, 90, 100].map((v) => { const i = h('input', { type: 'checkbox', checked: s.thresholds.includes(v), disabled: !d.can.manage }); i._v = v; return h('label', { class: 'check' }, i, v + '% of the limit'); });
+  const msg = h('div', { class: 'msg', hidden: true, role: 'alert' });
+  return h('div', { class: 'panel sbset', style: 'max-width:560px' }, h('div', { class: 'head' }, h('h3', null, 'Usage threshold notifications')),
+    h('p', { class: 'muted small' }, 'Owners and admins are emailed, and the alert appears in Notifications, once per billing period for each limit and threshold.'), h('label', { class: 'check' }, on, 'Send usage alerts'), h('div', { style: 'margin:8px 0' }, opts), msg,
+    h('div', { class: 'row' }, h('button', { class: 'btn primary', disabled: !d.can.manage, onclick: guard(async () => { try { await api('/billing/alerts', { on: on.checked, thresholds: opts.map((l) => l.querySelector('input')).filter((i) => i.checked).map((i) => i._v) }, 'PUT'); toast('Usage alerts saved.'); await sbReload(); } catch (e) { showMsg(msg, 'err', e.message); } }) }, 'Save'), h('a', { class: 'btn', href: '#/notifications' }, 'Open Notifications')),
+    !d.can.manage && h('p', { class: 'muted small' }, 'Only owners and admins can change usage alerts.'));
+}
+function renderSubscription(main) {
+  const t = sbState();
+  main.append(topBar('Subscription & Usage', 'Manage your plan, track usage, billing and get the best value from Deemona QA.', false, { icon: 'shield' }));
+  if (!t.d) { main.append(h('div', { class: 'panel muted' }, 'Loading…')); sbLoad().then(render, (e) => toast(e.message)); return; }
+  const d = t.d;
+  main.append(sbStrip(d));
+  if (d.subscription.status === 'trial' || d.subscription.status === 'expired') main.append(h('div', { class: 'note', style: 'margin-bottom:12px' }, d.subscription.status === 'trial' ? 'You are on a free 30-day Professional trial that ends ' + sbDate(d.subscription.trialEnds) + '. Choose a plan to continue.' : 'Your trial has ended. Choose a plan to continue.'));
+  main.append(h('div', { class: 'intabs', role: 'tablist' }, SB_TABS.map(([v, l, ic]) => h('button', { role: 'tab', class: t.tab === v ? 'on' : '', onclick: async () => { t.tab = v; render(); try { await sbLoad(); } catch (e) { toast(e.message); } render(); } }, icon(ic), l))));
+  main.append({ overview: sbOverview, usage: sbUsage, plans: sbPlans, billing: sbBilling, users: sbUsers, addons: sbAddons, alerts: sbAlerts }[t.tab](d));
+}
 function openHelp() {
   const layer = document.getElementById('layer');
   const close = () => layer.replaceChildren();
@@ -7046,6 +7249,7 @@ function render() {
   else if (r.page === 'import') renderImportPage(main);
   else if (r.page === 'generate') renderGenerate(main);
   else if (r.page === 'notifications') renderNotifications(main);
+  else if (r.page === 'subscription') renderSubscription(main);
   else if (r.page === 'recorder') renderRecorder(main);
   else if (r.page === 'integrations') renderIntegrations(main);
   else if (r.page === 'schedules') renderSchedules(main);
