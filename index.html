@@ -1147,6 +1147,36 @@
   @media (max-width: 1420px) { .schkpis .kpi2 { padding: 10px 10px; gap: 8px; } .schkpis .kpi2 .ico { width: 32px; height: 32px; } .schkpis .kpi2 .ico .ic { width: 17px; height: 17px; } .schkpis .kpi2 .n { font-size: 18px; } .schkpis .kpi2 .l { font-size: 11px; } }
   @media (max-width: 1050px) { .schov { grid-template-columns: 1fr; } .schkpis { grid-template-columns: repeat(3, minmax(0, 1fr)); } .schform form { display: block; } }
   @media (max-width: 1050px) { .ingrid { grid-template-columns: 1fr; } .indet { position: static; } .inkpis { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .ntkpis { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; margin-bottom: 14px; }
+  .ntgrid { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 14px; align-items: start; } .ntside, .ntcols { display: grid; gap: 14px; min-width: 0; } .ntside .panel, .ntcols .panel { margin: 0; padding: 14px; min-width: 0; } .ntgrid > .panel { margin: 0; padding: 14px; min-width: 0; }
+  .ntcols { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+  .ntbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 8px; } .ntchips { display: flex; gap: 6px; flex-wrap: wrap; } .ntbar select { border-radius: 8px; padding: 6px 8px; font-size: 13px; max-width: 150px; }
+  .ntchip { border: 1px solid var(--line); background: var(--panel); border-radius: 9px; padding: 5px 11px; font-size: 13px; font-weight: 600; color: var(--ink); } .ntchip.on { background: #2457d6; border-color: #2457d6; color: #fff; } .ntchip i { font-style: normal; font-weight: 500; margin-left: 5px; opacity: .75; font-size: 11.5px; }
+  .ntsearch { position: relative; flex: 1 1 140px; min-width: 120px; } .ntsearch .ic { position: absolute; left: 9px; top: 50%; transform: translateY(-50%); width: 15px; height: 15px; color: var(--muted); } .ntsearch input { width: 100%; padding: 7px 9px 7px 30px; border-radius: 9px; }
+  .ntlist { display: grid; } .ntitem { display: flex; gap: 12px; align-items: flex-start; padding: 12px 6px; border-top: 1px solid var(--line); border-radius: 8px; } .ntitem.lk { cursor: pointer; } .ntitem.lk:hover { background: var(--soft); } .ntitem.unread { box-shadow: inset 3px 0 0 #2457d6; padding-left: 10px; }
+  .ntic { width: 36px; height: 36px; border-radius: 10px; display: grid; place-items: center; flex: none; } .ntic .ic { width: 19px; height: 19px; }
+  .ntb { flex: 1; min-width: 0; } .ntb b { font-size: 14px; display: block; } .ntb p { margin: 2px 0 0; font-size: 12.5px; color: var(--muted); overflow-wrap: anywhere; }
+  .ntx { display: inline-block; margin-left: 7px; padding: 0 6px; border-radius: 6px; background: var(--soft); color: var(--muted); font-size: 11.5px; font-weight: 700; }
+  .ntr { display: grid; justify-items: end; gap: 4px; flex: none; text-align: right; } .ntt { font-size: 11.5px; color: var(--muted); white-space: nowrap; }
+  .ntempty { padding: 30px 6px; text-align: center; } .ntfoot { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; border-top: 1px solid var(--line); padding-top: 10px; font-size: 13px; } .ntpg { display: flex; gap: 4px; } .ntpg .ib { border: 1px solid var(--line); font-weight: 600; } .ntpg .ib.cur { background: #2457d6; color: #fff; border-color: #2457d6; }
+  .ntrules .rtable td, .ntrules .rtable th { font-size: 12.5px; padding: 7px 6px; } .ntrules .rtable td.c, .ntrules .rtable th.c { text-align: center; }
+  .ntchg { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; align-items: start; } .ntcard { border: 1px solid var(--line); border-radius: 12px; padding: 12px; display: grid; gap: 7px; justify-items: start; align-content: start; grid-auto-rows: min-content; } .ntcard .sch { align-self: start; } .ntcard b { font-size: 13.5px; } .ntcard p { margin: 0; }
+  .ntcfg { width: 100%; justify-content: center; margin-top: 10px; } .ntchg + .ntcfg { margin-top: 12px; }
+  .ntpref .check { margin: 6px 0; display: flex; gap: 8px; align-items: center; font-size: 13.5px; }
+  .ntwk { display: flex; gap: 14px; align-items: center; justify-content: space-between; } .ntwl { display: grid; gap: 7px; font-size: 13.5px; flex: 1; } .ntwl div { display: flex; align-items: center; gap: 8px; } .ntwl i { width: 9px; height: 9px; border-radius: 50%; } .ntwl span { flex: 1; } .ntweek .donut { width: 104px; height: 104px; } .ntweek .donut div { width: 72px; height: 72px; } .ntweek .donut b { font-size: 18px; } .ntweek .donut span { font-size: 11px; color: var(--muted); }
+  .ntweek a.ntcfg { display: flex; align-items: center; gap: 6px; text-decoration: none; }
+  .ntrt { display: flex; align-items: center; gap: 8px; margin: 7px 0; flex-wrap: wrap; } .ntrt .sch { min-width: 66px; justify-content: center; } .ntrt select { border-radius: 8px; padding: 6px 8px; }
+  .ntgrid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; } .ntparams { display: grid; gap: 8px; }
+  .ntrules.cp .rtable { table-layout: fixed; width: 100%; min-width: 0; } .ntrules.cp .rtable td, .ntrules.cp .rtable th { white-space: normal; overflow-wrap: anywhere; } .ntrules.cp .rtable th { font-size: 12px; padding-left: 4px; padding-right: 4px; } .ntrules.cp .rtable th:nth-child(1) { width: 28%; } .ntrules.cp .rtable th:nth-child(2) { width: 30%; } .ntrules.cp .rtable th:nth-child(3) { width: 24%; } .ntrules.cp .rtable th:nth-child(4) { width: 18%; }
+  .ntchips { flex: 1 1 100%; } .ntsearch { min-width: 0; flex: 1 1 150px; } .ntsearch input { box-sizing: border-box; min-width: 0; } .ntbar select { flex: 0 1 auto; }
+  .ntset .f { display: grid; gap: 4px; font-size: 13px; color: var(--muted); margin-bottom: 8px; } .ntset .f input[type=text], .ntset .f input[type=time], .ntset .f select, .ntset .f textarea, .ntset .f input[type=password] { width: 100%; box-sizing: border-box; } .ntset .f .row input, .ntset .f .row select { width: auto; } .ntstack { grid-template-columns: 1fr; } .ntstack .ntset form { display: grid; gap: 4px; } .ntstack .ntset form > .btn { justify-self: start; }
+  .ntrules .rtable th { vertical-align: middle; }
+  .ntic.sm { width: 28px; height: 28px; border-radius: 8px; } .ntic.sm .ic { width: 16px; height: 16px; }
+  .ntchl > div { display: flex; align-items: center; gap: 9px; padding: 6px 0; font-size: 13.5px; } .ntchl .spacer { flex: 1; }
+  .ntcfg { display: inline-flex; align-items: center; gap: 7px; }
+  .ntkpis .kpi2 { padding: 12px; gap: 10px; } .ntkpis .kpi2 .n { font-size: 22px; } .ntkpis .kpi2 .l { font-size: 12.5px; } .ntkpis .kpi2 .ico { width: 40px; height: 40px; } .ntkpis .kpi2 .ico .ic { width: 22px; height: 22px; }
+  @media (max-width: 1350px) { .ntgrid { grid-template-columns: minmax(0, 1fr) 340px; } .ntitem { gap: 9px; } .ntrules.cp .rtable td:nth-child(2) { font-size: 11.5px; } }
+  @media (max-width: 1100px) { .ntgrid, .ntcols { grid-template-columns: 1fr; } .ntkpis { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 </style>
 </head>
 <body>
@@ -1347,7 +1377,8 @@ function renderNav() {
   document.getElementById('brand').replaceChildren(h('span', { class: 'logo d' }, 'D'), h('span', null, 'Deemona QA', h('small', null, 'AI-Powered Quality Engineering')));
   const nav = document.getElementById('nav');
   const link = (href, on, ic, text, badge) => h('a', { href, class: on ? 'on' : '' }, icon(ic), h('span', null, text), badge || null);
-  const nCount = notices().length;
+  const nCount = (S.bellData && S.bellData.unread) || 0;
+  if (S.bellData === undefined && S.user) { S.bellData = null; loadBell().then(render); if (!S.bellTimer) S.bellTimer = setInterval(() => { if (S.user) loadBell().then(() => { if (route().page !== 'notifications') render(); }); }, 60000); }
   const ig = S.navImport ?? ['import', 'generate'].includes(r.page);
   nav.replaceChildren(...[
     link('#/', r.page === 'home', 'home', 'Dashboard'),
@@ -1400,7 +1431,7 @@ function renderMe() {
 
 // ---------- top bar shared by every page ----------
 function appBar() {
-  const n = notices();
+  const bd = S.bellData || { unread: 0, items: [] };
   const results = h('div', { class: 'pop', hidden: true });
   const input = h('input', { type: 'search', placeholder: 'Search applications, tests, runs…', 'aria-label': 'Search', value: S.gq || '' });
   const show = () => {
@@ -1424,10 +1455,10 @@ function appBar() {
   input.addEventListener('blur', () => setTimeout(() => { results.hidden = true; }, 200));
   S.reSearch = show;
   const bell = h('div', { style: 'position:relative' },
-    h('button', { class: 'bareb', title: 'Notifications', onclick: (e) => { e.stopPropagation(); S.bell = !S.bell; S.umenu = false; render(); } }, icon('bell'), n.length ? h('span', { class: 'red' }) : null),
-    S.bell && h('div', { class: 'pop', onclick: (e) => e.stopPropagation() }, h('h4', null, 'Notifications'),
-      n.length ? n.map(([ic, col, text, href]) => h(href ? 'a' : 'div', { class: 'it', href, onclick: () => { S.bell = false; } }, h('span', { style: 'color:' + col }, icon(ic)), text)) : h('div', { class: 'it muted' }, 'Nothing needs your attention.'),
-      h('a', { class: 'it', href: '#/notifications', style: 'color:#2457d6;font-weight:600' }, 'All notifications')));
+    h('button', { class: 'bareb', title: 'Notifications', onclick: (e) => { e.stopPropagation(); S.bell = !S.bell; S.umenu = false; if (S.bell) loadBell().then(render); render(); } }, icon('bell'), bd.unread ? h('span', { class: 'red' }) : null),
+    S.bell && h('div', { class: 'pop', onclick: (e) => e.stopPropagation() }, h('h4', null, 'Notifications' + (bd.unread ? ' (' + bd.unread + ' new)' : '')),
+      bd.items.length ? bd.items.map((i) => h('a', { class: 'it' + (i.read ? '' : ' unread'), href: '#/notifications', onclick: () => { S.bell = false; } }, h('span', { style: 'color:' + ({ failure: '#c0322a', warning: '#b07a00', action: '#6d4fe0', success: '#16a34a', info: '#2457d6' }[i.level]) }, icon(NT_LEVEL[i.level][2])), i.title)) : h('div', { class: 'it muted' }, 'Nothing yet.'),
+      h('a', { class: 'it', href: '#/notifications', style: 'color:#2457d6;font-weight:600', onclick: () => { S.bell = false; } }, 'All notifications')));
   const role = roleLabel(S.user.role);
   const user = h('div', { style: 'position:relative' },
     h('button', { class: 'user', 'aria-expanded': S.umenu ? 'true' : 'false', onclick: (e) => { e.stopPropagation(); S.umenu = !S.umenu; S.bell = false; render(); } },
@@ -1463,7 +1494,7 @@ function crumbs() {
 document.addEventListener('click', () => { if (S.umenu || S.kmenu) { S.umenu = false; S.kmenu = null; render(); } });
 async function signOut() {
   try { await authCall('/logout', {}); } catch { /* the cookie is cleared by the server either way */ }
-  S.user = null; S.apps = []; S.app = null; S.cases = []; S.active = null; S.team = []; S.ac = null; S.st = null; LOC.num = null; LOC.date = null;
+  S.user = null; S.bellData = undefined; S.nt = null; S.apps = []; S.app = null; S.cases = []; S.active = null; S.team = []; S.ac = null; S.st = null; LOC.num = null; LOC.date = null;
   location.hash = '#/login';
   await onRoute();
 }
@@ -2514,12 +2545,192 @@ function renderImportPage(main) {
       finally { w.busy = ''; render(); }
     }) }, icon('upload'), w.busy === 'Importing…' ? 'Importing…' : 'Import Test Cases' + (pv ? ' (' + n + ')' : ''))));
 }
-function renderNotifications(main) {
-  main.append(topBar('Notifications', 'What needs your attention right now.', false, { icon: 'bell' }));
-  const n = notices();
-  main.append(h('div', { class: 'panel' }, n.length ? h('div', { class: 'ilist' }, n.map(([ic, col, text, href]) => h(href ? 'a' : 'div', { class: 'item', href }, h('span', { style: 'color:' + col }, icon(ic)), text))) : h('div', { class: 'muted' }, 'Nothing needs your attention.'),
-    h('p', { class: 'muted', style: 'margin:16px 0 0' }, 'Email alerts for failed runs are set per application under Schedules and alerts. The full Notifications & Alerts screen comes with its design.')));
+// ---------- Notifications & Alerts ----------
+const NT_TABS = [['feed', 'Notifications Feed', 'bell'], ['rules', 'Alert Rules', 'bolt'], ['channels', 'Channel Settings', 'plug'], ['prefs', 'Preferences', 'gear'], ['digest', 'Digest & Reports', 'doc']];
+const NT_LEVEL = { failure: ['red', 'Failure', 'xc'], success: ['green', 'Success', 'checkc'], warning: ['amber', 'Warning', 'warn'], action: ['purple', 'Action', 'bolt'], info: ['blue', 'Info', 'info'] };
+const NT_SEV = { critical: ['red', 'Critical'], high: ['red', 'High'], medium: ['amber', 'Medium'], low: ['green', 'Low'] };
+const NT_CH = { email: ['Email', 'mail', '#e4ecfd', '#2457d6'], slack: ['Slack', 'tag', '#f1ecfe', '#6d4fe0'], teams: ['Teams', 'users', '#eceafd', '#4f46e5'], inapp: ['In-App', 'bell', '#d4f2df', '#16a34a'], sms: ['SMS', 'phone', '#eceff3', '#64748b'], webhook: ['Webhook', 'link', '#fde9c2', '#c48500'] };
+const NT_CAT = { run: 'Test run start and completion', failures: 'Test failures and high failure rate', defects: 'Defect creation and updates', scheduled: 'Scheduled test alerts', environment: 'Environment and system alerts' };
+const NT_KIND = { run_failed: 'Test Run Failed', high_failure_rate: 'High Failure Rate', run_delay: 'Test Run Delay', new_defect: 'New Defect Created', env_unavailable: 'Environment Unavailable', scheduled_missed: 'Scheduled Run Missed' };
+const NT_DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+const ntWhen = (iso) => (iso ? new Date(iso).toLocaleString([], { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' }) : '—');
+const ntState = () => (S.nt = S.nt || { tab: 'feed', d: null, feed: null, chip: 'all', q: '', days: 7, page: 1, app: '', dl: null, dlStatus: '', alerts: null });
+async function ntLoad(feedToo) {
+  const t = ntState();
+  t.d = await api('/notifications/overview?days=' + t.days);
+  if (feedToo !== false) await ntLoadFeed();
+  if (t.tab === 'digest') t.dl = (await api('/notification-deliveries?days=30' + (t.dlStatus ? '&status=' + t.dlStatus : '') + '&limit=100')).deliveries;
+  if (t.tab === 'channels') t.alerts = (await api('/alerts')).alerts;
+  S.bellData = await api('/notifications/bell').catch(() => S.bellData);
 }
+async function ntLoadFeed() {
+  const t = ntState();
+  t.feed = await api('/notifications?days=' + t.days + '&tab=' + t.chip + '&page=' + t.page + '&size=8&q=' + encodeURIComponent(t.q) + (t.app ? '&app=' + t.app : ''));
+}
+const ntReload = async () => { await ntLoad(); render(); };
+function ntPill(level) { const [c, l, ic] = NT_LEVEL[level] || NT_LEVEL.info; return h('span', { class: 'sch ' + c }, l); }
+function ntItem(i, compact) {
+  const [c, , ic] = NT_LEVEL[i.level] || NT_LEVEL.info;
+  const colors = { red: ['#fde2e1', '#d23a2f'], green: ['#d4f2df', '#16a34a'], amber: ['#fdecc8', '#b26b00'], purple: ['#ede7fd', '#6d4fe0'], blue: ['#e4ecfd', '#2457d6'] }[c];
+  const open = () => {
+    if (!i.read) api('/notifications/read', { ids: [i.id] }).then(() => { i.read = true; return api('/notifications/bell'); }).then((b) => { S.bellData = b; render(); }, () => undefined);
+    if (i.link) { if (i.link.startsWith('/report/') || /^https?:/.test(i.link)) window.open(i.link, '_blank', 'noopener'); else location.hash = i.link.replace(/^\/?#?/, '#'); }
+  };
+  return h('div', { class: 'ntitem' + (i.read ? '' : ' unread') + (i.link ? ' lk' : ''), onclick: i.link ? open : null },
+    h('span', { class: 'ntic', style: 'background:' + colors[0] + ';color:' + colors[1] }, icon(ic)),
+    h('div', { class: 'ntb' }, h('b', null, i.title, i.occurrences > 1 && h('span', { class: 'ntx', title: 'Repeats folded into this notification' }, '×' + i.occurrences)), h('p', null, i.body, i.applicationName && !i.body.includes(i.applicationName) ? ' · ' + i.applicationName : '')),
+    !compact && h('div', { class: 'ntr' }, ntPill(i.level), h('span', { class: 'ntt' }, ntWhen(i.at)), i.level === 'action' && !i.resolved && S.user.canRun && h('button', { class: 'linkb', onclick: (e) => { e.stopPropagation(); guard(async () => { await api('/notifications/' + i.id + '/resolve', {}); await ntReload(); toast('Marked done.'); })(); } }, 'Mark done'), i.resolved && h('span', { class: 'ntt' }, 'Done')));
+}
+function ntFeed(d) {
+  const t = ntState(), f = t.feed;
+  const chips = [['all', 'All'], ['alerts', 'Alerts'], ['failures', 'Failures'], ['success', 'Success'], ['info', 'Info']];
+  const search = h('input', { type: 'search', placeholder: 'Search notifications…', 'aria-label': 'Search notifications', value: t.q });
+  let timer; search.addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(async () => { t.q = search.value; t.page = 1; await ntLoadFeed().catch((e) => toast(e.message)); render(); const s = document.querySelector('.ntsearch input'); if (s) { s.focus(); s.setSelectionRange(s.value.length, s.value.length); } }, 300); });
+  const days = h('select', { 'aria-label': 'Period', onchange: async (e) => { t.days = Number(e.target.value); t.page = 1; await ntReload(); } }, [[7, 'Last 7 Days'], [30, 'Last 30 Days'], [90, 'Last 90 Days']].map(([v, l]) => h('option', { value: v, selected: t.days === v }, l)));
+  const apps = h('select', { 'aria-label': 'Application', onchange: async (e) => { t.app = e.target.value; t.page = 1; await ntLoadFeed(); render(); } }, h('option', { value: '' }, 'All applications'), d.applications.map((a) => h('option', { value: a.id, selected: t.app === a.id }, a.name)));
+  const pages = Math.max(1, Math.ceil(f.total / 8));
+  const pg = (n, l, dis) => h('button', { class: 'ib sm' + (n === t.page ? ' cur' : ''), disabled: dis, onclick: async () => { t.page = n; await ntLoadFeed(); render(); } }, l);
+  const nums = []; for (let n = Math.max(1, t.page - 1); n <= Math.min(pages, Math.max(3, t.page + 1)); n++) nums.push(pg(n, String(n), false));
+  return h('div', { class: 'panel ntfeed' },
+    h('div', { class: 'head' }, h('h3', null, 'Recent Notifications (' + f.total + ')'), h('span', { class: 'spacer' }), t.d.unread > 0 && h('button', { class: 'linkb', onclick: guard(async () => { await api('/notifications/read', { all: true }); await ntReload(); }) }, 'Mark all as read')),
+    h('div', { class: 'ntbar' }, h('div', { class: 'chips ntchips', role: 'tablist' }, chips.map(([v, l]) => h('button', { role: 'tab', class: 'ntchip' + (t.chip === v ? ' on' : ''), onclick: async () => { t.chip = v; t.page = 1; await ntLoadFeed(); render(); } }, l, h('i', null, String(f.counts[v]))))),
+      h('div', { class: 'ntsearch' }, icon('search'), search), apps, days),
+    f.items.length ? h('div', { class: 'ntlist' }, f.items.map((i) => ntItem(i))) : h('div', { class: 'muted ntempty' }, t.q || t.chip !== 'all' ? 'Nothing matches those filters.' : 'No notifications in this period. Failures, defects and run updates will appear here.'),
+    h('div', { class: 'ntfoot' }, h('span', { class: 'muted' }, f.total ? 'Showing ' + ((t.page - 1) * 8 + 1) + '–' + Math.min(t.page * 8, f.total) + ' of ' + f.total + ' notifications' : ''),
+      h('div', { class: 'ntpg' }, pg(t.page - 1, '‹', t.page <= 1), nums, pg(t.page + 1, '›', t.page >= pages))));
+}
+function ntRulesPanel(d, full) {
+  const t = ntState();
+  const rows = d.rules.map((r) => h('tr', null,
+    h('td', null, h('b', null, r.name), r.appIds && h('div', { class: 'sub' }, plural(r.appIds.length, 'application', 'applications'))),
+    h('td', null, r.condition), h('td', null, h('span', { class: 'sch ' + NT_SEV[r.severity][0] }, NT_SEV[r.severity][1])),
+    full && h('td', null, h('div', { class: 'chips' }, Object.entries(NT_CH).filter(([k]) => r.channels[k]).map(([k, v]) => h('span', { class: 'sch grey' }, v[0])))),
+    h('td', { class: 'c' }, h('label', { class: 'sw', title: r.enabled ? 'Turn off' : 'Turn on' }, h('input', { type: 'checkbox', checked: r.enabled, disabled: !d.can.edit, 'aria-label': r.name, onchange: guard(async (e) => { try { await api('/alert-rules/' + r.id, { enabled: e.target.checked }, 'PATCH'); await ntReload(); } catch (x) { e.target.checked = !e.target.checked; throw x; } }) }), h('span'))),
+    full && h('td', null, d.can.edit && h('div', { class: 'acts2' }, h('button', { class: 'ib', title: 'Edit', 'aria-label': 'Edit ' + r.name, onclick: () => ntRuleDialog(d, r) }, icon('edit')), h('button', { class: 'ib', title: 'Delete', 'aria-label': 'Delete ' + r.name, onclick: () => { if (confirm('Delete the rule "' + r.name + '"?')) guard(async () => { await api('/alert-rules/' + r.id, null, 'DELETE'); await ntReload(); toast('Rule deleted.'); })(); } }, icon('trash'))))));
+  return h('div', { class: 'panel ntrules' + (full ? '' : ' cp') }, h('div', { class: 'head' }, h('h3', null, 'Alert Rules (' + d.rules.length + ')'), h('span', { class: 'spacer' }), !full && h('a', { href: '#/notifications', onclick: (e) => { e.preventDefault(); t.tab = 'rules'; render(); } }, 'View All')),
+    h('div', { style: 'overflow-x:auto' }, h('table', { class: 'rtable' }, h('thead', null, h('tr', null, h('th', null, 'Rule Name'), h('th', null, 'Trigger Condition'), h('th', null, 'Severity'), full && h('th', null, 'Sent to'), h('th', { class: 'c' }, 'Status'), full && h('th', null))), h('tbody', null, rows))),
+    full && d.can.edit && h('div', { class: 'row', style: 'margin-top:12px' }, h('button', { class: 'btn small', onclick: () => ntRuleDialog(d, null) }, icon('plus'), 'Create Alert Rule')));
+}
+function ntChannelCards(d, big) {
+  const t = ntState();
+  const pill = (c) => h('span', { class: 'sch ' + (c.status === 'enabled' ? 'green' : c.status === 'error' ? 'red' : 'grey') }, c.status === 'enabled' ? 'Enabled' : c.status === 'error' ? 'Failing' : 'Disabled');
+  const list = d.channels.filter((c) => big || c.id !== 'webhook');
+  return h('div', { class: 'panel ntch' }, h('div', { class: 'head' }, h('h3', null, 'Notification Channels')),
+    big ? h('div', { class: 'ntchg' }, list.map((c) => { const m = NT_CH[c.id]; return h('div', { class: 'ntcard' }, h('span', { class: 'ntic', style: 'background:' + m[2] + ';color:' + m[3] }, icon(m[1])), h('b', null, m[0]), pill(c),
+      h('p', { class: 'muted small' }, c.detail), c.lastAt && h('p', { class: 'muted small' }, 'Last send ' + (c.lastStatus === 'sent' ? 'worked' : 'failed') + ' · ' + ago(c.lastAt)), c.lastError && h('p', { class: 'small', style: 'color:#d23a2f' }, c.lastError),
+      d.can.edit && c.id !== 'inapp' && c.status !== 'disabled' && h('button', { class: 'btn small', onclick: guard(async () => { const r = await api('/notification-channels/' + c.id + '/test', {}); toast(r.ok ? m[0] + ' test sent.' : m[0] + ' test failed: ' + r.error); await ntReload(); }) }, 'Send test')); }))
+    : h('div', { class: 'ntchl' }, list.map((c) => { const m = NT_CH[c.id]; return h('div', null, h('span', { class: 'ntic sm', style: 'background:' + m[2] + ';color:' + m[3] }, icon(m[1])), h('b', null, m[0]), h('span', { class: 'spacer' }), pill(c)); })),
+    !big && h('button', { class: 'btn ntcfg', onclick: () => { t.tab = 'channels'; ntLoad(false).then(render, (e) => toast(e.message)); } }, icon('gear'), 'Configure Channels'));
+}
+function ntPrefsPanel(d, tab) {
+  const t = ntState(), p = d.prefs;
+  const save = guard(async () => { await api('/notification-prefs', { categories: p.categories, email: p.email, digest: p.digest }, 'PUT'); await ntLoad(false); render(); });
+  return h('div', { class: 'panel ntpref' }, h('div', { class: 'head' }, h('h3', null, 'Notification Preferences')),
+    h('p', { class: 'muted small', style: 'margin:0 0 8px' }, 'Only for you. High and critical alerts always reach you.'),
+    Object.entries(NT_CAT).map(([k, l]) => h('label', { class: 'check' }, h('input', { type: 'checkbox', checked: p.categories[k], onchange: (e) => { p.categories[k] = e.target.checked; save(); } }), l)),
+    tab && h('div', { style: 'margin-top:10px;border-top:1px solid var(--line);padding-top:10px' },
+      h('label', { class: 'check' }, h('input', { type: 'checkbox', checked: p.email, onchange: (e) => { p.email = e.target.checked; save(); } }), 'Email me notifications I have turned on above'),
+      h('label', { class: 'check' }, h('input', { type: 'checkbox', checked: p.digest, onchange: (e) => { p.digest = e.target.checked; save(); } }), 'Email me the weekly QA summary')));
+}
+function ntWeekly(d) {
+  const w = d.weekly, fmt = (iso) => new Date(iso).toLocaleDateString([], { month: 'short', day: 'numeric' });
+  const pct = w.executions ? Math.round((w.successful / w.executions) * 100) : 0;
+  return h('div', { class: 'panel ntweek' }, h('div', { class: 'head' }, h('h3', null, 'Weekly Summary'), h('span', { class: 'muted small' }, '(' + fmt(w.from) + ' – ' + fmt(w.to) + ')')),
+    h('div', { class: 'ntwk' }, h('div', { class: 'ntwl' },
+      [['Test Runs', w.executions, '#2457d6'], ['Successful', w.successful, '#16a34a'], ['Failed', w.failed, '#d23a2f'], ['Skipped', w.skipped, '#94a3b8']].map(([l, n, c]) => h('div', null, h('i', { style: 'background:' + c }), h('span', null, l), h('b', null, String(n))))),
+      repDonut([['Passed', w.successful, '#16a34a'], ['Failed', w.failed, '#d23a2f'], ['Skipped', w.skipped, '#cbd5e1']], w.executions ? pct + '%' : '—', 'Success')),
+    h('a', { class: 'btn ntcfg', href: '#/reports' }, icon('chart'), 'View Detailed Report'));
+}
+function ntRuleDialog(d, r) {
+  const kinds = Object.keys(NT_KIND);
+  modal(r ? 'Edit alert rule' : 'Create alert rule', (close) => {
+    const msg = h('div', { class: 'msg', hidden: true, role: 'alert' });
+    const kind = h('select', { disabled: Boolean(r) }, kinds.map((k) => h('option', { value: k, selected: r && r.kind === k }, NT_KIND[k])));
+    const name = h('input', { type: 'text', maxlength: 80, required: true, value: r ? r.name : NT_KIND[kinds[0]] });
+    const sev = h('select', null, ['critical', 'high', 'medium', 'low'].map((v) => h('option', { value: v, selected: (r ? r.severity : 'high') === v }, NT_SEV[v][1])));
+    const params = h('div', { class: 'ntparams' });
+    const vals = Object.assign({}, r ? r.params : {});
+    const num = (key, label, min, max, def, unit) => { const i = h('input', { type: 'number', min, max, step: 'any', value: vals[key] != null ? vals[key] : def }); i._k = key; return h('label', { class: 'f' }, label + (unit ? ' (' + unit + ')' : ''), i); };
+    const drawParams = () => {
+      const k = kind.value;
+      params.replaceChildren(...({ run_failed: [num('minFailures', 'Failed test cases needed', 1, 1000, 1)], high_failure_rate: [num('thresholdPct', 'Failure rate above', 1, 100, 10, '%'), num('minCases', 'Only when a run has at least', 1, 1000, 5, 'cases')],
+        run_delay: [num('maxMinutes', 'Alert when a run takes longer than', 1, 1440, 30, 'minutes')], new_defect: [h('label', { class: 'f' }, 'Alert for defects of this severity or worse', Object.assign(h('select', null, ['low', 'medium', 'high', 'critical'].map((v) => h('option', { value: v, selected: (vals.minSeverity || 'low') === v }, NT_SEV[v][1]))), { _k: 'minSeverity' }))],
+        env_unavailable: [num('failuresBeforeAlert', 'Failed checks in a row before alerting', 1, 10, 2), num('intervalMinutes', 'Check every', 5, 240, 15, 'minutes')], scheduled_missed: [h('p', { class: 'muted small' }, 'Fires when a schedule was due and did not start.')] }[k]));
+    };
+    kind.addEventListener('change', () => { name.value = NT_KIND[kind.value]; for (const k of Object.keys(vals)) delete vals[k]; drawParams(); });
+    drawParams();
+    const ch = {}; const chs = ['email', 'slack', 'teams', 'webhook', 'sms'].map((c) => { const i = h('input', { type: 'checkbox', checked: r ? r.channels[c] : ['email', 'slack', 'teams'].includes(c) }); ch[c] = i; const ch0 = d.channels.find((x) => x.id === c); return h('label', { class: 'check' }, i, NT_CH[c][0], ch0 && ch0.status === 'disabled' ? h('span', { class: 'sub' }, ' (not set up)') : ''); });
+    const scope = h('select', null, h('option', { value: '' }, 'All applications'), d.applications.map((a) => h('option', { value: a.id, selected: r && r.appIds && r.appIds[0] === a.id }, a.name)));
+    const on = h('input', { type: 'checkbox', checked: r ? r.enabled : true });
+    const f = form([field('Rule type', kind), field('Name', name), params, field('Severity', sev), h('div', { class: 'f' }, h('span', null, 'Send to'), h('div', { class: 'chips' }, chs, h('label', { class: 'check' }, h('input', { type: 'checkbox', checked: true, disabled: true }), 'In-app'))), field('Applies to', scope), h('label', { class: 'check' }, on, 'Rule is on'),
+      h('p', { class: 'muted small', style: 'margin:0' }, 'Critical and high severity go out at once; medium is grouped and low goes in the daily digest, as set under Digest & Reports.')], r ? 'Save rule' : 'Create rule', async () => {
+      const p = {}; for (const el of params.querySelectorAll('input,select')) if (el._k) p[el._k] = el.tagName === 'SELECT' ? el.value : Number(el.value);
+      const body = { kind: kind.value, name: name.value, severity: sev.value, enabled: on.checked, params: p, channels: Object.fromEntries(Object.entries(ch).map(([k, i]) => [k, i.checked])), appIds: scope.value ? [scope.value] : null };
+      await api(r ? '/alert-rules/' + r.id : '/alert-rules', body, r ? 'PUT' : 'POST'); close(); toast(r ? 'Rule saved.' : 'Rule created.'); await ntReload();
+    }, msg);
+    return h('div', null, msg, f, h('button', { class: 'btn small', style: 'margin-top:10px', onclick: close }, 'Cancel'));
+  });
+}
+function ntChannelSettings(d) {
+  const t = ntState(), n = t.alerts;
+  if (!n) return h('div', { class: 'panel muted' }, 'Loading…');
+  const emails = h('textarea', { rows: 4, maxlength: 4000, placeholder: 'one email address per line', disabled: !d.can.edit }); emails.value = n.emails.join('\n');
+  const sec = (set, hint, ph) => h('input', { type: 'password', autocomplete: 'off', maxlength: 500, disabled: !d.can.edit, placeholder: set ? 'Saved · ' + hint + ' — leave empty to keep' : ph });
+  const slack = sec(n.slackSet, n.slackHint, 'https://hooks.slack.com/services/…'), teams = sec(n.teamsSet, n.teamsHint, 'https://….webhook.office.com/… or a Teams workflow URL'), hook = sec(n.webhookSet, n.webhookHint, 'https://… (any service, optional)');
+  const rm = { slack: false, teams: false, webhook: false };
+  const rmb = (k, set) => set && d.can.edit ? h('button', { type: 'button', class: 'linkb', onclick: (e) => { rm[k] = true; e.target.textContent = 'Will be removed when you save'; e.target.disabled = true; } }, 'Remove') : '';
+  return h('div', { class: 'ntcols ntstack' }, ntChannelCards(d, true), h('div', { class: 'panel ntset' }, h('div', { class: 'head' }, h('h3', null, 'Where alerts are sent')),
+    !n.emailIsReal && h('div', { class: 'warn' }, 'Email is not set up on this server (RESEND_API_KEY and QA_MAIL_FROM), so emails are only printed in the server log. Slack and Teams work without it.'),
+    (() => { const msg = h('div', { class: 'msg', hidden: true, role: 'alert' });
+      return form([field('Email these addresses', emails), h('div', { class: 'f' }, h('span', null, 'Slack incoming webhook ', rmb('slack', n.slackSet)), slack), h('div', { class: 'f' }, h('span', null, 'Microsoft Teams webhook ', rmb('teams', n.teamsSet)), teams), h('div', { class: 'f' }, h('span', null, 'Other webhook ', rmb('webhook', n.webhookSet)), hook),
+        h('p', { class: 'muted small', style: 'margin:0' }, 'Web addresses are encrypted when saved and never shown again; only the last four characters are. Treat them like passwords. SMS is set up under Integrations (Twilio).'), msg].concat(d.can.edit ? [] : [h('p', { class: 'muted small' }, 'Only managers can change channels.')]), 'Save channels', async () => {
+        const b = { emails: emails.value.split(/[\s,;]+/).map((x) => x.trim()).filter(Boolean), events: n.events, onFailure: n.onFailure, onRecovery: n.onRecovery, scheduledOnly: n.scheduledOnly };
+        for (const [k, el, f2] of [['slack', slack, 'slackUrl'], ['teams', teams, 'teamsUrl'], ['webhook', hook, 'webhookUrl']]) { if (el.value.trim()) b[f2] = el.value.trim(); else if (rm[k]) b[f2] = null; }
+        await api('/alerts', b, 'PUT'); toast('Channels saved.'); await ntReload();
+      }, msg); })()));
+}
+function ntDigest(d) {
+  const t = ntState(), s = JSON.parse(JSON.stringify(d.settings)), can = d.can.edit;
+  const MODES = [['immediate', 'Immediately'], ['group', 'Grouped'], ['digest', 'Daily digest']];
+  const row = (sev, fixed) => { const sel = h('select', { disabled: fixed || !can, 'aria-label': NT_SEV[sev][1] + ' routing' }, (fixed ? [MODES[0]] : MODES).map(([v, l]) => h('option', { value: v, selected: s.routing[sev].mode === v }, l)));
+    const win = h('input', { type: 'number', min: 1, max: 240, value: s.routing[sev].windowMinutes || 15, disabled: !can, style: 'width:70px' });
+    const sync = () => { s.routing[sev].mode = sel.value; win.hidden = sel.value !== 'group'; wl.hidden = win.hidden; }; const wl = h('span', { class: 'muted small' }, 'within'); const wm = h('span', { class: 'muted small' }, 'min');
+    sel.addEventListener('change', sync); win.addEventListener('input', () => { s.routing[sev].windowMinutes = Number(win.value); }); sync(); wm.hidden = win.hidden; sel.addEventListener('change', () => { wm.hidden = win.hidden; });
+    return h('div', { class: 'ntrt' }, h('span', { class: 'sch ' + NT_SEV[sev][0] }, NT_SEV[sev][1]), sel, wl, win, wm); };
+  const dig = h('input', { type: 'time', value: s.digest.time, disabled: !can }), tz = h('input', { type: 'text', value: s.digest.timezone, maxlength: 60, disabled: !can });
+  const dedupe = h('input', { type: 'number', min: 0, max: 1440, value: s.dedupeMinutes, disabled: !can, style: 'width:90px' });
+  const wk = h('input', { type: 'checkbox', checked: s.weekly.enabled, disabled: !can }), wd = h('select', { disabled: !can }, NT_DAYS.map((x, i) => h('option', { value: i, selected: s.weekly.day === i }, x))), wt = h('input', { type: 'time', value: s.weekly.time, disabled: !can });
+  const msg = h('div', { class: 'msg', hidden: true, role: 'alert' });
+  const save = h('button', { class: 'btn primary', type: 'button', disabled: !can, onclick: guard(async () => { try { s.digest = { time: dig.value, timezone: tz.value.trim() }; s.dedupeMinutes = Number(dedupe.value); s.weekly = { enabled: wk.checked, day: Number(wd.value), time: wt.value, timezone: tz.value.trim() }; await api('/notification-settings', s, 'PUT'); msg.hidden = true; toast('Notification settings saved.'); await ntReload(); } catch (e) { showMsg(msg, 'err', e.message); } }) }, 'Save settings');
+  const dl = t.dl;
+  return h('div', { class: 'ntcols ntstack' }, h('div', { class: 'panel ntset' }, h('div', { class: 'head' }, h('h3', null, 'Severity-based routing')),
+    h('p', { class: 'muted small', style: 'margin:0 0 8px' }, 'Critical alerts always go out immediately. Everything is still recorded in the feed.'), ['critical', 'high', 'medium', 'low'].map((v) => row(v, v === 'critical')),
+    h('div', { class: 'f', style: 'margin-top:12px' }, h('span', null, 'Fold repeats of the same alert for'), h('span', { class: 'row' }, dedupe, h('span', { class: 'muted small' }, 'minutes (0 turns de-duplication off)'))),
+    h('div', { class: 'ntgrid2' }, field('Daily digest at', dig), field('Time zone', tz)),
+    h('div', { class: 'f' }, h('span', null, 'Weekly QA summary'), h('span', { class: 'row' }, h('label', { class: 'check' }, wk, 'Send on'), wd, h('span', null, 'at'), wt)),
+    msg, h('div', { class: 'row', style: 'margin-top:8px' }, save, can && h('button', { class: 'btn', onclick: guard(async () => { const r = await api('/notification-weekly/send', {}); toast(r.sent ? 'Weekly summary sent.' : 'Not sent.'); await ntReload(); }) }, 'Send weekly summary now')), !can && h('p', { class: 'muted small' }, 'Only managers can change routing.')),
+    h('div', { class: 'panel ntset' }, h('div', { class: 'head' }, h('h3', null, 'Delivery history'), h('span', { class: 'spacer' }), h('select', { 'aria-label': 'Status', onchange: async (e) => { t.dlStatus = e.target.value; await ntLoad(false); render(); } }, [['', 'All'], ['sent', 'Sent'], ['failed', 'Failed'], ['queued', 'Waiting'], ['deduplicated', 'Folded']].map(([v, l]) => h('option', { value: v, selected: t.dlStatus === v }, l)))),
+      !dl ? h('p', { class: 'muted' }, 'Loading…') : dl.length ? h('div', { style: 'overflow-x:auto' }, h('table', { class: 'rtable' }, h('thead', null, h('tr', null, ['When', 'Notification', 'Channel', 'How', 'Status', ''].map((x) => h('th', null, x)))), h('tbody', null, dl.map((x) => h('tr', null, h('td', null, ntWhen(x.at)), h('td', null, x.title || '—', x.error && h('div', { class: 'sub', style: 'color:#d23a2f' }, x.error)), h('td', null, (NT_CH[x.channel] || [x.channel])[0], h('div', { class: 'sub' }, x.target)), h('td', null, { immediate: 'Immediate', group: 'Grouped', digest: 'Digest', manual: 'Test', summary: 'Summary' }[x.mode] || x.mode),
+        h('td', null, h('span', { class: 'sch ' + ({ sent: 'green', failed: 'red', queued: 'blue', deduplicated: 'grey' }[x.status]) }, { sent: 'Sent', failed: 'Failed', queued: 'Waiting', deduplicated: 'Folded' }[x.status]), x.dueAt && h('div', { class: 'sub' }, 'due ' + ntWhen(x.dueAt))),
+        h('td', null, x.status === 'failed' && can && h('button', { class: 'linkb', onclick: guard(async () => { await api('/notification-deliveries/' + x.id + '/retry', {}); await ntReload(); toast('Retried.'); }) }, 'Retry'))))))) : h('p', { class: 'muted' }, 'Nothing has been sent yet.')));
+}
+function renderNotifications(main) {
+  const t = ntState();
+  main.append(topBar('Notifications & Alerts', 'Stay informed about test executions, failures, defects and key QA events with real-time alerts and updates.', false, { icon: 'bell', action: t.d && t.d.can.edit ? h('button', { class: 'btn solid big', onclick: () => ntRuleDialog(t.d, null) }, icon('plus'), 'Create Alert Rule') : null }));
+  if (!t.d || !t.feed) { main.append(h('div', { class: 'panel muted' }, 'Loading…')); ntLoad().then(render, (e) => toast(e.message)); return; }
+  const d = t.d, k = d.kpi, pc = (n) => (k.total ? ' (' + (Math.round((n / k.total) * 1000) / 10) + '%)' : '');
+  const kc = (ic, bg, fg, n, l, sub) => h('div', { class: 'kpi2' }, h('span', { class: 'ico', style: 'background:' + bg + ';color:' + fg }, icon(ic)), h('div', null, h('div', { class: 'n' }, n), h('div', { class: 'l' }, l), sub && h('div', { class: 'muted small' }, sub)));
+  main.append(h('div', { class: 'ntkpis' }, kc('bell', '#e4ecfd', '#2457d6', k.total, 'Total Notifications', 'Last ' + d.days + ' days'), kc('checkc', '#d4f2df', '#16a34a', k.good, 'Success / Info', pc(k.good).trim()), kc('xc', '#fde2e1', '#d23a2f', k.failures, 'Failure Alerts', pc(k.failures).trim()), kc('warn', '#fdecc8', '#b26b00', k.warnings, 'Warnings', pc(k.warnings).trim()), kc('bolt', '#ede7fd', '#6d4fe0', k.action, 'Action Required', 'Not yet done')));
+  main.append(h('div', { class: 'intabs', role: 'tablist' }, NT_TABS.map(([v, l, ic]) => h('button', { role: 'tab', class: t.tab === v ? 'on' : '', onclick: async () => { t.tab = v; render(); try { await ntLoad(false); } catch (e) { toast(e.message); } render(); } }, icon(ic), l))));
+  if (t.tab === 'feed') main.append(h('div', { class: 'ntgrid' }, ntFeed(d), h('div', { class: 'ntside' }, ntRulesPanel(d, false), ntChannelCards(d, false), ntPrefsPanel(d, false), ntWeekly(d))));
+  else if (t.tab === 'rules') main.append(ntRulesPanel(d, true));
+  else if (t.tab === 'channels') main.append(ntChannelSettings(d));
+  else if (t.tab === 'prefs') main.append(h('div', { class: 'ntcols' }, ntPrefsPanel(d, true), ntWeekly(d)));
+  else main.append(ntDigest(d));
+  clearTimeout(S.ntPoll);
+  S.ntPoll = setTimeout(() => { if (route().page === 'notifications' && !document.querySelector('#layer > *')) ntLoad().then(render, () => undefined); }, 30000);
+}
+async function loadBell() { try { S.bellData = await api('/notifications/bell'); } catch { /* stays as it was */ } }
 function openHelp() {
   const layer = document.getElementById('layer');
   const close = () => layer.replaceChildren();
