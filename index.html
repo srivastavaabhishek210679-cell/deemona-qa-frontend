@@ -1115,6 +1115,37 @@
   .stlist { display: grid; gap: 6px; max-height: 280px; overflow: auto; border: 1px solid var(--line); border-radius: 9px; padding: 8px 10px; } .stlist .check { align-items: flex-start !important; color: var(--ink); } .stlist .sub { font-size: 11.5px; color: var(--muted); }
   input.mono { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12.5px; flex: 1; min-width: 0; }
   @media (max-width: 1500px) { .intbl .cc { display: none; } .indet .sutabs button { font-size: 11.5px; padding: 9px 4px; gap: 4px; } .indet .sutabs { padding: 0 8px; gap: 2px; flex-wrap: nowrap; } .ingrid { grid-template-columns: minmax(0, 1fr) 340px; } .intiles { grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); } .inkpis { gap: 8px; } .inkpis .kpi2 { padding: 10px; gap: 8px; } .inkpis .kpi2 .ico { width: 32px; height: 32px; } .inkpis .kpi2 .n { font-size: 18px; } .inkpis .kpi2 .l { font-size: 11.5px; line-height: 1.2; } .inkpis .btn.big { padding: 10px 12px; font-size: 13.5px; white-space: nowrap; } }
+
+  .schkpis { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; margin-bottom: 14px; }
+  .schkpis .kpi2 { padding: 12px 14px; gap: 10px; } .schkpis .kpi2 .ico { width: 38px; height: 38px; } .schkpis .kpi2 .ico .ic { width: 20px; height: 20px; } .schkpis .kpi2 .n { font-size: 21px; } .schkpis .kpi2 .l { font-size: 12px; line-height: 1.25; }
+  .schtabs button .ic { width: 15px; height: 15px; } .schtabs { margin-bottom: 14px; }
+  .schgrid { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 14px; align-items: start; }
+  .schmain { display: grid; gap: 14px; min-width: 0; } .schmain .panel { margin: 0; padding: 14px; min-width: 0; }
+  .schov { display: grid; grid-template-columns: minmax(0, 1fr) 270px; gap: 14px; min-width: 0; } .schov .panel { margin: 0; padding: 14px; min-width: 0; }
+  .schleg { display: inline-flex; gap: 6px; align-items: center; font-size: 11.5px; color: var(--muted); flex-wrap: wrap; margin-left: auto; } .schleg i { width: 9px; height: 9px; border-radius: 2px; display: inline-block; margin-left: 6px; } .schleg i.ln { height: 3px; background: #2457d6; width: 14px; }
+  .schdon { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; } .schdon .donut { width: 108px; height: 108px; } .schdon .donut div { width: 76px; height: 76px; } .schdon .donut b { font-size: 22px; } .schdon .donut span { font-size: 10.5px; }
+  .schlegend { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; font-size: 12.5px; } .schlegend li { display: flex; gap: 6px; align-items: center; } .schlegend i { width: 9px; height: 9px; border-radius: 50%; } .schlegend b { margin-left: auto; padding-left: 10px; }
+  .schfil { display: flex; gap: 8px; flex-wrap: wrap; margin-left: auto; } .schfil input, .schfil select { padding: 6px 9px; border-radius: 9px; font-size: 12.5px; max-width: 150px; }
+  .schtbl .tw { overflow-x: auto; } .schtbl table td { vertical-align: middle; font-size: 12.5px; } .schtbl .sub { color: var(--muted); font-size: 11.5px; } .schtbl tr.on { background: #f3f7ff; }
+  .schtbl td:first-child { min-width: 150px; } .schtbl td:first-child b { white-space: nowrap; }
+  .schtbl .acts2 { display: flex; gap: 2px; flex-wrap: nowrap; } .prodtag { color: #b42318 !important; display: flex; gap: 4px; align-items: center; } .prodtag .ic { width: 11px; height: 11px; }
+  .schform { padding: 14px; position: sticky; top: 14px; min-width: 0; margin: 0; } .schform .f { margin-bottom: 10px; } .schform label.f { display: grid; gap: 4px; font-size: 12.5px; color: var(--muted); } .schform .hint { font-size: 11px; }
+  .schform .two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; } .schform input, .schform select { width: 100%; box-sizing: border-box; } .schform select.mini, .schtbl select.mini { width: auto; padding: 3px 6px; font-size: 11.5px; }
+  .schform .nprod { background: #fff5f4; border: 1px solid #f7c9c5; color: #8a1f17; border-radius: 10px; padding: 9px 11px; font-size: 12px; display: flex; gap: 8px; margin-bottom: 10px; } .schform .nprod .ic { width: 16px; height: 16px; flex: none; margin-top: 2px; } .schform .nprod input[type=text] { margin-top: 6px; }
+  .schopt { border-top: 1px solid var(--line); padding-top: 10px; margin-top: 4px; display: grid; gap: 2px; } .schopt .opth { font-size: 13px; margin-bottom: 4px; } .swrow { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 6px 0; } .swrow b { font-size: 12.5px; font-weight: 600; } .swrow .sub { color: var(--muted); font-size: 11px; }
+  .schbtns { display: flex; gap: 8px; justify-content: flex-end; margin-top: 12px; flex-wrap: wrap; }
+  .schcal { padding: 14px; } .calg { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; } .calh { font-size: 11.5px; color: var(--muted); text-align: center; padding: 4px; font-weight: 600; } .cal0 { min-height: 86px; }
+  .calc { min-height: 86px; border: 1px solid var(--line); background: var(--panel); border-radius: 9px; padding: 4px 5px; text-align: left; display: flex; flex-direction: column; gap: 2px; cursor: pointer; font: inherit; min-width: 0; overflow: hidden; } .calc.today { border-color: #2457d6; box-shadow: inset 0 0 0 1px #2457d6; } .calc.sel { background: #f3f7ff; } .calc .dn { font-size: 11.5px; font-weight: 650; }
+  .calc .ce { font-size: 10px; border-radius: 4px; padding: 1px 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: block; } .calc .ce.green { background: #d4f2df; color: #146c34; } .calc .ce.red { background: #fde2e1; color: #a1241a; } .calc .ce.amber, .calc .ce.orange { background: #fde9c2; color: #8a5a00; } .calc .ce.indigo, .calc .ce.blue { background: #e4e8fd; color: #3730a3; } .calc .ce.grey { background: #eceff3; color: #475569; } .calc .more { font-size: 10px; color: var(--muted); }
+  .caldet { margin-top: 12px; border-top: 1px solid var(--line); padding-top: 10px; } .caldet ul { list-style: none; padding: 0; margin: 8px 0 0; display: grid; gap: 6px; font-size: 12.5px; } .caldet .sch { margin-right: 8px; }
+  .schrules { display: grid; gap: 14px; } .schrule { margin: 0; } .schrule p { margin: 0 0 8px; } .schids { list-style: none; margin: 8px 0; padding: 0; display: grid; gap: 5px; font-size: 12.5px; } .schids code { font-size: 11px; background: var(--soft); padding: 1px 5px; border-radius: 5px; }
+  .codebox { position: relative; background: #0f172a; color: #e2e8f0; border-radius: 10px; padding: 12px 14px; margin-top: 8px; } .codebox pre { margin: 0; font-size: 11.5px; overflow-x: auto; white-space: pre; } .codebox .btn { position: absolute; top: 8px; right: 8px; }
+  .schapps { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 14px; } .schapp { margin: 0; padding: 14px; } .schmini { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; text-align: center; } .schmini b { display: block; font-size: 20px; } .schmini span { font-size: 11px; color: var(--muted); } .schmini .bad b { color: #d23a2f; }
+  @media (max-width: 1500px) { .schtbl .cc { display: none; } .schfil input { max-width: 120px; } .schfil select { max-width: 128px; } }
+  .schov { grid-template-columns: minmax(0, 1fr) 270px; } @media (max-width: 1180px) { .schov { grid-template-columns: 1fr; } }
+  @media (max-width: 1420px) { .schgrid { grid-template-columns: 1fr; } .schform { position: static; } .schform form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 18px; } .schform form > .msg, .schform form > .schbtns, .schform form > .schopt, .schform form > .nprod, .schform form > p { grid-column: 1 / -1; } .schform .schopt { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 18px; } .schform .schopt .opth { grid-column: 1 / -1; } }
+  @media (max-width: 1420px) { .schkpis .kpi2 { padding: 10px 10px; gap: 8px; } .schkpis .kpi2 .ico { width: 32px; height: 32px; } .schkpis .kpi2 .ico .ic { width: 17px; height: 17px; } .schkpis .kpi2 .n { font-size: 18px; } .schkpis .kpi2 .l { font-size: 11px; } }
+  @media (max-width: 1050px) { .schov { grid-template-columns: 1fr; } .schkpis { grid-template-columns: repeat(3, minmax(0, 1fr)); } .schform form { display: block; } }
   @media (max-width: 1050px) { .ingrid { grid-template-columns: 1fr; } .indet { position: static; } .inkpis { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 </style>
 </head>
@@ -4695,6 +4726,324 @@ async function intLoad() {
 async function intLoadActivity(id) { const t = intState(); t.act[id] = await api('/integrations/' + id + '/activity'); }
 async function intRefresh(id) { const t = intState(); t.act = {}; if (id && id !== t.sel) { t.sel = id; t.tab = 'config'; } await intLoad(); render(); }
 
+// ---------- Scheduled Testing ----------
+const SCH_FREQ = [['daily', 'Daily'], ['weekly', 'Weekly'], ['monthly', 'Monthly'], ['custom', 'Custom (every few days)'], ['hourly', 'Hourly'], ['ci', 'CI/CD pipeline triggered'], ['release', 'Release triggered (regression)'], ['manual', 'Manual (on demand)']];
+const SCH_DAYS = [[1, 'Mon'], [2, 'Tue'], [3, 'Wed'], [4, 'Thu'], [5, 'Fri'], [6, 'Sat'], [0, 'Sun']];
+const SCH_TABS = [['all', 'All Schedules', 'list'], ['calendar', 'Calendar View', 'calendar'], ['history', 'Execution History', 'clock'], ['rules', 'Trigger Rules', 'bolt'], ['alerts', 'Alerts & Notifications', 'bell'], ['apps', 'Schedules by Application', 'grid']];
+const SCH_RUN = { passing: ['green', 'Passed'], failing: ['red', 'Failed'], failed: ['red', 'Did not finish'], missed: ['amber', 'Missed'], skipped: ['grey', 'Skipped'], started: ['blue', 'Running'], queued: ['blue', 'Waiting'], cancelled: ['grey', 'Cancelled'], interrupted: ['orange', 'Interrupted'], upcoming: ['indigo', 'Upcoming'] };
+const schState = () => (S.sch = S.sch || { d: null, tab: 'all', f: null, editId: null, q: '', app: '', status: '', freq: '', hist: null, histDays: 30, histStatus: '', cal: null, month: new Date().toISOString().slice(0, 7), calDay: null, setup: {}, openNotify: null });
+const schWhen = (iso) => (iso ? new Date(iso).toLocaleString([], { month: 'short', day: 'numeric', year: 'numeric', hour: '2-digit', minute: '2-digit' }) : '—');
+const schTz = () => { try { return Intl.DateTimeFormat().resolvedOptions().timeZone || 'Asia/Kolkata'; } catch { return 'Asia/Kolkata'; } };
+const schFreqOf = (s) => (s.trigger === 'time' ? s.kind : s.trigger);
+function schBlank(d, appId) {
+  const a = (d.applications.find((x) => x.id === appId) || d.applications[0] || {}).id || '';
+  return { name: '', applicationId: a, suite: 'all', environmentId: '', freq: 'daily', timeOfDay: '02:00', weekdays: [1, 2, 3, 4, 5], everyHours: 6, dayOfMonth: 1, everyDays: 2, startDate: new Date().toISOString().slice(0, 10), timezone: schTz(), parallel: true, retries: 0, captureEvidence: true, generateReport: true, notifyDone: false, teamId: '', allowProduction: false, confirm: '', browser: '', device: '', video: false, notify: null };
+}
+function schFromRow(s) {
+  return { name: s.name, applicationId: s.applicationId, suite: s.suite, environmentId: s.environmentId || '', freq: schFreqOf(s), timeOfDay: s.timeOfDay || '02:00', weekdays: s.weekdays.length ? s.weekdays.slice() : [1, 2, 3, 4, 5], everyHours: s.everyHours || 6, dayOfMonth: s.dayOfMonth || 1, everyDays: s.everyDays || 2, startDate: s.startDate || new Date().toISOString().slice(0, 10), timezone: s.timezone, parallel: s.parallel > 1, retries: s.retries, captureEvidence: s.captureEvidence, generateReport: s.generateReport, notifyDone: s.notify.success, teamId: s.notify.teamId || '', allowProduction: s.allowProduction, confirm: '', browser: s.browser || '', device: s.device || '', video: s.video, notify: s.notify };
+}
+async function schLoad() {
+  const t = schState();
+  t.d = await api('/schedules');
+  if (!t.f) t.f = schBlank(t.d);
+  if (t.f.applicationId && !t.d.applications.some((a) => a.id === t.f.applicationId)) t.f = schBlank(t.d);
+  if (t.tab === 'history') await schLoadHist();
+  if (t.tab === 'calendar') await schLoadCal();
+}
+async function schLoadHist() { const t = schState(); t.hist = (await api('/schedules/history?days=' + t.histDays + (t.histStatus ? '&status=' + t.histStatus : '') + '&limit=200')).runs; }
+async function schLoadCal() { const t = schState(); t.cal = await api('/schedules/calendar?month=' + t.month); }
+async function schLoadApp(id) {
+  const t = schState();
+  if (!id || t.setup[id]) return;
+  t.setup[id] = { loading: true };
+  try {
+    const [s, su] = await Promise.all([api('/apps/' + id + '/setup'), api('/apps/' + id + '/suites')]);
+    t.setup[id] = { envs: (s.environments || []).filter((e) => e.status === 'active'), suites: su };
+  } catch (e) { t.setup[id] = { envs: [], suites: { all: 0, types: [], tags: [], modules: [], saved: [] }, err: e.message }; }
+  if (route().page === 'schedules') render();
+}
+const schReload = async () => { await schLoad(); render(); };
+
+function renderSchedules(main) {
+  const t = schState();
+  main.append(topBar('Scheduled Testing', 'Automate test runs on a schedule, from your pipeline or on every release.', false, { icon: 'clock', action: t.d && t.d.can.edit ? h('button', { class: 'btn solid big', onclick: () => { t.editId = null; t.f = schBlank(t.d); t.tab = 'all'; render(); setTimeout(() => { const el = document.getElementById('sch-form'); if (el) { el.scrollIntoView({ behavior: 'smooth', block: 'start' }); const i = el.querySelector('input'); if (i) i.focus(); } }, 30); } }, icon('plus'), 'Create Schedule') : null }));
+  if (!t.d) { main.append(h('div', { class: 'panel muted' }, 'Loading…')); schLoad().then(render, (e) => toast(e.message)); return; }
+  const d = t.d, k = d.kpi;
+  const kc = (ic, bg, fg, n, l) => h('div', { class: 'kpi2' }, h('span', { class: 'ico', style: 'background:' + bg + ';color:' + fg }, icon(ic)), h('div', null, h('div', { class: 'n' }, n), h('div', { class: 'l' }, l)));
+  main.append(h('div', { class: 'schkpis' },
+    kc('clock', '#e4ecfd', '#2457d6', k.total, 'Total Schedules'), kc('checkc', '#d4f2df', '#16a34a', k.active, 'Active'), kc('pause', '#eceff3', '#64748b', k.paused, 'Paused'),
+    kc('warn', '#fde2e1', '#d23a2f', k.failedLast, 'Failed Last Run'), kc('calendar', '#ede7fd', '#6d4fe0', k.upcoming24h, 'Upcoming (Next 24h)'),
+    kc('bolt', '#fde9c2', '#c48500', k.onTimePct == null ? '—' : k.onTimePct + '%', 'On-Time Execution')));
+  main.append(h('div', { class: 'intabs schtabs', role: 'tablist' }, SCH_TABS.map(([v, l, ic]) => h('button', { role: 'tab', class: t.tab === v ? 'on' : '', onclick: async () => {
+    t.tab = v; render();
+    try { if (v === 'history') { await schLoadHist(); } if (v === 'calendar') { await schLoadCal(); } } catch (e) { toast(e.message); }
+    render();
+  } }, icon(ic), l))));
+  if (t.tab === 'all') main.append(h('div', { class: 'schgrid' }, h('div', { class: 'schmain' }, schOverview(d), schTable(d)), schForm(d)));
+  else if (t.tab === 'calendar') main.append(schCalendar(d));
+  else if (t.tab === 'history') main.append(schHistory(d));
+  else if (t.tab === 'rules') main.append(schRules(d));
+  else if (t.tab === 'alerts') main.append(schAlerts(d));
+  else main.append(schByApp(d));
+  clearTimeout(S.schPoll);
+  if (d.schedules.some((s) => s.lastStatus === 'started')) S.schPoll = setTimeout(() => { if (route().page === 'schedules') schLoad().then(render, () => undefined); }, 6000);
+}
+
+function schOverview(d) {
+  const W = 620, H = 200, L = 30, R = 34, B = 22, T = 10;
+  const days = d.chart;
+  const max = Math.max(5, ...days.map((x) => x.passed + x.failed + x.skipped));
+  const top = Math.ceil(max / 4) * 4;
+  const bw = (W - L - R) / days.length;
+  const svg = svgEl('svg', { viewBox: '0 0 ' + W + ' ' + H, class: 'repsvg', role: 'img', 'aria-label': 'Scheduled runs per day for the last 30 days' });
+  for (let i = 0; i <= 4; i++) {
+    const y = H - B - ((top / 4) * i / top) * (H - B - T);
+    svg.append(svgEl('line', { x1: L, x2: W - R, y1: y, y2: y, class: 'gl' }), svgEl('text', { x: L - 5, y: y + 3, 'text-anchor': 'end' }, (top / 4) * i), svgEl('text', { x: W - R + 5, y: y + 3 }, i * 25 + '%'));
+  }
+  const step = Math.ceil(days.length / 8);
+  days.forEach((x, i) => {
+    let y = H - B;
+    for (const [key, c] of [['passed', '#22c55e'], ['failed', '#ef4444'], ['skipped', '#f59e0b']]) { const n = x[key]; if (!n) continue; const hh = (n / top) * (H - B - T); y -= hh; svg.append(svgEl('rect', { x: L + i * bw + bw * 0.18, y, width: bw * 0.64, height: hh, fill: c, rx: 1.5 }, svgEl('title', {}, x.date + ': ' + n + ' ' + key))); }
+    if (i % step === 0) svg.append(svgEl('text', { x: L + i * bw + bw / 2, y: H - 6, 'text-anchor': 'middle' }, new Date(x.date + 'T00:00:00').toLocaleDateString([], { month: 'short', day: 'numeric' })));
+  });
+  const pts = days.map((x, i) => [i, x.onTimePct]).filter((p) => p[1] != null);
+  if (pts.length) {
+    const px = (i) => L + i * bw + bw / 2, py = (v) => H - B - (v / 100) * (H - B - T);
+    svg.append(svgEl('polyline', { points: pts.map((p) => px(p[0]) + ',' + py(p[1])).join(' '), fill: 'none', stroke: '#2457d6', 'stroke-width': 1.8 }));
+    pts.forEach((p) => svg.append(svgEl('circle', { cx: px(p[0]), cy: py(p[1]), r: 2.4, fill: '#2457d6' }, svgEl('title', {}, days[p[0]].date + ': ' + p[1] + '% on time'))));
+  }
+  const dn = d.donut;
+  const legend = (c, l, n) => h('li', null, h('i', { style: 'background:' + c }), l, h('b', null, n), h('span', { class: 'muted' }, dn.total ? ' (' + Math.round((n / dn.total) * 100) + '%)' : ''));
+  return h('div', { class: 'schov' },
+    h('div', { class: 'panel' }, h('div', { class: 'inhead' }, h('h3', null, icon('activity'), 'Execution Overview (Last 30 Days)'),
+      h('span', { class: 'schleg' }, h('i', { style: 'background:#22c55e' }), 'Passed', h('i', { style: 'background:#ef4444' }), 'Failed', h('i', { style: 'background:#f59e0b' }), 'Skipped / missed', h('i', { class: 'ln' }), 'On-time %')),
+      dn.total ? svg : h('div', { class: 'muted', style: 'padding:26px 0;text-align:center' }, 'Nothing has run on a schedule yet. Runs appear here once a schedule fires.')),
+    h('div', { class: 'panel' }, h('div', { class: 'inhead' }, h('h3', null, icon('grid'), 'Scheduled Runs by Status')),
+      h('div', { class: 'schdon' }, repDonut([['Passed', dn.passed, '#22c55e'], ['Failed', dn.failed, '#ef4444'], ['Skipped', dn.skipped, '#f59e0b']], dn.total, 'Total Runs'),
+        h('ul', { class: 'schlegend' }, legend('#22c55e', 'Passed', dn.passed), legend('#ef4444', 'Failed', dn.failed), legend('#f59e0b', 'Skipped', dn.skipped)))));
+}
+
+function schStatusPill(s) {
+  if (s.status === 'draft') return h('span', { class: 'sch blue' }, 'Draft');
+  if (s.status === 'paused') return h('span', { class: 'sch grey' }, icon('pause'), 'Paused');
+  if (s.lastStatus === 'started') return h('span', { class: 'sch blue' }, 'Running');
+  if (s.lastStatus === 'failing' || s.lastStatus === 'failed') return h('span', { class: 'sch red' }, icon('warn'), 'Failed');
+  return h('span', { class: 'sch green' }, icon('checkc'), 'Active');
+}
+const schLastCell = (s) => (s.lastRunAt ? h('div', null, schWhen(s.lastRunAt), s.lastStatus && SCH_RUN[s.lastStatus] ? h('div', { class: 'sub', title: s.lastNote || '' }, SCH_RUN[s.lastStatus][1]) : null) : h('span', { class: 'muted' }, 'Never'));
+
+function schTable(d) {
+  const t = schState();
+  const q = t.q.trim().toLowerCase();
+  const rows = d.schedules.filter((s) => (!q || (s.name + ' ' + s.applicationName + ' ' + s.suiteLabel).toLowerCase().includes(q)) && (!t.app || s.applicationId === t.app) && (!t.status || (t.status === 'failed' ? (s.lastStatus === 'failing' || s.lastStatus === 'failed') : s.status === t.status)) && (!t.freq || schFreqOf(s) === t.freq));
+  const run = (s) => guard(async () => { await api('/schedules/' + s.id + '/run', {}); toast(s.name + ' started.'); await schReload(); });
+  const acts = (s) => h('div', { class: 'acts2' },
+    d.can.run && s.status !== 'draft' && h('button', { class: 'ib', title: 'Run now', 'aria-label': 'Run ' + s.name + ' now', onclick: run(s) }, icon('play')),
+    d.can.edit && h('button', { class: 'ib', title: 'Edit', 'aria-label': 'Edit ' + s.name, onclick: () => { t.editId = s.id; t.f = schFromRow(s); t.tab = 'all'; schLoadApp(s.applicationId); render(); const el = document.getElementById('sch-form'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); } }, icon('edit')),
+    d.can.edit && h('button', { class: 'ib', title: s.enabled ? 'Pause' : 'Resume', 'aria-label': (s.enabled ? 'Pause ' : 'Resume ') + s.name, onclick: guard(async () => { await api('/schedules/' + s.id + '/pause', { enabled: !s.enabled }); toast(s.name + (s.enabled ? ' paused.' : ' resumed.')); await schReload(); }) }, icon(s.enabled ? 'pause' : 'playc')),
+    d.can.edit && h('button', { class: 'ib', title: 'Delete', 'aria-label': 'Delete ' + s.name, onclick: guard(async () => { if (!confirm('Delete the schedule ' + s.name + '? Its history is deleted with it.')) return; await api('/schedules/' + s.id + '/remove', undefined, 'DELETE'); toast('Deleted.'); if (t.editId === s.id) { t.editId = null; t.f = schBlank(d); } await schReload(); }) }, icon('trash')));
+  return h('div', { class: 'panel schtbl' },
+    h('div', { class: 'inhead' }, h('h3', null, icon('list'), 'Scheduled Test Executions (' + d.schedules.length + ')'),
+      h('div', { class: 'schfil' },
+        h('input', { type: 'search', placeholder: 'Search schedules…', value: t.q, 'aria-label': 'Search schedules', oninput: (e) => { t.q = e.target.value; clearTimeout(t.qt); t.qt = setTimeout(() => { render(); const i = document.querySelector('.schfil input'); if (i) { i.focus(); i.setSelectionRange(i.value.length, i.value.length); } }, 250); } }),
+        h('select', { 'aria-label': 'Application', onchange: (e) => { t.app = e.target.value; render(); } }, h('option', { value: '' }, 'All Applications'), d.applications.map((a) => h('option', { value: a.id, selected: t.app === a.id }, a.name))),
+        h('select', { 'aria-label': 'Status', onchange: (e) => { t.status = e.target.value; render(); } }, [['', 'All Status'], ['active', 'Active'], ['paused', 'Paused'], ['draft', 'Draft'], ['failed', 'Failed last run']].map(([v, l]) => h('option', { value: v, selected: t.status === v }, l))),
+        h('select', { 'aria-label': 'Frequency', onchange: (e) => { t.freq = e.target.value; render(); } }, h('option', { value: '' }, 'All Frequencies'), SCH_FREQ.map(([v, l]) => h('option', { value: v, selected: t.freq === v }, l.replace(/ \(.*\)/, '')))))),
+    rows.length ? h('div', { class: 'tw' }, h('table', { class: 'trtable' },
+      h('thead', null, h('tr', null, ['Schedule Name', 'Application', 'Test Suite', 'Frequency', 'Next Run', 'Last Run', 'Status', 'Actions'].map((x) => h('th', { class: x === 'Application' ? 'cc' : '' }, x)))),
+      h('tbody', null, rows.map((s) => h('tr', { class: t.editId === s.id ? 'on' : '' },
+        h('td', null, h('b', null, s.name), h('div', { class: 'sub' }, s.applicationName + ' · ' + s.environmentName), s.allowProduction && h('div', { class: 'sub prodtag' }, icon('shield'), 'Production allowed')),
+        h('td', { class: 'cc' }, s.applicationName),
+        h('td', null, s.suiteLabel),
+        h('td', null, s.when, s.retries ? h('div', { class: 'sub' }, 'Retries up to ' + s.retries) : null),
+        h('td', { class: 'small' }, s.enabled && s.nextRunAt ? schWhen(s.nextRunAt) : h('span', { class: 'muted' }, s.trigger === 'time' ? '—' : 'When triggered')),
+        h('td', { class: 'small' }, schLastCell(s)),
+        h('td', null, schStatusPill(s)),
+        h('td', null, acts(s)))))))
+    : h('div', { class: 'box' }, d.schedules.length ? 'No schedule matches these filters.' : 'No schedules yet. ' + (d.can.edit ? 'Use the form on the right to create the first one.' : 'An owner, admin or QA lead can create them.')));
+}
+
+function schForm(d) {
+  const t = schState(), f = t.f;
+  const editing = t.editId ? d.schedules.find((s) => s.id === t.editId) : null;
+  const wrap = h('div', { class: 'panel schform', id: 'sch-form' });
+  wrap.append(h('div', { class: 'inhead' }, h('h3', null, icon(editing ? 'edit' : 'plus'), editing ? 'Edit Schedule' : 'Create Schedule')));
+  if (!d.can.edit) { wrap.append(h('p', { class: 'muted small' }, 'Your role can view schedules' + (d.can.run ? ' and run them now' : '') + '. Owners, admins, QA managers and QA leads create and change them.')); return wrap; }
+  if (!d.applications.length) { wrap.append(h('p', { class: 'muted small' }, 'Register an application first.')); return wrap; }
+  schLoadApp(f.applicationId);
+  const su = t.setup[f.applicationId];
+  const app = d.applications.find((a) => a.id === f.applicationId) || {};
+  const envs = su && su.envs ? su.envs : [];
+  const env = envs.find((e) => e.id === f.environmentId);
+  const envKind = env ? env.kind : app.environment;
+  const lab = (text, el, hint) => h('label', { class: 'f' }, text, el, hint && h('span', { class: 'hint' }, hint));
+  const set = (k, redraw) => (e) => { f[k] = e.target.type === 'checkbox' ? e.target.checked : e.target.value; if (redraw) render(); };
+  const sw = (label, key, sub, onch) => h('div', { class: 'swrow' }, h('div', null, h('b', null, label), sub && h('div', { class: 'sub' }, sub)), h('label', { class: 'sw' }, h('input', { type: 'checkbox', checked: !!f[key], 'aria-label': label, onchange: (e) => { f[key] = e.target.checked; if (onch) onch(); render(); } }), h('span')));
+  const sg = su && su.suites;
+  const suiteOpts = [h('option', { value: 'all', selected: f.suite === 'all' }, 'Full Regression' + (sg ? ' (' + sg.all + ' tests)' : ''))];
+  if (sg) {
+    const grp = (label, items, prefix, nm) => items.length && suiteOpts.push(h('optgroup', { label }, items.map((x) => h('option', { value: prefix + ':' + (x.id || x.value), selected: f.suite === prefix + ':' + (x.id || x.value) }, (nm ? nm(x) : x.value) + ' (' + x.count + ')'))));
+    grp('Saved suites', sg.saved, 'saved', (x) => x.name); grp('Test types', sg.types, 'type', (x) => cap1(x.value)); grp('Modules', sg.modules, 'module'); grp('Tags', sg.tags, 'tag', (x) => cap1(x.value));
+    if (f.suite !== 'all' && !suiteOpts.some((o) => o.tagName === 'OPTGROUP' && [...o.children].some((c) => c.value === f.suite))) suiteOpts.push(h('option', { value: f.suite, selected: true }, f.suite));
+  }
+  const timed = ['daily', 'weekly', 'monthly', 'custom'].includes(f.freq);
+  let zones = []; try { zones = Intl.supportedValuesOf('timeZone'); } catch { zones = ['Asia/Kolkata', 'UTC', 'Europe/London', 'America/New_York', 'Asia/Dubai', 'Asia/Singapore']; }
+  if (!zones.includes(f.timezone)) zones.unshift(f.timezone);
+  if (!zones.includes('UTC')) zones.push('UTC');
+  const msg = h('div', { class: 'msg', hidden: true, role: 'alert' });
+  const name = h('input', { type: 'text', required: true, maxlength: 80, placeholder: 'e.g. Nightly Regression', value: f.name, oninput: set('name') });
+  const save = async (draft) => {
+    if (!f.name.trim()) throw new Error('Give the schedule a name.');
+    const time = ['ci', 'release', 'manual'].includes(f.freq) ? 'x' : 'time';
+    const b = { name: f.name.trim(), applicationId: f.applicationId, suite: f.suite, environmentId: f.environmentId || null, trigger: time === 'time' ? 'time' : f.freq, kind: time === 'time' ? f.freq : 'on_demand', timezone: f.timezone,
+      parallel: f.parallel ? Math.max(1, Math.min(3, d.limits.maxParallel)) : 1, retries: f.retries, captureEvidence: f.captureEvidence, generateReport: f.generateReport, video: f.video, browser: f.browser || null, device: f.device || null, draft,
+      notify: Object.assign({ success: false, failure: true, missed: true, repeated: true, repeatedAfter: 3 }, f.notify || {}, { success: f.notifyDone, teamId: f.teamId || null }) };
+    if (time === 'time') {
+      if (f.freq !== 'hourly') b.timeOfDay = f.timeOfDay;
+      if (f.freq === 'weekly') b.weekdays = f.weekdays; if (f.freq === 'hourly') b.everyHours = Number(f.everyHours);
+      if (f.freq === 'monthly') b.dayOfMonth = Number(f.dayOfMonth); if (f.freq === 'custom') { b.everyDays = Number(f.everyDays); b.startDate = f.startDate; }
+      if (f.freq !== 'custom' && f.startDate && f.startDate > new Date().toISOString().slice(0, 10)) b.startDate = f.startDate;
+    }
+    if (envKind === 'production') { b.allowProduction = !!f.allowProduction; if (f.allowProduction && f.confirm) b.confirmProduction = f.confirm; }
+    const r = editing ? await api('/schedules/' + editing.id, b, 'PUT') : await api('/schedules', b);
+    toast((draft ? 'Saved as a draft: ' : editing ? 'Saved: ' : 'Schedule created: ') + r.schedule.name + (r.schedule.nextRunAt && !draft ? '. Next run ' + schWhen(r.schedule.nextRunAt) + '.' : '.'));
+    t.editId = null; t.f = schBlank(d, f.applicationId); await schReload();
+  };
+  const go = (draft) => async (e) => { e.preventDefault(); msg.hidden = true; try { if (!e.currentTarget.form.reportValidity()) return; await save(draft); } catch (err) { showMsg(msg, 'err', err.message); } };
+  wrap.append(h('form', { onsubmit: (e) => e.preventDefault() },
+    lab('Schedule Name *', name),
+    lab('Application *', h('select', { onchange: (e) => { f.applicationId = e.target.value; f.suite = 'all'; f.environmentId = ''; f.allowProduction = false; render(); } }, d.applications.map((a) => h('option', { value: a.id, selected: a.id === f.applicationId }, a.name)))),
+    lab('Test Suite *', h('select', { onchange: set('suite') }, suiteOpts), su && su.loading ? 'Loading suites…' : sg && sg.all === 0 ? 'No approved tests yet. Approve some in Test Cases first.' : 'Only approved tests run.'),
+    lab('Environment *', h('select', { onchange: (e) => { f.environmentId = e.target.value; f.allowProduction = false; render(); } }, envs.length ? envs.map((e) => h('option', { value: e.primary ? '' : e.id, selected: (e.primary ? '' : e.id) === f.environmentId }, e.name + (e.kind === 'production' ? ' (production)' : ''))) : [h('option', { value: '' }, cap1(app.environment || 'Default'))])),
+    envKind === 'production' && h('div', { class: 'note nprod' }, icon('shield'), h('div', null, h('b', null, 'Production is protected. '), 'A schedule never runs here unless an owner or admin allows it by name.',
+      d.can.production ? h('div', { style: 'margin-top:6px' }, h('label', { class: 'check', style: 'display:flex;gap:8px;align-items:center' }, h('input', { type: 'checkbox', style: 'width:auto', checked: f.allowProduction, onchange: (e) => { f.allowProduction = e.target.checked; render(); } }), 'Allow this schedule to run in production'),
+        f.allowProduction && !(editing && editing.allowProduction && editing.applicationId === f.applicationId) && h('input', { type: 'text', placeholder: 'Type the application name: ' + app.name, value: f.confirm, oninput: set('confirm'), 'aria-label': 'Type the application name to confirm', autocomplete: 'off' }))
+        : h('div', { class: 'sub' }, f.allowProduction ? 'Allowed by an admin.' : 'Ask an owner or admin to allow it.'))),
+    lab('Frequency *', h('select', { onchange: set('freq', true) }, SCH_FREQ.map(([v, l]) => h('option', { value: v, selected: f.freq === v }, l)))),
+    f.freq === 'weekly' && h('div', { class: 'f' }, 'Days', h('div', { class: 'seg' }, SCH_DAYS.map(([n, l]) => h('button', { type: 'button', class: f.weekdays.includes(n) ? 'on' : '', 'aria-pressed': f.weekdays.includes(n), onclick: () => { f.weekdays = f.weekdays.includes(n) ? f.weekdays.filter((x) => x !== n) : f.weekdays.concat(n); render(); } }, l)))),
+    f.freq === 'monthly' && lab('Day of the month', h('input', { type: 'number', min: 1, max: 31, value: f.dayOfMonth, oninput: set('dayOfMonth') }), 'Months with fewer days run on their last day.'),
+    f.freq === 'custom' && lab('Repeat every (days)', h('input', { type: 'number', min: 2, max: 90, value: f.everyDays, oninput: set('everyDays') })),
+    f.freq === 'hourly' && lab('Repeat every (hours)', h('input', { type: 'number', min: 1, max: 24, value: f.everyHours, oninput: set('everyHours') })),
+    timed && h('div', { class: 'two' }, lab('Start Date', h('input', { type: 'date', value: f.startDate, min: new Date().toISOString().slice(0, 10), oninput: set('startDate') })), lab('Time', h('input', { type: 'time', value: f.timeOfDay, oninput: set('timeOfDay') }))),
+    timed || f.freq === 'hourly' ? lab('Time Zone', h('select', { onchange: set('timezone') }, zones.map((z) => h('option', { value: z, selected: z === f.timezone }, z)))) : h('div', { class: 'note' }, icon('info'), f.freq === 'manual' ? 'Runs only when someone presses Run now.' : f.freq === 'ci' ? 'Runs when your pipeline calls it. See the Trigger Rules tab.' : 'Runs when your pipeline reports a release. See the Trigger Rules tab.'),
+    h('div', { class: 'schopt' }, h('b', { class: 'opth' }, 'Execution Options'),
+      sw('Run in Parallel', 'parallel', 'Up to ' + Math.min(3, d.limits.maxParallel) + ' browsers at once'),
+      h('div', { class: 'swrow' }, h('div', null, h('b', null, 'Auto Retry on Failure (Max 2)'), h('div', { class: 'sub' }, 'Only failed cases run again')),
+        h('div', { class: 'row', style: 'gap:8px;flex-wrap:nowrap' }, f.retries ? h('select', { class: 'mini', 'aria-label': 'Retries', onchange: (e) => { f.retries = Number(e.target.value); } }, [1, 2].map((n) => h('option', { value: n, selected: f.retries === n }, n + (n === 1 ? ' retry' : ' retries')))) : null,
+          h('label', { class: 'sw' }, h('input', { type: 'checkbox', checked: f.retries > 0, 'aria-label': 'Auto retry', onchange: (e) => { f.retries = e.target.checked ? 1 : 0; render(); } }), h('span')))),
+      sw('Capture Screenshots & Logs', 'captureEvidence', 'Attach evidence to each result'),
+      sw('Generate Test Report', 'generateReport', 'Adds the report link to notices'),
+      sw('Notify on Completion', 'notifyDone', 'Failures always notify the team'),
+      f.notifyDone || true ? lab('Notify team', h('select', { onchange: set('teamId') }, h('option', { value: '' }, 'Just me'), d.teams.map((x) => h('option', { value: x.id, selected: x.id === f.teamId }, x.name)))) : null),
+    msg,
+    h('div', { class: 'schbtns' },
+      editing && h('button', { type: 'button', class: 'btn', onclick: () => { t.editId = null; t.f = schBlank(d); render(); } }, 'Cancel'),
+      h('button', { type: 'button', class: 'btn', onclick: go(true) }, 'Save as Draft'),
+      h('button', { type: 'submit', class: 'btn solid', onclick: go(false) }, editing ? 'Save Changes' : 'Create Schedule')),
+    h('p', { class: 'muted small', style: 'margin:8px 0 0' }, 'Schedules never share a run: if the application is already being tested, the run is skipped and recorded.')));
+  return wrap;
+}
+const cap1 = (s) => String(s).charAt(0).toUpperCase() + String(s).slice(1);
+
+function schCalendar(d) {
+  const t = schState();
+  if (!t.cal) { schLoadCal().then(render, (e) => toast(e.message)); return h('div', { class: 'panel muted' }, 'Loading…'); }
+  const [y, m] = t.month.split('-').map(Number);
+  const first = new Date(y, m - 1, 1), lead = (first.getDay() + 6) % 7, dim = new Date(y, m, 0).getDate();
+  const by = {};
+  for (const it of t.cal.items) { const k = new Date(it.at).toLocaleDateString('en-CA'); (by[k] = by[k] || []).push(it); }
+  const move = (n) => guard(async () => { const dt = new Date(y, m - 1 + n, 1); t.month = dt.getFullYear() + '-' + String(dt.getMonth() + 1).padStart(2, '0'); t.cal = null; t.calDay = null; render(); });
+  const cells = [];
+  for (let i = 0; i < lead; i++) cells.push(h('div', { class: 'cal0' }));
+  const today = new Date().toLocaleDateString('en-CA');
+  for (let n = 1; n <= dim; n++) {
+    const key = y + '-' + String(m).padStart(2, '0') + '-' + String(n).padStart(2, '0');
+    const its = by[key] || [];
+    cells.push(h('button', { class: 'calc' + (key === today ? ' today' : '') + (t.calDay === key ? ' sel' : ''), onclick: () => { t.calDay = t.calDay === key ? null : key; render(); }, 'aria-label': key + ': ' + its.length + ' runs' }, h('span', { class: 'dn' }, n),
+      its.slice(0, 3).map((it) => h('span', { class: 'ce ' + (SCH_RUN[it.status] || SCH_RUN.skipped)[0], title: it.name + ' · ' + (SCH_RUN[it.status] || [0, it.status])[1] }, new Date(it.at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) + ' ' + it.name)),
+      its.length > 3 && h('span', { class: 'more' }, '+' + (its.length - 3) + ' more')));
+  }
+  const sel = t.calDay ? by[t.calDay] || [] : null;
+  return h('div', { class: 'panel schcal' },
+    h('div', { class: 'inhead' }, h('h3', null, icon('calendar'), first.toLocaleDateString([], { month: 'long', year: 'numeric' })), h('div', { class: 'row', style: 'margin-left:auto;gap:6px' },
+      h('button', { class: 'btn small', onclick: move(-1) }, '‹ Previous'), h('button', { class: 'btn small', onclick: guard(async () => { t.month = new Date().toISOString().slice(0, 7); t.cal = null; render(); }) }, 'Today'), h('button', { class: 'btn small', onclick: move(1) }, 'Next ›'))),
+    h('div', { class: 'calg' }, ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map((x) => h('div', { class: 'calh' }, x)), cells),
+    t.cal.truncated && h('p', { class: 'muted small' }, 'Very busy schedules are shortened here.'),
+    h('div', { class: 'schleg', style: 'margin-top:8px' }, h('i', { style: 'background:#22c55e' }), 'Passed', h('i', { style: 'background:#ef4444' }), 'Failed', h('i', { style: 'background:#f59e0b' }), 'Missed', h('i', { style: 'background:#6366f1' }), 'Upcoming', h('i', { style: 'background:#94a3b8' }), 'Skipped'),
+    sel && h('div', { class: 'caldet' }, h('b', null, new Date(t.calDay + 'T00:00:00').toLocaleDateString([], { weekday: 'long', month: 'long', day: 'numeric' })), sel.length ? h('ul', null, sel.map((it) => h('li', null, h('span', { class: 'sch ' + (SCH_RUN[it.status] || SCH_RUN.skipped)[0] }, (SCH_RUN[it.status] || [0, it.status])[1]), new Date(it.at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) + ' · ' + it.name + ' · ' + it.app, it.runId && h('a', { href: '/report/' + it.runId, target: '_blank', rel: 'noopener', style: 'margin-left:8px' }, 'Report')))) : h('p', { class: 'muted small' }, 'Nothing scheduled.')));
+}
+
+function schHistory(d) {
+  const t = schState();
+  if (!t.hist) { schLoadHist().then(render, (e) => toast(e.message)); return h('div', { class: 'panel muted' }, 'Loading…'); }
+  const dur = (s) => (s == null ? '—' : s >= 60 ? Math.floor(s / 60) + 'm ' + (s % 60) + 's' : s + 's');
+  return h('div', { class: 'panel schtbl' },
+    h('div', { class: 'inhead' }, h('h3', null, icon('clock'), 'Execution History (' + t.hist.length + ')'), h('div', { class: 'schfil' },
+      h('select', { 'aria-label': 'Period', onchange: async (e) => { t.histDays = Number(e.target.value); await schLoadHist(); render(); } }, [[7, 'Last 7 days'], [30, 'Last 30 days'], [90, 'Last 90 days']].map(([v, l]) => h('option', { value: v, selected: t.histDays === v }, l))),
+      h('select', { 'aria-label': 'Result', onchange: async (e) => { t.histStatus = e.target.value; await schLoadHist(); render(); } }, [['', 'All results'], ['passing', 'Passed'], ['failing', 'Failed'], ['missed', 'Missed'], ['skipped', 'Skipped'], ['interrupted', 'Interrupted']].map(([v, l]) => h('option', { value: v, selected: t.histStatus === v }, l))))),
+    t.hist.length ? h('div', { class: 'tw' }, h('table', { class: 'trtable' },
+      h('thead', null, h('tr', null, ['Schedule', 'Triggered by', 'Due', 'Started', 'Duration', 'Result', 'Details', ''].map((x) => h('th', null, x)))),
+      h('tbody', null, t.hist.map((r) => h('tr', null,
+        h('td', null, h('b', null, r.scheduleName), h('div', { class: 'sub' }, r.applicationName)),
+        h('td', { class: 'small' }, { time: 'Schedule', ci: 'CI/CD', release: 'Release', manual: r.actor || 'Manual' }[r.trigger] || r.trigger),
+        h('td', { class: 'small' }, schWhen(r.dueAt)),
+        h('td', { class: 'small' }, r.startedAt ? schWhen(r.startedAt) + (r.lateSeconds > 300 ? ' (' + Math.round(r.lateSeconds / 60) + ' min late)' : '') : '—'),
+        h('td', { class: 'small' }, dur(r.seconds)),
+        h('td', null, h('span', { class: 'sch ' + (SCH_RUN[r.status] || SCH_RUN.skipped)[0] }, (SCH_RUN[r.status] || [0, r.status])[1]), r.attempts > 1 && h('div', { class: 'sub' }, r.attempts + ' attempts')),
+        h('td', { class: 'small', style: 'white-space:normal;max-width:300px' }, r.note || ''),
+        h('td', null, r.runId && h('a', { class: 'btn small', href: '/report/' + r.runId, target: '_blank', rel: 'noopener' }, 'Report')))))))
+    : h('div', { class: 'box' }, 'No scheduled runs in this period.'));
+}
+
+function schRules(d) {
+  const base = (d.publicUrl || location.origin).replace(/\/$/, '');
+  const by = (tr) => d.schedules.filter((s) => s.trigger === tr);
+  const code = (txt) => h('div', { class: 'codebox' }, h('pre', null, txt), h('button', { class: 'btn small', onclick: guard(async () => { await navigator.clipboard.writeText(txt); toast('Copied.'); }) }, icon('copy'), 'Copy'));
+  const ci = by('ci')[0], rel = by('release')[0];
+  const card = (ic, title, text, n, extra) => h('div', { class: 'panel schrule' }, h('div', { class: 'inhead' }, h('h3', null, icon(ic), title), h('span', { class: 'sch blue' }, n + (n === 1 ? ' schedule' : ' schedules'))), h('p', { class: 'muted small' }, text), extra);
+  const lst = (rows) => rows.length ? h('ul', { class: 'schids' }, rows.map((s) => h('li', null, h('b', null, s.name), ' · ' + s.applicationName + ' · ', h('code', null, s.id)))) : null;
+  return h('div', { class: 'schrules' },
+    h('div', { class: 'insec' }, icon('shield'), h('div', null, h('b', null, 'Every trigger is checked the same way. '), 'The slot is claimed in the database first, so a repeated webhook, a retry or a second server cannot start it twice. Production runs need an owner or admin to allow them on the schedule, and CI tokens need “allow production” too. Create tokens in ', h('a', { href: '#/integrations' }, 'Integrations'), '.')),
+    card('clock', 'Time-based', 'Runs at the time you choose: hourly, daily, weekly, monthly or every few days, in the time zone you pick. A run missed while the server was off is recorded as missed, not run late.', by('time').length),
+    card('plug', 'CI/CD triggered', 'Your pipeline calls the schedule after a build. Send an Idempotency-Key (for example the build number): the same key never starts it twice.', by('ci').length,
+      h('div', null, lst(by('ci')), code('curl -X POST ' + base + '/api/ci/schedules/' + (ci ? ci.id : '<schedule-id>') + '/trigger \\\n  -H "Authorization: Bearer $DEEMONA_QA_TOKEN" \\\n  -H "Idempotency-Key: $BUILD_NUMBER"'))),
+    card('bolt', 'Release triggered regression', 'Tell Deemona QA a release was made. Every release-triggered schedule of that application runs once per version.', by('release').length,
+      h('div', null, lst(by('release')), code('curl -X POST ' + base + '/api/ci/releases \\\n  -H "Authorization: Bearer $DEEMONA_QA_TOKEN" \\\n  -H "Content-Type: application/json" \\\n  -d \'{"application":"' + ((rel && d.applications.find((a) => a.id === rel.applicationId)) || d.applications[0] || { code: 'APP_CODE' }).code + '","version":"v1.4.0"}\''))),
+    card('play', 'Manual', 'Runs only when someone presses Run now. Useful for a saved set of checks you want ready before a demo or a release.', by('manual').length, lst(by('manual'))));
+}
+
+function schAlerts(d) {
+  const t = schState();
+  const row = (s) => {
+    const n = s.notify;
+    const save = guard(async () => { await api('/schedules/' + s.id + '/notifications', n, 'PUT'); toast('Notifications saved for ' + s.name + '.'); await schReload(); });
+    const tg = (key, label) => h('label', { class: 'check' }, h('input', { type: 'checkbox', checked: n[key], disabled: !d.can.edit, onchange: (e) => { n[key] = e.target.checked; save(); } }), label);
+    return h('tr', null, h('td', null, h('b', null, s.name), h('div', { class: 'sub' }, s.applicationName)),
+      h('td', null, tg('success', 'Success')), h('td', null, tg('failure', 'Failure')), h('td', null, tg('missed', 'Missed')),
+      h('td', null, tg('repeated', 'Repeated failures'), n.repeated && h('div', { class: 'sub' }, 'after ', h('select', { class: 'mini', disabled: !d.can.edit, 'aria-label': 'Repeated failures after', onchange: (e) => { n.repeatedAfter = Number(e.target.value); save(); } }, [2, 3, 4, 5, 7, 10].map((x) => h('option', { value: x, selected: n.repeatedAfter === x }, x + ' in a row'))))),
+      h('td', null, h('select', { 'aria-label': 'Team to notify', disabled: !d.can.edit, onchange: (e) => { n.teamId = e.target.value || null; save(); } }, h('option', { value: '' }, 'Creator only'), d.teams.map((x) => h('option', { value: x.id, selected: n.teamId === x.id }, x.name)))));
+  };
+  return h('div', { class: 'panel schtbl' },
+    h('div', { class: 'inhead' }, h('h3', null, icon('bell'), 'Alerts & Notifications')),
+    h('p', { class: 'muted small', style: 'margin:0 0 10px' }, 'Choose what each schedule tells people. Team members are emailed; missed and repeated-failure notices also go to the workspace Slack, Teams or webhook set up in ', h('a', { href: '#/settings' }, 'Settings'), '.'),
+    d.schedules.length ? h('div', { class: 'tw' }, h('table', { class: 'trtable' }, h('thead', null, h('tr', null, ['Schedule', 'On success', 'On failure', 'If missed', 'Repeated failures', 'Notify'].map((x) => h('th', null, x)))), h('tbody', null, d.schedules.map(row)))) : h('div', { class: 'box' }, 'No schedules yet.'));
+}
+
+function schByApp(d) {
+  const t = schState();
+  if (!d.applications.length) return h('div', { class: 'box' }, 'No applications yet.');
+  return h('div', { class: 'schapps' }, d.applications.map((a) => {
+    const rows = d.schedules.filter((s) => s.applicationId === a.id);
+    const next = rows.filter((s) => s.enabled && s.nextRunAt).sort((x, y) => x.nextRunAt.localeCompare(y.nextRunAt))[0];
+    const failed = rows.filter((s) => s.lastStatus === 'failing' || s.lastStatus === 'failed').length;
+    return h('div', { class: 'panel schapp' },
+      h('div', { class: 'inhead' }, h('h3', null, icon('grid'), a.name), h('span', { class: 'sch ' + (a.environment === 'production' ? 'red' : 'grey') }, a.environment), d.can.edit && h('button', { class: 'btn small', style: 'margin-left:auto', onclick: () => { t.editId = null; t.f = schBlank(d, a.id); t.tab = 'all'; schLoadApp(a.id); render(); } }, icon('plus'), 'Add')),
+      h('div', { class: 'schmini' }, h('div', null, h('b', null, rows.length), h('span', null, 'schedules')), h('div', null, h('b', null, rows.filter((s) => s.enabled).length), h('span', null, 'active')), h('div', { class: failed ? 'bad' : '' }, h('b', null, failed), h('span', null, 'failed last')), h('div', null, h('b', null, rows.reduce((n, s) => n + s.stats30.runs, 0)), h('span', null, 'runs in 30d'))),
+      h('p', { class: 'small muted', style: 'margin:6px 0' }, next ? 'Next: ' + next.name + ' · ' + schWhen(next.nextRunAt) : rows.length ? 'Nothing is due soon.' : 'No schedules yet.'),
+      rows.length ? h('ul', { class: 'schids' }, rows.map((s) => h('li', null, schStatusPill(s), ' ', h('b', null, s.name), ' · ' + s.when))) : null);
+  }));
+}
+
 function renderIntegrations(main) {
   const t = intState();
   const q = new URLSearchParams(location.hash.split('?')[1] || '');
@@ -6488,7 +6837,7 @@ function render() {
   else if (r.page === 'notifications') renderNotifications(main);
   else if (r.page === 'recorder') renderRecorder(main);
   else if (r.page === 'integrations') renderIntegrations(main);
-  else if (r.page === 'schedules') renderSoon(main, 'Scheduled Testing', 'sched', 'Schedules are set per application for now, in its Schedule tab.', S.apps.filter((a) => a.status !== 'archived').map((a) => h('button', { class: 'btn', onclick: () => goApp(a, 'schedule') }, a.name + ' schedules')));
+  else if (r.page === 'schedules') renderSchedules(main);
   else if (r.page === 'runs') renderRunsPage(main);
   else if (r.page === 'run') renderRunResults(main, r.id);
   else if (r.page === 'team') renderTeam(main).catch((e) => toast(e.message));
