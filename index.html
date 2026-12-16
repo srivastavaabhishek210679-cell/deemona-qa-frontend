@@ -1093,7 +1093,7 @@
   .intile:hover { border-color: #c9d8fb; background: #f8faff; } .intile b { font-size: 13px; display: block; } .intile .sub { font-size: 11px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .intile .sch { font-size: 10.5px; padding: 2px 6px; flex: none; } .intile .sch .ic { width: 11px; height: 11px; } .intile .ilogo { flex: none; }
   .ilogo.big { width: 42px; height: 42px; border-radius: 11px; font-size: 17px; flex: none; }
-  .intbl table td { font-size: 12.5px; vertical-align: middle; } .intbl .sub, #in-tokens .sub { font-size: 11px; color: var(--muted); max-width: 230px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .intbl table td { font-size: 12.5px; vertical-align: middle; } .intbl .tw, #in-tokens .tw { overflow-x: auto; } .intbl td:nth-child(n+3), .intbl th, #in-tokens td, #in-tokens th { white-space: nowrap; } .intbl .sub, #in-tokens .sub { font-size: 11px; color: var(--muted); max-width: 230px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .intbl tr.clk { cursor: pointer; } .intbl tr.clk:hover td { background: #f8faff; } .intbl tr.on td { background: #eef3fe; } #in-tokens tr.dim td { opacity: .55; }
   .hl { display: inline-flex; gap: 4px; align-items: center; font-size: 12px; font-weight: 600; white-space: nowrap; } .hl .ic { width: 13px; height: 13px; } .hl.ok { color: #15803d; } .hl.bad { color: #d23a2f; } .hl.wait { color: #b26b00; }
   .indet { margin: 0; padding: 0; position: sticky; top: 14px; min-width: 0; } .indet.empty { padding: 30px 20px; text-align: center; }
@@ -1114,7 +1114,8 @@
   .ingrid .small, .modal .small { font-size: 12px; } .trtable.small td, .trtable.small th { font-size: 12px; padding: 7px 8px; }
   .stlist { display: grid; gap: 6px; max-height: 280px; overflow: auto; border: 1px solid var(--line); border-radius: 9px; padding: 8px 10px; } .stlist .check { align-items: flex-start !important; color: var(--ink); } .stlist .sub { font-size: 11.5px; color: var(--muted); }
   input.mono { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12.5px; flex: 1; min-width: 0; }
-  @media (max-width: 1300px) { .ingrid { grid-template-columns: 1fr; } .indet { position: static; } .inkpis { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (max-width: 1500px) { .intbl .cc { display: none; } .indet .sutabs button { font-size: 11.5px; padding: 9px 4px; gap: 4px; } .indet .sutabs { padding: 0 8px; gap: 2px; flex-wrap: nowrap; } .ingrid { grid-template-columns: minmax(0, 1fr) 340px; } .intiles { grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); } .inkpis { gap: 8px; } .inkpis .kpi2 { padding: 10px; gap: 8px; } .inkpis .kpi2 .ico { width: 32px; height: 32px; } .inkpis .kpi2 .n { font-size: 18px; } .inkpis .kpi2 .l { font-size: 11.5px; line-height: 1.2; } .inkpis .btn.big { padding: 10px 12px; font-size: 13.5px; white-space: nowrap; } }
+  @media (max-width: 1050px) { .ingrid { grid-template-columns: 1fr; } .indet { position: static; } .inkpis { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 </style>
 </head>
 <body>
@@ -4759,11 +4760,11 @@ function intTable(d) {
   return h('div', { class: 'panel intbl' },
     h('div', { class: 'inhead' }, h('h3', null, icon('plug'), 'Connected Integrations (' + (d.integrations.length + managed.length) + ')')),
     d.integrations.length || managed.length ? h('div', { class: 'tw' }, h('table', { class: 'trtable' },
-      h('thead', null, h('tr', null, ['Integration', 'Category', 'Sign-in', 'Status', 'Last sync', 'Health', ''].map((x) => h('th', null, x)))),
+      h('thead', null, h('tr', null, ['Integration', 'Category', 'Sign-in', 'Status', 'Last sync', 'Health', ''].map((x) => h('th', { class: x === 'Category' ? 'cc' : '' }, x)))),
       h('tbody', null,
         d.integrations.map((r) => h('tr', { class: 'clk' + (t.sel === r.id ? ' on' : ''), onclick: () => intSelect(r.id) },
           h('td', null, h('div', { class: 'row', style: 'gap:8px;flex-wrap:nowrap' }, intLogo(r.provider), h('div', { style: 'min-width:0' }, h('b', null, r.name), h('div', { class: 'sub' }, intUrlOf(r))))),
-          h('td', null, (d.categories[catOf(r.provider)] || '')),
+          h('td', { class: 'cc' }, (d.categories[catOf(r.provider)] || '')),
           h('td', null, r.authMethod === 'oauth' ? 'OAuth 2.0' : r.provider === 'webhook' ? 'Signed (HMAC)' : 'API token'),
           h('td', null, h('span', { class: 'sch ' + INT_STATUS[r.status][0] }, icon(INT_STATUS[r.status][2]), INT_STATUS[r.status][1])),
           h('td', { class: 'small' }, inWhen(r.lastSyncAt || r.lastCheckedAt)),
@@ -4771,7 +4772,7 @@ function intTable(d) {
           h('td', { style: 'text-align:right' }, h('button', { class: 'ib', 'aria-label': 'Open ' + r.name, onclick: (e) => { e.stopPropagation(); intSelect(r.id); } }, icon('chevron'))))),
         managed.map((p) => h('tr', null,
           h('td', null, h('div', { class: 'row', style: 'gap:8px;flex-wrap:nowrap' }, intLogo(p.id), h('div', { style: 'min-width:0' }, h('b', null, p.name), h('div', { class: 'sub' }, p.managedStatus.note)))),
-          h('td', null, d.categories[p.category]), h('td', null, p.id === 'rest_api' ? 'Access tokens' : p.id === 'email' ? 'Server' : 'Incoming webhook'),
+          h('td', { class: 'cc' }, d.categories[p.category]), h('td', null, p.id === 'rest_api' ? 'Access tokens' : p.id === 'email' ? 'Server' : 'Incoming webhook'),
           h('td', null, h('span', { class: 'sch green' }, icon('checkc'), 'Connected')), h('td', { class: 'small muted' }, '—'), h('td', null, h('span', { class: 'hl ok' }, icon('heart'), 'Healthy')),
           h('td', { style: 'text-align:right' }, (p.id === 'slack' || p.id === 'teams') && h('a', { class: 'btn small', href: '#/settings', onclick: () => { Object.assign(stState(), { view: 'overview', focus: 'notifications', scrollTo: null }); } }, 'Settings'))))))) :
       h('div', { class: 'box' }, 'Nothing is connected yet. Pick a tool in the catalogue above.'));
